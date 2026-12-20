@@ -12849,13 +12849,26 @@ async function ixBizOpen() {
     <button type="button" class="ixbtn" id="ixJoinMore">${tx("Join another business with a code", "Unirme a otro negocio con un código")}</button>
     <p id="ixBizMsg" role="status"></p>
     <h4>${tx("Your data", "Tus datos")}</h4><p class="ixnote" style="text-align:left">${dataNote()}</p>
-    <button type="button" class="ixbtn" id="ixOutBiz">${tx("Sign out of this device", "Cerrar la sesión en este equipo")}</button>
+    <button type="button" class="ixbtn" id="ixResetPw">${tx("Reset password (email me a link)", "Cambiar contraseña (enviarme un enlace)")}</button>
+     <p class="ixnote" id="ixRpMsg" role="status" style="text-align:left"></p>
+     <button type="button" class="ixbtn" id="ixOutBiz">${tx("Sign out of this device", "Cerrar la sesión en este equipo")}</button>
     ${owner ? `<h4>${tx("Delete this business", "Borrar este negocio")}</h4><p class="ixnote" style="text-align:left">${tx("Erases the business and everything in it from Madera POS, and signs every device out of it.", "Borra el negocio y todo lo que tiene de Madera POS, y saca a todos los equipos.")}</p>
       <button type="button" class="ixbtn ixdanger" id="ixDelBiz">${tx("Delete business…", "Borrar negocio…")}</button>` : ""}
     ${legalRow()}`,
     () => {
       const ed = ixId("ixEdit"); if (ed) ed.onclick = () => bizEdit(p);
       bilBind();
+      { const rp = ixId("ixResetPw"), pu = IXF.auth && IXF.auth.currentUser;
+        if (rp) {
+          if (!pu || !pu.email || !(pu.providerData || []).some(x => x.providerId === "password")) { rp.hidden = true; }
+          else rp.onclick = async () => {
+            const mg = ixId("ixRpMsg"); rp.disabled = true; if (mg) mg.textContent = "";
+            try { IXF.auth.languageCode = ixLang(); await IXF.au.sendPasswordResetEmail(IXF.auth, pu.email);
+              if (mg) mg.textContent = tx("A reset link was sent to " + pu.email + ". Check the spam folder too.", "Se envió un enlace a " + pu.email + ". Revisa también el correo no deseado."); }
+            catch (x) { if (mg) mg.textContent = (x && x.code === "auth/network-request-failed") ? tx("No connection. Connect to the internet and try again.", "Sin conexión. Conéctate a internet e inténtalo de nuevo.") : tx("Could not send the link. Try again in a minute.", "No se pudo enviar el enlace. Inténtalo en un minuto."); }
+            rp.disabled = false;
+          };
+        } }
       ixId("ixOutBiz").onclick = async () => { bizClose(); if (window.__deviceSignOut) await window.__deviceSignOut(); };
       { const dl = ixId("ixDelBiz"); if (dl) dl.onclick = () => bizDelete(p, members, codes, u); }
       ixId("ixJoinMore").onclick = () => bizJoin(u);
