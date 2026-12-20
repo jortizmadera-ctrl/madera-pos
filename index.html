@@ -3666,9 +3666,34 @@ function openCombine(id) {
   const others = liveOpens().filter(o => o.id !== id && !o.merged);
   const m = $("combineModal"); if (!m) return;
   $("cmT").textContent = L2("Combine into #" + cur.no, "Juntar con #" + cur.no);
-  $("cmS").textContent = others.length ? L2("Pick a check to move onto #" + cur.no + ". Its items join this one.", "Escoge una cuenta para unir a #" + cur.no + ". Sus articulos pasan a esta.") : L2("No other open checks to combine.", "No hay otras cuentas abiertas.");
+  $("cmS").textContent = others.length ? L2("Pick a check to bring onto #" + cur.no + ". Then move all of it, or just some items.", "Escoge una cuenta para traer a #" + cur.no + ". Luego mu\u00e9vela completa, o solo algunos art\u00edculos.") : L2("No other open checks to combine.", "No hay otras cuentas abiertas.");
   $("cmBody").innerHTML = others.map(o => { const tot = money(calcLines(o.lines, o.disc).total); const lbl = o.table ? (L2("Table ", "Mesa ") + o.table) : (o.label || ("#" + o.no)); return '<button type="button" class="ghost" data-cmid="' + o.id + '" style="display:block;width:100%;text-align:left;margin:4px 0">#' + o.no + ' \u00b7 ' + esc(lbl) + ' \u00b7 ' + tot + '</button>'; }).join("");
   cmFor = id; m.hidden = false;
+}
+/* Combine step 2: from the picked check, move the whole check or only some items (with how many). Items move with the app's own moveLine, so the kitchen counts stay right. */
+function openCombinePick(srcId) {
+  const src = opens.find(x => x.id === srcId && !x.deleted), cur = opens.find(x => x.id === cmFor && !x.deleted);
+  if (!src || !cur) { toast(L2("That order is not open any more.", "Esa orden ya no est\u00e1 abierta.")); const m0 = $("combineModal"); if (m0) m0.hidden = true; renderList(); return; }
+  $("cmT").textContent = L2("From #" + src.no + " to #" + cur.no, "De #" + src.no + " a #" + cur.no);
+  $("cmS").textContent = L2("Move the whole check, or pick the items to move.", "Mueve toda la cuenta, o escoge los art\u00edculos a mover.");
+  const rows = src.lines.map((l, i) => { const opt = []; for (let n = 1; n <= l.qty; n++) opt.push('<option value="' + n + '"' + (n === l.qty ? " selected" : "") + ">" + n + "</option>");
+    return '<label style="display:flex;align-items:center;gap:8px;margin:6px 0;text-align:left"><input type="checkbox" data-cmck="' + i + '"><span style="flex:1">' + esc(dn(l.name)) + (l.size ? " (" + esc(ds(l.size)) + ")" : "") + '</span><select data-cmq="' + i + '" aria-label="' + L2("How many", "Cu\u00e1ntos") + '">' + opt.join("") + "</select></label>"; }).join("");
+  $("cmBody").innerHTML = '<button type="button" class="primaryb" data-cmall="' + src.id + '" style="display:block;width:100%;margin:4px 0">' + L2("Move the whole check", "Mover toda la cuenta") + " (#" + src.no + " \u00b7 " + money(calcLines(src.lines, src.disc).total) + ")</button>" +
+    '<p style="text-align:center;margin:10px 0 2px"><b>' + L2("or pick items", "o escoge art\u00edculos") + "</b></p>" +
+    '<div style="max-height:40vh;overflow:auto">' + rows + "</div>" +
+    '<button type="button" class="primaryb" data-cmpick="' + src.id + '" style="display:block;width:100%;margin:8px 0 4px">' + L2("Move selected items", "Mover los art\u00edculos escogidos") + "</button>" +
+    '<button type="button" class="ghost" data-cmback="1" style="display:block;width:100%">' + L2("Back", "Atr\u00e1s") + "</button>";
+}
+function combinePickGo(srcId) {
+  const src = opens.find(x => x.id === srcId && !x.deleted), dst = cmFor;
+  if (!src || !opens.find(x => x.id === dst && !x.deleted)) { toast(L2("That order is not open any more.", "Esa orden ya no est\u00e1 abierta.")); const m0 = $("combineModal"); if (m0) m0.hidden = true; renderList(); return; }
+  const picks = [];
+  document.querySelectorAll("#cmBody [data-cmck]").forEach(c => { if (!c.checked) return; const i = +c.dataset.cmck, l = src.lines[i]; if (!l) return;
+    const s = document.querySelector('#cmBody [data-cmq="' + i + '"]'); picks.push({ k: l.key || "", q: Math.max(1, Math.min(l.qty, Math.floor(+(s && s.value)) || l.qty)) }); });
+  if (!picks.length) { toast(L2("Pick at least one item", "Escoge al menos un art\u00edculo")); return; }
+  const m = $("combineModal"); if (m) m.hidden = true;
+  picks.forEach(p => moveLine(srcId, p.k, dst, p.q));
+  renderList();
 }
 function actHTML(it) {
   const open = it.kind === "open", del = !!it.deleted, rf = !!it.refundOf, info = !open && !rf ? (RM.get(it.id) || null) : null;
@@ -5730,8 +5755,11 @@ document.addEventListener("click", e => {
   if (b.dataset.go === "online") { if (!user) { go("users"); return; } pkOpen(); return; }          /* Version 5.1 · the Online orders window */
   if (b.dataset.act === "purgedel") { purgeDeleted(); return; }
   if (b.dataset.act === "txpayonly") { txPayOnly = !txPayOnly; renderList(); return; }
-  if (b.dataset.act === "combine") { openCombine(b.dataset.id); return; }
-  if (b.dataset.cmid) { if (combineChecks(b.dataset.cmid, cmFor)) { var _cm = $("combineModal"); if (_cm) _cm.hidden = true; renderList(); } return; }
+  if (b.dataset.act === "combine") { openCombine(+b.dataset.id); return; }
+  if (b.dataset.cmid) { openCombinePick(+b.dataset.cmid); return; }
+  if (b.dataset.cmall) { if (combineChecks(+b.dataset.cmall, cmFor)) { var _cm = $("combineModal"); if (_cm) _cm.hidden = true; renderList(); } return; }
+  if (b.dataset.cmpick) { combinePickGo(+b.dataset.cmpick); return; }
+  if (b.dataset.cmback) { openCombine(cmFor); return; }
   if (b.id === "cmNo") { var _cc = $("combineModal"); if (_cc) _cc.hidden = true; return; }
   if (b.dataset.go) { go(b.dataset.go); return; }
   if (b.hasAttribute("data-back") || b.id === "homeBtn") { goBack(); return; }
