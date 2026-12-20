@@ -20,7 +20,7 @@ window.INDEXPOS_CONFIG = {
   operator: "Madera POS",           /* who runs Madera POS: your full name or your company's name */
   contactEmail: "actuallyindexpos@gmail.com",       /* where people write about help, privacy or deleting their data */
   mailingAddress: "Carretera 132, intersección Avenida Albizu Campos, Guayanilla, PR 00656",     /* a postal address in Puerto Rico for legal notices */
-  legalUpdated: "2026-12-11",
+  legalUpdated: "2026-12-20",
   /* Madera POS 1.1 · plans. Paste the Stripe links here (see SETUP-BILLING.md). Use the test-mode links first. */
   billing: {
     pilotUntil: "2027-03-31",   /* free for businesses set up before April 1, 2027 (firestore.rules has the same date) */

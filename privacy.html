@@ -24,80 +24,56 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <main>
 <div class="draft" id="draft" hidden></div>
 <article lang="en" id="en"><h1>Privacy Policy</h1><p class="upd">Last updated: <span class="f" data-f="legalUpdated">[date]</span></p>
-<p>Madera POS is a point-of-sale app for bars and restaurants in Puerto Rico. It is run by <span class="f" data-f="operator">[operator]</span> ("we"). This page says what information Madera POS keeps, why, and what you can ask us to do with it.</p>
-<h2>What we keep</h2>
+<p>Madera POS is a point-of-sale web application for bars and restaurants in Puerto Rico, run by <span class="f" data-f="operator">[operator]</span>. This policy explains what information Madera POS processes, why, and the choices available to you.</p>
+<h2>What we collect</h2>
 <ul>
-<li><b>Your account:</b> your email address, your name, and how you sign in (email and password, Google or Apple). Passwords are handled by Google Firebase Authentication; we never see them.</li>
-<li><b>Your business:</b> the name, kind of business, town, address, ZIP code and phone number you type when you set it up, and who can open it (each member's name, email and role).</li>
-<li><b>What you enter in the POS:</b> orders, payments as you record them (cash, card type, tips), refunds and voids, the menu, staff first names and roles, time clock entries, stock counts, settings and backups.</li>
-<li><b>Staff PINs:</b> kept only as a one-way scrambled code (a hash), never as the PIN itself.</li>
-<li><b>Your agreement:</b> the date you agreed to these terms and which version.</li>
-<li><b>Your plan:</b> which plan your business has, whether it is paid and until when, and the customer and subscription numbers Stripe gives us. Never your card number.</li>
+<li><b>Account:</b> Name, email address, and sign-in method (email and password, Google, or Apple). Passwords are handled by Google Firebase Authentication; we do not see them.</li>
+<li><b>Business profile:</b> Business name, type, town, address, ZIP code, phone number, and authorized members (name, email, role).</li>
+<li><b>POS records:</b> Orders, recorded payments (cash, card type, tips), refunds and voids, menu, staff first names and roles, time clock entries, stock counts, settings, and backups.</li>
+<li><b>Staff PINs:</b> Stored only as a one-way cryptographic hash, never as plain text.</li>
+<li><b>Agreement and billing:</b> Date and version of the terms you accepted, and Stripe customer and subscription identifiers (never card numbers).</li>
 </ul>
-<p>The POS does not process your customers' card payments and Madera POS does not keep card numbers; the owner's payment for a plan is handled by Stripe. It does not ask for Social Security numbers, and it has no ads, no tracking and no selling or renting of data.</p>
-<h2>Why we keep it</h2>
-<p>Only to run the POS for your business: to sign you in, to share orders between your devices, to work when the connection drops, to make your reports, and to keep backups. We use your email to send sign-in messages, such as a password reset or an email check.</p>
-<h2>Who else handles it</h2>
-<ul>
-<li><b>Google Firebase</b> (Google LLC) stores accounts and business data and handles sign-in.</li>
-<li><b>Cloudflare</b> serves the app's web pages and receives Stripe's notices about plan payments.</li>
-<li><b>Stripe</b> (Stripe, Inc.) takes the owner's payment for a Madera POS plan on its own secure page and keeps the card. Stripe's own privacy policy covers what you give it there.</li>
-<li><b>Apple or Google</b>, only if you choose to sign in with them.</li>
-<li><b>Services you turn on yourself</b> in the POS, such as an email form for the nightly summary or WhatsApp receipts, get what you send them.</li>
-</ul>
-<p>We share information when the law requires it, and with nobody else.</p>
-<h2>Your business's data is yours</h2>
-<p>Each business's data is kept apart, and only the accounts that business added can open it. The owner can remove members at any time from the Business button.</p>
-<h2>How long we keep it</h2>
-<p>As long as your business uses Madera POS. When you ask us to delete your business, we delete its data within 30 days, except what the law requires us to keep. The POS also keeps a working copy on each device; signing out and clearing the browser's data removes it.</p>
-<h2>What you can ask for</h2>
-<p>You can ask for a copy of your data, a correction, or deletion of your account or your business. Write to <span class="f" data-f="contactEmail">[contact email]</span>. We answer within 30 days.</p>
-<h2>Security</h2>
-<p>Data travels encrypted (HTTPS) and is stored by Google Firebase. Access rules let only a business's own members read or change its data. No system is perfectly safe, so use a strong password and keep your devices locked. If we learn of a breach that affects your information, we tell you and the authorities as Puerto Rico law requires.</p>
-<h2>Children</h2>
-<p>Madera POS is a work tool for businesses and is not meant for anyone under 18.</p>
-<h2>Changes</h2>
-<p>If we change this policy, we post the new version here with a new date, and we tell business owners about important changes before they take effect.</p>
+<p>Madera POS does not request Social Security numbers, run ads, perform ad tracking, or sell or rent data.</p>
+<h2>Why we use it</h2>
+<p>Solely to authenticate users, sync orders across devices, support offline operation, generate reports, maintain backups, and send essential account emails (for example, password resets or verification).</p>
+<h2>Service providers and disclosures</h2>
+<p>We rely on Google Firebase (sign-in and database), Cloudflare (hosting and Stripe notices), Stripe (plan payments), optional Apple or Google sign-in, and any integrations you turn on (such as nightly summary emails or WhatsApp receipts). Providers may process data outside Puerto Rico, including elsewhere in the United States, under their own security commitments. We disclose data otherwise only when required by law.</p>
+<h2>Business separation and open-source code</h2>
+<p>Each business's data is kept separate and is accessible only to accounts added by that business. The Firebase web settings in the public GitHub repository are public by design; actual data access is governed by sign-in and server-side Firebase access rules. The public code never contains any business's data, orders, accounts, or passwords.</p>
+<h2>Staff information</h2>
+<p>Business owners decide what staff information is entered and are responsible for informing staff and for removing or exporting records of former employees as needed. Workers who want to see or correct their information should contact their business owner first, or write to us directly.</p>
+<h2>Retention, rights, and security</h2>
+<p>We keep business data while the account is active and delete it within 30 days of a verified deletion request, except where the law requires us to keep it. Clearing browser data removes local working copies. To request access, correction, or deletion, email <span class="f" data-f="contactEmail">[contact email]</span>; we respond within 30 days after verifying your identity. Traffic travels encrypted over HTTPS. If we learn of a breach affecting your information, we will notify you and the authorities as Puerto Rico law requires. Cloudflare and Google Firebase may keep standard technical logs (such as IP address and time of a request) to keep the service secure and running.</p>
+<h2>Minors and changes</h2>
+<p>Madera POS is a workplace tool intended for users 18 and older. Material updates to this policy are posted here, with advance notice to business owners.</p>
 <h2>Contact</h2>
-<p><span class="f" data-f="operator">[operator]</span> · <span class="f" data-f="contactEmail">[contact email]</span> · <span class="f" data-f="mailingAddress">[mailing address]</span></p>
+<p><span class="f" data-f="operator">[operator]</span> · <span class="f" data-f="contactEmail">[contact email]</span> · Guayanilla, Puerto Rico</p>
 </article>
 <article lang="es" id="es" hidden><h1>Política de privacidad</h1><p class="upd">Última actualización: <span class="f" data-f="legalUpdated">[date]</span></p>
-<p>Madera POS es una aplicación de punto de venta para bares y restaurantes de Puerto Rico. La administra <span class="f" data-f="operator">[operator]</span> ("nosotros"). Esta página explica qué información guarda Madera POS, para qué, y qué nos puedes pedir que hagamos con ella.</p>
-<h2>Qué guardamos</h2>
+<p>Madera POS es una aplicación web de punto de venta para bares y restaurantes en Puerto Rico, administrada por <span class="f" data-f="operator">[operator]</span>. Esta política explica qué información procesa Madera POS, para qué y qué opciones tienes.</p>
+<h2>Qué recopilamos</h2>
 <ul>
-<li><b>Tu cuenta:</b> tu correo electrónico, tu nombre y la forma en que entras (correo y contraseña, Google o Apple). Las contraseñas las maneja Google Firebase Authentication; nosotros nunca las vemos.</li>
-<li><b>Tu negocio:</b> el nombre, tipo de negocio, pueblo, dirección, código postal y teléfono que escribes al configurarlo, y quién lo puede abrir (nombre, correo y función de cada miembro).</li>
-<li><b>Lo que entras en el POS:</b> órdenes, pagos según los registras (efectivo, tipo de tarjeta, propinas), reembolsos y anulaciones, el menú, nombres y puestos del personal, entradas del reloj de horas, conteos de existencias, ajustes y copias de respaldo.</li>
-<li><b>PIN del personal:</b> se guardan solo como un código revuelto de una sola vía (un hash), nunca el PIN en sí.</li>
-<li><b>Tu aceptación:</b> la fecha en que aceptaste estos términos y qué versión.</li>
-<li><b>Tu plan:</b> qué plan tiene tu negocio, si está pagado y hasta cuándo, y los números de cliente y de suscripción que nos da Stripe. Nunca tu número de tarjeta.</li>
+<li><b>Cuenta:</b> Nombre, correo electrónico y método de entrada (correo y contraseña, Google o Apple). Las contraseñas las maneja Google Firebase Authentication; nosotros no las vemos.</li>
+<li><b>Perfil del negocio:</b> Nombre, tipo, pueblo, dirección, código postal, teléfono y miembros autorizados (nombre, correo y puesto).</li>
+<li><b>Registros del POS:</b> Órdenes, pagos registrados (efectivo, tipo de tarjeta, propinas), reembolsos y anulaciones, menú, nombres y puestos del personal, ponches, conteos de inventario, ajustes y respaldos.</li>
+<li><b>PIN del personal:</b> Se guardan solo como un hash criptográfico de una sola vía, nunca en texto plano.</li>
+<li><b>Aceptación y plan:</b> Fecha y versión de los términos aceptados, y códigos de cliente y de suscripción de Stripe (nunca números de tarjeta).</li>
 </ul>
-<p>El POS no procesa los pagos con tarjeta de tus clientes e Madera POS no guarda números de tarjeta; el pago del dueño por un plan lo maneja Stripe. No pide números de Seguro Social, y no tiene anuncios ni rastreo, ni vende ni alquila datos.</p>
-<h2>Para qué lo guardamos</h2>
-<p>Solo para que el POS funcione para tu negocio: para que entres, para compartir órdenes entre tus equipos, para seguir funcionando cuando se va la conexión, para tus reportes y para las copias de respaldo. Usamos tu correo para enviarte mensajes de entrada, como un cambio de contraseña o una verificación del correo.</p>
-<h2>Quién más lo maneja</h2>
-<ul>
-<li><b>Google Firebase</b> (Google LLC) guarda las cuentas y los datos de los negocios y maneja la entrada.</li>
-<li><b>Cloudflare</b> sirve las páginas web de la aplicación y recibe los avisos de Stripe sobre los pagos de los planes.</li>
-<li><b>Stripe</b> (Stripe, Inc.) cobra el pago del dueño por un plan de Madera POS en su propia página segura y guarda la tarjeta. La política de privacidad de Stripe cubre lo que le das allí.</li>
-<li><b>Apple o Google</b>, solo si escoges entrar con ellos.</li>
-<li><b>Servicios que tú mismo activas</b> en el POS, como un formulario de correo para el resumen de la noche o recibos por WhatsApp, reciben lo que tú les envías.</li>
-</ul>
-<p>Compartimos información cuando la ley lo exige, y con nadie más.</p>
-<h2>Los datos de tu negocio son tuyos</h2>
-<p>Los datos de cada negocio se guardan aparte, y solo las cuentas que ese negocio añadió los pueden abrir. El dueño puede quitar miembros en cualquier momento desde el botón Negocio.</p>
-<h2>Por cuánto tiempo</h2>
-<p>Mientras tu negocio use Madera POS. Cuando nos pidas borrar tu negocio, borramos sus datos en 30 días, salvo lo que la ley nos exija guardar. El POS también guarda una copia de trabajo en cada equipo; cerrar la sesión y borrar los datos del navegador la elimina.</p>
-<h2>Lo que puedes pedir</h2>
-<p>Puedes pedir una copia de tus datos, una corrección, o que borremos tu cuenta o tu negocio. Escribe a <span class="f" data-f="contactEmail">[contact email]</span>. Contestamos en 30 días.</p>
-<h2>Seguridad</h2>
-<p>Los datos viajan cifrados (HTTPS) y los guarda Google Firebase. Las reglas de acceso solo dejan que los miembros de un negocio lean o cambien sus datos. Ningún sistema es perfectamente seguro, así que usa una contraseña fuerte y mantén tus equipos bloqueados. Si sabemos de una brecha que afecte tu información, te avisamos a ti y a las autoridades según lo exige la ley de Puerto Rico.</p>
-<h2>Menores</h2>
-<p>Madera POS es una herramienta de trabajo para negocios y no es para menores de 18 años.</p>
-<h2>Cambios</h2>
-<p>Si cambiamos esta política, publicamos la versión nueva aquí con una fecha nueva, y avisamos a los dueños de negocio de los cambios importantes antes de que apliquen.</p>
+<p>Madera POS no solicita números de Seguro Social, no muestra anuncios, no rastrea con fines publicitarios y no vende ni alquila datos.</p>
+<h2>Para qué lo usamos</h2>
+<p>Únicamente para autenticar usuarios, sincronizar órdenes entre equipos, operar sin conexión, generar reportes, conservar respaldos y enviar correos esenciales de cuenta (por ejemplo, para restablecer contraseñas o verificar correos).</p>
+<h2>Proveedores y divulgaciones</h2>
+<p>Usamos Google Firebase (entrada y base de datos), Cloudflare (alojamiento y avisos de Stripe), Stripe (cobros de planes), acceso opcional de Apple o Google y los servicios que tú actives (como correo de resumen nocturno o recibos por WhatsApp). Los proveedores pueden procesar datos fuera de Puerto Rico, incluso en otras partes de Estados Unidos, bajo sus propios compromisos de seguridad. Fuera de eso, solo divulgamos datos si la ley lo exige.</p>
+<h2>Separación de negocios y código abierto</h2>
+<p>Los datos de cada negocio se mantienen separados y solo los ven las cuentas que ese negocio autorizó. Los ajustes web de Firebase en el repositorio público de GitHub son públicos por diseño; el acceso real a los datos lo controlan el inicio de sesión y las reglas de acceso de Firebase. El código público nunca contiene datos, órdenes, cuentas ni contraseñas de ningún negocio.</p>
+<h2>Información del personal</h2>
+<p>Los dueños deciden qué información del personal se registra y son responsables de informar al personal y de borrar o exportar los registros de ex empleados según corresponda. Quien trabaje en un negocio y quiera ver o corregir su información debe pedirlo primero al dueño, o escribirnos directamente.</p>
+<h2>Conservación, derechos y seguridad</h2>
+<p>Conservamos los datos del negocio mientras la cuenta esté activa y los borramos dentro de los 30 días posteriores a una solicitud de borrado verificada, salvo que la ley nos exija guardarlos. Borrar los datos del navegador elimina las copias de trabajo locales. Para pedir acceso, corrección o borrado, escribe a <span class="f" data-f="contactEmail">[contact email]</span>; respondemos en 30 días después de verificar tu identidad. El tráfico viaja cifrado por HTTPS. Si conocemos una brecha que afecte tu información, te avisaremos a ti y a las autoridades como exige la ley de Puerto Rico. Cloudflare y Google Firebase pueden guardar registros técnicos normales (como la dirección IP y la hora de una solicitud) para mantener el servicio seguro y funcionando.</p>
+<h2>Menores y cambios</h2>
+<p>Madera POS es una herramienta de trabajo para personas de 18 años o más. Los cambios importantes de esta política se publican aquí, con aviso previo a los dueños de negocio.</p>
 <h2>Contacto</h2>
-<p><span class="f" data-f="operator">[operator]</span> · <span class="f" data-f="contactEmail">[contact email]</span> · <span class="f" data-f="mailingAddress">[mailing address]</span></p>
+<p><span class="f" data-f="operator">[operator]</span> · <span class="f" data-f="contactEmail">[contact email]</span> · Guayanilla, Puerto Rico</p>
 </article>
 </main>
 <nav aria-label="Legal" id="nav"></nav>
