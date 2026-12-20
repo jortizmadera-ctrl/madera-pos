@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Accessibility · INDEXPOS</title><meta name="robots" content="noindex"><link rel="icon" href="icon-512.png">
+<title>Accessibility · Madera POS</title><meta name="robots" content="noindex"><link rel="icon" href="icon-512.png">
 <style>
 :root { color-scheme: light dark; --fg:#0f172a; --muted:#475569; --bg:#f8fafc; --panel:#fff; --line:#e2e8f0; --accent:#2f6b34; }
 @media (prefers-color-scheme: dark) { :root { --fg:#f1f5f9; --muted:#a5b4c8; --bg:#0f172a; --panel:#111c33; --line:#26344f; --accent:#6cc070; } }
@@ -20,11 +20,11 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 </style>
 <script src="config.js"></script></head>
 <body>
-<header><a class="logo" href="./" aria-label="INDEXPOS">INDEX<span>POS</span></a><button type="button" id="lang"></button></header>
+<header><a class="logo" href="./" aria-label="Madera POS">Madera <span>POS</span></a><button type="button" id="lang"></button></header>
 <main>
 <div class="draft" id="draft" hidden></div>
 <article lang="en" id="en"><h1>Accessibility</h1><p class="upd">Last updated: <span class="f" data-f="legalUpdated">[date]</span></p>
-<p>We want everyone who works in a bar or restaurant to be able to use INDEXPOS, and we aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.</p>
+<p>We want everyone who works in a bar or restaurant to be able to use Madera POS, and we aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.</p>
 <h2>What is built in</h2>
 <ul>
 <li>English and Spanish on every screen, switched with one button.</li>
@@ -38,7 +38,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <p>If something gets in your way, write to <span class="f" data-f="contactEmail">[contact email]</span> and say what you were trying to do. We answer within 10 business days.</p>
 </article>
 <article lang="es" id="es" hidden><h1>Accesibilidad</h1><p class="upd">Última actualización: <span class="f" data-f="legalUpdated">[date]</span></p>
-<p>Queremos que toda persona que trabaje en un bar o restaurante pueda usar INDEXPOS, y buscamos cumplir con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 a nivel AA.</p>
+<p>Queremos que toda persona que trabaje en un bar o restaurante pueda usar Madera POS, y buscamos cumplir con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 a nivel AA.</p>
 <h2>Lo que ya trae</h2>
 <ul>
 <li>Inglés y español en todas las pantallas, con un solo botón.</li>
@@ -64,7 +64,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
     document.documentElement.lang = l;
     document.getElementById("en").hidden = es; document.getElementById("es").hidden = !es;
     var b = document.getElementById("lang"); b.textContent = es ? "English" : "Español"; b.lang = es ? "en" : "es";
-    document.title = (es ? "Accesibilidad" : "Accessibility") + " · INDEXPOS";
+    document.title = (es ? "Accesibilidad" : "Accessibility") + " · Madera POS";
     document.getElementById("nav").innerHTML = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : "") + ">" + (es ? n[2] : n[1]) + "</a>"; }).join("");
     var d = document.getElementById("draft"); d.hidden = !missing;
     d.textContent = es ? "Borrador: faltan los datos marcados en amarillo (se llenan en config.js). Que un abogado de Puerto Rico lo revise antes de usarlo con negocios." : "Draft: the details marked in yellow are missing (they are filled in from config.js). Have a Puerto Rico lawyer review this before businesses use it.";

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cookies and device storage · INDEXPOS</title><meta name="robots" content="noindex"><link rel="icon" href="icon-512.png">
+<title>Cookies and device storage · Madera POS</title><meta name="robots" content="noindex"><link rel="icon" href="icon-512.png">
 <style>
 :root { color-scheme: light dark; --fg:#0f172a; --muted:#475569; --bg:#f8fafc; --panel:#fff; --line:#e2e8f0; --accent:#2f6b34; }
 @media (prefers-color-scheme: dark) { :root { --fg:#f1f5f9; --muted:#a5b4c8; --bg:#0f172a; --panel:#111c33; --line:#26344f; --accent:#6cc070; } }
@@ -20,11 +20,11 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 </style>
 <script src="config.js"></script></head>
 <body>
-<header><a class="logo" href="./" aria-label="INDEXPOS">INDEX<span>POS</span></a><button type="button" id="lang"></button></header>
+<header><a class="logo" href="./" aria-label="Madera POS">Madera <span>POS</span></a><button type="button" id="lang"></button></header>
 <main>
 <div class="draft" id="draft" hidden></div>
 <article lang="en" id="en"><h1>Cookies and device storage</h1><p class="upd">Last updated: <span class="f" data-f="legalUpdated">[date]</span></p>
-<p>INDEXPOS has no ads and no tracking, and it uses no cookies for either.</p>
+<p>Madera POS has no ads and no tracking, and it uses no cookies for either.</p>
 <h2>What it keeps on your device, and why</h2>
 <ul>
 <li><b>Browser storage (local storage):</b> the open business, today's orders, the menu, settings, the language you picked and the changes waiting to be sent. This is what lets the POS keep working when the internet drops. It is needed for the app to work.</li>
@@ -35,7 +35,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <p>Since everything here is needed for the app to work, there is nothing to turn on or off. To remove it, sign out and clear this site's data in your browser settings. Questions: <span class="f" data-f="contactEmail">[contact email]</span>.</p>
 </article>
 <article lang="es" id="es" hidden><h1>Cookies y almacenamiento en el equipo</h1><p class="upd">Última actualización: <span class="f" data-f="legalUpdated">[date]</span></p>
-<p>INDEXPOS no tiene anuncios ni rastreo, y no usa cookies para ninguna de las dos cosas.</p>
+<p>Madera POS no tiene anuncios ni rastreo, y no usa cookies para ninguna de las dos cosas.</p>
 <h2>Qué guarda en tu equipo, y por qué</h2>
 <ul>
 <li><b>Almacenamiento del navegador (local storage):</b> el negocio abierto, las órdenes del día, el menú, los ajustes, el idioma que escogiste y los cambios que esperan ser enviados. Esto es lo que deja que el POS siga funcionando cuando se va el internet. Es necesario para que la aplicación funcione.</li>
@@ -58,7 +58,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
     document.documentElement.lang = l;
     document.getElementById("en").hidden = es; document.getElementById("es").hidden = !es;
     var b = document.getElementById("lang"); b.textContent = es ? "English" : "Español"; b.lang = es ? "en" : "es";
-    document.title = (es ? "Cookies y almacenamiento en el equipo" : "Cookies and device storage") + " · INDEXPOS";
+    document.title = (es ? "Cookies y almacenamiento en el equipo" : "Cookies and device storage") + " · Madera POS";
     document.getElementById("nav").innerHTML = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : "") + ">" + (es ? n[2] : n[1]) + "</a>"; }).join("");
     var d = document.getElementById("draft"); d.hidden = !missing;
     d.textContent = es ? "Borrador: faltan los datos marcados en amarillo (se llenan en config.js). Que un abogado de Puerto Rico lo revise antes de usarlo con negocios." : "Draft: the details marked in yellow are missing (they are filled in from config.js). Have a Puerto Rico lawyer review this before businesses use it.";

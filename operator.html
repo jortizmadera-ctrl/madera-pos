@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>INDEXPOS · Operator</title>
+<title>Madera POS · Operator</title>
 <style>
 :root { color-scheme: light dark; --fg:#0f172a; --muted:#475569; --bg:#f8fafc; --panel:#fff; --line:#e2e8f0; --accent:#2f6b34; --warn:#b45309; --danger:#b91c1c; }
 @media (prefers-color-scheme: dark) { :root { --fg:#f1f5f9; --muted:#a5b4c8; --bg:#0f172a; --panel:#111c33; --line:#26344f; --accent:#6cc070; --warn:#fbbf24; --danger:#f87171; } }
@@ -30,10 +30,10 @@ code { font-size: 13px; overflow-wrap: anywhere; }
 <script src="config.js"></script>
 </head>
 <body>
-<header><div class="logo">INDEX<span>POS</span> · Operator</div><div id="who" class="muted"></div></header>
+<header><div class="logo">Madera <span>POS</span> · Operator</div><div id="who" class="muted"></div></header>
 <main id="main"><div class="card">Loading…</div></main>
 <script type="module">
-/* Only for whoever runs INDEXPOS. It works only for an account that has a document operators/<uid> in Firestore,
+/* Only for whoever runs Madera POS. It works only for an account that has a document operators/<uid> in Firestore,
    which you make by hand in the Firebase console (see SETUP-BILLING.md). The Firestore rules let an operator read the
    businesses and their members and change only plan and billing; nobody else can. */
 const C = window.INDEXPOS_CONFIG || {}, BIL = C.billing || {};

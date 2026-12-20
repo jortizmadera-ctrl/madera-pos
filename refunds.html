@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Refund Policy · INDEXPOS</title><meta name="robots" content="noindex"><link rel="icon" href="icon-512.png">
+<title>Refund Policy · Madera POS</title><meta name="robots" content="noindex"><link rel="icon" href="icon-512.png">
 <style>
 :root { color-scheme: light dark; --fg:#0f172a; --muted:#475569; --bg:#f8fafc; --panel:#fff; --line:#e2e8f0; --accent:#2f6b34; }
 @media (prefers-color-scheme: dark) { :root { --fg:#f1f5f9; --muted:#a5b4c8; --bg:#0f172a; --panel:#111c33; --line:#26344f; --accent:#6cc070; } }
@@ -20,11 +20,11 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 </style>
 <script src="config.js"></script></head>
 <body>
-<header><a class="logo" href="./" aria-label="INDEXPOS">INDEX<span>POS</span></a><button type="button" id="lang"></button></header>
+<header><a class="logo" href="./" aria-label="Madera POS">Madera <span>POS</span></a><button type="button" id="lang"></button></header>
 <main>
 <div class="draft" id="draft" hidden></div>
 <article lang="en" id="en"><h1>Refund Policy</h1><p class="upd">Last updated: <span class="f" data-f="legalUpdated">[date]</span></p>
-<h2>INDEXPOS plans</h2>
+<h2>Madera POS plans</h2>
 <p>You can cancel a paid plan at any time from Business, under Plan, with Manage billing. It keeps working until the end of the month you already paid for, and you are not charged again. A month that has already started is not refunded in part.</p>
 <p>If you were charged by mistake (for example, twice for the same month, or after you canceled), write to <span class="f" data-f="contactEmail">[contact email]</span> within 60 days of the charge and we will refund it to the same card. The free pilot and the free trial never charge you.</p>
 <h2>Your customers' refunds</h2>
@@ -33,7 +33,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <p><span class="f" data-f="contactEmail">[contact email]</span></p>
 </article>
 <article lang="es" id="es" hidden><h1>Política de reembolsos</h1><p class="upd">Última actualización: <span class="f" data-f="legalUpdated">[date]</span></p>
-<h2>Los planes de INDEXPOS</h2>
+<h2>Los planes de Madera POS</h2>
 <p>Puedes cancelar un plan pagado en cualquier momento desde Negocio, en la parte de Plan, con Administrar el pago. Sigue funcionando hasta el final del mes que ya pagaste, y no se te cobra otra vez. Un mes que ya empezó no se reembolsa en parte.</p>
 <p>Si se te cobró por error (por ejemplo, dos veces el mismo mes, o después de cancelar), escribe a <span class="f" data-f="contactEmail">[contact email]</span> dentro de 60 días del cobro y te lo reembolsaremos a la misma tarjeta. El piloto gratis y la prueba gratis nunca te cobran.</p>
 <h2>Los reembolsos de tus clientes</h2>
@@ -54,7 +54,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
     document.documentElement.lang = l;
     document.getElementById("en").hidden = es; document.getElementById("es").hidden = !es;
     var b = document.getElementById("lang"); b.textContent = es ? "English" : "Español"; b.lang = es ? "en" : "es";
-    document.title = (es ? "Política de reembolsos" : "Refund Policy") + " · INDEXPOS";
+    document.title = (es ? "Política de reembolsos" : "Refund Policy") + " · Madera POS";
     document.getElementById("nav").innerHTML = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : "") + ">" + (es ? n[2] : n[1]) + "</a>"; }).join("");
     var d = document.getElementById("draft"); d.hidden = !missing;
     d.textContent = es ? "Borrador: faltan los datos marcados en amarillo (se llenan en config.js). Que un abogado de Puerto Rico lo revise antes de usarlo con negocios." : "Draft: the details marked in yellow are missing (they are filled in from config.js). Have a Puerto Rico lawyer review this before businesses use it.";
