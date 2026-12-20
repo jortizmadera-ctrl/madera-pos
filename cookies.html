@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookies and device storage · INDEXPOS</title><meta name="robots" content="noindex"><link rel="icon" href="icon-512.png">
+<style>
+:root { color-scheme: light dark; --fg:#0f172a; --muted:#475569; --bg:#f8fafc; --panel:#fff; --line:#e2e8f0; --accent:#2f6b34; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f1f5f9; --muted:#a5b4c8; --bg:#0f172a; --panel:#111c33; --line:#26344f; --accent:#6cc070; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto; padding: 18px 18px 0; }
+.logo { font-weight: 800; font-size: 24px; letter-spacing: .03em; color: var(--fg); text-decoration: none; } .logo span { color: var(--accent); }
+button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
+main { max-width: 760px; margin: 12px auto 30px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; } h2 { font-size: 19px; margin: 26px 0 6px; }
+.upd { color: var(--muted); margin: 0 0 16px; } a { color: var(--accent); } li { margin: 4px 0; }
+.f.miss { background: #fde68a; color: #111; border-radius: 4px; padding: 0 4px; }
+.draft { background: #fef3c7; color: #111; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
+nav { max-width: 760px; margin: 0 auto 40px; padding: 0 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 700; text-decoration: none; }
+[hidden] { display: none !important; }
+</style>
+<script src="config.js"></script></head>
+<body>
+<header><a class="logo" href="./" aria-label="INDEXPOS">INDEX<span>POS</span></a><button type="button" id="lang"></button></header>
+<main>
+<div class="draft" id="draft" hidden></div>
+<article lang="en" id="en"><h1>Cookies and device storage</h1><p class="upd">Last updated: <span class="f" data-f="legalUpdated">[date]</span></p>
+<p>INDEXPOS has no ads and no tracking, and it uses no cookies for either.</p>
+<h2>What it keeps on your device, and why</h2>
+<ul>
+<li><b>Browser storage (local storage):</b> the open business, today's orders, the menu, settings, the language you picked and the changes waiting to be sent. This is what lets the POS keep working when the internet drops. It is needed for the app to work.</li>
+<li><b>Sign-in (IndexedDB):</b> Google Firebase keeps you signed in on this device. Needed for the app to work.</li>
+<li><b>Offline copy (service worker cache):</b> a saved copy of the app's pages so it opens without a connection. Needed for the app to work.</li>
+<li><b>Google or Apple sign-in:</b> if you choose it, Google or Apple may set their own cookies on their own sign-in pages, under their own policies.</li>
+</ul>
+<p>Since everything here is needed for the app to work, there is nothing to turn on or off. To remove it, sign out and clear this site's data in your browser settings. Questions: <span class="f" data-f="contactEmail">[contact email]</span>.</p>
+</article>
+<article lang="es" id="es" hidden><h1>Cookies y almacenamiento en el equipo</h1><p class="upd">Última actualización: <span class="f" data-f="legalUpdated">[date]</span></p>
+<p>INDEXPOS no tiene anuncios ni rastreo, y no usa cookies para ninguna de las dos cosas.</p>
+<h2>Qué guarda en tu equipo, y por qué</h2>
+<ul>
+<li><b>Almacenamiento del navegador (local storage):</b> el negocio abierto, las órdenes del día, el menú, los ajustes, el idioma que escogiste y los cambios que esperan ser enviados. Esto es lo que deja que el POS siga funcionando cuando se va el internet. Es necesario para que la aplicación funcione.</li>
+<li><b>Entrada (IndexedDB):</b> Google Firebase mantiene tu sesión abierta en este equipo. Necesario para que funcione.</li>
+<li><b>Copia sin conexión (caché del service worker):</b> una copia guardada de las páginas para que abra sin conexión. Necesario para que funcione.</li>
+<li><b>Entrar con Google o Apple:</b> si lo escoges, Google o Apple pueden poner sus propias cookies en sus propias páginas de entrada, bajo sus propias políticas.</li>
+</ul>
+<p>Como todo esto es necesario para que la aplicación funcione, no hay nada que activar o desactivar. Para eliminarlo, cierra la sesión y borra los datos de este sitio en los ajustes del navegador. Preguntas: <span class="f" data-f="contactEmail">[contact email]</span>.</p>
+</article>
+</main>
+<nav aria-label="Legal" id="nav"></nav>
+<script>
+(function () {
+  var C = window.INDEXPOS_CONFIG || {}, NAV = [["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"]], KEY = "indexpos-lang-v1", here = location.pathname.split("/").pop() || "cookies.html";
+  function lang() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return (v || navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"; }
+  var missing = false;
+  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });
+  function paint() {
+    var l = lang(), es = l === "es";
+    document.documentElement.lang = l;
+    document.getElementById("en").hidden = es; document.getElementById("es").hidden = !es;
+    var b = document.getElementById("lang"); b.textContent = es ? "English" : "Español"; b.lang = es ? "en" : "es";
+    document.title = (es ? "Cookies y almacenamiento en el equipo" : "Cookies and device storage") + " · INDEXPOS";
+    document.getElementById("nav").innerHTML = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : "") + ">" + (es ? n[2] : n[1]) + "</a>"; }).join("");
+    var d = document.getElementById("draft"); d.hidden = !missing;
+    d.textContent = es ? "Borrador: faltan los datos marcados en amarillo (se llenan en config.js). Que un abogado de Puerto Rico lo revise antes de usarlo con negocios." : "Draft: the details marked in yellow are missing (they are filled in from config.js). Have a Puerto Rico lawyer review this before businesses use it.";
+  }
+  document.getElementById("lang").onclick = function () { try { localStorage.setItem(KEY, lang() === "es" ? "en" : "es"); } catch (e) {} paint(); };
+  paint();
+})();
+</script>
+</body></html>

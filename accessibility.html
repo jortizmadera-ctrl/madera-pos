@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility · INDEXPOS</title><meta name="robots" content="noindex"><link rel="icon" href="icon-512.png">
+<style>
+:root { color-scheme: light dark; --fg:#0f172a; --muted:#475569; --bg:#f8fafc; --panel:#fff; --line:#e2e8f0; --accent:#2f6b34; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f1f5f9; --muted:#a5b4c8; --bg:#0f172a; --panel:#111c33; --line:#26344f; --accent:#6cc070; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto; padding: 18px 18px 0; }
+.logo { font-weight: 800; font-size: 24px; letter-spacing: .03em; color: var(--fg); text-decoration: none; } .logo span { color: var(--accent); }
+button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
+main { max-width: 760px; margin: 12px auto 30px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; } h2 { font-size: 19px; margin: 26px 0 6px; }
+.upd { color: var(--muted); margin: 0 0 16px; } a { color: var(--accent); } li { margin: 4px 0; }
+.f.miss { background: #fde68a; color: #111; border-radius: 4px; padding: 0 4px; }
+.draft { background: #fef3c7; color: #111; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
+nav { max-width: 760px; margin: 0 auto 40px; padding: 0 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 700; text-decoration: none; }
+[hidden] { display: none !important; }
+</style>
+<script src="config.js"></script></head>
+<body>
+<header><a class="logo" href="./" aria-label="INDEXPOS">INDEX<span>POS</span></a><button type="button" id="lang"></button></header>
+<main>
+<div class="draft" id="draft" hidden></div>
+<article lang="en" id="en"><h1>Accessibility</h1><p class="upd">Last updated: <span class="f" data-f="legalUpdated">[date]</span></p>
+<p>We want everyone who works in a bar or restaurant to be able to use INDEXPOS, and we aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.</p>
+<h2>What is built in</h2>
+<ul>
+<li>English and Spanish on every screen, switched with one button.</li>
+<li>Easy read, bigger text, high contrast and larger tap targets (Customizations &gt; This device).</li>
+<li>A name on every button for screen readers, and windows that work with the keyboard.</li>
+<li>Number keys for PINs, and calm animations, or none, if motion bothers you.</li>
+</ul>
+<h2>What we know is not perfect yet</h2>
+<p>Some reports and charts are dense on a phone screen. We are working on it.</p>
+<h2>Tell us</h2>
+<p>If something gets in your way, write to <span class="f" data-f="contactEmail">[contact email]</span> and say what you were trying to do. We answer within 10 business days.</p>
+</article>
+<article lang="es" id="es" hidden><h1>Accesibilidad</h1><p class="upd">Última actualización: <span class="f" data-f="legalUpdated">[date]</span></p>
+<p>Queremos que toda persona que trabaje en un bar o restaurante pueda usar INDEXPOS, y buscamos cumplir con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 a nivel AA.</p>
+<h2>Lo que ya trae</h2>
+<ul>
+<li>Inglés y español en todas las pantallas, con un solo botón.</li>
+<li>Lectura fácil, texto más grande, alto contraste y botones más grandes (Personalizaciones &gt; Este dispositivo).</li>
+<li>Un nombre en cada botón para lectores de pantalla, y ventanas que funcionan con el teclado.</li>
+<li>Teclas numéricas para el PIN, y animaciones suaves, o ninguna, si el movimiento te molesta.</li>
+</ul>
+<h2>Lo que sabemos que todavía no está perfecto</h2>
+<p>Algunos reportes y gráficas son densos en la pantalla de un teléfono. Estamos trabajando en eso.</p>
+<h2>Dinos</h2>
+<p>Si algo te estorba, escribe a <span class="f" data-f="contactEmail">[contact email]</span> y cuéntanos qué tratabas de hacer. Contestamos en 10 días laborables.</p>
+</article>
+</main>
+<nav aria-label="Legal" id="nav"></nav>
+<script>
+(function () {
+  var C = window.INDEXPOS_CONFIG || {}, NAV = [["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"]], KEY = "indexpos-lang-v1", here = location.pathname.split("/").pop() || "accessibility.html";
+  function lang() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return (v || navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"; }
+  var missing = false;
+  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });
+  function paint() {
+    var l = lang(), es = l === "es";
+    document.documentElement.lang = l;
+    document.getElementById("en").hidden = es; document.getElementById("es").hidden = !es;
+    var b = document.getElementById("lang"); b.textContent = es ? "English" : "Español"; b.lang = es ? "en" : "es";
+    document.title = (es ? "Accesibilidad" : "Accessibility") + " · INDEXPOS";
+    document.getElementById("nav").innerHTML = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : "") + ">" + (es ? n[2] : n[1]) + "</a>"; }).join("");
+    var d = document.getElementById("draft"); d.hidden = !missing;
+    d.textContent = es ? "Borrador: faltan los datos marcados en amarillo (se llenan en config.js). Que un abogado de Puerto Rico lo revise antes de usarlo con negocios." : "Draft: the details marked in yellow are missing (they are filled in from config.js). Have a Puerto Rico lawyer review this before businesses use it.";
+  }
+  document.getElementById("lang").onclick = function () { try { localStorage.setItem(KEY, lang() === "es" ? "en" : "es"); } catch (e) {} paint(); };
+  paint();
+})();
+</script>
+</body></html>

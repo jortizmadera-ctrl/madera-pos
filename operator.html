@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>INDEXPOS · Operator</title>
+<style>
+:root { color-scheme: light dark; --fg:#0f172a; --muted:#475569; --bg:#f8fafc; --panel:#fff; --line:#e2e8f0; --accent:#2f6b34; --warn:#b45309; --danger:#b91c1c; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f1f5f9; --muted:#a5b4c8; --bg:#0f172a; --panel:#111c33; --line:#26344f; --accent:#6cc070; --warn:#fbbf24; --danger:#f87171; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { max-width: 1100px; margin: 0 auto; padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.logo { font-weight: 800; font-size: 22px; letter-spacing: .03em; } .logo span { color: var(--accent); }
+main { max-width: 1100px; margin: 0 auto 40px; padding: 0 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+button, .btn { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 10px; min-height: 40px; padding: 6px 14px; cursor: pointer; }
+button.main { background: var(--accent); color: #fff; border-color: var(--accent); }
+input, select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; min-height: 38px; padding: 4px 8px; }
+label { display: block; font-weight: 600; margin: 8px 0 2px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+small, .muted { color: var(--muted); }
+.ph-ok { color: var(--accent); } .ph-soon, .ph-grace { color: var(--warn); } .ph-late, .ph-locked { color: var(--danger); font-weight: 700; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.msg { font-weight: 600; } .err { color: var(--danger); } .ok { color: var(--accent); }
+code { font-size: 13px; overflow-wrap: anywhere; }
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header><div class="logo">INDEX<span>POS</span> · Operator</div><div id="who" class="muted"></div></header>
+<main id="main"><div class="card">Loading…</div></main>
+<script type="module">
+/* Only for whoever runs INDEXPOS. It works only for an account that has a document operators/<uid> in Firestore,
+   which you make by hand in the Firebase console (see SETUP-BILLING.md). The Firestore rules let an operator read the
+   businesses and their members and change only plan and billing; nobody else can. */
+const C = window.INDEXPOS_CONFIG || {}, BIL = C.billing || {};
+const $ = id => document.getElementById(id);
+const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const DAY = 864e5, PILOT_END = Date.parse((BIL.pilotUntil || "2027-03-31") + "T23:59:59.999-04:00"), TRIAL = (+BIL.trialDays || 30) * DAY;
+const day = ms => ms ? new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Puerto_Rico" }) : "—";
+const ymd = ms => ms ? new Date(ms - 4 * 3600e3).toISOString().slice(0, 10) : "";
+const endOfDay = s => s ? Date.parse(s + "T23:59:59.999-04:00") : null;
+const PLANS = ["pilot", "trial", "esencial", "completo"], STATUSES = ["", "manual", "active", "trialing", "past_due", "unpaid", "canceled"];
+const main = $("main"), card = h => { main.innerHTML = `<div class="card">${h}</div>`; };
+
+/* The same rule the POS uses to decide where a business stands. */
+function phase(d, now = Date.now()) {
+  const plan = d.plan || "pilot", b = d.billing || {}, st = b.status || "";
+  let end = null, renews = false;
+  if (plan === "pilot") end = PILOT_END;
+  else if (plan === "trial") end = (+d.createdAt || now) + TRIAL;
+  else if (st === "past_due" || st === "unpaid") end = +b.dueSince || +b.paidThrough || now;
+  else if (+b.paidThrough) { end = +b.paidThrough; renews = (st === "active" || st === "trialing") && !b.cancelAtEnd; }
+  if (end == null) return ["ok", null];
+  const late = now - end - (renews ? 3 * DAY : 0);
+  if (late < 0) return [!renews && end - now < 7 * DAY ? "soon" : "ok", end];
+  return [late <= 7 * DAY ? "grace" : late <= 21 * DAY ? "late" : "locked", end];
+}
+const payLink = (k, id) => { try { const u = new URL((BIL.plans || {})[k].link); if (u.hostname !== "buy.stripe.com") return ""; u.searchParams.set("client_reference_id", id); return u.href; } catch (e) { return ""; } };
+
+let fs, au, db, auth, rows = [];
+try {
+  const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+  const [{ initializeApp }, f, a] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")]);
+  fs = f; au = a;
+  const app = initializeApp(C.firebase || {}); db = fs.getFirestore(app); auth = au.getAuth(app);
+  if (C.emulator) { const h = C.emulator.host || "127.0.0.1"; fs.connectFirestoreEmulator(db, h, C.emulator.firestore || 8080); au.connectAuthEmulator(auth, "http://" + h + ":" + (C.emulator.auth || 9099), { disableWarnings: true }); }
+  au.onAuthStateChanged(auth, u => u ? start(u) : signIn());
+} catch (e) { card(`<p class="err">Can't load Firebase. Check the internet connection and config.js.</p>`); }
+
+function signIn(note) {
+  $("who").textContent = "";
+  card(`<h2 style="margin-top:0">Sign in</h2>${note ? `<p class="err">${E(note)}</p>` : ""}
+    <button type="button" id="g">Sign in with Google</button>
+    <form id="f" style="margin-top:14px"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+    <div style="margin-top:10px"><button class="main" type="submit">Sign in</button></div></form><p id="m" class="msg err"></p>`);
+  $("g").onclick = async () => { try { await au.signInWithPopup(auth, new au.GoogleAuthProvider()); } catch (e) { $("m").textContent = e.code || String(e); } };
+  $("f").onsubmit = async e => { e.preventDefault(); try { await au.signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value); } catch (x) { $("m").textContent = x.code || String(x); } };
+}
+
+async function start(u) {
+  $("who").innerHTML = `${E(u.email || u.uid)} · <button type="button" id="out">Sign out</button>`;
+  $("out").onclick = () => au.signOut(auth);
+  try { const o = await fs.getDoc(fs.doc(db, "operators", u.uid)); if (!o.exists()) throw { code: "not-operator" }; }
+  catch (e) {
+    card(`<p class="err">This account isn't an operator.</p><p>To make it one, open the Firebase console, go to Firestore Database, start a collection named <code>operators</code>, and add a document whose ID is this account's UID:</p><p><code>${E(u.uid)}</code></p><p class="muted">Give it any field, for example <code>name</code> with your name. Then reload this page.</p>`);
+    return;
+  }
+  await load();
+}
+
+async function load() {
+  card("Loading businesses…");
+  const snap = await fs.getDocs(fs.collection(db, "biz"));
+  rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  const counts = await Promise.all(rows.map(r => fs.getDocs(fs.collection(db, "biz", r.id, "members")).then(s => s.size).catch(() => "?")));
+  rows.forEach((r, i) => r.members = counts[i]);
+  draw();
+}
+
+function draw() {
+  const n = k => rows.filter(r => (r.plan || "pilot") === k).length;
+  main.innerHTML = `<div class="card"><b>${rows.length}</b> businesses · pilot ${n("pilot")} · trial ${n("trial")} · Esencial ${n("esencial")} · Completo ${n("completo")}
+    <button type="button" id="re" style="margin-left:10px">Reload</button></div>
+    <div class="card" style="overflow-x:auto"><table><thead><tr><th>Business</th><th>Plan</th><th>Where it stands</th><th>Devices</th><th></th></tr></thead><tbody>
+    ${rows.map((r, i) => { const [ph, end] = phase(r), b = r.billing || {}; return `<tr>
+      <td><b>${E(r.name)}</b><br><small>${E(r.town || "")} · ${E(r.tel || "")}<br><code>${E(r.id)}</code></small></td>
+      <td>${E(r.plan || "pilot")}<br><small>${E(b.status || "")}${b.by ? " · by " + E(b.by) : ""}</small></td>
+      <td class="ph-${ph}">${E(ph)}<br><small>${end ? (ph === "ok" || ph === "soon" ? "until " : "since ") + day(end) : ""}</small></td>
+      <td${r.plan === "esencial" && r.members > (+((BIL.plans || {}).esencial || {}).devices || 2) ? ' class="ph-late"' : ""}>${E(r.members)}</td>
+      <td><button type="button" data-i="${i}">Change</button></td></tr>`; }).join("")}
+    </tbody></table></div><div id="ed"></div>`;
+  $("re").onclick = load;
+  main.querySelectorAll("[data-i]").forEach(b => b.onclick = () => edit(rows[+b.dataset.i]));
+}
+
+function edit(r) {
+  const b = r.billing || {};
+  $("ed").innerHTML = `<div class="card"><h3 style="margin-top:0">${E(r.name)}</h3>
+    <p class="muted">Use this for a business that paid another way (cash, ATH Móvil, a check), to give extra free time, or to fix a mistake.
+    If the business pays through Stripe, the webhook keeps this up to date by itself, and a change here is replaced the next time Stripe sends an update.</p>
+    <div class="row">
+      <div><label for="pl">Plan</label><select id="pl">${PLANS.map(p => `<option${p === (r.plan || "pilot") ? " selected" : ""}>${p}</option>`).join("")}</select></div>
+      <div><label for="st">Payment status</label><select id="st">${STATUSES.map(s => `<option value="${s}"${s === (b.status || "") ? " selected" : ""}>${s || "(none)"}</option>`).join("")}</select></div>
+      <div><label for="pt">Paid through (Puerto Rico date)</label><input id="pt" type="date" value="${ymd(b.paidThrough)}"></div>
+      <div><label for="ds">Payment due since</label><input id="ds" type="date" value="${ymd(b.dueSince)}"></div>
+    </div>
+    <p class="muted" style="margin-top:8px">For a business that paid you directly: plan Esencial or Completo, status <b>manual</b>, and "Paid through" the last day they paid for.
+    Pilot and trial ignore these dates. "Due since" counts only with past_due or unpaid.</p>
+    <div class="row"><button class="main" type="button" id="sv">Save</button><button type="button" id="cx">Cancel</button></div><p id="em2" class="msg"></p>
+    ${payLink("esencial", r.id) || payLink("completo", r.id) ? `<h4>Payment links for this business</h4><p class="muted">Send one to the owner if they'd rather pay from a link than from the Business window.</p>
+      ${["esencial", "completo"].map(k => payLink(k, r.id) ? `<p><b>${k}</b><br><code>${E(payLink(k, r.id))}</code></p>` : "").join("")}` : ""}</div>`;
+  $("cx").onclick = () => { $("ed").innerHTML = ""; };
+  $("sv").onclick = async () => {
+    const m = $("em2"); m.className = "msg"; m.textContent = "Saving…";
+    const st = $("st").value, nb = { ...b, status: st || null, paidThrough: endOfDay($("pt").value), dueSince: endOfDay($("ds").value), updatedAt: Date.now(), by: "operator" };
+    if (st !== "past_due" && st !== "unpaid") nb.dueSince = null;
+    try {
+      await fs.updateDoc(fs.doc(db, "biz", r.id), { plan: $("pl").value, billing: nb, updatedAt: Date.now() });
+      m.className = "msg ok"; m.textContent = "Saved. The business's POS shows it the next time it connects."; setTimeout(load, 900);
+    } catch (e) { m.className = "msg err"; m.textContent = e.code || String(e); }
+  };
+  $("ed").scrollIntoView({ behavior: "smooth" });
+}
+</script>
+</body>
+</html>
