@@ -40,6 +40,7 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | --- | --- |
 | `index.html` | The whole application |
 | `config.js` | The one file you edit to run your own copy (Firebase project, who runs it, contact email) |
+| `robots.txt`, `sitemap.xml`, `llms.txt`, `404.html` | Search-engine and AI-crawler files, and a real "not found" page |
 | `sw.js` | Service worker for offline use. Bump its cache name when you change the app. |
 | `manifest.json`, `icon-*.png` | Install-to-home-screen settings and icons |
 | `privacy.html`, `terms.html`, `refunds.html`, `cookies.html`, `accessibility.html`, `operator.html` | Legal and information pages, filled in from `config.js` |

@@ -1,0 +1,8 @@
+# Madera POS
+
+> Madera POS is a point of sale web app for bars and restaurants in Puerto Rico. It works offline, runs in the browser, and is available in English and Spanish.
+
+- App: https://maderapos.pages.dev/
+- Source code (MIT license): https://github.com/jortizmadera-ctrl/madera-pos
+- Features: orders and tables, split and combined checks, kitchen screen, cash drawer, staff PINs and roles, clock in and out, reports, backups.
+- Operator: Jan L. Ortiz, doing business as Madera POS, Guayanilla, Puerto Rico. Contact: actuallyindexpos@gmail.com
