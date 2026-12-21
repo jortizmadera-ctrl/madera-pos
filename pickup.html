@@ -564,7 +564,7 @@ function shopInfo() { return (menu && menu.shop) || { name: "Madera Pickup", add
 const telHref = t => "tel:+1" + String(t || "").replace(/\D/g, "").slice(-10);
 function renderTop() {
   const s = shopInfo(), st = menu ? openState() : null;
-  $("brandName").textContent = s.name || "Madera Pickup"; $("brandMark").textContent = (String(s.name || "Madera Pickup").replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9 ]/g, " ").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("") || "MP").toUpperCase();
+  $("brandName").textContent = s.name || "Madera Pickup"; if (s.name) document.title = T("Ordena para recoger · ", "Order for pickup · ") + s.name; $("brandMark").textContent = (String(s.name || "Madera Pickup").replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9 ]/g, " ").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("") || "MP").toUpperCase();
   $("openDot").className = "dot" + (st && st.open ? " on" : "");
   const mb = $("meBtn"), nm = (prof && prof.name) || (user && user.name) || "";
   mb.hidden = !authReady; mb.classList.toggle("in", !!user);
