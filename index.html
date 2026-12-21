@@ -4203,9 +4203,8 @@ const PRR = {
 };
 function prLine(x, l) {
   const core = x.trim(); if (!core || !/[A-Za-z]{2}/.test(core)) return x;
-  const v = LXD[core]; let t;
-  if (v) t = v[l === "fr" ? 0 : 1];
-  else { t = core; for (const r of PRR[l]) t = t.replace(r[0], r[1]); if (t === core) for (const r of LXR[l]) t = t.replace(r[0], r[1]); }
+  let t = core; for (const r of PRR[l]) t = t.replace(r[0], r[1]);          /* receipt words first ("Change" here is the money handed back) */
+  if (t === core) { const v = LXD[core]; if (v) t = v[l === "fr" ? 0 : 1]; else for (const r of LXR[l]) t = t.replace(r[0], r[1]); }
   if (t === core) return x; const i = x.indexOf(core); return x.slice(0, i) + t + x.slice(i + core.length);
 }
 function prTr(html, l) {
