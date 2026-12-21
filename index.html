@@ -1295,6 +1295,20 @@ html:not(.noanim) .tiles.lediting > .tile:not(.ldrag), html:not(.noanim) .tiles.
 .acttoast { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; z-index: 21; pointer-events: auto; }
 .acttoast[hidden] { display: none; }
 .acttoast button { background: var(--bg); color: var(--fg); border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 700; min-height: 36px; }
+
+/* ===== Version 6 · Customizations groups ===== */
+.cgroups { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(190px, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 2px 8px; margin: 6px 0 4px; scrollbar-width: thin; }
+.cgrp { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 14px; min-height: 118px; scroll-snap-align: start; white-space: normal; }
+.cgrp .cgi svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cgrp b { font-size: calc(16px * var(--fz, 1)); line-height: 1.2; }
+.cgrp small { color: var(--muted); font-weight: 500; font-size: calc(12.5px * var(--fz, 1)); line-height: 1.35; }
+.cgrp[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.cgrp[aria-pressed="true"] small { color: inherit; opacity: .9; }
+.csub { margin-top: 4px; }
+.setnote { margin: 4px 0 10px; color: var(--muted); font-size: calc(13px * var(--fz, 1)); line-height: 1.4; max-width: 70ch; }
+.pklink { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 4px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
+.pklink a { word-break: break-all; font-weight: 600; }
+.pkqr svg { width: 168px; height: 168px; background: #fff; padding: 6px; border-radius: 8px; }
 </style>
 <style>
 /* ===== Drop 22 · start animation. Madera POS types itself, POS comes back in green, the business name shows, then it fades into the POS.
@@ -5301,6 +5315,44 @@ function helpHTML() {
   });
   return h;
 }
+
+/* ===== Version 6 · Customizations made simple: six groups with an icon and one line saying what is inside,
+   the parts of each group in plain words, and a short note under each setting saying what it does. ===== */
+const CG_IC = {
+  look: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21c-1.7 0-2-1.4-1-2.4s.6-2.6-1-2.6"/></svg>',
+  reg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 10h5M7 13h3"/></svg>',
+  rcpt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+  team: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.4-3.6 3-5.5 6-5.5s5.6 1.9 6 5.5"/><path d="M17 4.5l3 1.2v3c0 2.2-1.3 3.8-3 4.5-1.7-.7-3-2.3-3-4.5v-3z"/></svg>',
+  dev: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+  help: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.5M12 17v.01"/></svg>'
+};
+const custGroups = () => [
+  { ic: "look", t: L2("Look and language", "Apariencia e idioma"), d: L2("Colors, letters, sounds, the language and your name at the bottom.", "Colores, letra, sonidos, el idioma y tu nombre abajo."), tabs: ["look", "lang", "footer"] },
+  { ic: "reg", t: L2("Register and menu", "Registro y menú"), d: L2("How orders are taken: the buttons, rules for each category, tips and checks.", "Cómo se toman las órdenes: los botones, reglas por categoría, propinas y cuentas."), tabs: ["layout", "rules", "bar"] },
+  { ic: "rcpt", t: L2("Receipts and printing", "Recibos e impresión"), d: L2("What the receipt says and how it prints.", "Lo que dice el recibo y cómo se imprime."), tabs: ["rcpt"] },
+  { ic: "team", t: L2("Team and safety", "Equipo y seguridad"), d: L2("PINs, who can do what, alerts, speed and sales goals.", "PIN, quién puede hacer qué, alertas, velocidad y metas de venta."), tabs: ["team", "d4"] },
+  { ic: "dev", t: L2("This device and backups", "Este dispositivo y respaldos"), d: L2("Settings for this screen only, saved modes and backups.", "Ajustes solo para esta pantalla, modos guardados y respaldos."), tabs: ["device", "modes"] },
+  { ic: "help", t: L2("Help and setup check", "Ayuda y revisión"), d: L2("What every button does, and a check that the business is set up right.", "Qué hace cada botón y una revisión de que el negocio está bien configurado."), tabs: ["help", "shop"] }
+];
+function custNavHTML() {
+  const G = custGroups(), cur = G.find(g => g.tabs.includes(custTab)) || G[0];
+  let h = fsHTML() + `<div class="cgroups" role="group" aria-label="${esc(L2("Groups of settings", "Grupos de ajustes"))}">` + G.map(g => `<button type="button" class="cgrp" data-ctab="${g.tabs.includes(custTab) ? custTab : g.tabs[0]}" aria-pressed="${g === cur}"><span class="cgi">${CG_IC[g.ic]}</span><b>${esc(g.t)}</b><small>${esc(g.d)}</small></button>`).join("") + `</div>`;
+  if (cur.tabs.length > 1) h += `<div class="chips pf csub" role="group" aria-label="${esc(cur.t)}">` + cur.tabs.map(k => `<button type="button" data-ctab="${k}" aria-pressed="${custTab === k}">${esc(fsTabName(k))}</button>`).join("") + `</div>`;
+  return h + tabBlurb();
+}
+function setNotes() {                                   /* the short note under each setting comes from the same text as "What each button does" */
+  if (custTab === "help") return;
+  const G = guideData().find(y => y.k === custTab); if (!G || !G.it.length) return;
+  const box = $("simpleBody"); if (!box) return;
+  box.querySelectorAll(".setnote").forEach(e => e.remove());
+  const at = new Map();
+  G.it.forEach(([t, d]) => {
+    const e = FS_IDX.find(x => x[0] === custTab && L2(x[1], x[2]) === t); if (!e) return;
+    const el = fsHeadFor(e); if (!el || !box.contains(el)) return;
+    const list = at.get(el) || []; if (!list.includes(d)) list.push(d); at.set(el, list);
+  });
+  at.forEach((ds, el) => { const p = document.createElement("p"); p.className = "setnote"; p.textContent = ds.join(" "); (el.closest("label") || el).insertAdjacentElement("afterend", p); });
+}
 function tabBlurb() {
   if (custTab === "help") return "";
   const x = guideData().find(y => y.k === custTab); if (!x) return "";
@@ -5309,7 +5361,7 @@ function tabBlurb() {
 function renderCustom() {
   const adm = isAdmin(user), L = look || {};
   const tabs = [["look", "Appearance"], ["layout", "Layout"], ["rcpt", "Receipts"], ["lang", "Language"], ["bar", "Bar & checks"], ["rules", "Category rules"], ["d4", "Speed & control"], ["team", L2("Team & goals", "Equipo y metas")], ["modes", L2("Modes & backup", "Modos y respaldo")], ["device", L2("This device", "Este dispositivo")], ["footer", "Footer & Branding"], ["shop", L2("Shop check", "Revisión del negocio")], ["help", L2("What does it do?", "¿Qué hace cada cosa?")]];
-  let h = `<div class="chips pf">${tabs.map(([k, l]) => `<button type="button" data-ctab="${k}" aria-pressed="${custTab === k}">${l}</button>`).join("")}</div>` + fsHTML() + tabBlurb();
+  let h = custNavHTML();
   if (custTab === "help") {
     h += helpHTML();
   } else if (custTab === "layout") {
@@ -5391,6 +5443,7 @@ function renderCustom() {
   }
   $("simpleBody").innerHTML = h;
   try { fsPaint(); fsRe(); } catch (e) {}
+  try { setNotes(); } catch (e) {}
 }
 
 /* A note on one receipt line. The note is part of the line's key, so two of the same item with different notes stay apart, the kitchen ticket
@@ -6279,7 +6332,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 5.1", APP_BUILD = "2026-12-16", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 6", APP_BUILD = "2026-12-21", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
   const ios = /iPhone|iPad|iPod/.test(u), ipad = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
@@ -11422,7 +11475,7 @@ const FS_IDX = [          /* [where, title, título, more words (both languages,
   ["device", "Print on its own", "Imprimir solo", "auto print automatic receipt kitchen ticket kiosk imprimir automatico recibo cocina ticket", "Print on its own (this device)", "Imprimir solo (este dispositivo)"]
 ];
 const fsFold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-const FS_TABS = { look: ["Appearance", "Apariencia"], layout: ["Layout", "Diseño"], rcpt: ["Receipts", "Recibos"], lang: ["Language", "Idioma"], bar: ["Bar & checks", "Bar y cuentas"], rules: ["Category rules", "Reglas de categorías"], d4: ["Speed & control", "Velocidad y control"], team: ["Team & goals", "Equipo y metas"], modes: ["Modes & backup", "Modos y respaldo"], device: ["This device", "Este dispositivo"], footer: ["Footer & Branding", "Pie y marca"], shop: ["Shop check", "Revisión del negocio"], help: ["What does it do?", "¿Qué hace cada cosa?"] };
+const FS_TABS = { look: ["Colors and sounds", "Colores y sonidos"], layout: ["Buttons and their order", "Botones y su orden"], rcpt: ["Receipts", "Recibos"], lang: ["Language", "Idioma"], bar: ["Tips, checks and the bar", "Propinas, cuentas y la barra"], rules: ["Rules for each category", "Reglas para cada categoría"], d4: ["Speed and safety", "Velocidad y seguridad"], team: ["Team and goals", "Equipo y metas"], modes: ["Saved modes and backups", "Modos guardados y respaldos"], device: ["This device only", "Solo este dispositivo"], footer: ["Name and logo", "Nombre y logo"], shop: ["Check my setup", "Revisar mi negocio"], help: ["What each button does", "Qué hace cada botón"] };
 const fsTabName = k => FS_TABS[k] ? L2(FS_TABS[k][0], FS_TABS[k][1]) : "";
 const FS_SCREEN = { "@staff": "staff", "@tables": "tables", "@stock": "stock", "@clock": "clock", "@cash": "cash", "@inv": "inv", "@reports": "reports", "@acct": "reports", "@own": "reports" };
 const FS_VIEWNAME = { "@staff": ["Employees", "Empleados"], "@tables": ["Tables", "Mesas"], "@stock": ["Stock", "Existencias"], "@clock": ["Time Clock", "Reloj de horas"], "@cash": ["Cash Count", "Conteo de Caja"], "@inv": ["Inventory", "Inventario"], "@reports": ["Reports", "Reportes"], "@acct": ["Reports · Accountant", "Reportes · Contador"], "@own": ["Reports · Owner", "Reportes · Dueño"] };
@@ -11440,7 +11493,7 @@ function fsFind(q) {                                                       /* ev
 }
 const fsText = x => fsFold(((x.childNodes[0] && x.childNodes[0].nodeType === 3 && x.childNodes[0].textContent.trim() ? x.childNodes[0].textContent : x.textContent) || "").replace(/\s+/g, " ").trim());
 function fsHeadFor(e) {                                                    /* the heading or label a result lands on, in the language shown now */
-  const w = fsFold(lang === "es" ? e[5] : e[4]); if (!w) return null;
+  const w = fsFold(L2(e[4], e[5])); if (!w) return null;
   const all = [...document.querySelectorAll(FS_SEL)];
   return all.find(x => fsText(x) === w) || all.find(x => fsText(x).startsWith(w)) || null;
 }
@@ -11609,6 +11662,24 @@ const pkStatText = () => !pkState ? L2("Not sent yet from this device.", "Todav�
   : (pkState.ok ? "✓ " : "✗ ") + pkClock(pkState.at) + " · " + pkState.msg;
 function pkShowStat() { const el = $("pkStat"); if (el) { el.textContent = pkStatText(); el.className = "pinnote " + (pkState && !pkState.ok ? "pkwarn" : ""); } }
 function pkMark(ok, msg, loud) { pkState = { at: Date.now(), ok, msg }; pkShowStat(); if (loud) toast(msg); }
+
+/* ===== Version 6 · Madera Pickup: every business gets its own ordering page at maderapos.pages.dev/order/<business id>.
+   Share the link or print the QR sign; orders ring on this POS (Online button). ===== */
+const pkLink = () => { const b = window.__ix && window.__ix.biz; return b && b !== "demo" ? new URL("order/" + b, location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "")).href : ""; };
+function pkLinkHTML() {
+  const u = pkLink();
+  if (!u) return `<p class="pinnote">${L2("This is the practice business, so it has no ordering page. A real business gets its own link here.", "Este es el negocio de práctica, así que no tiene página para ordenar. Un negocio real tiene su propio enlace aquí.")}</p>`;
+  return `<div class="pklink"><b>${L2("Your ordering page", "Tu página para ordenar")}</b><a href="${esc(u)}" target="_blank" rel="noopener" translate="no">${esc(u)}</a>
+    <div class="pkqr">${qrSvg(u, 168, L2("QR code for your ordering page", "Código QR de tu página para ordenar"))}</div>
+    <div class="confirm"><button type="button" class="ghost" id="pkCopy">${L2("Copy the link", "Copiar el enlace")}</button><button type="button" class="ghost" id="pkQrPrint">${L2("Print a QR sign", "Imprimir un letrero QR")}</button></div>
+    <p class="pinnote">${L2("Put the link on Facebook, Instagram or Google, or print the sign for the counter. Turn on \u201cTake online pickup orders\u201d above and save before sharing it.", "Pon el enlace en Facebook, Instagram o Google, o imprime el letrero para el mostrador. Enciende \u201cTomar órdenes en línea para recoger\u201d arriba y guarda antes de compartirlo.")}</p></div>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest("#pkCopy, #pkQrPrint"); if (!b) return;
+  const u = pkLink(); if (!u) return;
+  if (b.id === "pkCopy") { try { await navigator.clipboard.writeText(u); toast(L2("Link copied", "Enlace copiado")); } catch (x) { prompt(L2("Copy this link:", "Copia este enlace:"), u); } return; }
+  clearTimeout(printClearT); $("printArea").innerHTML = `<div class="qrsheet"><section class="qrcard"><h2>${esc(rcptCfg().name)}</h2>${qrSvg(u, 240, L2("QR code for your ordering page", "Código QR de tu página para ordenar"))}<p class="qrh">Escanea para ordenar y recoger</p><p class="qrh2">Scan to order for pickup</p></section></div>`; posPrint(true);
+});
 async function pkPub(force, loud) {
   const P = window.__pk;
   if (!P) { if (force) pkMark(false, L2("This device isn't connected to Firebase right now, so the menu wasn't sent.", "Este dispositivo no está conectado a Firebase ahora, así que el menú no se envió."), loud); return; }
@@ -11806,14 +11877,14 @@ window.__remote.pkPub = () => pkPub();
 
 /* ---- Customizations > Speed & control ---- */
 /* Madera POS · online pickup orders are El Taburete's own app, so this setting is left out */ [].push({ id: "pk", html: () => { const c = pkCfg(), H = c.hours || [null, ["11:00", "21:00"], ["11:00", "21:00"], ["11:00", "21:00"], ["11:00", "22:00"], ["11:00", "22:00"], ["11:00", "22:00"]].map((h, i) => i === 0 ? ["12:00", "20:00"] : h);
-  return `<div class="skpanel" style="margin-bottom:14px"><b>${L2("Online pickup orders (TBT Pickup)", "Órdenes para recoger en línea (TBT Pickup)")}</b>
+  return `<div class="skpanel" style="margin-bottom:14px"><b>${L2("Online pickup orders (Madera Pickup)", "Órdenes para recoger en línea (Madera Pickup)")}</b>
   <label class="ordname pkchk" style="margin-top:6px"><input type="checkbox" id="pkOn"${c.on ? " checked" : ""}> ${L2("Take online pickup orders", "Tomar órdenes en línea para recoger")}</label>
   <label class="ordname pkchk" style="margin-top:6px"><input type="checkbox" id="pkAlcOn"${c.alc ? " checked" : ""}> ${L2("Alcoholic drinks in the app (the customer scans their ID on their phone first; staff still check the real ID at pickup)", "Bebidas con alcohol en la app (el cliente escanea su ID en su teléfono primero; el personal igual revisa la ID real al recoger)")}</label>
   <label class="ordname" style="margin-top:6px">${L2("Usual time to make an order", "Tiempo usual para preparar una orden")} <select id="pkPrep">${PK_PREPS.map(m => `<option value="${m}"${c.prep === m ? " selected" : ""}>${m} min</option>`).join("")}</select></label>
   <label class="ordname" style="margin-top:6px">${L2("Message at the top of the app (optional)", "Mensaje arriba en la app (opcional)")} <input type="text" id="pkMsg" maxlength="140" value="${esc(c.msg)}" placeholder="${L2("E.g. Kitchen closes at 9:30 PM", "Ej.: La cocina cierra a las 9:30 PM")}"></label>
   <label class="ordname pkchk" style="margin-top:10px"><input type="checkbox" id="pkHrsOn"${c.hours ? " checked" : ""}> ${L2("Only take orders during these hours", "Tomar órdenes solo en este horario")}</label>
   <div id="pkHrs" class="pkhrs"${c.hours ? "" : " hidden"}>${PK_DAYS.map((d, i) => { const h = c.hours ? c.hours[i] : H[i]; return `<div class="pkday"><label><input type="checkbox" data-pkd="${i}"${h ? " checked" : ""}> ${L2(d[0], d[1])}</label><input type="time" data-pkf="${i}" value="${h ? h[0] : "11:00"}" aria-label="${L2(d[0] + " from", d[1] + " desde")}"><span>–</span><input type="time" data-pkt="${i}" value="${h ? h[1] : "21:00"}" aria-label="${L2(d[0] + " to", d[1] + " hasta")}"></div>`; }).join("")}</div>
-  <p class="pinnote">${L2("Customers order in the TBT Pickup app and pay when they pick up. New orders ring here and show in the Online button. Accept sends them to the kitchen as a To-go order at this POS's prices. Items marked sold out today can't be ordered, and alcoholic drinks show as coming soon unless you turn them on above. The app's menu updates from this POS within a minute of a change.", "Los clientes ordenan en la app TBT Pickup y pagan al recoger. Las órdenes nuevas suenan aquí y salen en el botón En línea. Aceptar las envía a cocina como Para llevar con los precios de este POS. Lo marcado agotado hoy no se puede ordenar, y las bebidas con alcohol salen como pronto hasta que la app tenga verificación de ID. El menú de la app se actualiza desde este POS en menos de un minuto después de un cambio.")}</p><p class="pinnote" id="pkStat" aria-live="polite">${esc(pkStatText())}</p><div class="confirm"><button type="button" class="savebtn" id="pkSend">${L2("Send the menu to the app now", "Enviar el menú a la app ahora")}</button></div></div>`; },
+  <p class="pinnote">${L2("Customers order on your Madera Pickup page and pay when they pick up. New orders ring here and show in the Online button. Accept sends them to the kitchen as a To-go order at this POS's prices. Items marked sold out today can't be ordered, and alcoholic drinks show as coming soon unless you turn them on above. The app's menu updates from this POS within a minute of a change.", "Los clientes ordenan en tu página de Madera Pickup y pagan al recoger. Las órdenes nuevas suenan aquí y salen en el botón En línea. Aceptar las envía a cocina como Para llevar con los precios de este POS. Lo marcado agotado hoy no se puede ordenar, y las bebidas con alcohol salen como pronto hasta que la app tenga verificación de ID. El menú de la app se actualiza desde este POS en menos de un minuto después de un cambio.")}</p>${pkLinkHTML()}<p class="pinnote" id="pkStat" aria-live="polite">${esc(pkStatText())}</p><div class="confirm"><button type="button" class="savebtn" id="pkSend">${L2("Send the menu to the app now", "Enviar el menú a la app ahora")}</button></div></div>`; },
   save: () => {
     const hrsOn = $("pkHrsOn").checked; let hours = null;
     if (hrsOn) {
@@ -12452,7 +12523,7 @@ function prqListen() {
 let pkSubs = [], pkT = 0;
 function pkListen() {
   clearTimeout(pkT); pkT = 0; pkSubs.splice(0).forEach(f => { try { f(); } catch (e) {} });
-  if (window.__ix) return;   /* Madera POS · no online pickup orders */
+  if (window.__ix && window.__ix.demo) return;   /* Version 6 · Madera Pickup is on for real businesses; the practice business never leaves the device */
   if (!link || !T) return;
   const pkQuiet = e => { console.warn("Online orders (TBT Pickup) not available yet", e && e.code); clearTimeout(pkT); pkT = setTimeout(() => { if (link) pkListen(); }, 120000); };
   pkSubs.push(T.onSnapshot(T.doc(T.db, "pub", "menu"), s => { if (window.__pk) window.__pk.pubH = s.exists() ? (s.data().h || null) : null; }, pkQuiet));
@@ -12487,7 +12558,7 @@ function startSync() {
     watch: (id, cb) => T.onSnapshot(T.doc(T.db, "prq", id), s => cb(s.exists() ? s.data() : null), () => {}),
     relisten: () => prqListen()
   };
-  window.__pk = null;   /* Madera POS · no online pickup orders */
+  window.__pk = (window.__ix && window.__ix.demo) ? null : { pubH: null, set: (id, patch) => T.updateDoc(T.doc(T.db, "pickup", String(id)), patch), pub: d => T.setDoc(T.doc(T.db, "pub", "menu"), { ...d, at: T.serverTimestamp() }) };   /* Version 6 · Madera Pickup: online orders for every business (never for the practice business) */
   link = true; SI.on = true; SI.broken = false; clearTimeout(relT); relT = 0; relMs = 4000;
   listenAll();
   /* Next order number for today, plus "extra" spare numbers reserved for this device. The counter never goes below the highest number this device has seen (floor). */
