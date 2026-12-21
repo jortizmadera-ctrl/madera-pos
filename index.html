@@ -1280,6 +1280,35 @@ html:not(.noanim) .tiles.lediting > .tile:not(.ldrag), html:not(.noanim) .tiles.
 .tiles.lediting > .hwidget.ldrag { opacity: .6; outline-style: solid; cursor: grabbing; }
 @media (prefers-reduced-motion: reduce) { .tiles.lediting > .tile, .tiles.lediting > .hwidget { animation: none !important; } }
 
+/* ===== Version 6.1 · Main Menu: 4, 6 or 9 per page, iPhone-style editing ===== */
+.tiles.paged > .tile svg { max-width: 84px; max-height: 84px; }
+.tiles.paged > .tile { font-size: calc(clamp(15px, calc(var(--rowh, 150px) * .1), 23px) * var(--fz, 1)); }
+.tiles.paged > .tile .tname { overflow-wrap: anywhere; }
+.tiles.lediting > .tile { position: relative; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tiles.lediting > .tile.lhide { opacity: .38; }
+.tiles.lediting > .tile.ldrag, .tiles.lediting > .hwidget.ldrag { opacity: .2 !important; }
+.lctl.lbadge { position: absolute; top: 5px; left: 5px; right: auto; z-index: 3; width: 30px; min-width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid var(--panel); background: #5f5f5f; color: #fff; font: 800 20px/1 var(--font-body); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.lctl.lbadge.lb-show { background: var(--accent); }
+.lghost { position: fixed !important; z-index: 90; margin: 0 !important; pointer-events: none; box-shadow: 0 16px 34px rgba(0, 0, 0, .3); animation: none !important; transition: none !important; }
+.lghost svg { width: 40px; height: 40px; max-width: 40px; max-height: 40px; }
+.laysize { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; }
+.laysize[hidden] { display: none; }
+.hseg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex-wrap: wrap; }
+.hseg button { border: 0 !important; border-radius: 0 !important; min-height: 40px; min-width: 48px; padding: 6px 14px; margin: 0; background: var(--bg); color: var(--fg); box-shadow: none !important; font-weight: 700; }
+.hseg button + button { border-left: 1px solid var(--line) !important; }
+.hseg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg, #fff); }
+.hedcard { max-width: 520px; width: calc(100vw - 32px); max-height: 88vh; overflow: auto; text-align: left; }
+.hedcard input[type="text"], .hedcard textarea { width: 100%; box-sizing: border-box; }
+.hedl { display: block; font-weight: 700; margin: 14px 0 6px; }
+.hicons { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.hicons button { min-height: 48px; padding: 6px; margin: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); box-shadow: none; }
+.hicons button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.hicons svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hedrow { display: flex; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.hedwide { display: block; width: 100%; margin-top: 10px; }
+.hedpic { height: 150px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 8px; }
+.hedpic img { width: 100%; height: 100%; display: block; }
+
 /* ===== Version 6 · Register: open orders list, sent badges, message with a button ===== */
 .oqbtn { margin-left: auto; font-size: calc(13px * var(--fz, 1)); padding: 6px 10px; min-height: 34px; }
 .ticket { position: relative; }
@@ -1599,7 +1628,8 @@ window.addEventListener("load", function () {
     <div class="sidecards" id="sideCards" hidden></div>
   </div>
   <div class="layoutrow" id="layoutRow" hidden>
-    <span class="lhint" id="layHint" hidden>Drag anything to move it. Drag it to the left or right edge to change page, or drop it on the empty last page to start a new one. ⇥ starts a new page with that button.</span>
+    <span class="lhint" id="layHint" translate="no" hidden>Drag anything to move it. Hold it at the left or right edge to change page, or drop it on the empty last page to start a new one. Tap anything to change its name, icon or size. − hides it.</span>
+    <span class="laysize" id="laySize" translate="no" hidden><span id="laySizeL">Per page on this device</span><span class="hseg"><button type="button" data-hsz="4">4</button><button type="button" data-hsz="6">6</button><button type="button" data-hsz="9">9</button></span></span>
     <button type="button" class="ghost" id="layEdit">✎ Edit Layout</button>
     <span class="laybtns" id="layAdd"><button type="button" class="ghost" id="layNote">+ Note</button><button type="button" class="ghost" id="layPic">+ Picture</button><input type="file" id="picFile" accept="image/*" hidden></span>
     <span class="laybtns" id="layBtns" hidden><button type="button" class="savebtn" id="laySave">Save layout</button><button type="button" class="ghost" id="layReset">Reset</button><button type="button" class="ghost" id="layCancel">Cancel</button></span>
@@ -1877,6 +1907,9 @@ window.addEventListener("load", function () {
 </div>
 <div class="modal" id="vdModal" role="dialog" aria-modal="true" aria-labelledby="vdT" hidden>
   <div class="pcard rcard"><h3 id="vdT">Delete order</h3><div id="vdBody"></div><div class="rsbtns"><button type="button" class="yes" id="vdYes">Delete with PIN</button><button type="button" id="vdNo">Cancel</button></div></div>
+</div>
+<div class="modal" id="hedModal" role="dialog" aria-modal="true" aria-labelledby="hedT" translate="no" hidden>
+  <div class="pcard rcard hedcard"><h3 id="hedT">Edit</h3><div id="hedBody"></div><div class="rsbtns"><button type="button" class="yes" id="hedOk">Done</button></div></div>
 </div>
 <div class="modal" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="ntT" hidden>
   <div class="pcard rcard"><h3 id="ntT">Note</h3><textarea id="ntText" maxlength="240" rows="4"></textarea><div class="rsbtns"><button type="button" class="yes" id="ntYes">OK</button><button type="button" id="ntNo">Cancel</button></div></div>
@@ -5548,19 +5581,77 @@ function applySplit() {
 }
 /* Main Menu layout: an Admin can drag the tiles, hide some, make some wide, and add Note and Picture cards. Saved in the shared look settings (look.home), so every device follows it.
    Register Order and Customization can never be hidden, so nobody locks themselves out. Pictures are shrunk on this device (up to 4, about 80 KB each) and checked before they are shown. */
+LXD["Version 6.1 · Main Menu: each device picks 4, 6 or 9 per page (Edit Layout). While editing, tap anything to change its name, icon or size, and one small round button hides it. What you drag follows your finger, and pages keep turning while you hold it at the edge. A note's text grows to fill its card, and pictures fill their space by themselves: if the corners are one color (black or white, say), that color fills the rest."] = ["Version 6.1 · Menu principal : chaque appareil choisit 4, 6 ou 9 par page (Modifier la disposition). En mode modification, touchez un élément pour changer son nom, son icône ou sa taille, et un petit bouton rond le masque. Ce que vous faites glisser suit votre doigt, et les pages continuent de tourner tant que vous le maintenez au bord. Le texte d'une note grandit pour remplir sa carte, et les photos remplissent leur espace toutes seules : si les coins sont d'une seule couleur (noir ou blanc, par exemple), cette couleur remplit le reste.", "Versão 6.1 · Menu principal: cada dispositivo escolhe 4, 6 ou 9 por página (Editar layout). Ao editar, toque em qualquer item para mudar o nome, o ícone ou o tamanho, e um botãozinho redondo o oculta. O que você arrasta segue o dedo, e as páginas continuam passando enquanto você segura na borda. O texto de uma nota cresce para preencher o cartão, e as fotos preenchem o espaço sozinhas: se os cantos forem de uma só cor (preto ou branco, por exemplo), essa cor preenche o resto."];
+/* Version 6.1 · French and Portuguese for the Main Menu editing */
+Object.assign(LXD, {"Drag anything to move it. Hold it at the left or right edge to change page, or drop it on the empty last page to start a new one. Tap anything to change its name, icon or size. − hides it.": ["Faites glisser un élément pour le déplacer. Maintenez-le au bord gauche ou droit pour changer de page, ou déposez-le sur la dernière page vide pour en commencer une nouvelle. Touchez un élément pour changer son nom, son icône ou sa taille. − le masque.", "Arraste qualquer item para movê-lo. Segure na borda esquerda ou direita para mudar de página, ou solte na última página vazia para começar uma nova. Toque em qualquer item para mudar o nome, o ícone ou o tamanho. − oculta o item."], "Per page on this device": ["Par page sur cet appareil", "Por página neste dispositivo"], "Edit button": ["Modifier le bouton", "Editar botão"], "Edit note": ["Modifier la note", "Editar nota"], "Edit picture": ["Modifier la photo", "Editar foto"], "Shop summary": ["Résumé de l'établissement", "Resumo do estabelecimento"], "Name": ["Nom", "Nome"], "Icon": ["Icône", "Ícone"], "Size": ["Taille", "Tamanho"], "Wide": ["Large", "Larga"], "Tall": ["Haute", "Alta"], "Big": ["Grande", "Grande"], "Move": ["Déplacer", "Mover"], "Earlier": ["Avant", "Antes"], "Later": ["Après", "Depois"], "Hide this button": ["Masquer ce bouton", "Ocultar este botão"], "Show this button": ["Afficher ce bouton", "Mostrar este botão"], "Change picture": ["Changer la photo", "Trocar a foto"], "Done": ["Terminé", "Concluído"], "Leave empty to use the original name.": ["Laissez vide pour garder le nom d'origine.", "Deixe vazio para usar o nome original."], "Pictures fill their space by themselves. If the corners are one color (black or white, say), that color fills the rest.": ["Les photos remplissent leur espace toutes seules. Si les coins sont d'une seule couleur (noir ou blanc, par exemple), cette couleur remplit le reste.", "As fotos preenchem o espaço sozinhas. Se os cantos forem de uma só cor (preto ou branco, por exemplo), essa cor preenche o resto."], "Remove": ["Supprimer", "Remover"], "Hide": ["Masquer", "Ocultar"], "Show": ["Afficher", "Mostrar"], "Write the note…": ["Écrivez la note…", "Escreva a nota…"]});
 function L2(en, es) { if (lang === "es") return es; if (lang === "en") return en; const v = LXD[en]; return v ? v[lang === "fr" ? 0 : 1] : en; }
 const HOME_LOCKED = ["pos", "custom"];
 let lay = null, layDrag = null;
 const homeTiles = () => [...document.querySelectorAll("#homeView .tiles > .tile, #homeView .tiles > .hwidget")];
 const tileId = t => t.dataset.go || t.dataset.card || t.dataset.w;
-function homeLayout() { const h = (look && look.home) || {}; return { o: Array.isArray(h.o) ? h.o : [], h: Array.isArray(h.h) ? h.h : [], w: Array.isArray(h.w) ? h.w : [], c: Array.isArray(h.c) ? h.c : [], b: Array.isArray(h.b) ? h.b : [] }; }
+function homeLayout() { const h = (look && look.home) || {}; return { o: Array.isArray(h.o) ? h.o : [], h: Array.isArray(h.h) ? h.h : [], w: Array.isArray(h.w) ? h.w : [], c: Array.isArray(h.c) ? h.c : [], b: Array.isArray(h.b) ? h.b : [], n: hmap(h.n, v => typeof v === "string" && v.trim() ? v.trim().slice(0, 30) : null), i: hmap(h.i, v => HICONS[v] ? v : null) }; }
+/* Version 6.1 · names and icons an Admin gave the Main Menu buttons (only plain text names and icons from the list are kept) */
+function hmap(m, ok) { const o = {}; if (m && typeof m === "object" && !Array.isArray(m)) Object.keys(m).slice(0, 60).forEach(k => { if (/^[a-z]{2,12}$/.test(k)) { const v = ok(m[k]); if (v) o[k] = v; } }); return o; }
+const HICONS = {
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  food: '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2.5-3 6s1 4 3 4v8"/>',
+  burger: '<path d="M4 10a8 5 0 0 1 16 0zM3.5 13.5h17M5 17h14a1 1 0 0 1-1 3H6a1 1 0 0 1-1-3z"/>',
+  pizza: '<path d="M12 21L3 6.5a14 14 0 0 1 18 0zM9 9.5h.01M14 9h.01M12 14h.01"/>',
+  beer: '<path d="M6 8h10v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM16 10h2.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H16M9 12v6M13 12v6M6 8a3 3 0 0 1 4-2.8 3 3 0 0 1 5 .8"/>',
+  cocktail: '<path d="M4 4h16l-8 9zM12 13v7M8 20h8M15 4l3-2"/>',
+  coffee: '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M12 2.5v3"/>',
+  fire: '<path d="M12 21c-4 0-6.5-2.6-6.5-6 0-4 4-6 4-10 2.5 1.5 3.5 3.5 3.5 5.5 1-1 1.5-2 1.5-3 2.5 2 4 4.5 4 7.5 0 3.4-2.5 6-6.5 6z"/>',
+  cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/>',
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/>',
+  chart: '<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c.4-3.6 3-5.5 6-5.5s5.6 1.9 6 5.5M15.5 14.8c2.8-.2 4.9 1.4 5.5 4.2"/>',
+  person: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>',
+  box: '<path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/>',
+  truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  home: '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+  note: '<path d="M5 3h10l4 4v14H5zM15 3v4h4M8 12h8M8 16h6"/>',
+  camera: '<rect x="3" y="6.5" width="18" height="13" rx="2"/><path d="M8 6.5l1.5-3h5l1.5 3"/><circle cx="12" cy="13" r="3.5"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>'
+};
 const MAX_PICS = 4, PIC_CHARS = 80000, PIC_SIDE = 768;
 const safePic = v => typeof v === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 const HS = [110, 175, 260, 350, 480];
+const PICFIT = new Map();
+function picCorners(src) {
+  return new Promise(res => {
+    const no = { bg: "", fit: "cover" }, im = new Image();
+    im.onload = () => { try {
+      const k = Math.min(1, 200 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement("canvas");
+      cv.width = Math.max(4, Math.round(im.naturalWidth * k)); cv.height = Math.max(4, Math.round(im.naturalHeight * k));
+      const cx = cv.getContext("2d"); cx.drawImage(im, 0, 0, cv.width, cv.height);
+      const s = Math.max(2, Math.round(Math.min(cv.width, cv.height) * .05));
+      const av = [[0, 0], [cv.width - s, 0], [0, cv.height - s], [cv.width - s, cv.height - s]].map(([x, y]) => { const d = cx.getImageData(x, y, s, s).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } const n = d.length / 4; return [r / n, g / n, b / n]; });
+      const m = [0, 1, 2].map(j => av.reduce((a, c) => a + c[j], 0) / 4), spread = Math.max(...av.map(c => Math.max(...c.map((v, j) => Math.abs(v - m[j])))));
+      res(spread <= 28 ? { bg: "#" + m.map(v => Math.round(v).toString(16).padStart(2, "0")).join(""), fit: "contain" } : no);
+    } catch (e) { res(no); } };
+    im.onerror = () => res(no); im.src = src;
+  });
+}
 const cardEl = (tag, c) => {
   const el = document.createElement(tag); if (tag === "button") el.type = "button";
   el.dataset.card = c.id; el.dataset.fs = c.fs == null ? 1 : c.fs; el.style.minHeight = (HS[c.h == null ? 1 : c.h] || 175) + "px";
-  if (c.type === "pic" && safePic(c.img)) { const im = document.createElement("img"); im.src = c.img; im.alt = ""; if (c.whole) im.className = "whole"; el.appendChild(im); }
+  if (c.type === "pic" && safePic(c.img)) { const im = document.createElement("img"); im.src = c.img; im.alt = ""; el.appendChild(im);
+    /* Version 6.1 · a picture with one-color corners (black or white, say) is shown whole with that color around it; any other picture fills its card */
+    const fitOf = r => { el.style.background = r.bg || ""; im.style.objectFit = r.fit === "contain" ? "contain" : "cover"; };
+    if (c.fit) fitOf({ bg: safeBg(c.bg), fit: c.fit }); else { const k = c.img.length + ":" + c.img.slice(-48); if (PICFIT.has(k)) fitOf(PICFIT.get(k)); else picCorners(c.img).then(r => { PICFIT.set(k, r); fitOf(r); }); } }
   else { const t = document.createElement("span"); t.className = "ntext"; t.setAttribute("translate", "no"); t.textContent = c.text || ""; el.appendChild(t); }
   return el;
 };
@@ -5596,25 +5687,34 @@ function applyHome() {
   const box = document.querySelector("#homeView .tiles"); if (box) box.classList.toggle("lediting", !!lay);
   const adm = !!user && isAdmin(user);
   $("layoutRow").hidden = !adm; $("layEdit").hidden = !!lay; $("layBtns").hidden = !lay; $("layHint").hidden = !lay;
-  [...tiles, ...document.querySelectorAll("#sideCards .sidecard")].forEach(t => { const had = t.querySelector(".lctls"); if (had) had.remove();
-    if (lay) { const id = tileId(t), d = document.createElement("span"), side = t.classList.contains("sidecard"); d.className = "lctls";
-      const card = t.dataset.card && L.c.find(c => c.id === id);
-      const mk = (act, label, title) => '<span class="lctl" data-lc="' + act + '"' + (title ? ' title="' + title + '"' : "") + ">" + label + "</span>";
-      let h = mk("prev", "◀", L2("Move earlier", "Mover antes")) + mk("next", "▶", L2("Move later", "Mover después")) + (t.dataset.w ? "" : mk("wide", "↔", L2("Wide or normal", "Ancho o normal"))) + mk("brk", (L.b || []).includes(id) ? "⇤" : "⇥", (L.b || []).includes(id) ? L2("Stop starting a new page here", "Ya no empezar una página aquí") : L2("Start a new page with this", "Empezar una página nueva con esto"));
-      if (card) {
-        h += mk("tall", "▲ " + L2("Taller", "Más alta")) + mk("short", "▼ " + L2("Shorter", "Más baja"));
-        h += card.type === "pic" ? mk("fit", card.whole ? L2("Fill", "Llenar") : L2("Whole", "Completa")) : mk("fsdn", "A−") + mk("fsup", "A+");
-        h += mk("edit", L2("Edit", "Editar")) + mk("remove", L2("Remove", "Quitar"));
-      } else if (!HOME_LOCKED.includes(id)) h += mk("hide", L.h.includes(id) ? L2("Show", "Mostrar") : L2("Hide", "Ocultar"), L2("Hide or show", "Ocultar o mostrar"));
-      d.innerHTML = h; t.appendChild(d); } });
+  /* Version 6.1 · while editing, each thing shows one small round button (− hides it, + shows it again, − on a note or picture removes it). Tap the thing itself to change its name, icon or size. */
+  tiles.forEach(t => { const had = t.querySelector(".lctls, .lbadge"); if (had) had.remove(); try { hlook(t, L); } catch (e) {}
+    if (!lay) return; const id = tileId(t); if (HOME_LOCKED.includes(id)) return;
+    const card = t.dataset.card && L.c.find(c => c.id === id), hid = L.h.includes(id), bd = document.createElement("span");
+    bd.className = "lctl lbadge" + (hid && !card ? " lb-show" : ""); bd.dataset.lc = card ? "remove" : hid ? "show" : "hide"; bd.textContent = hid && !card ? "+" : "−";
+    bd.title = card ? L2("Remove", "Quitar") : hid ? L2("Show", "Mostrar") : L2("Hide", "Ocultar"); bd.setAttribute("role", "button"); bd.setAttribute("aria-label", bd.title); t.appendChild(bd); });
+  if ($("laySize")) { $("laySize").hidden = !lay; $("laySizeL").textContent = L2("Per page on this device", "Por página en este dispositivo"); $("laySize").querySelectorAll("[data-hsz]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.hsz === (dvc.hs || 6)))); }
+  if ($("layHint")) $("layHint").textContent = L2("Drag anything to move it. Hold it at the left or right edge to change page, or drop it on the empty last page to start a new one. Tap anything to change its name, icon or size. − hides it.", "Arrastra cualquier cosa para moverla. Déjala en el borde izquierdo o derecho para cambiar de página, o suéltala en la última página vacía para empezar una nueva. Toca cualquier cosa para cambiar su nombre, ícono o tamaño. − la oculta.");
   homePages();
 }
 
+/* Version 6.1 · a button's own name and icon, or the ones an Admin picked. The original text and icon are kept to put back. */
+function hlook(t, L) {
+  if (!t.dataset.go) return;
+  const id = t.dataset.go, nm = (L.n || {})[id] || "", ic = HICONS[(L.i || {})[id]] ? L.i[id] : "";
+  if (t.__lbl === undefined) t.__lbl = [...t.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()) || null;
+  let sp = t.querySelector(":scope > .tname");
+  if (nm) { if (!sp) { sp = document.createElement("span"); sp.className = "tname"; sp.setAttribute("translate", "no"); if (t.__lbl && t.__lbl.parentNode === t) t.__lbl.replaceWith(sp); else t.insertBefore(sp, t.querySelector(":scope > small")); } if (sp.textContent !== nm) sp.textContent = nm; }
+  else if (sp) { if (t.__lbl) { sp.replaceWith(t.__lbl); try { trTree(t.__lbl); } catch (e) {} } else sp.remove(); }
+  const sv = t.querySelector(":scope > svg"); if (sv && !t.__svg) t.__svg = sv;
+  if (ic) { if (!sv || sv.dataset.ic !== ic) { const n = document.createElementNS("http://www.w3.org/2000/svg", "svg"); n.setAttribute("viewBox", "0 0 24 24"); n.setAttribute("aria-hidden", "true"); n.dataset.ic = ic; n.innerHTML = HICONS[ic]; if (sv) sv.replaceWith(n); else t.prepend(n); } }
+  else if (sv && sv.dataset.ic && t.__svg) sv.replaceWith(t.__svg);
+}
 function layStart() {
   if (!isAdmin(user)) return;
   const L = homeLayout(); drawCards(L.c); drawSide(L.c, L.o);
   const ids = [...new Set(homeTiles().map(tileId))];
-  lay = { o: withSum(L.o.filter(i => ids.includes(i)).concat(ids.filter(i => !L.o.includes(i))), L.o), h: L.h.slice(), w: L.w.slice(), c: L.c.map(c => ({ ...c, side: false })), b: (L.b || []).filter(i => ids.includes(i)) };
+  lay = { o: withSum(L.o.filter(i => ids.includes(i)).concat(ids.filter(i => !L.o.includes(i))), L.o), h: L.h.slice(), w: L.w.slice(), c: L.c.map(c => ({ ...c, side: false })), b: (L.b || []).filter(i => ids.includes(i)), n: { ...L.n }, i: { ...L.i } };
   applyHome();
 }
 let quickAdd = false;
@@ -5622,29 +5722,71 @@ function layStop() { lay = null; layDrag = null; quickAdd = false; applyHome(); 
 function laySave(reset) {
   if (!isAdmin(user)) return;
   const cards = (lay ? lay.c : homeLayout().c).map(c => ({ ...c }));
-  if (reset && !cards.length) delete look.home; else look.home = reset ? { o: [], h: [], w: [], c: cards, b: [] } : { o: lay.o.slice(), h: lay.h.filter(i => !HOME_LOCKED.includes(i)), w: lay.w.slice(), c: cards, b: (lay.b || []).slice() };
+  if (reset && !cards.length) delete look.home; else look.home = reset ? { o: [], h: [], w: [], c: cards, b: [] } : { o: lay.o.slice(), h: lay.h.filter(i => !HOME_LOCKED.includes(i)), w: lay.w.slice(), c: cards, b: (lay.b || []).slice(), n: { ...(lay.n || {}) }, i: { ...(lay.i || {}) } };
   saveLook(); layStop(); toast(reset ? "Main Menu layout reset" : "Main Menu layout saved");
 }
 const layMove = (id, to) => { const o = lay.o, i = o.indexOf(id); if (i < 0) return; const sd = k => false, dir = to > i ? 1 : -1; while (to >= 0 && to < o.length && to !== i && sd(o[to]) !== sd(id)) to += dir; if (to < 0 || to >= o.length || to === i) return; o.splice(i, 1); o.splice(to, 0, id); applyHome(); };
+let layTapBlock = 0;
 document.addEventListener("click", e => {
   if (!lay) return;
   const c = e.target.closest(".lctl"), t = e.target.closest("#homeView .tiles > .tile, #homeView .tiles > .hwidget");
   if (!t) return;
   e.preventDefault(); e.stopPropagation();
-  if (!c) return;
-  const id = tileId(t), a = c.dataset.lc, i = lay.o.indexOf(id), card = lay.c.find(x => x.id === id);
-  if (a === "edit" && card) { if (card.type === "pic") pickPicture(card.id); else openNote(card.id); return; }
-  if (a === "fit" && card) { card.whole = !card.whole; applyHome(); return; }
-  if (a === "remove" && card) { if (confirm(L2("Remove this card?", "¿Quitar esta tarjeta?"))) { lay.c = lay.c.filter(x => x !== card); lay.o = lay.o.filter(x => x !== id); lay.w = lay.w.filter(x => x !== id); applyHome(); } return; }
-  if (card && card.side && (a === "prev" || a === "next")) { laySideMove(id, a === "prev" ? -1 : 1); return; }
-  if (card && (a === "tall" || a === "short")) { card.h = Math.max(0, Math.min(HS.length - 1, (card.h == null ? 1 : card.h) + (a === "tall" ? 1 : -1))); applyHome(); return; }
-  if (card && (a === "fsup" || a === "fsdn")) { card.fs = Math.max(0, Math.min(3, (card.fs == null ? 1 : card.fs) + (a === "fsup" ? 1 : -1))); applyHome(); return; }
-  if (card && a === "side") { card.side = !card.side; applyHome(); return; }
-  if (a === "prev") layMove(id, i - 1); else if (a === "next") layMove(id, i + 1);
-  else if (a === "wide") { lay.w = lay.w.includes(id) ? lay.w.filter(x => x !== id) : lay.w.concat(id); applyHome(); }
-  else if (a === "hide" && !HOME_LOCKED.includes(id)) { lay.h = lay.h.includes(id) ? lay.h.filter(x => x !== id) : lay.h.concat(id); applyHome(); }
-  else if (a === "brk") { lay.b = lay.b || []; lay.b = lay.b.includes(id) ? lay.b.filter(x => x !== id) : lay.b.concat(id); applyHome(); }
+  if (Date.now() < layTapBlock) return;
+  const id = tileId(t), card = lay.c.find(x => x.id === id);
+  if (!c) { hedOpen(id); return; }
+  const a = c.dataset.lc;
+  if (a === "remove" && card) { if (confirm(L2("Remove this card?", "¿Quitar esta tarjeta?"))) hedRemove(id); return; }
+  if ((a === "hide" || a === "show") && !HOME_LOCKED.includes(id)) { lay.h = a === "hide" ? lay.h.concat(id) : lay.h.filter(x => x !== id); applyHome(); }
 }, true);
+/* Version 6.1 · one small window to change a button (name, icon, size), a note (text, size) or a picture (picture, size) */
+let hedId = null;
+const safeBg = v => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : "";
+function hedOpen(id) { if (!lay) return; hedId = id; hedDraw(); if (hedId) $("hedModal").hidden = false; }
+function hedDraw() {
+  const id = hedId, t = homeTiles().find(x => tileId(x) === id); if (!t || !lay) { hedId = null; $("hedModal").hidden = true; return; }
+  const card = lay.c.find(x => x.id === id), wide = lay.w.includes(id), hid = lay.h.includes(id);
+  const seg = (name, opts, cur) => `<div class="hseg" role="group" aria-label="${esc(name)}">${opts.map(([v, l]) => `<button type="button" data-hs="${v}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("")}</div>`;
+  let h = "", title;
+  if (card) {
+    const tall = (card.h == null ? 1 : card.h) >= 2, sz = wide && tall ? "big" : wide ? "wide" : tall ? "tall" : "one";
+    if (card.type === "pic") {
+      title = L2("Edit picture", "Editar foto");
+      h += `<div class="hedpic" style="background:${safeBg(card.bg) || "var(--bg)"}">${safePic(card.img) ? `<img src="${card.img}" alt="" style="object-fit:${card.fit === "contain" ? "contain" : "cover"}">` : ""}</div><button type="button" class="ghost" data-hed="pic">${esc(L2("Change picture", "Cambiar la foto"))}</button><p class="pinnote">${esc(L2("Pictures fill their space by themselves. If the corners are one color (black or white, say), that color fills the rest.", "Las fotos llenan su espacio solas. Si las esquinas son de un solo color (negro o blanco, por ejemplo), ese color llena el resto."))}</p>`;
+    } else { title = L2("Edit note", "Editar nota"); h += `<textarea id="hedText" maxlength="240" rows="4" placeholder="${esc(L2("Write the note…", "Escribe la nota…"))}">${esc(card.text || "")}</textarea>`; }
+    h += `<span class="hedl">${esc(L2("Size", "Tamaño"))}</span>` + seg(L2("Size", "Tamaño"), [["one", L2("Normal", "Normal")], ["wide", L2("Wide", "Ancho")], ["tall", L2("Tall", "Alto")], ["big", L2("Big", "Grande")]], sz);
+  } else if (t.dataset.w) title = L2("Shop summary", "Resumen del negocio");
+  else {
+    title = L2("Edit button", "Editar botón");
+    const cur = (lay.n || {})[id] || "", def = t.__lbl ? t.__lbl.nodeValue.trim() : "", ic = (lay.i || {})[id] || "";
+    h += `<label class="hedl" for="hedName">${esc(L2("Name", "Nombre"))}</label><input id="hedName" type="text" maxlength="30" value="${esc(cur)}" placeholder="${esc(def)}" autocomplete="off" spellcheck="false"><p class="pinnote">${esc(L2("Leave empty to use the original name.", "Déjalo vacío para usar el nombre original."))}</p>`;
+    h += `<span class="hedl">${esc(L2("Icon", "Ícono"))}</span><div class="hicons"><button type="button" data-hic="" aria-pressed="${!ic}" aria-label="${esc(L2("Original", "Original"))}" title="${esc(L2("Original", "Original"))}">${t.__svg ? t.__svg.outerHTML : ""}</button>` + Object.keys(HICONS).map(k => `<button type="button" data-hic="${k}" aria-pressed="${k === ic}" aria-label="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${HICONS[k]}</svg></button>`).join("") + `</div>`;
+    h += `<span class="hedl">${esc(L2("Size", "Tamaño"))}</span>` + seg(L2("Size", "Tamaño"), [["one", L2("Normal", "Normal")], ["wide", L2("Wide", "Ancho")]], wide ? "wide" : "one");
+  }
+  h += `<div class="hedrow"><span>${esc(L2("Move", "Mover"))}</span><button type="button" class="ghost" data-hed="prev">◀ ${esc(L2("Earlier", "Antes"))}</button><button type="button" class="ghost" data-hed="next">${esc(L2("Later", "Después"))} ▶</button></div>`;
+  if (card) h += `<button type="button" class="ghost dangerline hedwide" data-hed="remove">${esc(L2("Remove", "Quitar"))}</button>`;
+  else if (!HOME_LOCKED.includes(id)) h += `<button type="button" class="ghost hedwide" data-hed="hide">${esc(hid ? L2("Show this button", "Mostrar este botón") : L2("Hide this button", "Ocultar este botón"))}</button>`;
+  $("hedT").textContent = title; $("hedBody").innerHTML = h; $("hedOk").textContent = L2("Done", "Listo");
+}
+function hedRemove(id) { lay.c = lay.c.filter(x => x.id !== id); lay.o = lay.o.filter(x => x !== id); lay.w = lay.w.filter(x => x !== id); applyHome(); }
+function hedClose() { $("hedModal").hidden = true; const card = lay && lay.c.find(x => x.id === hedId); if (card && card.type === "note" && !String(card.text || "").trim()) hedRemove(card.id); hedId = null; }
+document.addEventListener("input", e => {
+  if (!lay || !hedId || !e.target.closest || !e.target.closest("#hedModal")) return;
+  if (e.target.id === "hedName") { lay.n = lay.n || {}; const v = e.target.value.trim().slice(0, 30); if (v) lay.n[hedId] = v; else delete lay.n[hedId]; applyHome(); }
+  else if (e.target.id === "hedText") { const card = lay.c.find(x => x.id === hedId); if (card) { card.text = e.target.value.slice(0, 240); applyHome(); } }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#hedModal button"); if (!b) return;
+  if (b.id === "hedOk" || !lay) { hedClose(); return; }
+  const id = hedId, card = lay.c.find(x => x.id === id);
+  if (b.dataset.hic != null) { lay.i = lay.i || {}; if (b.dataset.hic) lay.i[id] = b.dataset.hic; else delete lay.i[id]; applyHome(); hedDraw(); return; }
+  if (b.dataset.hs) { const v = b.dataset.hs; lay.w = lay.w.filter(x => x !== id); if (v === "wide" || v === "big") lay.w.push(id); if (card) card.h = v === "tall" || v === "big" ? 2 : 1; applyHome(); hedDraw(); return; }
+  const a = b.dataset.hed;
+  if (a === "pic") pickPicture(id);
+  else if (a === "prev" || a === "next") layMove(id, lay.o.indexOf(id) + (a === "prev" ? -1 : 1));
+  else if (a === "hide") { lay.h = lay.h.includes(id) ? lay.h.filter(x => x !== id) : lay.h.concat(id); applyHome(); hedDraw(); }
+  else if (a === "remove" && card) { if (confirm(L2("Remove this card?", "¿Quitar esta tarjeta?"))) { hedRemove(id); hedClose(); } }
+});
 /* ===== Version 6 · Main Menu pages. Buttons, notes, pictures and the shop summary sit on pages you swipe left and right, like a phone.
    Press and hold anything (Admins) to start editing, then drag it. Drag to the left or right edge to go to another page.
    The last page while editing is empty: drop something there to start a new page. */
@@ -5674,9 +5816,10 @@ function homePages() {
   const y = box.getBoundingClientRect().top + scrollY;
   const reserve = 76 + ($("layoutRow") && !$("layoutRow").hidden ? 58 : 12) + (document.documentElement.classList.contains("simple") ? 52 : 0);
   const Hh = Math.max(250, innerHeight - y - reserve), small = W < 560;
-  const C = Math.max(2, Math.min(6, Math.floor((W + PG_GAP) / ((small ? 140 : 180) + PG_GAP))));
-  const R = Math.max(2, Math.min(5, Math.floor((Hh + PG_GAP) / ((small ? 112 : 140) + PG_GAP))));
-  const colW = (W - PG_GAP * (C - 1)) / C, rowH = Math.max(small ? 100 : 118, Math.min(small ? 170 : 210, (Hh - PG_GAP * (R - 1)) / R));
+  /* Version 6.1 · each device picks how many fit on a page (Edit Layout): 4 (2 × 2), 6 (2 × 3, or 3 × 2 on a wide screen) or 9 (3 × 3) */
+  const hs = [4, 6, 9].includes(dvc.hs) ? dvc.hs : 6, port = W < Hh * 1.2;
+  const C = hs === 4 ? 2 : hs === 9 ? 3 : port ? 2 : 3, R = hs === 4 ? 2 : hs === 9 ? 3 : port ? 3 : 2;
+  const colW = (W - PG_GAP * (C - 1)) / C, rowH = Math.max(small ? 78 : 90, (Hh - PG_GAP * (R - 1)) / R);
   box.style.gridTemplateRows = `repeat(${R}, ${rowH}px)`; box.style.gridAutoColumns = colW + "px";
   box.style.setProperty("--rowh", rowH + "px");
   const L = lay || homeLayout(), brk = L.b || [], cards = L.c || [];
@@ -5703,13 +5846,23 @@ function homePages() {
   for (let i = 0; i < n; i++) { const s = document.createElement("div"); s.className = "pgsnap" + (i >= used ? " pgnew" : ""); s.setAttribute("aria-hidden", "true"); s.style.gridColumn = (i * C + 1) + " / span " + C; s.style.gridRow = i >= used ? "1 / span " + R : "1"; if (i >= used) s.textContent = L2("Drop here to start a new page", "Suelta aquí para empezar una página nueva"); box.appendChild(s); }
   Object.assign(PG, { c: C, r: R, n, at, used });
   if (PG.cur > n - 1) pgGo(n - 1, true); else pgDots();
+  requestAnimationFrame(fitNotes);
+}
+/* Version 6.1 · a note's text grows or shrinks to fill its card */
+function fitNotes() {
+  document.querySelectorAll("#homeView .tiles > .ncard.note").forEach(el => {
+    const t = el.querySelector(".ntext"); if (!t || el.clientHeight < 20) return;
+    let lo = 12, hi = 80;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; t.style.fontSize = m + "px"; if (t.offsetHeight > el.clientHeight || t.scrollWidth > el.clientWidth) hi = m; else lo = m; }
+    t.style.fontSize = lo + "px";
+  });
 }
 function pgFromScroll() { const box = pgBox(); if (!box) return; const p = Math.round(box.scrollLeft / (box.clientWidth + PG_GAP)); if (p !== PG.cur) { PG.cur = Math.max(0, Math.min(PG.n - 1, p)); pgDots(); } }
 function pgEdge(x) {
-  const box = pgBox(); if (x == null || !box) { clearTimeout(PG.edge); PG.edge = null; return; }
+  const box = pgBox(); PG.lx = x; if (x == null || !box) { clearTimeout(PG.edge); PG.edge = null; return; }
   const r = box.getBoundingClientRect(), dir = x < r.left + 44 ? -1 : x > r.right - 44 ? 1 : 0;
   if (!dir) { clearTimeout(PG.edge); PG.edge = null; return; }
-  if (!PG.edge) PG.edge = setTimeout(() => { PG.edge = null; pgGo(PG.cur + dir); }, 600);
+  if (!PG.edge) PG.edge = setTimeout(() => { PG.edge = null; pgGo(PG.cur + dir); setTimeout(() => { if (layDrag && layDrag.on && PG.lx != null) pgEdge(PG.lx); }, 380); }, 450);
 }
 function pgDropEmpty(e) {
   if (!lay || !layDrag) return;
@@ -5731,7 +5884,7 @@ document.addEventListener("pointerdown", e => {
   if (!lay) {
     if (!t || !user || !isAdmin(user) || $("homeView").hidden) return;
     if (lpress) clearTimeout(lpress.tm);
-    lpress = { x: e.clientX, y: e.clientY, tm: setTimeout(() => { lpress = null; layStart(); if (!lay) return; try { navigator.vibrate && navigator.vibrate(12); } catch (x) {} layDrag = { id: tileId(t), el: t, x: e.clientX, y: e.clientY, on: false }; }, 550) };
+    lpress = { x: e.clientX, y: e.clientY, tm: setTimeout(() => { lpress = null; layStart(); if (!lay) return; layTapBlock = Date.now() + 1e9; try { navigator.vibrate && navigator.vibrate(12); } catch (x) {} layDrag = { id: tileId(t), el: t, x: e.clientX, y: e.clientY, on: false }; }, 550) };
     return;
   }
   if (e.target.closest(".lctl") || !t) return;
@@ -5740,7 +5893,10 @@ document.addEventListener("pointerdown", e => {
 document.addEventListener("pointermove", e => {
   if (lpress && Math.hypot(e.clientX - lpress.x, e.clientY - lpress.y) > 10) { clearTimeout(lpress.tm); lpress = null; }
   if (!lay || !layDrag) return;
-  if (!layDrag.on) { if (Math.hypot(e.clientX - layDrag.x, e.clientY - layDrag.y) < 8) return; layDrag.on = true; layDrag.el.classList.add("ldrag"); }
+  if (!layDrag.on) { if (Math.hypot(e.clientX - layDrag.x, e.clientY - layDrag.y) < 8) return; layDrag.on = true; layDrag.el.classList.add("ldrag");
+    try { const r = layDrag.el.getBoundingClientRect(), g = layDrag.el.cloneNode(true); g.classList.remove("ldrag"); g.classList.add("lghost"); g.querySelectorAll(".lctl, [id]").forEach(x => x.classList.contains("lctl") ? x.remove() : x.removeAttribute("id"));
+      Object.assign(g.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", gridColumn: "", gridRow: "", order: "" }); g.setAttribute("aria-hidden", "true"); document.body.appendChild(g); layDrag.g = g; } catch (x) {} }
+  if (layDrag.g) layDrag.g.style.transform = `translate(${e.clientX - layDrag.x}px, ${e.clientY - layDrag.y}px) scale(1.05)`;
   pgEdge(e.clientX);
   const over = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest(HSEL)).find(n => n && n !== layDrag.el);
   if (over) { const to = lay.o.indexOf(tileId(over)); if (to >= 0 && to !== lay.o.indexOf(layDrag.id)) { layMove(layDrag.id, to); layDrag.el.classList.add("ldrag"); } }
@@ -5750,7 +5906,10 @@ document.addEventListener("contextmenu", e => { if (e.target.closest && e.target
 const layEnd = e => {
   if (lpress) { clearTimeout(lpress.tm); lpress = null; }
   pgEdge(null);
-  if (layDrag) { const d = layDrag; if (d.on && e && e.type === "pointerup") pgDropEmpty(e); d.el.classList.remove("ldrag"); layDrag = null; }
+  if (layTapBlock > Date.now() + 1e6 || (layDrag && layDrag.on)) layTapBlock = Date.now() + 400;
+  if (layDrag) { const d = layDrag; if (d.g) d.g.remove();
+    if (d.on && e && e.type === "pointerup") { const over = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest(HSEL)).find(n => n && n !== d.el); if (over && lay) { const to = lay.o.indexOf(tileId(over)); if (to >= 0 && to !== lay.o.indexOf(d.id)) layMove(d.id, to); } else pgDropEmpty(e); }
+    d.el.classList.remove("ldrag"); layDrag = null; }
 };
 document.addEventListener("pointerup", layEnd); document.addEventListener("pointercancel", layEnd);
 document.addEventListener("click", e => {
@@ -5775,7 +5934,8 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.id === "layEdit") layStart(); else if (b.id === "laySave") laySave(false);
   else if (b.id === "layReset") { if (confirm("Put the Main Menu tiles back in the original order?")) laySave(true); }
-  else if (b.id === "layCancel") layStop();
+  else if (b.id === "layCancel") { layStop(); $("hedModal").hidden = true; hedId = null; }
+  else if (b.dataset.hsz && b.closest("#laySize")) { dvc.hs = +b.dataset.hsz; saveDvc(); applyHome(); pgGo(0, true); }
   else if (b.id === "layNote" && isAdmin(user)) { if (!lay) { quickAdd = true; layStart(); } openNote(null); }
   else if (b.id === "layPic" && isAdmin(user)) { if (!lay) { quickAdd = true; layStart(); } pickPicture(null); }
   else if (b.id === "ntNo") { $("noteModal").hidden = true; if (quickAdd) layStop(); }
@@ -5827,7 +5987,9 @@ $("picFile").addEventListener("change", async () => {
   if (!img) { toast(L2("Could not use that picture. Try a JPG or PNG.", "No se pudo usar esa foto. Prueba con JPG o PNG.")); if (quickAdd) layStop(); return; }
   if (!lay) return;
   const old = lay.c.find(c => c.id === picTarget);
-  putCard({ ...(old || { side: true }), id: picTarget || "card-" + newId(), type: "pic", img, whole: !!(old && old.whole) });
+  const pf = await picCorners(img); if (!lay) return;
+  const nc = { ...(old || { side: true }), id: picTarget || "card-" + newId(), type: "pic", img, bg: pf.bg, fit: pf.fit }; delete nc.whole;
+  putCard(nc); if (hedId) hedDraw();
   if (quickAdd) laySave(false);
 });
 /* Customization > Layout: an Admin can reorder and hide the Register categories, item buttons and top bar buttons.
@@ -6205,7 +6367,7 @@ const saveLook = () => { try { logCfg(); } catch (e) {} writeJSON(LOOKKEY, look)
 
 /* ===== Drop 8 · this device's own options. Saved only on this device, never synced: tip buttons, quick cash, start screen, hidden tiles, defaults, and comfort (text size, tap size, contrast, accent). ===== */
 const DVCKEY = "indexpos-dvc-v1";
-const DVC_DEF = { tips: [10, 15, 18, 20], qc: [5, 10, 20, 50, 100], qcN: 4, start: "home", hide: [], ot: "", pm: "", fz: 0, tp: 0, hc: false, ac: "green", wm: "auto", pk: "off", wl: "auto", er: false, sv: "off", sm: "auto", tr: "auto", ap: "off", ps: "off", pw: 72 };
+const DVC_DEF = { tips: [10, 15, 18, 20], qc: [5, 10, 20, 50, 100], qcN: 4, start: "home", hide: [], ot: "", pm: "", fz: 0, tp: 0, hc: false, ac: "green", wm: "auto", pk: "off", wl: "auto", er: false, sv: "off", sm: "auto", tr: "auto", ap: "off", ps: "off", pw: 72, hs: 6 };
 const DVC_START = ["home", "pos", "open", "tables", "tabs", "kds"], DVC_PM = ["Cash", "Card", "ATH Móvil"], DVC_AC = ["green", "blue", "teal", "gold", "red", "purple"];
 const DVC_TILES = ["open", "paid", "staff", "inv", "deleted", "cash", "tables", "tabs", "cust", "gift", "kds", "stock", "clock", "reports"];
 function dvcSan(s) {                                              /* anything odd falls back to the standard value */
@@ -6232,6 +6394,7 @@ function dvcSan(s) {                                              /* anything od
   if (["off", "rcpt", "kit", "both"].includes(s.ap)) o.ap = s.ap;
   if (["off", "send", "station"].includes(s.ps)) o.ps = s.ps;
   if ([72, 68, 64, 58].includes(s.pw)) o.pw = s.pw;
+  if ([4, 6, 9].includes(s.hs)) o.hs = s.hs;   /* Version 6.1 · Main Menu: how many fit on a page on this device */
   return o;
 }
 let dvc = (() => { try { return dvcSan(JSON.parse(localStorage.getItem(DVCKEY) || "{}")); } catch (e) { return dvcSan({}); } })();
@@ -6381,7 +6544,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 6", APP_BUILD = "2026-12-21", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 6.1", APP_BUILD = "2026-12-21", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
   const ios = /iPhone|iPad|iPod/.test(u), ipad = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
@@ -11823,6 +11986,7 @@ document.addEventListener("click", e => {
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 6.1 · Main Menu: each device picks 4, 6 or 9 per page (Edit Layout). While editing, tap anything to change its name, icon or size, and one small round button hides it. What you drag follows your finger, and pages keep turning while you hold it at the edge. A note's text grows to fill its card, and pictures fill their space by themselves: if the corners are one color (black or white, say), that color fills the rest.", "Versión 6.1 · Menú principal: cada dispositivo escoge 4, 6 o 9 por página (Editar diseño). Al editar, toca cualquier cosa para cambiar su nombre, ícono o tamaño, y un botoncito redondo la oculta. Lo que arrastras sigue tu dedo, y las páginas siguen pasando mientras lo dejas en el borde. El texto de una nota crece para llenar su tarjeta, y las fotos llenan su espacio solas: si las esquinas son de un solo color (negro o blanco, por ejemplo), ese color llena el resto."),
     L2("Version 6 · The Main Menu works like a phone: buttons, notes, pictures and the shop summary sit on pages you swipe left and right, with dots below (on a computer, use the arrows, the dots or the mouse wheel). Admins press and hold anything to start editing, drag it to another page, and drop it on the empty last page to start a new one. Writing orders: items whose choices are all “pick one” go on the order as soon as you tap the last choice; quick notes (No onions, Well done…) show without setup; Open orders on the Register switches between open orders in two taps; after Send to kitchen, Open again brings the order back; lines already sent say “✓ sent”. Customizations come in six groups with plain names and a short note under each setting. Madera Pickup: every business gets its own ordering page and QR sign (Customizations › Team and safety › Speed and safety). French and Portuguese.", "Versión 6 · El Menú principal funciona como un teléfono: los botones, notas, fotos y el resumen del negocio están en páginas que pasas a la izquierda y a la derecha, con puntos abajo (en una computadora, usa las flechas, los puntos o la rueda del ratón). Los Admin dejan presionado cualquier cosa para empezar a editar, la arrastran a otra página y la sueltan en la última página vacía para empezar una nueva. Al escribir órdenes: los artículos cuyas opciones son todas “escoge una” se añaden en cuanto tocas la última opción; las notas rápidas (Sin cebolla, Bien cocido…) salen sin configurar nada; Órdenes abiertas en el Registro cambia de orden en dos toques; después de Enviar a cocina, Abrir otra vez trae la orden de vuelta; las líneas ya enviadas dicen “✓ enviado”. Personalizaciones viene en seis grupos con nombres sencillos y una nota corta debajo de cada ajuste. Madera Pickup: cada negocio tiene su propia página para ordenar y su letrero QR (Personalizaciones › Equipo y seguridad › Velocidad y seguridad). Francés y portugués."),
     L2("Version 5.1 · Fixes: after the internet drops and comes back, the POS knows it is online again, so refunds work and no false order-number warning shows. Each device keeps a few order numbers ready as soon as it connects. The Reports tile on the main menu shows today's sales with IVU, as on the receipts, and the net sales beside it.", "Versión 5.1 · Arreglos: cuando el internet se va y vuelve, el POS sabe que está en línea otra vez, así que los reembolsos funcionan y no sale un aviso falso de números de orden. Cada equipo guarda unos números de orden listos en cuanto se conecta. El cuadro de Reportes en el menú principal muestra las ventas de hoy con IVU, como en los recibos, y al lado las ventas netas."),
     L2("Version 5 · Your account and your business: each account owns one business and gets one free trial. You can still join other businesses with a code and switch between them from the Business button, without signing out. A new account confirms its email before setting up a business, and any phone number works for the business. The owner can delete the business for good from the Business button (it asks first, and the data is cleared).", "Versión 5 · Tu cuenta y tu negocio: cada cuenta tiene un negocio propio y una sola prueba gratis. Puedes unirte a otros negocios con un código y cambiar entre ellos desde el botón Negocio, sin salir de la cuenta. Una cuenta nueva confirma su email antes de crear un negocio, y cualquier número de teléfono sirve para el negocio. El dueño puede borrar el negocio para siempre desde el botón Negocio (pregunta antes, y los datos se borran)."),
