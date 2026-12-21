@@ -1,0 +1,218 @@
+{
+"sent to kitchen": [
+"envoyée en cuisine",
+"enviado para a cozinha"
+],
+"No other open orders.": [
+"Aucune autre commande en cours.",
+"Não há outros pedidos em aberto."
+],
+"This was already sent. The kitchen gets a cancel ticket when you send or save.": [
+"Cet article a déjà été envoyé. La cuisine recevra un ticket d'annulation quand vous enverrez ou enregistrerez.",
+"Este item já foi enviado. A cozinha recebe um ticket de cancelamento quando você enviar ou salvar."
+],
+"Look and language": [
+"Apparence et langue",
+"Aparência e idioma"
+],
+"Colors, letters, sounds, the language and your name at the bottom.": [
+"Couleurs, police, sons, langue et votre nom en bas de l'écran.",
+"Cores, fonte, sons, idioma e o seu nome na parte de baixo."
+],
+"Register and menu": [
+"Caisse et menu",
+"Caixa e cardápio"
+],
+"How orders are taken: the buttons, rules for each category, tips and checks.": [
+"La prise de commande : les boutons, les règles par catégorie, les pourboires et les additions.",
+"Como os pedidos são feitos: os botões, as regras de cada categoria, as gorjetas e as contas."
+],
+"Receipts and printing": [
+"Tickets et impression",
+"Recibos e impressão"
+],
+"What the receipt says and how it prints.": [
+"Ce qui figure sur le ticket et comment il s'imprime.",
+"O que aparece no recibo e como ele é impresso."
+],
+"Team and safety": [
+"Équipe et sécurité",
+"Equipe e segurança"
+],
+"PINs, who can do what, alerts, speed and sales goals.": [
+"Codes PIN, qui peut faire quoi, alertes, rapidité et objectifs de vente.",
+"PINs, quem pode fazer o quê, alertas, rapidez e metas de vendas."
+],
+"This device and backups": [
+"Cet appareil et sauvegardes",
+"Este dispositivo e backups"
+],
+"Settings for this screen only, saved modes and backups.": [
+"Réglages propres à cet écran, modes enregistrés et sauvegardes.",
+"Configurações só desta tela, modos salvos e backups."
+],
+"Help and setup check": [
+"Aide et vérification",
+"Ajuda e verificação"
+],
+"What every button does, and a check that the business is set up right.": [
+"Le rôle de chaque bouton, et une vérification de la configuration de votre établissement.",
+"O que cada botão faz, e uma verificação de que o estabelecimento está bem configurado."
+],
+"Groups of settings": [
+"Groupes de réglages",
+"Grupos de configurações"
+],
+"Wide or normal": [
+"Large ou normal",
+"Largo ou normal"
+],
+"Stop starting a new page here": [
+"Ne plus commencer une page ici",
+"Não começar mais uma página aqui"
+],
+"Start a new page with this": [
+"Commencer une nouvelle page avec cet élément",
+"Começar uma nova página com este item"
+],
+"Hide or show": [
+"Masquer ou afficher",
+"Ocultar ou mostrar"
+],
+"Page ": [
+"Page ",
+"Página "
+],
+"Drop here to start a new page": [
+"Déposez ici pour commencer une nouvelle page",
+"Solte aqui para começar uma nova página"
+],
+"Added. Tap it on the order to change it.": [
+"Ajouté. Touchez-le dans la commande pour le modifier.",
+"Adicionado. Toque nele no pedido para alterá-lo."
+],
+"This is the practice business, so it has no ordering page. A real business gets its own link here.": [
+"Ceci est l'établissement d'essai : il n'a pas de page de commande. Un vrai établissement obtient ici son propre lien.",
+"Este é o estabelecimento de teste, então ele não tem página de pedidos. Um estabelecimento real recebe aqui o seu próprio link."
+],
+"Your ordering page": [
+"Votre page de commande",
+"Sua página de pedidos"
+],
+"QR code for your ordering page": [
+"Code QR de votre page de commande",
+"Código QR da sua página de pedidos"
+],
+"Copy the link": [
+"Copier le lien",
+"Copiar o link"
+],
+"Print a QR sign": [
+"Imprimer une affiche QR",
+"Imprimir um cartaz QR"
+],
+"Link copied": [
+"Lien copié",
+"Link copiado"
+],
+"Copy this link:": [
+"Copiez ce lien :",
+"Copie este link:"
+],
+"Online pickup orders (Madera Pickup)": [
+"Commandes en ligne à emporter (Madera Pickup)",
+"Pedidos online para retirada (Madera Pickup)"
+],
+"Colors and sounds": [
+"Couleurs et sons",
+"Cores e sons"
+],
+"Buttons and their order": [
+"Boutons et leur ordre",
+"Botões e sua ordem"
+],
+"Receipts": [
+"Tickets de caisse",
+"Recibos"
+],
+"Tips, checks and the bar": [
+"Pourboires, additions et bar",
+"Gorjetas, contas e bar"
+],
+"Rules for each category": [
+"Règles par catégorie",
+"Regras de cada categoria"
+],
+"Speed and safety": [
+"Rapidité et sécurité",
+"Rapidez e segurança"
+],
+"Team and goals": [
+"Équipe et objectifs",
+"Equipe e metas"
+],
+"Saved modes and backups": [
+"Modes enregistrés et sauvegardes",
+"Modos salvos e backups"
+],
+"Name and logo": [
+"Nom et logo",
+"Nome e logo"
+],
+"Check my setup": [
+"Vérifier ma configuration",
+"Verificar minha configuração"
+],
+"What each button does": [
+"À quoi sert chaque bouton",
+"O que cada botão faz"
+],
+"This device only": [
+"Cet appareil uniquement",
+"Somente este dispositivo"
+],
+"Open again": [
+"Rouvrir",
+"Abrir de novo"
+],
+"Order saved": [
+"Commande enregistrée",
+"Pedido salvo"
+],
+"Open orders": [
+"Commandes en cours",
+"Pedidos em aberto"
+],
+"Close": [
+"Fermer",
+"Fechar"
+],
+"Move earlier": [
+"Déplacer avant",
+"Mover para antes"
+],
+"Move later": [
+"Déplacer après",
+"Mover para depois"
+],
+" of ": [
+" sur ",
+" de "
+],
+"Version 6 · The Main Menu works like a phone: buttons, notes, pictures and the shop summary sit on pages you swipe left and right, with dots below (on a computer, use the arrows, the dots or the mouse wheel). Admins press and hold anything to start editing, drag it to another page, and drop it on the empty last page to start a new one. Writing orders: items whose choices are all “pick one” go on the order as soon as you tap the last choice; quick notes (No onions, Well done…) show without setup; Open orders on the Register switches between open orders in two taps; after Send to kitchen, Open again brings the order back; lines already sent say “✓ sent”. Customizations come in six groups with plain names and a short note under each setting. Madera Pickup: every business gets its own ordering page and QR sign (Customizations › Team and safety › Speed and safety). French and Portuguese.": [
+"Version 6 · Le menu principal fonctionne comme un téléphone : les boutons, les notes, les photos et le résumé de l'établissement sont répartis sur des pages que l'on fait défiler vers la gauche ou la droite, avec des points en dessous (sur un ordinateur, utilisez les flèches, les points ou la molette de la souris). Les administrateurs maintiennent le doigt appuyé sur un élément pour passer en mode édition, le font glisser vers une autre page et le déposent sur la dernière page vide pour en créer une nouvelle. Prise de commande : les articles dont tous les choix sont « un seul choix » s'ajoutent dès que vous touchez le dernier choix ; les notes rapides (Sans oignon, Bien cuit…) s'affichent sans configuration ; « Commandes en cours » dans la caisse permet de passer d'une commande à l'autre en deux touches ; après « Envoyer en cuisine », « Rouvrir » fait revenir la commande ; les lignes déjà envoyées indiquent « ✓ envoyé ». Les personnalisations sont réparties en six groupes aux noms simples, avec une courte note sous chaque réglage. Madera Pickup : chaque établissement dispose de sa propre page de commande et de son affiche QR (Personnalisations › Équipe et sécurité › Rapidité et sécurité). Français et portugais.",
+"Versão 6 · O menu principal funciona como um celular: os botões, as notas, as fotos e o resumo do estabelecimento ficam em páginas que você desliza para a esquerda e para a direita, com pontos embaixo (no computador, use as setas, os pontos ou a roda do mouse). Os administradores mantêm o dedo pressionado em qualquer item para começar a editar, arrastam-no para outra página e o soltam na última página vazia para criar uma nova. Pedidos: os itens cujas opções são todas de “escolha uma” entram no pedido assim que você toca na última opção; as notas rápidas (Sem cebola, Bem passado…) aparecem sem configurar nada; “Pedidos em aberto” no caixa troca de pedido em dois toques; depois de “Enviar para a cozinha”, “Abrir de novo” traz o pedido de volta; as linhas já enviadas mostram “✓ enviado”. As personalizações vêm em seis grupos com nomes simples e uma nota curta abaixo de cada configuração. Madera Pickup: cada estabelecimento tem sua própria página de pedidos e seu cartaz QR (Personalizações › Equipe e segurança › Rapidez e segurança). Francês e português."
+],
+"Put the link on Facebook, Instagram or Google, or print the sign for the counter. Turn on “Take online pickup orders” above and save before sharing it.": [
+"Publiez le lien sur Facebook, Instagram ou Google, ou imprimez l'affiche pour le comptoir. Activez « Prendre les commandes en ligne à emporter » ci-dessus et enregistrez avant de le partager.",
+"Coloque o link no Facebook, no Instagram ou no Google, ou imprima o cartaz para o balcão. Ative “Aceitar pedidos online para retirada” acima e salve antes de compartilhá-lo."
+],
+"Drag anything to move it. Drag it to the left or right edge to change page, or drop it on the empty last page to start a new one. ⇥ starts a new page with that button.": [
+"Faites glisser un élément pour le déplacer. Amenez-le au bord gauche ou droit pour changer de page, ou déposez-le sur la dernière page vide pour en créer une nouvelle. ⇥ commence une nouvelle page avec ce bouton.",
+"Arraste qualquer item para movê-lo. Leve-o até a borda esquerda ou direita para mudar de página, ou solte-o na última página vazia para criar uma nova. ⇥ começa uma nova página com esse botão."
+],
+"Customers order on your Madera Pickup page and pay when they pick up. New orders ring here and show in the Online button. Accept sends them to the kitchen as a To-go order at this POS's prices. Items marked sold out today can't be ordered, and alcoholic drinks show as coming soon unless you turn them on above. The app's menu updates from this POS within a minute of a change.": [
+"Les clients commandent sur votre page Madera Pickup et paient au retrait. Les nouvelles commandes sonnent ici et apparaissent sous le bouton « En ligne ». « Accepter » les envoie en cuisine comme commande à emporter, aux prix de cette caisse. Les articles marqués épuisés aujourd'hui ne peuvent pas être commandés, et les boissons alcoolisées s'affichent comme « bientôt disponibles » sauf si vous les activez ci-dessus. Le menu de la page se met à jour depuis cette caisse moins d'une minute après chaque modification.",
+"Os clientes fazem o pedido na sua página do Madera Pickup e pagam na retirada. Os novos pedidos tocam aqui e aparecem no botão “Online”. “Aceitar” envia o pedido para a cozinha como pedido para viagem, com os preços deste caixa. Itens marcados como esgotados hoje não podem ser pedidos, e as bebidas alcoólicas aparecem como “em breve”, a menos que você as ative acima. O cardápio da página é atualizado a partir deste caixa menos de um minuto depois de cada mudança."
+]
+}
