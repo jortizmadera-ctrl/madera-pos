@@ -1279,6 +1279,22 @@ html:not(.noanim) .tiles.lediting > .tile:not(.ldrag), html:not(.noanim) .tiles.
 .tiles.lediting > .hwidget.lhide { opacity: .38; }
 .tiles.lediting > .hwidget.ldrag { opacity: .6; outline-style: solid; cursor: grabbing; }
 @media (prefers-reduced-motion: reduce) { .tiles.lediting > .tile, .tiles.lediting > .hwidget { animation: none !important; } }
+
+/* ===== Version 6 · Register: open orders list, sent badges, message with a button ===== */
+.oqbtn { margin-left: auto; font-size: calc(13px * var(--fz, 1)); padding: 6px 10px; min-height: 34px; }
+.ticket { position: relative; }
+.oqpop { position: absolute; z-index: 15; top: 44px; left: 8px; right: 8px; max-height: min(70vh, 520px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, .22); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.oqpop[hidden] { display: none; }
+.oqhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.oqlist { display: flex; flex-direction: column; gap: 6px; }
+.oqrow { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 10px; min-height: 52px; }
+.oqrow b { font-family: var(--font-display); font-size: calc(20px * var(--fz, 1)); }
+.oqrow span { display: flex; flex-direction: column; min-width: 0; font-weight: 600; } .oqrow small { color: var(--muted); font-weight: 500; }
+.oqrow i { font-style: normal; color: var(--muted); font-size: calc(13px * var(--fz, 1)); }
+.sentbadge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font: 700 11px var(--font-body); letter-spacing: .04em; background: color-mix(in srgb, var(--ok, #2e7d32) 16%, transparent); color: var(--ok, #2e7d32); vertical-align: middle; }
+.acttoast { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; z-index: 21; pointer-events: auto; }
+.acttoast[hidden] { display: none; }
+.acttoast button { background: var(--bg); color: var(--fg); border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 700; min-height: 36px; }
 </style>
 <style>
 /* ===== Drop 22 · start animation. Madera POS types itself, POS comes back in green, the business name shows, then it fades into the POS.
@@ -1601,8 +1617,9 @@ window.addEventListener("load", function () {
   </section>
 
   <aside class="ticket" id="ticket" aria-label="Current order">
+    <div class="oqpop" id="oqPop" role="dialog" aria-labelledby="oqT" hidden><div class="oqhead"><b id="oqT"></b><button type="button" class="ghost" id="oqClose"></button></div><div class="oqlist" id="oqList"></div></div>
     <div class="tkl">
-    <div class="thead"><h2>Order <span id="ordNo"></span></h2><span id="count"></span><button type="button" id="splitBtn" class="splitbtn" aria-pressed="false">◨ Bigger receipt</button></div>
+    <div class="thead"><h2>Order <span id="ordNo"></span></h2><span id="count"></span><button type="button" class="ghost oqbtn" id="oqBtn" aria-haspopup="dialog" aria-expanded="false" hidden></button><button type="button" id="splitBtn" class="splitbtn" aria-pressed="false">◨ Bigger receipt</button></div>
     <div class="editbar" id="editBar" hidden></div>
     <label class="ordname" id="tblWrap" for="ordTable" hidden>Table <select id="ordTable"></select></label>
     <div class="ordrow2"><div class="ordtype" id="typWrap" role="group" aria-label="Order type"><button type="button" data-ot="dine" aria-pressed="false">Dine-in</button><button type="button" data-ot="bar" aria-pressed="false">Bar</button><button type="button" data-ot="togo" aria-pressed="false">To-go</button></div>
@@ -1849,6 +1866,7 @@ window.addEventListener("load", function () {
   <div class="pcard rcard"><h3 id="cbT">Combos</h3><div id="cbBody"></div><div class="rsbtns"><button type="button" id="cbClose">Close</button></div></div>
 </div>
 <div class="toast" id="toast" aria-hidden="true" hidden></div>
+<div class="toast acttoast" id="actToast" role="status" hidden><span id="actMsg"></span><button type="button" id="actBtn"></button></div>
 <div id="srLive" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="ixgate" id="ixGate" role="dialog" aria-modal="true" aria-labelledby="ixT" translate="no" hidden>
   <div class="ixcard">
@@ -1986,7 +2004,7 @@ $("sideModal").addEventListener("click", e => {
     const [gi, o] = [+b.dataset.sd.split("|")[0], b.dataset.sd.split("|").slice(1).join("|")];
     const g = SIDES[sdSel.c][gi], p = sdSel.pick[gi], i = p.indexOf(o);
     if (i >= 0) p.splice(i, 1); else if (g.max === 1) sdSel.pick[gi] = [o]; else p.push(o);
-    drawSides();
+    drawSides(); if (i < 0) sdAuto();
   } else if (b.id === "sdGo") { const d = sdSel, s0 = sidesOfSel(d); if (s0.need.length) { sfx("no"); toast(L2("Choose first: ", "Elige primero: ") + s0.need.join(", ")); return; } sdSel = null; $("sideModal").hidden = true; if (d.edit) applySideEdit(d); else add(d.c, d.n, d.sz, s0.picks.concat(s0.mgNames), s0.mods, s0.xp); }
   else if (b.id === "sdCancel") { sdSel = null; spNext = null; $("sideModal").hidden = true; }
 });
@@ -2268,7 +2286,7 @@ function renderOrder() {
   const smTxt = l => { const t = `${l.size ? esc(ds(l.size)) + " · " : ""}${showP ? "$" + l.price.toFixed(2) + (l.inc ? " tax incl." : "") : ""}${l.hh ? " · Happy hour " + l.hh + "% off" : ""}${/\|sp$/.test(l.key || "") ? " · " + L2("Special", "Especial") : ""}${l.combo ? " · Combo: " + esc(l.combo) : ""}`; return showP ? t : t.replace(/^( · )+|( · )+$/g, "").replace(/( · ){2,}/g, " · "); };
   const lineHTML = (l, i) => `
     <div class="line" data-li="${i}">
-      <div class="nm${sideEditable(l) ? " ed" : ""}"${sideEditable(l) ? ` role="button" tabindex="0" data-edit="${i}"` : ""}>${esc(dn(l.name))}${stBadge(l.key)}${l.hold ? `<span class="holdbadge">${L2("HOLD", "EN ESPERA")}</span>` : ""}<small>${smTxt(l)}</small>${l.sides && l.sides.length ? `<small>${l.sides.map(x => esc(dsd(x))).join(" · ")}</small>` : ""}${l.was ? `<small class="chg">${L2("Changed · was: ", "Cambio · antes: ")}${esc(l.was.map(dsd).join(", ") || L2("no sides", "sin acompañantes"))}</small>` : ""}${sideEditable(l) ? `<small class="edhint">${L2("✎ Edit sides", "✎ Editar acompañantes")}</small>` : ""}</div>
+      <div class="nm${sideEditable(l) ? " ed" : ""}"${sideEditable(l) ? ` role="button" tabindex="0" data-edit="${i}"` : ""}>${esc(dn(l.name))}${stBadge(l.key)}${l.hold ? `<span class="holdbadge">${L2("HOLD", "EN ESPERA")}</span>` : ""}${(hfq[lkey(l)] || 0) > 0 ? `<span class="sentbadge">✓ ${Math.min(l.qty, hfq[lkey(l)])} ${L2("sent", "enviado")}</span>` : ""}<small>${smTxt(l)}</small>${l.sides && l.sides.length ? `<small>${l.sides.map(x => esc(dsd(x))).join(" · ")}</small>` : ""}${l.was ? `<small class="chg">${L2("Changed · was: ", "Cambio · antes: ")}${esc(l.was.map(dsd).join(", ") || L2("no sides", "sin acompañantes"))}</small>` : ""}${sideEditable(l) ? `<small class="edhint">${L2("✎ Edit sides", "✎ Editar acompañantes")}</small>` : ""}</div>
       <div class="step"><button type="button" data-d="-1" data-i="${i}" aria-label="Remove one">−</button><b>${l.qty}</b><button type="button" data-d="1" data-i="${i}" aria-label="Add one">+</button></div>
       ${showP ? `<div class="amt">${money(cents(l.price) * l.qty)}</div>` : ""}
       <div class="lrow2"><input class="lnote" type="text" data-ln="${i}" maxlength="60" placeholder="Note for this item (no onions, well done…)" value="${esc(l.note || "")}" autocomplete="off" aria-label="Note for this item">${seatChip(l, i, (hfq[lkey(l)] || 0) > 0)}${l.hold || canHold(l) ? `<button type="button" class="holdb${l.hold ? " on" : ""}" data-hold="${i}" aria-pressed="${!!l.hold}">${l.hold ? L2("On hold · release", "En espera · soltar") : L2("Hold", "Retener")}</button>` : ""}</div>
@@ -2302,6 +2320,7 @@ function renderOrder() {
   renderTip(t);
   renderPay(t);
   try { qnPaint(); } catch (e) {}
+  try { oqPaint(); } catch (e) {}
 }
 function renderTip(t) {
   const ap = autoPct(), opts = [["none", "No tip"], ...dvc.tips.map(p => [p, p + "%"]), ["custom", "Custom"]];
@@ -2585,6 +2604,39 @@ function resumeOpen(it) {
   if (editingId !== it.id) { if (order.length) saveOpen(); order = it.lines.map(l => ({ ...l })); editingId = it.id; editingNo = it.no; resetPay(); disc = it.disc ? { ...it.disc } : null; setLbl(it.label, it.table, it.guests, it.ot, it.cust); }
   go("pos"); toast("Editing Order #" + it.no);
 }
+/* ===== Version 6 · editing orders that were already sent. "Open orders" on the Register lists every open order:
+   tap one to keep working on it (2 taps instead of Back › Current Orders › the order › Continue).
+   After "Send to kitchen" a short message offers to open that order again. ===== */
+function oqPaint() {
+  const b = $("oqBtn"); if (!b) return;
+  const n = liveOpens().filter(o => o.id !== editingId).length;
+  b.hidden = !user || !n; b.textContent = L2("Open orders", "Órdenes abiertas") + " (" + n + ")";
+  if (!$("oqPop").hidden) oqList();
+}
+function oqList() {
+  const L = liveOpens().filter(o => o.id !== editingId).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 40);
+  $("oqT").textContent = L2("Open orders", "Órdenes abiertas"); $("oqClose").textContent = L2("Close", "Cerrar");
+  $("oqList").innerHTML = L.length ? L.map(o => { const n = o.lines.reduce((a, l) => a + l.qty, 0), sub = o.lines.reduce((a, l) => a + cents(l.price) * l.qty, 0), sent = tixOf(o).length > 0;
+    return `<button type="button" class="oqrow" data-oq="${esc(o.id)}"><b>#${o.no}</b><span>${esc(o.table ? L2("Table ", "Mesa ") + o.table : o.label || o.user || "")}<small>${n} ${n === 1 ? L2("item", "artículo") : L2("items", "artículos")} · ${money(sub)}${sent ? " · " + L2("sent to kitchen", "enviada a cocina") : ""}</small></span><i>${o.ts ? new Date(o.ts).toLocaleTimeString(LOCMAP[lang], { hour: "numeric", minute: "2-digit" }) : ""}</i></button>`; }).join("")
+    : `<p class="none">${L2("No other open orders.", "No hay otras órdenes abiertas.")}</p>`;
+}
+function oqToggle(on) { const p = $("oqPop"), b = $("oqBtn"); if (!p) return; p.hidden = !on; if (b) b.setAttribute("aria-expanded", String(on)); if (on) { oqList(); const f = p.querySelector(".oqrow, #oqClose"); if (f) f.focus(); } }
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#oqBtn, #oqClose, .oqrow, #actBtn");
+  if (!b) { if ($("oqPop") && !$("oqPop").hidden && !e.target.closest("#oqPop")) oqToggle(false); return; }
+  if (b.id === "oqBtn") { oqToggle($("oqPop").hidden); return; }
+  if (b.id === "oqClose") { oqToggle(false); $("oqBtn").focus(); return; }
+  if (b.id === "actBtn") { const f = actToast.fn; $("actToast").hidden = true; actToast.fn = null; if (f) f(); return; }
+  const o = liveOpens().find(x => String(x.id) === b.dataset.oq); oqToggle(false);
+  if (o) { if (order.length && editingId !== o.id) { const s = saveOpen(); if (s) toast(L2("Order saved", "Orden guardada") + " · #" + s.no); } resumeOpen(o); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("oqPop") && !$("oqPop").hidden) { oqToggle(false); $("oqBtn").focus(); } });
+function actToast(msg, label, fn) {
+  const t = $("actToast"); if (!t) { toast(msg); return; }
+  $("actMsg").textContent = msg; $("actBtn").textContent = label; actToast.fn = fn; t.hidden = false; announce(msg + ". " + label);
+  clearTimeout(actToast.h); actToast.h = setTimeout(() => { t.hidden = true; actToast.fn = null; }, 6000);
+}
+
 function sendKitchen() {
   if (!order.length) return;
   const t0 = Date.now();
@@ -2593,7 +2645,7 @@ function sendKitchen() {
   const o = saveOpen(); if (!o) return;
   o.tix = tixOf(o).concat(neutralFor(o, items, o.lines), makeTickets(o, items)); writeJSON(OKEY, opens);
   const hh = unsentOf(o.lines, o.tix, "held").reduce((a, i) => a + i.qty, 0);
-  sfx("send"); toast(hh ? L2("Sent to kitchen · Order #" + o.no + (o.table ? " · Table " + o.table : "") + " · " + hh + " on hold", "Enviado a cocina · Orden #" + o.no + (o.table ? " · Mesa " + o.table : "") + " · " + hh + " en espera") : "Sent to kitchen · Order #" + o.no + (o.table ? " · Table " + o.table : ""));
+  sfx("send"); { const oid = o.id; actToast(hh ? L2("Sent to kitchen · Order #" + o.no + (o.table ? " · Table " + o.table : "") + " · " + hh + " on hold", "Enviado a cocina · Orden #" + o.no + (o.table ? " · Mesa " + o.table : "") + " · " + hh + " en espera") : "Sent to kitchen · Order #" + o.no + (o.table ? " · Table " + o.table : ""), L2("Open again", "Abrir otra vez") + " · #" + o.no, () => { const x = liveOpens().find(y => y.id === oid); if (x) resumeOpen(x); }); }
   try { if (apMode() !== "off") setTimeout(() => apAfterSend(o, t0), 150); } catch (e) {}
   if (waiterOn()) { waiterDone(o, "sent"); return; }
   go(tables().length ? "tables" : "pos");
@@ -3378,7 +3430,7 @@ document.addEventListener("click", e => {
   else if (b.id === "splitBtn") { setSplit(!splitWide); }
   else if (b.dataset.d) {
     const l = order[+b.dataset.i]; if (!l) return; const d = +b.dataset.d, k = lineCat(l);
-    const apply = () => { const i = order.indexOf(l); if (i < 0) return; l.qty += d; if (l.qty <= 0) order.splice(i, 1); if (!order.length) resetPay(); renderOrder(); };
+    const apply = () => { const i = order.indexOf(l); if (i < 0) return; const sentQ = d < 0 && editingId ? (() => { let q = 0; tixOf(opens.find(x => x.id === editingId)).forEach(x => x.items.forEach(it => { if (it.key === lkey(l)) q += it.qty; })); return q; })() : 0; l.qty += d; if (l.qty <= 0) order.splice(i, 1); if (!order.length) resetPay(); renderOrder(); if (sentQ > Math.max(0, l.qty)) toast(L2("This was already sent. The kitchen gets a cancel ticket when you send or save.", "Esto ya se envió. La cocina recibe un ticket de cancelación cuando envíes o guardes.")); };
     if (d > 0 && sellNeed(k)) sellGate(k).then(ok => { if (ok) apply(); }); else apply();
   }
   else if (b.dataset.p) { method = b.dataset.p; if (method !== "Card") card = ""; if (method !== "Gift card") gcTop = ""; renderPay(); }
@@ -10821,7 +10873,7 @@ if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) addEvent
 });
 /* ===== Drop 15 · Quick notes (look.qn): tap-to-add phrases for the note under an item on the Register. Nothing shows until an Admin writes some. ===== */
 const QN_MAX = 12, QN_LEN = 28;
-const qnList = () => { const c = (look && look.qn) || {}; return Array.isArray(c.list) ? c.list.filter(x => typeof x === "string" && x.trim() && !/[|,\n\r]/.test(x)).map(x => x.trim().slice(0, QN_LEN)).slice(0, QN_MAX) : []; };
+const qnList = () => { const c = (look && look.qn) || {}; const L = Array.isArray(c.list) ? c.list.filter(x => typeof x === "string" && x.trim() && !/[|,\n\r]/.test(x)).map(x => x.trim().slice(0, QN_LEN)).slice(0, QN_MAX) : []; return L.length || c.off ? L : qnUsual(); };   /* Version 6: the usual notes show until an Admin writes their own */
 const qnUsual = () => lang === "es" ? ["Sin cebolla", "Sin picante", "Extra salsa", "Aparte", "Bien cocido", "Sin hielo", "Alergia"] : lang === "fr" ? ["Sans oignon", "Pas épicé", "Sauce en plus", "À part", "Bien cuit", "Sans glaçons", "Allergie"] : lang === "pt" ? ["Sem cebola", "Sem picante", "Molho extra", "À parte", "Bem passado", "Sem gelo", "Alergia"] : ["No onions", "No spice", "Extra sauce", "On the side", "Well done", "No ice", "Allergy"];
 const qnIdx = () => { if (!order.length) return -1; const j = order.findIndex(l => l.key === qnLast); return j >= 0 ? j : order.length - 1; };
 function qnPaint() {                                                       /* the row of phrases above the order lines: hidden when there are none or no item yet. Only the pressed state changes while someone taps, so the chip keeps keyboard focus. */
@@ -10984,6 +11036,17 @@ function mgTap(b) {
   else p.push(oi);
   drawSides();
   const again = document.querySelector('#sdBody [data-mg="' + gi + "|" + oi + '"]'); if (again) again.focus();
+  if (j < 0) sdAuto();
+}
+/* Version 6 · fewer taps: when every choice on an item is "pick one" (no extras, no "pick several") the item goes on the order
+   as soon as the last choice is tapped. Tap the line on the order to change it. */
+function sdAuto() {
+  const d = sdSel; if (!d || d.edit || modsFor(d.c).length) return;
+  const sg = SIDES[d.c] || [], mg = d.mgG || []; if (!sg.length && !mg.length) return;
+  if (!sg.every(g => g.max === 1) || !mg.every(g => g.max === 1)) return;
+  if (!sg.every((g, i) => d.pick[i] && d.pick[i].length === 1) || !mg.every((g, i) => d.mgP[i] && d.mgP[i].length === 1)) return;
+  if (sidesOfSel(d).need.length) return;
+  clearTimeout(sdAuto.t); sdAuto.t = setTimeout(() => { if (sdSel === d && !$("sideModal").hidden) { $("sdGo").click(); toast(L2("Added. Tap it on the order to change it.", "Añadido. Tócalo en la orden para cambiarlo.")); } }, 280);
 }
 
 /* ---- the settings panel (Customizations › Bar & checks, under Paid extras) ---- */
