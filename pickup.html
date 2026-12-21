@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Madera Pickup · Ordena para recoger</title>
+<meta name="description" content="Ordena para recoger en los restaurantes y barras que usan Madera POS. Order ahead and pick up.">
+<meta name="theme-color" content="#2f6b34" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131611" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Madera Pickup">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f2ea;--bg2:#efe8db;--card:#fffdf9;--fg:#1d211b;--mut:#5f665a;--line:#ddd4c3;
+  --acc:#2f6b34;--acc-fg:#fff;--acc-soft:#e3eedd;--warm:#b5532a;--warn:#9a5a00;--bad:#b3261e;--ok:#2f6b34;
+  --shadow:0 1px 2px rgba(30,25,15,.06),0 6px 22px rgba(30,25,15,.08);
+  --r:18px;--ease:cubic-bezier(.2,.8,.2,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#131611;--bg2:#1a1e17;--card:#1d221a;--fg:#eef0ea;--mut:#a9b0a2;--line:#323a2d;
+  --acc:#6fb25e;--acc-fg:#0f170d;--acc-soft:#24341f;--warm:#e08a5c;--warn:#e0a24a;--bad:#f0735c;--ok:#7fcf6e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 26px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px);padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.lined{border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.mark{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc);color:var(--acc-fg);display:grid;place-items:center;font-weight:800;letter-spacing:-.5px;font-size:15px}
+.brand b{display:block;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mut);flex:none}
+.dot.on{background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.lang{display:flex;background:var(--bg2);border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:transparent;min-width:44px;min-height:36px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:var(--shadow)}
+
+.demo{margin:0 16px 8px;padding:8px 12px;border-radius:12px;background:#fff3cd;color:#5c4400;font-size:14px;font-weight:600}
+@media (prefers-color-scheme:dark){.demo{background:#3a3014;color:#f3dc9a}}
+
+main{max-width:760px;margin:0 auto;padding:0 16px calc(120px + var(--safe-b))}
+.hero{margin:6px 0 14px;padding:22px 20px;border-radius:24px;background:linear-gradient(135deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 70%,#1a2a14) 100%);color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero h1{margin:0 0 4px;font-size:clamp(24px,6vw,32px);line-height:1.1;letter-spacing:-.5px}
+.hero p{margin:0;opacity:.92}
+.hero .info{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .info a,.hero .info span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.note{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.note.closed{border-color:color-mix(in srgb,var(--warm) 50%,var(--line));background:color-mix(in srgb,var(--warm) 9%,var(--card))}
+
+.cats{position:sticky;top:61px;z-index:15;display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;margin:0 -16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+/* ===== Version 3 · quick moving around the menu, and the ID check ===== */
+.cats .catall{position:sticky;left:0;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:var(--acc-fg);border-color:var(--acc);box-shadow:8px 0 12px -6px var(--bg)}
+.cats .catall svg{width:16px;height:16px}
+.cats .catnext{position:sticky;right:0;z-index:2;display:none;width:40px;padding:0;justify-content:center;box-shadow:-8px 0 12px -6px var(--bg)}
+@media (hover:hover) and (pointer:fine){.cats .catnext{display:inline-flex;align-items:center}}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+@media (min-width:480px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left;font-weight:700;font-size:15px;line-height:1.2}
+.cgrid button i{width:22px;height:5px;border-radius:3px;margin-bottom:4px}
+.cgrid button small{font-weight:500;font-size:13px;color:var(--mut, #777)}
+.cgrid button[aria-current="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.cgh{font-size:13px;font-weight:700;letter-spacing:.02em;margin:10px 0 2px;color:var(--mut, #777)}
+.totop{position:fixed;right:16px;bottom:calc(84px + var(--safe-b));z-index:24;width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop.low{bottom:calc(16px + var(--safe-b))}
+.totop svg{width:22px;height:22px}
+.idbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.idbox b{font-size:17px;letter-spacing:.03em}
+.idacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.idacts button,.idacts label{min-height:48px;padding:10px 16px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.idacts .pri{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+.idacts input{position:absolute;width:1px;height:1px;opacity:0}
+.idacts label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.idmsg{margin-top:10px;font-weight:600}
+.idcam{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;background:#000;color:#fff}
+.idcam video{display:block;width:100%;max-height:52vh;object-fit:cover}
+.idcam .idframe{position:absolute;left:4%;right:4%;top:22%;height:36%;border:3px solid #22c55e;border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.idcam p{margin:0;padding:10px 12px;font-size:14px;background:#111}
+.idcam button{position:absolute;top:8px;right:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font-weight:700}
+.idmsg.bad{color:var(--bad)}.idmsg.ok{color:var(--ok)}
+.alcid{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));font-size:14px}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
+
+.cats button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.cats button[aria-current="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sec h2{font-size:22px;margin:22px 0 2px;letter-spacing:-.3px}
+.cat{scroll-margin-top:118px}
+.cat h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:18px 0 8px}
+.cat h3 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.items{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:640px){.items{grid-template-columns:1fr 1fr}}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:14px 14px 14px 16px;box-shadow:0 1px 0 rgba(0,0,0,.02);transition:transform .15s var(--ease),box-shadow .2s,border-color .2s}
+.item:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.item:active{transform:scale(.985)}
+.item .tx{flex:1;min-width:0}
+.item b{display:block;font-size:16px;line-height:1.25}
+.item small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.item .pr{font-weight:700;white-space:nowrap}
+.item .plus{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-size:22px;font-weight:600;line-height:1}
+.item .inCart{flex:none;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--acc);color:var(--acc-fg);font-size:13px;font-weight:800;display:grid;place-items:center}
+.item[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.item[aria-disabled="true"]:active{transform:none}
+.tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg2);color:var(--mut)}
+footer{margin:30px 0 0;color:var(--mut);font-size:14px;text-align:center}
+footer button{border:0;background:none;color:var(--mut);text-decoration:underline;padding:8px}
+
+/* cart bar */
+.cartbar{position:fixed;left:50%;bottom:calc(14px + var(--safe-b));transform:translateX(-50%);z-index:25;width:min(560px,calc(100% - 28px));display:flex;align-items:center;gap:12px;border:0;border-radius:999px;padding:10px 10px 10px 20px;min-height:60px;background:var(--acc);color:var(--acc-fg);font-weight:700;box-shadow:0 10px 30px rgba(20,50,20,.35);animation:rise .35s var(--ease)}
+.cartbar .n{min-width:30px;height:30px;border-radius:999px;background:rgba(255,255,255,.22);display:grid;place-items:center;padding:0 8px}
+@media (prefers-color-scheme:dark){.cartbar .n{background:rgba(0,0,0,.18)}}
+.cartbar .l{flex:1;text-align:left}
+.cartbar .t{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.18)}
+@media (prefers-color-scheme:dark){.cartbar .t{background:rgba(0,0,0,.15)}}
+.cartbar.bump{animation:bump .4s var(--ease)}
+@keyframes rise{from{transform:translate(-50%,120%)}to{transform:translate(-50%,0)}}
+@keyframes bump{0%{transform:translate(-50%,0) scale(1)}40%{transform:translate(-50%,0) scale(1.04)}100%{transform:translate(-50%,0) scale(1)}}
+
+/* sheets */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(10,12,8,.5);opacity:0;transition:opacity .25s}
+.scrim.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .32s var(--ease)}
+.sheet.on{transform:none}
+@media (min-width:700px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:560px;max-height:86vh;border-radius:24px;transform:translate(-50%,-46%) scale(.97);opacity:0;transition:transform .28s var(--ease),opacity .2s}.sheet.on{transform:translate(-50%,-50%);opacity:1}}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0;flex:none}
+@media (min-width:700px){.sheet .grab{display:none}}
+.sh{display:flex;align-items:flex-start;gap:10px;padding:14px 18px 8px;flex:none}
+.sh h2{margin:0;font-size:21px;line-height:1.2;flex:1;letter-spacing:-.3px}
+.sh p{margin:2px 0 0;color:var(--mut);font-size:14.5px}
+.x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg2);font-size:20px;line-height:1;display:grid;place-items:center}
+.sb{padding:4px 18px 10px;overflow-y:auto;overscroll-behavior:contain;flex:1}
+.sf{padding:12px 18px calc(14px + var(--safe-b));border-top:1px solid var(--line);flex:none;display:flex;gap:10px;align-items:center}
+.grp{margin:14px 0 4px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.grp small{font-weight:600;color:var(--mut);font-size:13px}
+.grp small.req{color:var(--warm)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;min-height:44px;font-size:15px;transition:background .15s,border-color .15s,color .15s}
+.chips button[aria-pressed="true"]{background:var(--acc-soft);border-color:var(--acc);color:var(--fg);font-weight:600}
+.chips button[aria-pressed="true"]::before{content:"✓ ";color:var(--acc);font-weight:800}
+.chips.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fld{margin:12px 0 0}
+.fld label{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+.fld input,.fld textarea,.fld select{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:48px;font-size:16px}
+.fld textarea{min-height:70px;resize:vertical}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.fld .hint{color:var(--mut);font-size:13px;margin-top:4px}
+.fld .err{color:var(--bad);font-size:13.5px;margin-top:4px;font-weight:600}
+.step{display:flex;align-items:center;background:var(--bg2);border-radius:999px;flex:none}
+.step button{width:44px;height:44px;border:0;background:transparent;font-size:22px;border-radius:50%}
+.step b{min-width:24px;text-align:center}
+.go{flex:1;min-height:54px;border:0;border-radius:999px;background:var(--acc);color:var(--acc-fg);font-weight:800;font-size:16.5px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;transition:transform .12s,opacity .2s}
+.go:active{transform:scale(.98)}
+.go:disabled{opacity:.55}
+.ghost{border:1.5px solid var(--line);background:transparent;border-radius:999px;min-height:48px;padding:0 18px;font-weight:700}
+.danger{color:var(--bad)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;min-height:56px;text-align:left;font-weight:700}
+.seg button small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.seg button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14.5px;color:var(--mut)}
+.check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+
+/* cart lines */
+.ln{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln .tx{flex:1;min-width:0}
+.ln b{display:block}
+.ln small{display:block;color:var(--mut);font-size:13.5px}
+.ln .rm{border:0;background:none;color:var(--mut);font-size:13.5px;text-decoration:underline;padding:4px 0}
+.ln .pr{font-weight:700;white-space:nowrap}
+.tot{margin:12px 0 4px}
+.tot div{display:flex;justify-content:space-between;padding:3px 0;color:var(--mut)}
+.tot div.big{color:var(--fg);font-weight:800;font-size:19px;padding-top:8px}
+.pay{display:flex;gap:10px;align-items:center;margin:14px 0 2px;padding:12px 14px;border-radius:14px;background:var(--acc-soft);font-size:14.5px}
+.pay b{display:block}
+
+/* status */
+.st{margin:10px 0 0;text-align:center}
+.badge{width:92px;height:92px;border-radius:50%;margin:18px auto 10px;display:grid;place-items:center;font-size:42px;background:var(--acc-soft);color:var(--acc)}
+.badge.wait{animation:breathe 2.2s ease-in-out infinite}
+.badge.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.st h1{margin:0;font-size:28px;letter-spacing:-.5px;line-height:1.15}
+.st .sub{margin:6px auto 0;color:var(--mut);max-width:440px}
+.track{display:flex;justify-content:space-between;gap:4px;margin:22px 0 6px;padding:0;list-style:none;position:relative}
+.track::before{content:"";position:absolute;left:12%;right:12%;top:13px;height:3px;background:var(--line);border-radius:2px}
+.track .bar{position:absolute;left:12%;top:13px;height:3px;background:var(--acc);border-radius:2px;transition:width .6s var(--ease)}
+.track li{flex:1;text-align:center;font-size:12.5px;color:var(--mut);position:relative;z-index:1}
+.track li i{display:block;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:3px solid var(--line);transition:background .3s,border-color .3s}
+.track li.done i{background:var(--acc);border-color:var(--acc)}
+.track li.now{color:var(--fg);font-weight:700}
+.track li.now i{border-color:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 18%,transparent)}
+.card{margin:16px 0 0;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:left}
+.card h3{margin:0 0 6px;font-size:16px}
+.card .big{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.row span:first-child{color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts > *{flex:1;min-width:150px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ready-burst{animation:pop .6s var(--ease)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translate(-50%,20px);z-index:60;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.load{padding:60px 0;text-align:center;color:var(--mut)}
+.spin{width:34px;height:34px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.prose h3{margin:16px 0 4px}
+.prose p{margin:4px 0;color:var(--mut)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cat.alc .item[aria-disabled="true"]{opacity:.62}
+.tag.soon{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+/* Drop 2: customer accounts */
+.me{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font-weight:800;font-size:16px;display:grid;place-items:center;padding:0}
+.me.in{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+.me svg{width:20px;height:20px}
+.gbtn{width:100%;min-height:52px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px}
+.gbtn svg{width:20px;height:20px;flex:none}
+.or{display:flex;align-items:center;gap:10px;margin:16px 0 2px;color:var(--mut);font-size:13.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.lnk{border:0;background:none;color:var(--acc);font-weight:700;padding:8px 2px;text-decoration:underline}
+.lnk.danger{color:var(--bad)}
+.links{margin:10px 0 0;text-align:center;font-size:14.5px}
+.msg{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:14.5px;font-weight:600}
+.msg.bad{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+.msg.ok{background:var(--acc-soft);color:var(--fg)}
+.who{display:flex;align-items:center;gap:12px;margin:4px 0 4px}
+.who .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--acc-fg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.who b{display:block;font-size:17px}
+.who small{display:block;color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.signin{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg2);font-size:14.5px}
+.signin span{flex:1}
+.signin button{flex:none;min-height:40px}
+.rec{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rec .tx{flex:1;min-width:0}
+.rec b{display:block}
+.rec small{display:block;color:var(--mut);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .ghost{min-height:40px;padding:0 14px;font-size:14px;flex:none}
+.alcNote{margin:-2px 0 10px;padding:10px 12px;border-radius:12px;background:var(--bg2);color:var(--mut);font-size:14px;line-height:1.4}
+
+</style>
+<style>
+/* ===== Version 3 · start animation, the same as INDEXPOS's: types TBT PICKUP, deletes UP, types -UP in green, then the tagline.
+   Once per launch (a reload in the same tab skips it). A tap or a key skips it. Reduced motion shows it still. It hides itself after 6 s no matter what. ===== */
+.splash-screen{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:#0f172a;color:#f8fafc;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;transition:opacity 450ms ease,visibility 450ms ease;animation:splashFailsafe 1ms linear 6s forwards;-webkit-user-select:none;user-select:none}
+.splash-screen.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.splash-brand{display:inline-flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+.logo-line{position:relative;display:inline-flex;align-items:center;justify-content:center;font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;letter-spacing:.04em;line-height:1.1;min-height:1.1em;white-space:pre}
+#typed-accent{color:#22c55e}
+.splash-screen .cursor{position:absolute;left:calc(100% + 6px);width:3.5px;height:.95em;background:#22c55e;border-radius:2px;animation:blink .75s steps(1,end) infinite;transition:opacity 220ms ease}
+.splash-screen .cursor.is-hidden{opacity:0;animation:none}
+.splash-screen .tagline{margin-top:.55rem;font-size:clamp(.85rem,2.2vw,1.05rem);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;opacity:0;transform:translateY(6px);transition:opacity 380ms ease,transform 380ms ease}
+.splash-screen .tagline.is-visible{opacity:1;transform:translateY(0)}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+@keyframes splashFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){.splash-screen .cursor{animation:none}.splash-screen,.splash-screen .tagline{transition:none}}
+</style>
+<script src="/config.js"></script>
+</head>
+<body>
+<div class="splash-screen" id="splash" aria-hidden="true" translate="no">
+  <div class="splash-brand">
+    <div class="logo-line"><span id="typed-base"></span><span id="typed-accent"></span><span class="cursor" id="cursor"></span></div>
+    <div class="tagline" id="tagline">Ordena y recoge · Order ahead</div>
+  </div>
+</div>
+<script>
+/* Version 3 · start animation (see the note at the top of its style) */
+(function () {
+  var splash = document.getElementById("splash");
+  if (!splash) return;
+  try { if (/[?&]nosplash/.test(location.search) || sessionStorage.getItem("mdp-splash-seen")) { splash.remove(); return; } sessionStorage.setItem("mdp-splash-seen", "1"); } catch (e) {}
+  var first = "MADERA PICKUP", base = "MADERA PICK", accent = "-UP";
+  var baseEl = document.getElementById("typed-base"), accentEl = document.getElementById("typed-accent"), cursorEl = document.getElementById("cursor"), taglineEl = document.getElementById("tagline");
+  var still = false; try { still = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  var done = false;
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function finish() {
+    if (done) return; done = true;
+    removeEventListener("pointerdown", finish, true); removeEventListener("keydown", finish, true);
+    splash.classList.add("is-done");
+    var gone = function () { if (splash.parentNode) splash.remove(); };
+    splash.addEventListener("transitionend", gone, { once: true }); setTimeout(gone, 600);
+  }
+  addEventListener("pointerdown", finish, true); addEventListener("keydown", finish, true);
+  setTimeout(finish, 5000);
+  (async function () {
+    if (still) { baseEl.textContent = base; accentEl.textContent = accent; cursorEl.classList.add("is-hidden"); taglineEl.classList.add("is-visible"); await sleep(700); finish(); return; }
+    for (var i = 1; i <= first.length && !done; i++) { baseEl.textContent = first.slice(0, i); await sleep(85); }      /* 1. type TBT PICKUP */
+    await sleep(320);
+    for (var j = first.length - 1; j >= base.length && !done; j--) { baseEl.textContent = first.slice(0, j); await sleep(65); }   /* 2. delete UP */
+    await sleep(160);
+    for (var k = 1; k <= accent.length && !done; k++) { accentEl.textContent = accent.slice(0, k); await sleep(95); }   /* 3. type -UP in green */
+    await sleep(180); cursorEl.classList.add("is-hidden"); taglineEl.classList.add("is-visible");   /* 4. tagline */
+    await sleep(900); finish();   /* 5. fade into the app */
+  })();
+})();
+</script>
+<div id="app">
+  <header class="top" id="top">
+    <div class="brand"><span class="mark" id="brandMark" aria-hidden="true">MP</span><div><b id="brandName">Madera Pickup</b><small><span class="dot" id="openDot"></span><span id="openTxt">Cargando…</span></small></div></div>
+    <button type="button" class="me" id="meBtn" aria-label="Tu cuenta / Your account" hidden></button>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </header>
+  <div class="demo" id="demoBar" role="note" hidden></div>
+  <main>
+    <div id="menuView">
+      <section class="hero"><h1 id="heroT">Ordena y recoge</h1><p id="heroP"></p><div class="info" id="heroInfo"></div></section>
+      <p class="note closed" id="closedNote" role="status" hidden></p>
+      <p class="note" id="shopMsg" hidden></p>
+      <nav class="cats" id="cats" aria-label="Categorías"></nav>
+      <div id="list"></div>
+      <footer id="foot"></footer>
+    </div>
+    <div id="statusView" hidden></div>
+  </main>
+  <button type="button" class="cartbar" id="cartBar" hidden></button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="sheet" id="itemSheet" role="dialog" aria-modal="true" aria-labelledby="itT" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh"><div style="flex:1;min-width:0"><h2 id="itT"></h2><p id="itP"></p></div><button type="button" class="x" id="itX" aria-label="Cerrar / Close">✕</button></div>
+  <div class="sb" id="itBody"></div>
+  <div class="sf"><div class="step"><button type="button" id="itMinus" aria-label="−1">−</button><b id="itQ" aria-live="polite">1</b><button type="button" id="itPlus" aria-label="+1">+</button></div><button type="button" class="go" id="itGo" data-first></button></div>
+</section>
+
+<section class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="ctT" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh"><div style="flex:1;min-width:0"><h2 id="ctT"></h2><p id="ctP"></p></div><button type="button" class="x" id="ctX" aria-label="Cerrar / Close" data-first>✕</button></div>
+  <div class="sb" id="ctBody"></div>
+  <div class="sf"><button type="button" class="go" id="ctGo"></button></div>
+</section>
+
+<section class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="inT" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh"><h2 id="inT"></h2><button type="button" class="x" id="inX" aria-label="Cerrar / Close" data-first>✕</button></div>
+  <div class="sb" id="inBody"></div>
+</section>
+
+<section class="sheet" id="acSheet" role="dialog" aria-modal="true" aria-labelledby="acT" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh"><div style="flex:1;min-width:0"><h2 id="acT"></h2><p id="acP"></p></div><button type="button" class="x" id="acX" aria-label="Cerrar / Close" data-first>✕</button></div>
+  <div class="sb" id="acBody"></div>
+</section>
+
+<section class="sheet" id="catSheet" role="dialog" aria-modal="true" aria-labelledby="cgT" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh"><h2 id="cgT" style="flex:1"></h2><button type="button" class="x" id="cgX" aria-label="Cerrar / Close" data-first>✕</button></div>
+  <div class="sb" id="cgBody"></div>
+</section>
+
+<section class="sheet" id="idSheet" role="dialog" aria-modal="true" aria-labelledby="idT" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh"><div style="flex:1;min-width:0"><h2 id="idT"></h2><p id="idP"></p></div><button type="button" class="x" id="idX" aria-label="Cerrar / Close" data-first>✕</button></div>
+  <div class="sb" id="idBody"></div>
+</section>
+
+<button type="button" class="totop" id="toTop" aria-label="Volver arriba / Back to top" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7],["Bolitas de Queso","12 pz",14],["Masita de Cerdo","6 pz",8],["Carne Frita","6 pz",8],["Cordon Bleu","6 pz",8],["Mini Alcapurrias","6 pz",7],["Sorullitos","6 pz",4],["Sorullitos","12 pz",6],["Surtido Pequeño","25 piezas",20],["Surtido Grande","45 piezas",35]]],["Hamburgers","#6d7366",[["Hamburger Plain","",9],["Relleno de Queso y Bacon","",13],["Relleno de Amarillos","",12],["Supreme (side upgrade)","carne, pico de gallo, crema agria y queso",3]]],["Quesadillas","#3f8f2a",[["Queso","",9],["Pollo","",12],["Churrasco","",16],["Camarones","",18]]],["Burritos","#c2488f",[["Carne","",11],["Pollo","",13]]],["Nachos al Plato","#9a6238",[["Carne","ground beef",12],["Pollo","",14],["Churrasco","",18]]],["Platos","#6d7366",[["Masitas de Cerdo","",11.95],["Masita de Pollo","",12.95],["Masita de Mero","",13.95],["Pechuga a la Plancha","",14.95],["Pechuga a la Milanesa","",14.95],["Churrasco","",25],["Salmón","",15],["Pechuga Rellena de Maduro o Majado","grilled chicken stuffed with sweet plantain or mashed viand",15],["Pechuga Rellena de Churrasco","grilled chicken stuffed with steak",24],["Alitas","9 pz",14],["Alitas","5 pz",9],["Costillas","1/2 rack",15],["Costillas","full rack",30],["Chuleta Kan Kan","",14.95]]],["Mofongo","#c2488f",[["Pechuga de Pollo","",14],["Churrasco","",20],["Camarones","",22],["Pulpo","",25],["Mixto","pulpo y camarones",30]]],["Pasta","#6d7366",[["Pollo y Bacon","penne o fetuchini",12],["Churrasco","penne o fetuchini",15],["Camarones","penne o fetuchini",18]]],["Postre","#c0392b",[["Flan de Vainilla","",6],["Cheesecake","",6],["Bizcocho de Zanahoria","",6]]]],"drinks":[["Cervezas","#c0392b",[["Medalla","",2.69],["Michelob","",2.69],["Millers","",2.69],["Coors Light","",2.69],["Heineken","",2.69],["Coronas","",2.69],["Smirnoff","",2.69],["Coronitas","",1.7],["Heineken 8.5","",1.7],["Michelob Gold","",3.14]],"Alcoholic"],["Shots","#6d7366",[["Don q shot","",2.5],["Cointreau shot","",3],["Kahlúa shot","",3],["Frangelico shot","",3],["Rum Chata shot","",3],["Fireball shot","",3],["Jalda shot","",3.25],["Pama shot","",3.25],["Tequila shot","",3.25],["Rum chata/Fireball shot","",3.25],["Black shot","",3.5],["Dewars shot","",3.5],["Baileys shot","",3.5]],"Alcoholic"],["Tragos","#d9822b",[["Tito's","10 oz",6],["Tito's","16 oz",10],["Jack Daniel's","10 oz",7],["Jack Daniel's","16 oz",14],["Jack Daniel's Honey","shot",3.5],["Chivas","10 oz",8],["Malibu","10 oz",4.5],["Rum Chata","shot",3],["Pama","shot",3]],"Alcoholic"],["Cocktails","#d9822b",[["Pamajito","",9,1],["Tu Tito's","",9,1],["Tito's Pam","",9,1],["Tito's American Mule","",9,1],["Tito's Mojito's","",9,1],["Kahlúa White Russian","",9,1],["Mind Eraser","",9,1],["Malibu Piña Colada","",9,1],["Malibu Piña","",9,1],["Malibu Big Kojuna","",9,1],["Chivas Ginger","",9,1],["Jack Ginger","",9,1],["Tennessee Mule","",9,1],["Frangelico Margarita","",9,1],["Pamargarita","",9,1],["Perfect Serve","",9,1],["Bailey's on the Rock","",9,1],["Rumchata on the Rock","",9,1],["Frangelico Tuscan Mule","",9,1],["Pama Bay Breeze","",9,1]],"Alcoholic"],["Rones","#8a3b22",[["Sangriiia Gasolina","",3.5],["Bacardí","",3.5],["Licor 43","",4],["Midori","",4],["Passoã","",5],["Malibu","",5],["Pama","",6],["Baileys","",6],["Mojitos regulares","",7],["Mojitos sabores","",7],["Ginebra","",7],["Mojito Pama","",9]],"Alcoholic"],["Vodka","#c2488f",[["Bravada","",4.5],["Absolut","",5],["Titos","",5.5],["Grey Goose","",8]],"Alcoholic"],["Whiskey","#b8860b",[["CutySark","",5],["Dewars","",6],["Dewars 12","",7],["Jack Daniels","",7],["Black Label","",7.5],["Chivas","",8],["Jack Daniel Honey","",8],["Macalan 12","",12]],"Alcoholic"],["Tequila","#2f5fd0",[["Jose Cuervo","",6],["Jose Cuervo Gold","",6],["Patron Silver","",7],["Patron China","",7]],"Alcoholic"],["Don Q","#6d7366",[["Don Q cristal","",4],["Don Q flavors","cristal, limón, pasión, naranja y más",5]],"Alcoholic"],["Bebidas Sin Alcohol","#e0642a",[["Agua","",1],["Refrescos","",1.5],["Jugo Natural","",3.5],["Limonada","",4],["Piña colada","sin alcohol",5]],"Non-alcoholic"]],"sides":{"Hamburgers":[{"t":"Complemento","o":["Papas fritas","Nachos"],"max":1},{"t":"Ensalada","o":["Ensalada"],"max":1}],"Platos":[{"t":"Acompañantes","o":["Arroz y habichuelas","Arroz mamposteao","Majado de viandas","Mofongo","Papas fritas","Tostones","Vegetales"],"max":0}],"Mofongo":[{"t":"Salsa","o":["Salsa blanca","Criolla","Chimichurri"],"max":1}],"Pasta":[{"t":"Pasta","o":["Penne","Fetuchini"],"max":1},{"t":"Complemento","o":["Ensalada","Maduro","Pan"],"max":0}]},"tr":{"n":{"Bolitas de Queso":"Cheese Balls","Masita de Cerdo":"Pork Chunks","Carne Frita":"Fried Beef Bites","Sorullitos":"Sorullitos (Corn Fritters)","Surtido Pequeño":"Small Assortment","Surtido Grande":"Large Assortment","Hamburger Plain":"Plain Hamburger","Relleno de Queso y Bacon":"Cheese & Bacon Stuffed","Relleno de Amarillos":"Sweet Plantain Stuffed","Queso":"Cheese","Pollo":"Chicken","Churrasco":"Skirt Steak","Camarones":"Shrimp","Carne":"Beef","Masitas de Cerdo":"Pork Chunks","Masita de Pollo":"Chicken Chunks","Masita de Mero":"Grouper Chunks","Pechuga a la Plancha":"Grilled Chicken Breast","Pechuga a la Milanesa":"Breaded Chicken Breast","Salmón":"Salmon","Pechuga Rellena de Maduro o Majado":"Stuffed Chicken Breast (Sweet Plantain or Mashed Viand)","Pechuga Rellena de Churrasco":"Stuffed Chicken Breast (Skirt Steak)","Alitas":"Wings","Costillas":"Ribs","Chuleta Kan Kan":"Kan Kan Pork Chop","Pechuga de Pollo":"Chicken Breast","Pulpo":"Octopus","Mixto":"Mixed","Pollo y Bacon":"Chicken & Bacon","Flan de Vainilla":"Vanilla Flan","Bizcocho de Zanahoria":"Carrot Cake","Sangriiia Gasolina":"Sangria Gasolina","Mojitos regulares":"Regular Mojitos","Mojitos sabores":"Flavored Mojitos","Ginebra":"Gin","Agua":"Water","Refrescos":"Sodas","Jugo Natural":"Fresh Juice","Limonada":"Lemonade","Piña colada":"Piña Colada"},"d":{"6 pz":"6 pc","12 pz":"12 pc","9 pz":"9 pc","5 pz":"5 pc","25 piezas":"25 pieces","45 piezas":"45 pieces","carne, pico de gallo, crema agria y queso":"beef, pico de gallo, sour cream and cheese","penne o fetuchini":"penne or fettuccine","pulpo y camarones":"octopus and shrimp","sin alcohol":"non-alcoholic","cristal, limón, pasión, naranja y más":"crystal, lemon, passion fruit, orange and more"},"ds":{"ground beef":"carne molida","grilled chicken stuffed with steak":"pechuga a la plancha rellena de churrasco","grilled chicken stuffed with sweet plantain or mashed viand":"pechuga a la plancha rellena de maduro o majado","1/2 rack":"media parrilla","full rack":"parrilla completa"},"c":{"Aperitivos":"Appetizers","Nachos al Plato":"Plated Nachos","Platos":"Entrées","Postre":"Desserts","Cervezas":"Beers","Tragos":"Mixed Drinks","Rones":"Rums & Liqueurs","Bebidas Sin Alcohol":"Non-Alcoholic Drinks"},"sd":{"Papas fritas":"French fries","Ensalada":"Salad","Arroz y habichuelas":"Rice and beans","Arroz mamposteao":"Mamposteao rice","Majado de viandas":"Mashed viands","Vegetales":"Vegetables","Salsa blanca":"White sauce","Criolla":"Creole sauce","Fetuchini":"Fettuccine","Maduro":"Sweet plantain","Pan":"Bread"},"sg":{"Complemento":"Side","Acompañantes":"Sides","Salsa":"Sauce"}},"extra":{"Mofongo":0,"Bifongo":3,"Trifongo":3},"mg":[],"mods":[],"so":[],"tax":0.115,"shop":{"name":"Demo Bar","addr":"San Juan, PR","tel":"787-555-0100"},"pk":{"on":true,"prep":20,"alc":true,"msg":"","hours":null}};
+/* Madera Pickup (Madera POS Version 6) · each business's order-ahead page, made from TBT Pickup (El Taburete's order-ahead app). Drop 1 (2026-12-10). Drop 2 (2026-12-11): customer accounts (Google or email), details fill in by themselves, recent orders.
+   Version 3 (2026-12-12): start animation, a "whole menu" button and back-to-top for quick moving around, and an on-phone ID check
+   for alcoholic drinks (only when the POS turns it on). The ID photo is read on this phone and never kept or sent.
+   Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
+   The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
+   ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
+const APP_VER = "Madera Pickup · Version 6";
+const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
+const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
+const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
+/* Madera Pickup · which business: maderapos.pages.dev/order/<business id> (or pickup.html?b=<business id>). Each business's menu and orders live under biz/<id>/ */
+const BID = (() => { try { const q = new URLSearchParams(location.search).get("b"), m = location.pathname.match(/\/(?:order|o)\/([A-Za-z0-9]{6,40})\/?$/); return String(q || (m && m[1]) || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 40); } catch (e) { return ""; } })();
+const K = s => "mdp-" + (BID || "demo") + "-" + s;
+const PR_OFF = -4 * 36e5;              /* Puerto Rico: Atlantic Standard Time all year, no daylight saving */
+const SLOT = 15;                       /* pickup times every 15 minutes */
+const MAX_LINES = 40;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cents = n => Math.round((+n || 0) * 100);
+const money = c => "$" + ((+c || 0) / 100).toFixed(2);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(DEMO ? "demo-" + k : k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(DEMO ? "demo-" + k : k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(DEMO ? "demo-" + k : k); } catch (e) {} }
+};
+const reduceMotion = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+
+/* ---------- language: one at a time, Spanish or English ---------- */
+let lang = LS.get("mdp-lang", null) || (String(navigator.language || "es").slice(0, 2) === "en" ? "en" : "es");
+const T = (es, en) => lang === "en" ? en : es;
+
+/* ---------- state ---------- */
+let menu = null;                         /* the published menu (parsed) */
+let cart = LS.get(K("cart"), []);      /* [{ u, c, n, s, st, sd, md, q, nt, p, inc }] */
+let active = LS.get(K("active"), null);/* { id, body, sent } the order being followed */
+let live = null;                         /* the latest copy of the active order from the server */
+let pick = null;                         /* item being added: { c, it, st, sides:[[...]], mg:[[...]], md:[], q, nt, edit } */
+let when = "asap";
+let api = null;                          /* Firebase (or the demo stand-in) */
+let unsub = null;
+let user = null;                         /* signed-in customer: { uid, email, name, prov } or null (guest) */
+let prof = null;                         /* their saved details: { name, phone, lang, recent } */
+let authReady = false, acMode = "in", acMsg = null, pendingName = null, acBusy = false;
+if (!Array.isArray(cart)) cart = [];
+
+/* ---------- names in the chosen language (orders always keep the original menu names) ---------- */
+const tr = () => (menu && menu.tr) || {};
+const dn = n => lang === "en" ? ((tr().n || {})[n] || n) : n;
+const dd1 = p => lang === "en" ? ((tr().d || {})[p] || p) : ((tr().ds || {})[p] || p);
+const ds = s => s ? String(s).split(" · ").map(dd1).join(" · ") : "";
+const dc = c => lang === "en" ? ((tr().c || {})[c] || c) : c;
+const dsd = x => lang === "en" ? ((tr().sd || {})[x] || x) : x;
+const dsg = x => lang === "en" ? ((tr().sg || {})[x] || x) : x;
+const STY = { Mofongo: ["Mofongo", "Mofongo"], Bifongo: ["Bifongo (2 viandas)", "Bifongo (2 viands)"], Trifongo: ["Trifongo (3 viandas)", "Trifongo (3 viands)"] };
+
+/* ---------- time, in Puerto Rico ---------- */
+const prD = ms => new Date(ms + PR_OFF);                           /* read with getUTC* */
+const prDayStart = ms => { const d = prD(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - PR_OFF; };
+const hm = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+function clock(ms) {
+  const d = prD(ms), h = d.getUTCHours(), m = d.getUTCMinutes();
+  return ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " AM" : " PM");
+}
+function dayName(ms) {
+  const d = prD(ms).getUTCDay();
+  return T(["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"])[d];
+}
+/* Opening windows near now: yesterday's (it can run past midnight) and today's. Each is [start ms, end ms]. hours = 7 entries, Sunday first: ["HH:MM","HH:MM"] or null (closed). */
+function windows(now) {
+  const pk = (menu && menu.pk) || {}, H = Array.isArray(pk.hours) && pk.hours.length === 7 ? pk.hours : null;
+  if (!H) return null;
+  const out = [];
+  for (const back of [1, 0, -1]) {
+    const day0 = prDayStart(now) - back * 864e5, wd = prD(day0 + 12 * 36e5).getUTCDay(), h = H[wd];
+    if (!Array.isArray(h) || hm(h[0]) == null || hm(h[1]) == null) continue;
+    const a = hm(h[0]), b = hm(h[1]);
+    out.push([day0 + a * 6e4, day0 + (b <= a ? b + 1440 : b) * 6e4]);
+  }
+  return out;
+}
+function openState(now) {
+  now = now || Date.now();
+  const pk = (menu && menu.pk) || {};
+  if (!pk.on) return { open: false, why: "off" };
+  const W = windows(now);
+  if (!W) return { open: true, until: null };
+  const cur = W.find(w => now >= w[0] && now < w[1]);
+  if (cur) return { open: true, until: cur[1] };
+  const next = W.find(w => w[0] > now);
+  return { open: false, why: "hours", next: next ? next[0] : null };
+}
+const prep = () => { const p = menu && menu.pk && +menu.pk.prep; return p >= 5 && p <= 120 ? p : 20; };
+/* pickup times: every 15 minutes from now + prep until closing (or 4 hours with no hours set), today only */
+function slots(now) {
+  now = now || Date.now();
+  const st = openState(now); if (!st.open) return [];
+  let t = Math.ceil((now + prep() * 6e4) / (SLOT * 6e4)) * SLOT * 6e4 + SLOT * 6e4;
+  const end = Math.min(st.until || Infinity, now + 4 * 36e5) - 10 * 6e4, out = [];
+  for (; t <= end && out.length < 24; t += SLOT * 6e4) out.push(t);
+  return out;
+}
+
+/* ---------- menu helpers ---------- */
+const mains = () => menu ? [["food", menu.food || []], ["drinks", menu.drinks || []]] : [];
+/* Alcoholic drinks: shown always, orderable only when the POS turns on "alcohol in the app" (menu.pk.alc) and this phone has passed the ID check. */
+const alcOK = () => !!(menu && menu.pk && menu.pk.alc === true);
+const catShown = () => true;
+const isAlc = c => { for (const [k, cats] of mains()) if (k === "drinks") for (const x of cats) if (x[0] === c) return x[3] === "Alcoholic"; return false; };
+const blocked = c => isAlc(c) && !alcOK();
+function findItem(c, n, s) { for (const [, cats] of mains()) for (const x of cats) if (x[0] === c) { const it = (x[2] || []).find(i => i[0] === n && (i[1] || "") === (s || "")); if (it) return it; } return null; }
+const sold = (c, n, s) => !!(menu && Array.isArray(menu.so) && menu.so.includes(c + "|" + n + "|" + (s || "")));
+const sidesFor = c => ((menu && menu.sides) || {})[c] || [];
+const mgFor = (c, n) => ((menu && menu.mg) || []).filter(g => g && Array.isArray(g.o) && (g.c === "*" || g.c === c) && (!g.n || g.n === n));
+const modsFor = c => ((menu && menu.mods) || []).filter(m => m && typeof m.n === "string" && (m.c === "*" || m.c === c));
+const EXTRA = () => (menu && menu.extra) || { Mofongo: 0, Bifongo: 3, Trifongo: 3 };
+
+function unitPrice(p) {
+  let v = +p.it[2] || 0;
+  if (p.c === "Mofongo") v += +(EXTRA()[p.st] || 0);
+  const mg = mgFor(p.c, p.it[0]); p.mg.forEach((sel, gi) => sel.forEach(oi => { const o = mg[gi] && mg[gi].o[oi]; if (o) v += +o.p || 0; }));
+  const ms = modsFor(p.c); p.md.forEach(i => { if (ms[i]) v += +ms[i].p || 0; });
+  return Math.round(v * 100) / 100;
+}
+function totals(lines) {
+  const r = menu && typeof menu.tax === "number" ? menu.tax : 0.115;
+  let excl = 0, incl = 0, n = 0;
+  lines.forEach(l => { const t = cents(l.p) * l.q; n += l.q; if (l.inc) incl += t; else excl += t; });
+  const net = Math.round(incl / (1 + r)), tax = Math.round(excl * r) + (incl - net);
+  return { sub: excl + net, tax, total: excl + net + tax, n };
+}
+const lineDesc = l => [l.c === "Mofongo" ? T(STY[l.st] ? STY[l.st][0] : l.st, STY[l.st] ? STY[l.st][1] : l.st) : "", ds(l.s), (l.sd || []).map(dsd).join(", "), (l.md || []).map(x => "+ " + x).join(", ")].filter(Boolean).join(" · ");
+
+/* ---------- small UI helpers ---------- */
+function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2600); }
+let ac = null;
+function chime(kind) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const seq = kind === "ready" ? [[880, 0, .14], [1175, .16, .26]] : [[660, 0, .1], [880, .12, .16]];
+    const t0 = ac.currentTime + .02;
+    seq.forEach(([f, st, len]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.0001, t0 + st); g.gain.exponentialRampToValueAtTime(.12, t0 + st + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + st + len); o.start(t0 + st); o.stop(t0 + st + len + .05); });
+    if (navigator.vibrate) navigator.vibrate(kind === "ready" ? [60, 60, 120] : 30);
+  } catch (e) {}
+}
+let openSheet = null, lastFocus = null;
+function showSheet(id) {
+  if (openSheet && openSheet !== id) hideSheet(true);
+  lastFocus = document.activeElement; openSheet = id;
+  const s = $(id), sc = $("scrim");
+  sc.hidden = false; s.hidden = false; $("app").inert = true;
+  requestAnimationFrame(() => { sc.classList.add("on"); s.classList.add("on"); });
+  setTimeout(() => { const f = s.querySelector("[data-first]") || s.querySelector("button"); if (f) f.focus({ preventScroll: true }); }, 60);
+}
+function hideSheet(quick) {
+  if (!openSheet) return;
+  if (openSheet === "idSheet" && typeof camStop === "function") camStop();
+  const s = $(openSheet), sc = $("scrim"); openSheet = null;
+  s.classList.remove("on"); sc.classList.remove("on"); $("app").inert = false;
+  const done = () => { if (!s.classList.contains("on")) s.hidden = true; if (!document.querySelector(".sheet.on")) sc.hidden = true; };
+  if (quick || reduceMotion()) done(); else setTimeout(done, 300);
+  if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && openSheet) { hideSheet(); return; }
+  if (e.key === "Tab" && openSheet) {                    /* keep the keyboard inside the open sheet */
+    const f = [...$(openSheet).querySelectorAll("button,input,textarea,select,a[href]")].filter(x => !x.disabled && x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+
+/* ---------- language switch ---------- */
+function setLang(l) {
+  lang = l; LS.set("mdp-lang", l); document.documentElement.lang = l;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  document.title = T("Ordena para recoger · ", "Order for pickup · ") + ((menu && menu.shop && menu.shop.name) || "Madera Pickup");
+  renderAll();
+  if (openSheet === "itemSheet") drawItem(); else if (openSheet === "cartSheet") drawCart(); else if (openSheet === "infoSheet") drawInfo(); else if (openSheet === "acSheet") drawAccount(); else if (openSheet === "catSheet") drawCats(); else if (openSheet === "idSheet") drawId();
+}
+
+/* ---------- the menu screen ---------- */
+function shopInfo() { return (menu && menu.shop) || { name: "Madera Pickup", addr: "", tel: "" }; }
+const telHref = t => "tel:+1" + String(t || "").replace(/\D/g, "").slice(-10);
+function renderTop() {
+  const s = shopInfo(), st = menu ? openState() : null;
+  $("brandName").textContent = s.name || "Madera Pickup"; if (s.name) document.title = T("Ordena para recoger · ", "Order for pickup · ") + s.name; $("brandMark").textContent = (String(s.name || "Madera Pickup").replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9 ]/g, " ").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("") || "MP").toUpperCase();
+  $("openDot").className = "dot" + (st && st.open ? " on" : "");
+  const mb = $("meBtn"), nm = (prof && prof.name) || (user && user.name) || "";
+  mb.hidden = !authReady; mb.classList.toggle("in", !!user);
+  mb.innerHTML = user ? esc((nm.trim()[0] || (user.email || "?")[0] || "?").toUpperCase()) : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
+  mb.setAttribute("aria-label", user ? T("Tu cuenta: ", "Your account: ") + (nm || user.email || "") : T("Entrar o crear cuenta", "Sign in or create an account"));
+  $("openTxt").textContent = !menu ? T("Cargando…", "Loading…") : st.open ? T("Recogido abierto · ~" + prep() + " min", "Pickup open · ~" + prep() + " min") : T("Recogido cerrado ahora", "Pickup closed now");
+}
+function renderMenu() {
+  if (!menu) return;
+  const s = shopInfo(), st = openState(), pk = menu.pk || {};
+  let closedTxt = "";
+  if (!st.open) closedTxt = st.why === "hours" && st.next ? T("Ahora no estamos tomando órdenes para recoger. Abrimos el " + dayName(st.next) + " a las " + clock(st.next) + ". Puedes ver el menú.", "We're not taking pickup orders right now. We open " + dayName(st.next) + " at " + clock(st.next) + ". You can still browse the menu.") : T("Ahora no estamos tomando órdenes para recoger. Puedes ver el menú y llamarnos.", "We're not taking pickup orders right now. You can still browse the menu or call us.");
+  $("heroT").textContent = T("Ordena y recoge", "Order ahead, pick up");
+  $("heroP").textContent = T("Escoge del menú, envía tu orden y paga cuando la recojas.", "Pick from the menu, send your order and pay when you pick it up.");
+  $("heroInfo").innerHTML = `<span>📍 ${esc(s.addr)}</span><a href="${esc(telHref(s.tel))}">📞 ${esc(s.tel)}</a>`;
+  $("closedNote").hidden = st.open; $("closedNote").textContent = closedTxt;
+  const msg = typeof pk.msg === "string" ? pk.msg.trim() : "";
+  $("shopMsg").hidden = !msg; $("shopMsg").textContent = msg;
+  const inCart = {}; cart.forEach(l => { const k = l.c + "|" + l.n + "|" + (l.s || ""); inCart[k] = (inCart[k] || 0) + l.q; });
+  const secs = mains().map(([k, cats]) => {
+    const vis = cats.filter(c => catShown(k, c) && (c[2] || []).length);
+    if (!vis.length) return "";
+    return `<section class="sec"><h2>${esc(k === "food" ? T("Comida", "Food") : T("Bebidas", "Drinks"))}</h2>${vis.map((c, ci) => `
+      <div class="cat${blocked(c[0]) ? " alc" : ""}" id="cat-${k}-${ci}" data-cat="${esc(c[0])}"><h3><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}</h3>${blocked(c[0]) ? `<p class="alcNote">🔞 ${T("Las bebidas con alcohol llegarán pronto a la app, con verificación de ID. Por ahora, pídelas en el restaurante.", "Alcoholic drinks are coming to the app soon, with an ID check. For now, order them at the restaurant.")}</p>` : ""}
+      <div class="items">${(c[2] || []).map(it => {
+        const al = blocked(c[0]), so = al || sold(c[0], it[0], it[1]), n = inCart[c[0] + "|" + it[0] + "|" + (it[1] || "")];
+        return `<button type="button" class="item" data-add="${esc(JSON.stringify([c[0], it[0], it[1] || ""]))}"${so ? ' aria-disabled="true"' : ""} aria-label="${esc(dn(it[0]) + (it[1] ? ", " + ds(it[1]) : "") + ", " + money(cents(it[2])) + (so ? ", " + (al ? T("pronto, con verificación de ID", "coming soon, with ID check") : T("agotado", "sold out")) : ""))}">
+          <span class="tx"><b>${esc(dn(it[0]))}</b>${it[1] ? `<small>${esc(ds(it[1]))}</small>` : ""}${al ? `<span class="tag soon">${T("Pronto · con verificación de ID", "Coming soon · ID check")}</span>` : so ? `<span class="tag">${T("Agotado hoy", "Sold out today")}</span>` : it[3] ? `<small>${T("IVU incluido", "IVU included")}</small>` : ""}</span>
+          <span class="pr">${money(cents(it[2]))}</span>${n ? `<span class="inCart" aria-hidden="true">${n}</span>` : so ? "" : `<span class="plus" aria-hidden="true">+</span>`}</button>`;
+      }).join("")}</div></div>`).join("")}</section>`;
+  }).join("");
+  $("list").innerHTML = secs;
+  $("cats").innerHTML = `<button type="button" class="catall" data-allcats="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>${T("Menú", "Menu")}</button>`
+    + mains().map(([k, cats]) => cats.map((c, ci) => catShown(k, c) && (c[2] || []).length ? `<button type="button" data-jump="cat-${k}-${ci}">${esc(dc(c[0]))}</button>` : "").join("")).join("")
+    + `<button type="button" class="catnext" data-catnext="1" aria-label="${T("Más categorías", "More categories")}" tabindex="-1">›</button>`;
+  $("foot").innerHTML = `<p>${esc(T("Los precios no incluyen IVU (" + (Math.round((menu.tax || 0) * 10000) / 100) + "%), menos donde dice incluido.", "Prices don't include IVU tax (" + (Math.round((menu.tax || 0) * 10000) / 100) + "%) unless marked included."))}${alcOK() ? " " + esc(T("Para bebidas con alcohol debes tener 18 años o más y mostrar tu ID al recoger.", "For alcoholic drinks you must be 18 or older and show your ID at pickup.")) : ""}</p><button type="button" id="privBtn">${T("Privacidad", "Privacy")}</button> · <span>${esc(APP_VER)}</span>`;
+  spy();
+}
+function renderCartBar() {
+  const b = $("cartBar"), t = totals(cart), show = cart.length && !active && menu;
+  b.hidden = !show; toTop();
+  if (!show) return;
+  b.innerHTML = `<span class="n">${t.n}</span><span class="l">${T("Ver tu orden", "View your order")}</span><span class="t">${money(t.total)}</span>`;
+  b.setAttribute("aria-label", T("Ver tu orden, " + t.n + " artículos, " + money(t.total), "View your order, " + t.n + " items, " + money(t.total)));
+}
+function bumpCart() { const b = $("cartBar"); if (reduceMotion()) return; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+function renderAll() {
+  renderTop();
+  $("menuView").hidden = !!active; $("statusView").hidden = !active;
+  if (!menu) { $("list").innerHTML = `<div class="load"><div class="spin"></div>${T("Cargando el menú…", "Loading the menu…")}</div>`; }
+  else renderMenu();
+  if (active) renderStatus();
+  renderCartBar();
+}
+/* highlight the category being read */
+let spyObs = null;
+let curCat = "";
+function spy() {
+  if (spyObs) spyObs.disconnect();
+  if (!("IntersectionObserver" in window)) return;
+  spyObs = new IntersectionObserver(es => {
+    const vis = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (!vis) return;
+    const id = vis.target.id;
+    document.querySelectorAll("#cats button").forEach(b => {
+      const on = b.dataset.jump === id; b.setAttribute("aria-current", String(on));
+      if (on) { curCat = id; const p = b.parentElement, lead = (p.querySelector(".catall") || { offsetWidth: 0 }).offsetWidth + 8, l = b.offsetLeft - 16 - lead, r = b.offsetLeft + b.offsetWidth + 56; if (l < p.scrollLeft || r > p.scrollLeft + p.clientWidth) p.scrollTo({ left: Math.max(0, l), behavior: reduceMotion() ? "auto" : "smooth" }); }
+    });
+  }, { rootMargin: "-120px 0px -60% 0px" });
+  document.querySelectorAll(".cat").forEach(c => spyObs.observe(c));
+}
+addEventListener("scroll", () => { $("top").classList.toggle("lined", scrollY > 4); toTop(); }, { passive: true });
+function toTop() {
+  const b = $("toTop"); if (!b) return;
+  const on = scrollY > 700 && !$("menuView").hidden && !openSheet;
+  b.classList.toggle("on", on); b.tabIndex = on ? 0 : -1; b.classList.toggle("low", $("cartBar").hidden);
+}
+/* the whole-menu sheet: every category as a big button, food and drinks */
+function drawCats() {
+  $("cgT").textContent = T("Todo el menú", "The whole menu");
+  $("cgBody").innerHTML = mains().map(([k, cats]) => {
+    const vis = cats.map((c, ci) => [c, ci]).filter(([c]) => catShown(k, c) && (c[2] || []).length);
+    if (!vis.length) return "";
+    return `<div class="cgh">${k === "food" ? T("Comida", "Food") : T("Bebidas", "Drinks")}</div><div class="cgrid">${vis.map(([c, ci]) => { const n = (c[2] || []).length, id = "cat-" + k + "-" + ci;
+      return `<button type="button" data-jump="${id}"${curCat === id ? ' aria-current="true"' : ""}><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}<small>${n} ${n === 1 ? T("artículo", "item") : T("artículos", "items")}${blocked(c[0]) ? " · 🔞" : ""}</small></button>`; }).join("")}</div>`;
+  }).join("") + `<div class="idacts"><button type="button" data-jumptop="1">↑ ${T("Volver arriba", "Back to top")}</button></div>`;
+}
+
+
+/* ---------- Version 3 · ID check for alcoholic drinks (on this phone only) ----------
+   The customer takes a photo of the barcode on the back of their license or ID (the PDF417 code that US and Puerto Rico IDs carry).
+   It is decoded here, on the phone: only first name, last name, date of birth and expiry are taken. The photo is dropped right away.
+   Saved only on this phone (localStorage "mdp-id"). The order sends just a masked line: FIRST ****, **\/***\/YEAR.
+   This is a screen, not proof: anyone can photograph someone else's ID. Staff still check the real ID at pickup. */
+const LEGAL_AGE = 18;                 /* Puerto Rico */
+let idThen = null, idMsg = null, idBusy = false;
+const idGet = () => { const d = LS.get("mdp-id", null); return d && typeof d.f === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.d || "") ? d : null; };
+function prToday() { const t = new Date(Date.now() + PR_OFF); return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()]; }
+function ageOf(iso) { const [y, m, d] = iso.split("-").map(Number), [ty, tm, td] = prToday(); return ty - y - (tm < m || (tm === m && td < d) ? 1 : 0); }
+const expired = iso => { if (!iso) return false; const [y, m, d] = iso.split("-").map(Number), [ty, tm, td] = prToday(); return y * 1e4 + m * 100 + d < ty * 1e4 + tm * 100 + td; };
+const idOK = () => { const d = idGet(); return !!d && ageOf(d.d) >= LEGAL_AGE && !expired(d.x); };
+const idMask = d => d ? (String(d.f).toUpperCase().replace(/[^\p{L}\p{M}' -]/gu, "").trim().split(/\s+/)[0] || "?").slice(0, 30) + " ****, **/***/" + d.d.slice(0, 4) : "";
+/* AAMVA text from the barcode: DAC first name (DCT on old cards), DCS last name, DBB birth date, DBA expiry. US cards write dates MMDDCCYY, Canada CCYYMMDD. */
+function parseAamva(txt) {
+  if (typeof txt !== "string" || !/ANSI |AAMVA/.test(txt)) return null;
+  const get = k => { const m = txt.match(new RegExp("(?:^|[\\n\\r\\x1e]|DL|ID)" + k + "([^\\n\\r\\x1e]*)")); return m ? m[1].trim() : ""; };
+  let f = get("DAC") || (get("DCT").split(/[ ,]/)[0] || ""), l = get("DCS");
+  if (!f && get("DAA")) { const p = get("DAA").split(","); l = l || p[0]; f = p[1] || ""; }
+  const dt = v => { v = (v || "").replace(/\D/g, ""); if (v.length !== 8) return null; let y, m, d; if (+v.slice(0, 2) > 12) { y = v.slice(0, 4); m = v.slice(4, 6); d = v.slice(6, 8); } else { m = v.slice(0, 2); d = v.slice(2, 4); y = v.slice(4, 8); } if (+m < 1 || +m > 12 || +d < 1 || +d > 31 || +y < 1900) return null; return y + "-" + m + "-" + d; };
+  const b = dt(get("DBB")), x = dt(get("DBA"));
+  if (!f || !b) return null;
+  return { f: f.replace(/\s+/g, " ").slice(0, 40), l: l.replace(/\s+/g, " ").slice(0, 40), d: b, x };
+}
+let zxP = null;
+function loadZx() {                      /* the barcode reader (ZXing, MIT) ships with the app as zxing.min.js and loads only when someone scans */
+  if (window.ZXing) return Promise.resolve(window.ZXing);
+  return zxP = zxP || new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "zxing.min.js"; sc.onload = () => window.ZXing ? ok(window.ZXing) : no(new Error("zxing")); sc.onerror = () => { zxP = null; no(new Error("zxing")); }; document.head.appendChild(sc); });
+}
+async function readBarcode(file) {
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+  try {
+    const tries = [0, -4, 4, -8, 8, -12, 12, 90, 270, 86, 94, 266, 274, 180];
+    if ("BarcodeDetector" in window) {
+      try { const fm = await BarcodeDetector.getSupportedFormats(); if (fm.includes("pdf417")) { const r = await new BarcodeDetector({ formats: ["pdf417"] }).detect(img); if (r[0] && r[0].rawValue) return r[0].rawValue; } } catch (e) {}
+    }
+    const ZX = await loadZx(), hints = new Map();
+    hints.set(ZX.DecodeHintType.POSSIBLE_FORMATS, [ZX.BarcodeFormat.PDF_417]); hints.set(ZX.DecodeHintType.TRY_HARDER, true);
+    const reader = new ZX.MultiFormatReader(); reader.setHints(hints);
+    for (const max of [1600, 2400, 1000]) for (const rot of tries) {
+      if (max !== 1600 && rot % 90 !== 0) continue;
+      const sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * sc), h = Math.round(img.naturalHeight * sc);
+      const side = rot % 180 !== 0; cv.width = side ? h : w; cv.height = side ? w : h;
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.translate(cv.width / 2, cv.height / 2); cx.rotate(rot * Math.PI / 180); cx.drawImage(img, -w / 2, -h / 2, w, h);
+      try { const lum = new ZX.HTMLCanvasElementLuminanceSource(cv), bmp = new ZX.BinaryBitmap(new ZX.HybridBinarizer(lum)); const r = reader.decode(bmp); if (r && r.getText()) return r.getText(); } catch (e) {}
+      await new Promise(r => setTimeout(r, 0));
+    }
+    return null;
+  } finally { URL.revokeObjectURL(url); cv.width = cv.height = 1; img.src = ""; }
+}
+
+/* live scan with the camera: the customer holds the barcode inside the frame; frames are read on the phone and never saved */
+let camS = null, camT = 0, camOn = false;
+function camStop() { camOn = false; clearTimeout(camT); if (camS) { camS.getTracks().forEach(t => t.stop()); camS = null; } const v = $("idVid"); if (v) v.srcObject = null; const w = $("idCam"); if (w) w.hidden = true; }
+async function camStart() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { idMsg = { bad: true, t: T("Este teléfono no deja usar la cámara aquí. Usa «Escoger una foto».", "This phone doesn't allow the camera here. Use \"Pick a photo\".") }; drawId(); return; }
+  try { camS = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); }
+  catch (e) { camS = null; idMsg = { bad: true, t: T("No se pudo abrir la cámara. Dale permiso a la cámara o usa «Tomar foto del código».", "The camera didn't open. Allow the camera, or use \"Take a photo of the code\".") }; drawId(); return; }
+  if (openSheet !== "idSheet") { camStop(); return; }
+  idMsg = null; drawId();
+  const v = $("idVid"), w = $("idCam"); w.hidden = false; v.srcObject = camS; try { await v.play(); } catch (e) {}
+  camOn = true;
+  let ZX = null, reader = null, det = null;
+  try { if ("BarcodeDetector" in window && (await BarcodeDetector.getSupportedFormats()).includes("pdf417")) det = new BarcodeDetector({ formats: ["pdf417"] }); } catch (e) {}
+  if (!det) { try { ZX = await loadZx(); const h = new Map(); h.set(ZX.DecodeHintType.POSSIBLE_FORMATS, [ZX.BarcodeFormat.PDF_417]); h.set(ZX.DecodeHintType.TRY_HARDER, true); reader = new ZX.MultiFormatReader(); reader.setHints(h); } catch (e) { camStop(); idMsg = { bad: true, t: T("No se pudo cargar el lector. Revisa tu conexión.", "The reader didn't load. Check your connection.") }; drawId(); return; } }
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+  let n = 0;
+  const tick = async () => {
+    if (!camOn) return;
+    let txt = null;
+    try {
+      const vw = v.videoWidth, vh = v.videoHeight;
+      if (vw && vh) {
+        if (det) { const r = await det.detect(v); if (r[0] && r[0].rawValue) txt = r[0].rawValue; }
+        else {
+          const cw = Math.round(vw * .92), ch = Math.round(vh * .6), sx = Math.round((vw - cw) / 2), sy = Math.round((vh - ch) / 2), rot = [0, 180][n++ % 2];
+          cv.width = cw; cv.height = ch; cx.setTransform(1, 0, 0, 1, 0, 0);
+          if (rot) { cx.translate(cw, ch); cx.rotate(Math.PI); }
+          cx.drawImage(v, sx, sy, cw, ch, 0, 0, cw, ch);
+          try { const r = reader.decode(new ZX.BinaryBitmap(new ZX.HybridBinarizer(new ZX.HTMLCanvasElementLuminanceSource(cv)))); if (r) txt = r.getText(); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    if (txt && parseAamva(txt)) { camStop(); cv.width = cv.height = 1; idDone(txt); return; }
+    if (camOn) camT = setTimeout(tick, 120);
+  };
+  tick();
+}
+async function idFile(file) {
+  if (!file || idBusy) return;
+  idBusy = true; idMsg = { t: "", busy: true }; drawId();
+  let txt = null; try { txt = await readBarcode(file); } catch (e) { console.warn("ID", e); }
+  idBusy = false;
+  idDone(txt);
+}
+function idDone(txt) {
+  const d = parseAamva(txt);
+  if (!txt) idMsg = { bad: true, t: T("No pudimos leer el código. Usa el código de barras de ATRÁS de tu ID, con buena luz, de cerca y sin reflejos, y trata otra vez.", "We couldn't read the code. Use the barcode on the BACK of your ID, in good light, up close and without glare, and try again.") };
+  else if (!d) idMsg = { bad: true, t: T("Ese código no parece de una licencia o ID. Usa el código largo de atrás.", "That code doesn't look like a license or ID. Use the long barcode on the back.") };
+  else if (expired(d.x)) idMsg = { bad: true, t: T("Esa ID está vencida. Usa una ID vigente.", "That ID is expired. Use a current ID.") };
+  else if (ageOf(d.d) < LEGAL_AGE) idMsg = { bad: true, t: T("Debes tener " + LEGAL_AGE + " años o más para pedir bebidas con alcohol.", "You must be " + LEGAL_AGE + " or older to order alcoholic drinks.") };
+  else { LS.set("mdp-id", { ...d, at: Date.now() }); idMsg = { ok: true, t: T("Listo. Ya puedes pedir bebidas con alcohol.", "Done. You can order alcoholic drinks now.") }; }
+  txt = null; drawId();
+  if (idMsg.ok && idThen) { const go = idThen; idThen = null; setTimeout(() => { hideSheet(true); go(); }, 900); }
+}
+function drawId() {
+  const d = idGet(), ok = idOK();
+  $("idT").textContent = T("Verificación de ID", "ID check");
+  $("idP").textContent = T("Para bebidas con alcohol · 18 años o más", "For alcoholic drinks · 18 or older");
+  let h = ok ? `<div class="idbox">${T("ID revisada en este teléfono", "ID checked on this phone")}<br><b>${esc(idMask(d))}</b><br><small>${T("Esto es lo único que ve el restaurante.", "This is all the restaurant sees.")}</small></div>`
+    : `<p>${T("Toma una foto del <b>código de barras de atrás</b> de tu licencia o ID. La app solo lee tu nombre y tu fecha de nacimiento.", "Take a photo of the <b>barcode on the back</b> of your license or ID. The app only reads your name and date of birth.")}</p>
+       <ul style="margin:6px 0 0;padding-left:20px"><li>${T("La foto se lee en este teléfono y se borra enseguida. No se guarda ni se envía.", "The photo is read on this phone and dropped right away. It's never kept or sent.")}</li>
+       <li>${T("El restaurante solo ve algo así: ", "The restaurant only sees something like: ")}<b>FULANO ****, **/***/1960</b></li>
+       <li>${T("Al recoger, muestra tu ID física.", "At pickup, show your physical ID.")}</li></ul>`;
+  h += `<div class="idacts">${idMsg && idMsg.busy ? `<span class="idmsg">${T("Leyendo…", "Reading…")}</span>` : `
+    <button type="button" class="pri" data-idcam="1">📷 ${ok ? T("Escanear otra ID", "Scan another ID") : T("Escanear con la cámara", "Scan with the camera")}</button>
+    <label><input type="file" accept="image/*" capture="environment" data-idfile="1">${T("Tomar foto del código", "Take a photo of the code")}</label>
+    <label><input type="file" accept="image/*" data-idfile="1">${T("Escoger una foto", "Pick a photo")}</label>
+    ${DEMO ? `<button type="button" data-iddemo="1">${T("Usar ID de práctica", "Use a practice ID")}</button>` : ""}
+    ${d ? `<button type="button" data-idforget="1">${T("Borrar mi ID de este teléfono", "Erase my ID from this phone")}</button>` : ""}`}</div>`;
+  h += `<div class="idcam" id="idCam" hidden><video id="idVid" playsinline muted autoplay></video><div class="idframe" aria-hidden="true"></div><p>${T("Pon el código de barras de atrás dentro del cuadro, derecho y de cerca. Se lee solo.", "Put the barcode on the back inside the box, straight and up close. It reads by itself.")}</p><button type="button" data-idcamx="1">${T("Cancelar", "Cancel")}</button></div>`;
+  if (!ok) h += `<p style="font-size:14px;margin-top:10px">${T("Consejo: con foto, tómala derecha, de cerca y sin reflejo, con el código llenando la foto.", "Tip: for a photo, take it straight, up close and without glare, with the code filling the photo.")}</p>`;
+  if (idMsg && idMsg.t) h += `<p class="idmsg ${idMsg.bad ? "bad" : idMsg.ok ? "ok" : ""}" role="status">${esc(idMsg.t)}</p>`;
+  $("idBody").innerHTML = h;
+}
+$("idSheet").addEventListener("change", e => { const t = e.target; if (t && t.dataset && t.dataset.idfile) { const f = t.files && t.files[0]; t.value = ""; idFile(f); } });
+$("idSheet").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.idcam) { camStart(); return; }
+  if (b.dataset.idcamx) { camStop(); return; }
+  if (b.dataset.idforget) { LS.del("mdp-id"); idMsg = { t: T("Se borró tu ID de este teléfono.", "Your ID was erased from this phone.") }; drawId(); renderAll(); return; }
+  if (b.dataset.iddemo) { LS.set("mdp-id", { f: "Fulano", l: "Detal", d: "1960-12-31", x: null, at: Date.now() }); idMsg = { ok: true, t: T("ID de práctica lista.", "Practice ID ready.") }; drawId(); if (idThen) { const go = idThen; idThen = null; setTimeout(() => { hideSheet(true); go(); }, 600); } }
+});
+
+/* ---------- adding an item ---------- */
+function startItem(c, n, s, edit) {
+  const it = findItem(c, n, s); if (!it) return;
+  if (blocked(c)) { toast(T("Pronto, con verificación de ID", "Coming soon, with an ID check")); return; }
+  if (sold(c, n, s)) { toast(T("Agotado por hoy", "Sold out for today")); return; }
+  if (isAlc(c) && !idOK()) { idThen = () => startItem(c, n, s, edit); idMsg = null; drawId(); showSheet("idSheet"); return; }
+  const mg = mgFor(c, n), sg = sidesFor(c), ms = modsFor(c);
+  pick = { c, it, st: "Mofongo", sides: sg.map(() => []), mg: mg.map(() => []), md: [], q: 1, nt: "", edit: edit == null ? null : edit };
+  if (edit != null) {
+    const l = cart[edit];
+    pick.st = l.st || "Mofongo"; pick.q = l.q; pick.nt = l.nt || "";
+    pick.sides = sg.map(g => g.o.filter(o => (l.sd || []).includes(o)));
+    pick.mg = mg.map(g => g.o.map((o, i) => i).filter(i => (l.sd || []).includes(g.o[i].n)));
+    pick.md = ms.map((m, i) => i).filter(i => (l.md || []).includes(ms[i].n));
+  }
+  drawItem(); showSheet("itemSheet");
+}
+function needLeft() { return mgFor(pick.c, pick.it[0]).filter((g, gi) => (pick.mg[gi] || []).length < (g.min || 0)); }
+function drawItem() {
+  if (!pick) return;
+  const p = pick, it = p.it, mg = mgFor(p.c, it[0]), sg = sidesFor(p.c), ms = modsFor(p.c), ex = EXTRA();
+  $("itT").textContent = dn(it[0]);
+  $("itP").textContent = [dc(p.c), ds(it[1])].filter(Boolean).join(" · ");
+  let h = "";
+  if (p.c === "Mofongo") h += `<div class="grp">${T("Estilo", "Style")}<small class="req">${T("escoge uno", "pick one")}</small></div><div class="chips" role="group">${Object.keys(ex).map(k => `<button type="button" data-sty="${esc(k)}" aria-pressed="${p.st === k}">${esc(T(STY[k] ? STY[k][0] : k, STY[k] ? STY[k][1] : k))}${+ex[k] ? " +" + money(cents(ex[k])) : ""}</button>`).join("")}</div>`;
+  h += mg.map((g, gi) => { const a = g.min || 0, b = g.max || 1; const hint = b === 1 ? (a ? T("obligatorio · escoge uno", "required · pick one") : T("opcional · escoge uno", "optional · pick one")) : a ? T("obligatorio · escoge " + (a === b ? a : a + " a " + b), "required · pick " + (a === b ? a : a + " to " + b)) : T("opcional · hasta " + b, "optional · up to " + b);
+    return `<div class="grp">${esc(g.t)}<small class="${a ? "req" : ""}">${hint}</small></div><div class="chips" role="group" aria-label="${esc(g.t)}" id="mg${gi}">${g.o.map((o, oi) => `<button type="button" data-mg="${gi}|${oi}" aria-pressed="${(p.mg[gi] || []).includes(oi)}">${esc(o.n)}${+o.p ? " +" + money(cents(o.p)) : ""}</button>`).join("")}</div>`; }).join("");
+  h += sg.map((g, gi) => `<div class="grp">${esc(dsg(g.t))}<small>${g.max === 1 ? T("incluido · escoge uno", "included · pick one") : T("incluido · escoge los que quieras", "included · pick any")}</small></div><div class="chips" role="group" aria-label="${esc(dsg(g.t))}">${g.o.map(o => `<button type="button" data-sd="${gi}|${esc(o)}" aria-pressed="${(p.sides[gi] || []).includes(o)}">${esc(dsd(o))}</button>`).join("")}</div>`).join("");
+  if (ms.length) h += `<div class="grp">${T("Extras", "Extras")}<small>${T("opcional", "optional")}</small></div><div class="chips" role="group">${ms.map((m, i) => `<button type="button" data-md="${i}" aria-pressed="${p.md.includes(i)}">${esc(m.n)}${+m.p ? " +" + money(cents(m.p)) : ""}</button>`).join("")}</div>`;
+  h += `<div class="fld"><label for="itNote">${T("Nota para la cocina (opcional)", "Note for the kitchen (optional)")}</label><input id="itNote" maxlength="60" autocomplete="off" placeholder="${T("Ej.: sin cebolla", "E.g. no onions")}" value="${esc(p.nt)}"></div>`;
+  $("itBody").innerHTML = h;
+  const up = unitPrice(p);
+  $("itQ").textContent = p.q;
+  $("itGo").innerHTML = `<span>${p.edit != null ? T("Guardar cambios", "Save changes") : T("Añadir", "Add")}</span><span>${money(cents(up) * p.q)}</span>`;
+}
+$("itemSheet").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || !pick) return;
+  const p = pick;
+  if (b.dataset.sty) { p.st = b.dataset.sty; drawItem(); refocus(b); return; }
+  if (b.dataset.mg) { const [gi, oi] = b.dataset.mg.split("|").map(Number), g = mgFor(p.c, p.it[0])[gi], a = p.mg[gi], j = a.indexOf(oi);
+    if (j >= 0) a.splice(j, 1); else if ((g.max || 1) === 1) p.mg[gi] = [oi]; else if (a.length >= g.max) { toast(T("Puedes escoger hasta " + g.max, "You can pick up to " + g.max)); return; } else a.push(oi);
+    drawItem(); refocus(b); return; }
+  if (b.dataset.sd) { const i = b.dataset.sd.indexOf("|"), gi = +b.dataset.sd.slice(0, i), o = b.dataset.sd.slice(i + 1), g = sidesFor(p.c)[gi], a = p.sides[gi], j = a.indexOf(o);
+    if (j >= 0) a.splice(j, 1); else if (g.max === 1) p.sides[gi] = [o]; else a.push(o);
+    drawItem(); refocus(b); return; }
+  if (b.dataset.md !== undefined) { const i = +b.dataset.md, j = p.md.indexOf(i); if (j >= 0) p.md.splice(j, 1); else p.md.push(i); drawItem(); refocus(b); return; }
+  if (b.id === "itMinus") { p.nt = $("itNote").value; p.q = Math.max(1, p.q - 1); drawItem(); $("itMinus").focus(); return; }
+  if (b.id === "itPlus") { p.nt = $("itNote").value; p.q = Math.min(20, p.q + 1); drawItem(); $("itPlus").focus(); return; }
+  if (b.id === "itX") { hideSheet(); pick = null; return; }
+  if (b.id === "itGo") addPicked();
+});
+$("itemSheet").addEventListener("input", e => { if (e.target.id === "itNote" && pick) pick.nt = e.target.value; });
+function refocus(b) { const sel = ["sty", "mg", "sd", "md"].map(k => b.dataset[k] !== undefined ? `[data-${k}="${CSS.escape(b.dataset[k])}"]` : "").find(Boolean); const n = sel && $("itBody").querySelector(sel); if (n) n.focus(); }
+function addPicked() {
+  const p = pick, need = needLeft();
+  if (need.length) { toast(T("Escoge primero: ", "Choose first: ") + need.map(g => g.t).join(", ")); const gi = mgFor(p.c, p.it[0]).indexOf(need[0]), el = $("mg" + gi); if (el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); el.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" }); } return; }
+  const mg = mgFor(p.c, p.it[0]), sg = sidesFor(p.c), ms = modsFor(p.c);
+  const sd = [].concat(...sg.map((g, gi) => g.o.filter(o => p.sides[gi].includes(o))), ...mg.map((g, gi) => p.mg[gi].slice().sort((a, b) => a - b).map(i => g.o[i].n)));
+  const md = p.md.slice().sort((a, b) => a - b).map(i => ms[i].n);
+  const nt = String(p.nt || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  const line = { c: p.c, n: p.it[0], s: p.it[1] || "", ...(p.c === "Mofongo" ? { st: p.st } : {}), sd, md, q: p.q, ...(nt ? { nt } : {}), p: unitPrice(p), inc: !!p.it[3] };
+  line.u = [line.c, line.n, line.s, line.st || "", sd.join("+"), md.join("+"), nt].join("|");
+  if (p.edit != null) cart.splice(p.edit, 1);
+  const same = cart.find(l => l.u === line.u);
+  if (same) same.q = Math.min(40, same.q + line.q); else cart.push(line);
+  if (cart.length > MAX_LINES) { cart.pop(); toast(T("Tu orden ya tiene muchos artículos. Llámanos para órdenes grandes.", "Your order is already very large. Call us for big orders.")); }
+  saveCart(); hideSheet(); pick = null;
+  if (p.edit != null) { drawCart(); showSheet("cartSheet"); } else { toast(T("Añadido: ", "Added: ") + dn(line.n)); bumpCart(); chime("add"); }
+  renderMenu(); renderCartBar();
+}
+const saveCart = () => LS.set(K("cart"), cart);
+
+/* ---------- the cart and sending ---------- */
+function drawCart() {
+  const t = totals(cart), st = menu ? openState() : { open: false }, me = myDetails(), sl = slots();
+  if (when !== "asap" && !sl.includes(when)) when = "asap";
+  $("ctT").textContent = T("Tu orden", "Your order");
+  $("ctP").textContent = T("Para recoger en ", "Pickup at ") + shopInfo().name;
+  let h = cart.map((l, i) => `<div class="ln"><div class="tx"><b>${l.q} × ${esc(dn(l.n))}</b>${lineDesc(l) ? `<small>${esc(lineDesc(l))}</small>` : ""}${l.nt ? `<small>✎ ${esc(l.nt)}</small>` : ""}${sold(l.c, l.n, l.s) || blocked(l.c) || !findItem(l.c, l.n, l.s) ? `<small class="danger">${T("Ya no está disponible. Quítalo para seguir.", "No longer available. Remove it to continue.")}</small>` : ""}
+    <button type="button" class="rm" data-edit="${i}">${T("Cambiar", "Change")}</button> · <button type="button" class="rm" data-rm="${i}">${T("Quitar", "Remove")}</button></div>
+    <div style="text-align:right"><span class="pr">${money(cents(l.p) * l.q)}</span><div class="step" style="margin-top:6px"><button type="button" data-qd="${i}|-1" aria-label="${T("Uno menos", "One fewer")}">−</button><b>${l.q}</b><button type="button" data-qd="${i}|1" aria-label="${T("Uno más", "One more")}">+</button></div></div></div>`).join("");
+  if (!cart.length) h = `<p class="load">${T("Tu orden está vacía.", "Your order is empty.")}</p>`;
+  h += `<div class="tot"><div><span>${T("Subtotal", "Subtotal")}</span><span>${money(t.sub)}</span></div><div><span>IVU</span><span>${money(t.tax)}</span></div><div class="big"><span>${T("Total", "Total")}</span><span>${money(t.total)}</span></div></div>`;
+  if (cart.some(l => isAlc(l.c))) { const d = idGet(); h += `<p class="alcid">🔞 ${idOK() ? T("ID revisada en este teléfono: ", "ID checked on this phone: ") + `<b>${esc(idMask(d))}</b>. ` : T("Necesitas pasar la verificación de ID para las bebidas con alcohol. ", "You need the ID check for alcoholic drinks. ")}${T("Lleva tu ID física: el restaurante la revisa al recoger.", "Bring your physical ID: the restaurant checks it at pickup.")}</p>`; }
+  h += `<div class="pay"><span aria-hidden="true" style="font-size:22px">💵</span><span><b>${T("Pagas al recoger", "Pay at pickup")}</b>${T("En efectivo o con tarjeta en el restaurante.", "Cash or card at the restaurant.")}</span></div>`;
+  if (cart.length && st.open) {
+    h += `<div class="grp" style="margin-top:18px">${T("¿Cuándo la recoges?", "When will you pick it up?")}</div>
+      <div class="seg"><button type="button" data-when="asap" aria-pressed="${when === "asap"}">${T("Lo antes posible", "As soon as possible")}<small>${T("unos " + prep() + " minutos", "about " + prep() + " minutes")}</small></button>
+      <button type="button" data-when="later" aria-pressed="${when !== "asap"}"${sl.length ? "" : " disabled"}>${T("Más tarde hoy", "Later today")}<small>${sl.length ? T("escoge la hora", "pick a time") : T("no hay horas", "no times left")}</small></button></div>
+      ${when !== "asap" ? `<div class="fld"><label for="ctWhen">${T("Hora de recogido", "Pickup time")}</label><select id="ctWhen">${sl.map(x => `<option value="${x}"${x === when ? " selected" : ""}>${clock(x)}</option>`).join("")}</select></div>` : ""}
+      <div class="fld"><label for="ctName">${T("Tu nombre", "Your name")}</label><input id="ctName" autocomplete="given-name" maxlength="40" value="${esc(me.n || "")}"><div class="err" id="ctNameE" hidden></div></div>
+      <div class="fld"><label for="ctPhone">${T("Tu teléfono", "Your phone")}</label><input id="ctPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="787-555-1234" value="${esc(me.p || "")}"><div class="hint">${T("Te llamamos solo si hay algo con tu orden.", "We only call if something comes up with your order.")}</div><div class="err" id="ctPhoneE" hidden></div></div>
+      <div class="fld"><label for="ctNote">${T("Nota para la orden (opcional)", "Note for the order (optional)")}</label><textarea id="ctNote" maxlength="200"></textarea></div>
+      <label class="check"><input type="checkbox" id="ctRem"${user || me.n ? " checked" : ""}> <span>${user ? T("Guardar mi nombre y teléfono en mi cuenta", "Save my name and phone to my account") : T("Recordar mi nombre y teléfono en este teléfono", "Remember my name and phone on this phone")}</span></label>
+      ${!user && authReady ? `<div class="signin"><span>${T("Entra con tu cuenta y tus datos se llenan solos la próxima vez.", "Sign in and your details fill in by themselves next time.")}</span><button type="button" class="ghost" id="ctSignin">${T("Entrar", "Sign in")}</button></div>` : ""}`;
+  } else if (cart.length) h += `<p class="note closed" style="margin-top:16px">${T("Ahora no estamos tomando órdenes para recoger. Tu orden se queda guardada aquí.", "We're not taking pickup orders right now. Your order stays saved here.")}</p>`;
+  $("ctBody").innerHTML = h;
+  const bad = cart.some(l => sold(l.c, l.n, l.s) || blocked(l.c) || !findItem(l.c, l.n, l.s));
+  $("ctGo").disabled = !cart.length || !st.open || bad;
+  $("ctGo").innerHTML = `<span>${T("Enviar orden", "Send order")}</span><span>${money(t.total)}</span>`;
+}
+$("cartBar").addEventListener("click", () => { drawCart(); showSheet("cartSheet"); });
+$("cartSheet").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const keep = () => { const n = $("ctName"), p = $("ctPhone"), nt = $("ctNote"); return { n: n ? n.value : null, p: p ? p.value : null, nt: nt ? nt.value : null }; };
+  const put = v => { if (v.n != null && $("ctName")) $("ctName").value = v.n; if (v.p != null && $("ctPhone")) $("ctPhone").value = v.p; if (v.nt != null && $("ctNote")) $("ctNote").value = v.nt; };
+  if (b.id === "ctX") { hideSheet(); return; }
+  if (b.dataset.qd) { const [i, d] = b.dataset.qd.split("|").map(Number), v = keep(); cart[i].q = Math.max(0, Math.min(40, cart[i].q + d)); if (!cart[i].q) cart.splice(i, 1); saveCart(); drawCart(); put(v); renderMenu(); renderCartBar(); if (!cart.length) setTimeout(hideSheet, 500); return; }
+  if (b.dataset.rm !== undefined) { const v = keep(); cart.splice(+b.dataset.rm, 1); saveCart(); drawCart(); put(v); renderMenu(); renderCartBar(); if (!cart.length) setTimeout(hideSheet, 500); return; }
+  if (b.dataset.edit !== undefined) { const l = cart[+b.dataset.edit]; hideSheet(true); startItem(l.c, l.n, l.s, +b.dataset.edit); return; }
+  if (b.dataset.when) { const v = keep(); when = b.dataset.when === "asap" ? "asap" : (slots()[0] || "asap"); drawCart(); put(v); return; }
+  if (b.id === "ctGo") send();
+  if (b.id === "ctSignin") { acMode = "in"; acMsg = null; drawAccount(); showSheet("acSheet"); }
+});
+$("cartSheet").addEventListener("change", e => { if (e.target.id === "ctWhen") when = +e.target.value; });
+const phoneDigits = p => { let d = String(p || "").replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d; };
+const phoneShow = d => d.length === 10 ? d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6) : d;
+const rid = () => { const a = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(20); crypto.getRandomValues(b); return [...b].map(x => a[x % a.length]).join(""); };
+let sending = false;
+async function send() {
+  if (sending) return;
+  const name = ($("ctName").value || "").replace(/\s+/g, " ").trim().slice(0, 40), ph = phoneDigits($("ctPhone").value), note = ($("ctNote").value || "").replace(/\s+/g, " ").trim().slice(0, 200);
+  $("ctNameE").hidden = !!name; $("ctNameE").textContent = T("Escribe tu nombre para llamarte cuando esté lista.", "Type your name so we can call it when it's ready.");
+  $("ctPhoneE").hidden = ph.length === 10; $("ctPhoneE").textContent = T("Escribe un teléfono de 10 números, como 787-555-1234.", "Type a 10-digit phone, like 787-555-1234.");
+  if (!name) { $("ctName").focus(); return; }
+  if (ph.length !== 10) { $("ctPhone").focus(); return; }
+  if (!openState().open) { toast(T("Ahora no estamos tomando órdenes", "We're not taking orders right now")); drawCart(); return; }
+  const hasAlc = cart.some(l => isAlc(l.c));
+  if (hasAlc && !idOK()) { idThen = () => { showSheet("cartSheet"); drawCart(); }; idMsg = null; drawId(); showSheet("idSheet"); return; }
+  const rem = $("ctRem").checked;
+  if (!user) { if (rem) LS.set("mdp-me", { n: name, p: phoneShow(ph) }); else LS.del("mdp-me"); }
+  const w = when === "asap" ? "asap" : +when;
+  const body = { v: 1, status: "new", name, phone: ph, when: w, lang, est: totals(cart).total / 100,
+    lines: cart.map(l => ({ c: l.c, n: l.n, s: l.s || "", ...(l.st ? { st: l.st } : {}), sd: l.sd || [], md: l.md || [], q: l.q, ...(l.nt ? { nt: l.nt } : {}), p: l.p })), ...(note ? { note } : {}), ...(user ? { uid: user.uid } : {}), ...(hasAlc ? { idc: idMask(idGet()) } : {}) };
+  const id = rid();
+  if (user && prof) saveProf({ ...(rem ? { name, phone: ph } : {}), recent: [id].concat(prof.recent || []) }).catch(e => console.warn("Profile", e));
+  active = { id, body, sent: false, at: Date.now() }; LS.set(K("active"), active);
+  sending = true; $("ctGo").disabled = true; $("ctGo").innerHTML = `<span>${T("Enviando…", "Sending…")}</span>`;
+  const ok = await push();
+  sending = false;
+  /* If it didn't go through, the order is kept on this phone (and Firebase keeps trying in the background). The status screen offers Try again. */
+  cart = []; saveCart(); when = "asap"; hideSheet(); if (ok) chime("add"); else toast(T("Todavía no se envió. Revisa tu conexión.", "Not sent yet. Check your connection."));
+  scrollTo(0, 0); follow(); renderAll();
+}
+async function push() {
+  try {
+    await ensureApi();
+    await Promise.race([api.create(active.id, active.body), new Promise((_, r) => setTimeout(() => r(new Error("timeout")), 15000))]);
+    active.sent = true; LS.set(K("active"), active); return true;
+  } catch (e) { console.warn("Send failed", e); return false; }
+}
+
+/* ---------- following the order ---------- */
+function follow() {
+  if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+  if (!active) return;
+  ensureApi().then(() => {
+    unsub = api.watch(active.id, d => {
+      const prev = live && live.status; live = d;
+      if (d && !active.sent) { active.sent = true; LS.set(K("active"), active); }
+      if (!d && active.sent && Date.now() - active.at > 60000) { /* gone from the server: the shop removed it */ }
+      if (d && prev && d.status !== prev) { if (d.status === "rdy") chime("ready"); else if (d.status === "acc") chime("add"); if (document.hidden) flashTitle(); }
+      renderStatus();
+    });
+  }).catch(() => renderStatus());
+}
+let flashT = 0;
+function flashTitle() { clearInterval(flashT); let n = 0; const base = document.title; flashT = setInterval(() => { document.title = n++ % 2 ? base : "● " + T("Tu orden", "Your order"); if (!document.hidden || n > 30) { clearInterval(flashT); document.title = base; } }, 1000); }
+const STEPS = ["new", "acc", "rdy", "done"];
+function renderStatus() {
+  if (!active) return;
+  const d = live || (active.sent ? null : null), s = d ? d.status : (active.sent ? "new" : "unsent"), b = (d || active.body), shop = shopInfo();
+  const lines = (b.lines || []), est = cents(b.est), tot = d && typeof d.tot === "number" ? d.tot : est;
+  const code = String(active.id).slice(-4).toUpperCase(), no = d && d.no;
+  const eta = d && typeof d.eta === "number" ? d.eta : null, wantAt = typeof b.when === "number" ? b.when : null;
+  const ix = STEPS.indexOf(s), waitLong = s === "new" && d && d.at && Date.now() - d.at > 10 * 6e4;
+  let icon = "⏳", h1 = "", sub = "", cls = "wait";
+  if (s === "unsent") { icon = "⚠️"; cls = "bad"; h1 = T("Tu orden todavía no se envió", "Your order hasn't been sent yet"); sub = T("Revisa tu conexión y trata otra vez. Si ya llegó, esta pantalla cambia sola.", "Check your connection and try again. If it already arrived, this screen changes by itself."); }
+  else if (s === "new") { h1 = T("Orden enviada", "Order sent"); sub = waitLong ? T("Está tardando más de lo normal. Puedes llamarnos.", "This is taking longer than usual. You can call us.") : T("Esperando que el restaurante la acepte.", "Waiting for the restaurant to accept it."); }
+  else if (s === "acc") { icon = "👨‍🍳"; cls = ""; h1 = T("¡Aceptada! La estamos preparando", "Accepted! We're making it"); sub = eta ? T("Estará lista cerca de las " + clock(eta) + ".", "It'll be ready around " + clock(eta) + ".") : ""; }
+  else if (s === "rdy") { icon = "✅"; cls = "ready-burst"; h1 = T("¡Tu orden está lista!", "Your order is ready!"); sub = T("Pasa a recogerla. Pagas al recoger.", "Come pick it up. You pay at pickup."); }
+  else if (s === "done") { icon = "🙌"; cls = ""; h1 = T("¡Gracias, buen provecho!", "Thank you, enjoy!"); sub = T("Ya recogiste esta orden.", "You picked up this order."); }
+  else if (s === "dec") { icon = "✕"; cls = "bad"; h1 = T("No pudimos aceptar tu orden", "We couldn't accept your order"); sub = ({ busy: T("Estamos muy llenos ahora mismo.", "We're very busy right now."), closing: T("Estamos por cerrar.", "We're about to close."), item: T("Algo de tu orden no está disponible.", "Something in your order isn't available."), other: T("Llámanos si tienes preguntas.", "Call us if you have questions.") })[d.why] || T("Llámanos si tienes preguntas.", "Call us if you have questions."); }
+  else if (s === "cxl") { icon = "✕"; cls = "bad"; h1 = T("Cancelaste esta orden", "You cancelled this order"); sub = ""; }
+  const track = ix >= 0 ? `<ol class="track" aria-label="${T("Progreso", "Progress")}"><span class="bar" style="width:${Math.max(0, ix) / 3 * 76}%"></span>${[T("Enviada", "Sent"), T("Aceptada", "Accepted"), T("Lista", "Ready"), T("Recogida", "Picked up")].map((x, i) => `<li class="${i < ix || (i === ix && s === "done") ? "done" : i === ix ? "now" : ""}"${i === ix ? ' aria-current="step"' : ""}><i></i>${x}</li>`).join("")}</ol>` : "";
+  const miss = d && Array.isArray(d.miss) && d.miss.length ? `<p class="note closed" style="margin-top:12px">${T("No había: ", "Not available: ")}${esc(d.miss.map(dn).join(", "))}. ${T("Lo quitamos de tu orden.", "We took it off your order.")}</p>` : "";
+  const fin = ["done", "dec", "cxl"].includes(s);
+  $("statusView").innerHTML = `<div class="st" aria-live="polite">
+    <div class="badge ${cls}" aria-hidden="true">${icon}</div><h1>${esc(h1)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}${track}${miss}
+    <div class="card"><div class="row"><span>${no ? T("Número de orden", "Order number") : T("Código", "Code")}</span><span class="big">${no ? "#" + esc(no) : esc(code)}</span></div>
+      <div class="row"><span>${T("A nombre de", "Name")}</span><b>${esc(b.name)}</b></div>
+      <div class="row"><span>${T("Recogido", "Pickup")}</span><b>${eta && s === "acc" ? T("cerca de las ", "around ") + clock(eta) : wantAt ? clock(wantAt) : T("lo antes posible", "as soon as possible")}</b></div>
+      <div class="row"><span>${T("Total", "Total")}${d && typeof d.tot === "number" && d.tot !== est ? " " + T("(confirmado)", "(confirmed)") : ""}</span><b>${money(tot)}</b></div>
+      <div class="row"><span>${T("Pago", "Payment")}</span><b>${T("al recoger", "at pickup")}</b></div></div>
+    <div class="card"><h3>${T("Tu orden", "Your order")}</h3>${lines.map(l => `<div class="row"><span>${l.q} × ${esc(dn(l.n))}${lineDesc(l) ? `<br><small>${esc(lineDesc(l))}</small>` : ""}</span><b>${money(cents(l.p) * l.q)}</b></div>`).join("")}${b.note ? `<p class="sub" style="margin:8px 0 0">✎ ${esc(b.note)}</p>` : ""}</div>
+    <div class="card"><h3>${esc(shop.name)}</h3><p style="margin:0;color:var(--mut)">${esc(shop.addr)}</p>
+      <div class="acts"><a class="ghost" href="${esc(telHref(shop.tel))}">📞 ${T("Llamar", "Call")}</a><a class="ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name + ", " + shop.addr)}">📍 ${T("Cómo llegar", "Directions")}</a></div></div>
+    <div class="acts">${s === "unsent" ? `<button type="button" class="go" id="stRetry">${T("Tratar otra vez", "Try again")}</button>` : ""}
+      ${s === "new" ? `<button type="button" class="ghost danger" id="stCancel">${T("Cancelar orden", "Cancel order")}</button>` : ""}
+      ${fin ? `<button type="button" class="go" id="stAgain">${T("Ordenar lo mismo", "Order the same again")}</button><button type="button" class="ghost" id="stNew">${T("Nueva orden", "New order")}</button>` : ""}</div>
+    ${DEMO ? `<p class="sub" style="margin-top:16px">${T("Demo: el estado cambia solo cada pocos segundos.", "Demo: the status moves by itself every few seconds.")}</p>` : ""}</div>`;
+}
+$("statusView").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "stCancel") {
+    if (!confirm(T("¿Cancelar esta orden?", "Cancel this order?"))) return;
+    try { await ensureApi(); await api.cancel(active.id); toast(T("Orden cancelada", "Order cancelled")); }
+    catch (x) { toast(T("Ya la aceptaron o no hay conexión. Llámanos para cancelar.", "It was already accepted or there's no connection. Call us to cancel.")); }
+  } else if (b.id === "stRetry") { b.disabled = true; const ok = await push(); if (ok) { follow(); renderStatus(); } else { b.disabled = false; toast(T("Todavía no hay conexión.", "Still no connection.")); } }
+  else if (b.id === "stBack") { cart = (active.body.lines || []).map(fromSent); saveCart(); endActive(); drawCart(); showSheet("cartSheet"); }
+  else if (b.id === "stAgain") { const ls = ((live || active.body).lines || []).map(fromSent).filter(l => findItem(l.c, l.n, l.s) && !sold(l.c, l.n, l.s) && !blocked(l.c)); cart = ls; saveCart(); endActive(); if (cart.length) { drawCart(); showSheet("cartSheet"); } }
+  else if (b.id === "stNew") endActive();
+});
+function fromSent(l) {
+  const it = findItem(l.c, l.n, l.s), x = { c: l.c, n: l.n, s: l.s || "", ...(l.st ? { st: l.st } : {}), sd: l.sd || [], md: l.md || [], q: l.q, ...(l.nt ? { nt: l.nt } : {}), p: l.p, inc: !!(it && it[3]) };
+  if (it) { const p = { c: x.c, it, st: x.st || "Mofongo", mg: mgFor(x.c, x.n).map(g => g.o.map((o, i) => i).filter(i => x.sd.includes(g.o[i].n))), md: modsFor(x.c).map((m, i) => i).filter(i => x.md.includes(modsFor(x.c)[i].n)) }; x.p = unitPrice(p); }
+  x.u = [x.c, x.n, x.s, x.st || "", x.sd.join("+"), x.md.join("+"), x.nt || ""].join("|");
+  return x;
+}
+function endActive() { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } active = null; live = null; LS.del(K("active")); scrollTo(0, 0); renderAll(); }
+
+/* ---------- customer accounts (Drop 2) ----------
+   Optional: guests still order with name and phone. Signed-in customers keep their name, phone and last 10 order codes
+   in customers/{uid}, which only they can read or change. Their orders carry uid so the rules can check it's theirs. */
+const ID_OK = x => typeof x === "string" && /^[A-Za-z0-9]{20}$/.test(x);
+function cleanProf(p) {
+  p = p || {};
+  const ph = phoneDigits(p.phone);
+  return { name: String(p.name || "").replace(/\s+/g, " ").trim().slice(0, 40), phone: ph.length === 10 ? ph : "", lang: p.lang === "en" ? "en" : "es", recent: (Array.isArray(p.recent) ? p.recent : []).filter(ID_OK).filter((x, i, a) => a.indexOf(x) === i).slice(0, 10) };
+}
+function myDetails() {
+  if (user && prof) return { n: prof.name || user.name || "", p: prof.phone ? phoneShow(prof.phone) : "" };
+  return LS.get("mdp-me", null) || {};
+}
+async function saveProf(patch) {
+  if (!user) return;
+  const next = cleanProf({ ...(prof || {}), ...patch, lang });
+  prof = next; renderTop();
+  await ensureApi(); await api.setProf(user.uid, next);
+}
+async function onUser(u) {
+  user = u; prof = null;
+  if (u) {
+    const guest = LS.get("mdp-me", null) || {};
+    try {
+      let p = await api.getProf(u.uid);
+      if (!p) { p = cleanProf({ name: pendingName || u.name || guest.n || "", phone: guest.p || "", lang, recent: [] }); await api.setProf(u.uid, p); }
+      prof = cleanProf(p);
+    } catch (e) { console.warn("Profile", e); prof = cleanProf({ name: pendingName || u.name || "", lang }); }
+    pendingName = null;
+    if (openSheet === "acSheet" && acMode !== "del") acMode = "me";
+  } else if (acMode === "me" || acMode === "del") acMode = "in";
+  authReady = true;
+  renderTop();
+  if (openSheet === "acSheet") drawAccount();
+  if (openSheet === "cartSheet" && $("ctName")) {                   /* fill only boxes the customer hasn't typed in */
+    const me = myDetails();
+    if (!$("ctName").value && me.n) $("ctName").value = me.n;
+    if (!$("ctPhone").value && me.p) $("ctPhone").value = me.p;
+  }
+}
+function authErr(e) {
+  const c = (e && e.code) || "";
+  return ({
+    "auth/invalid-email": T("Ese email no se ve bien.", "That email doesn't look right."),
+    "auth/missing-email": T("Escribe tu email.", "Type your email."),
+    "auth/missing-password": T("Escribe tu contraseña.", "Type your password."),
+    "auth/weak-password": T("La contraseña necesita 6 caracteres o más.", "The password needs 6 characters or more."),
+    "auth/password-does-not-meet-requirements": T("La contraseña necesita 6 caracteres o más.", "The password needs 6 characters or more."),
+    "auth/email-already-in-use": T("Ya hay una cuenta con ese email. Entra con tu contraseña.", "There's already an account with that email. Sign in with your password."),
+    "auth/invalid-credential": T("El email o la contraseña no están bien.", "The email or password isn't right."),
+    "auth/invalid-login-credentials": T("El email o la contraseña no están bien.", "The email or password isn't right."),
+    "auth/wrong-password": T("El email o la contraseña no están bien.", "The email or password isn't right."),
+    "auth/user-not-found": T("El email o la contraseña no están bien.", "The email or password isn't right."),
+    "auth/user-disabled": T("Esta cuenta está desactivada. Llámanos.", "This account is turned off. Call us."),
+    "auth/too-many-requests": T("Demasiados intentos. Espera unos minutos.", "Too many tries. Wait a few minutes."),
+    "auth/network-request-failed": T("No hay conexión. Trata otra vez.", "No connection. Try again."),
+    "auth/unauthorized-domain": T("La entrada todavía no está lista en esta dirección. Por ahora ordena sin cuenta.", "Sign-in isn't ready at this address yet. For now, order without an account."),
+    "auth/operation-not-allowed": T("Esta forma de entrar todavía no está activada. Por ahora ordena sin cuenta.", "This way of signing in isn't turned on yet. For now, order without an account."),
+    "auth/account-exists-with-different-credential": T("Ese email ya entra de otra forma. Usa tu email y contraseña.", "That email already signs in another way. Use your email and password."),
+    "auth/requires-recent-login": T("Por seguridad, entra otra vez y trata de nuevo.", "For your safety, sign in again and try once more.")
+  })[c] || T("No se pudo completar. Trata otra vez.", "That didn't work. Try again.");
+}
+const QUIET = ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"];
+const G_ICON = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>`;
+const STL = s => ({ new: T("Enviada", "Sent"), acc: T("Aceptada", "Accepted"), rdy: T("Lista", "Ready"), done: T("Recogida", "Picked up"), dec: T("No aceptada", "Not accepted"), cxl: T("Cancelada", "Cancelled") })[s] || "";
+function shortDate(ms) { const d = prD(ms), a = d.getUTCDate(), m = d.getUTCMonth() + 1; return lang === "en" ? m + "/" + a : a + "/" + m; }
+function drawAccount() {
+  const B = $("acBody"), msg = acMsg ? `<div class="msg ${acMsg[0]}" role="alert">${esc(acMsg[1])}</div>` : "";
+  if (user && acMode === "del") {
+    const pw = user.prov === "password";
+    $("acT").textContent = T("Borrar tu cuenta", "Delete your account"); $("acP").textContent = user.email || "";
+    B.innerHTML = `<p>${T("Esto borra tu cuenta y los datos guardados en ella (nombre, teléfono y la lista de órdenes recientes). Las órdenes que ya enviaste se quedan en el restaurante, como cualquier orden.", "This deletes your account and the details saved in it (name, phone and your recent orders list). Orders you already sent stay at the restaurant, like any order.")}</p>
+      ${pw ? `<div class="fld"><label for="acDelPw">${T("Escribe tu contraseña para confirmar", "Type your password to confirm")}</label><input id="acDelPw" type="password" autocomplete="current-password"></div>` : `<p class="sub" style="color:var(--mut)">${T("Google te pedirá confirmar que eres tú.", "Google will ask you to confirm it's you.")}</p>`}
+      ${msg}<div class="acts"><button type="button" class="ghost" id="acDelNo">${T("No, volver", "No, go back")}</button><button type="button" class="go" style="background:var(--bad);color:#fff" id="acDelYes"${acBusy ? " disabled" : ""}>${T("Borrar mi cuenta", "Delete my account")}</button></div>`;
+    return;
+  }
+  if (user) {
+    const p = prof || cleanProf({ name: user.name }), nm = p.name || user.name || "";
+    $("acT").textContent = T("Tu cuenta", "Your account"); $("acP").textContent = "";
+    B.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((nm.trim()[0] || (user.email || "?")[0]).toUpperCase())}</span><div style="min-width:0"><b>${esc(nm || T("Sin nombre", "No name yet"))}</b><small>${esc(user.email || "")}</small></div></div>
+      ${!p.phone ? `<div class="msg ok">${T("Añade tu teléfono y no tendrás que escribirlo en cada orden.", "Add your phone so you don't have to type it on every order.")}</div>` : ""}
+      <div class="fld"><label for="acName">${T("Tu nombre", "Your name")}</label><input id="acName" autocomplete="name" maxlength="40" value="${esc(nm)}"><div class="err" id="acNameE" hidden></div></div>
+      <div class="fld"><label for="acPhone">${T("Tu teléfono", "Your phone")}</label><input id="acPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="787-555-1234" value="${esc(p.phone ? phoneShow(p.phone) : "")}"><div class="hint">${T("Se llenan solos cuando ordenas.", "These fill in by themselves when you order.")}</div><div class="err" id="acPhoneE" hidden></div></div>
+      ${msg}<div class="acts"><button type="button" class="go" id="acSave"${acBusy ? " disabled" : ""}>${T("Guardar", "Save")}</button></div>
+      <div class="grp" style="margin-top:22px">${T("Tus órdenes recientes", "Your recent orders")}</div><div id="acRecent">${(p.recent || []).length ? `<div class="load" style="padding:16px 0">${T("Cargando…", "Loading…")}</div>` : `<p style="color:var(--mut);margin:4px 0">${T("Todavía no has ordenado con tu cuenta.", "You haven't ordered with your account yet.")}</p>`}</div>
+      <div class="acts" style="margin-top:22px"><button type="button" class="ghost" id="acOut">${T("Salir de mi cuenta", "Sign out")}</button></div>
+      <p class="links"><button type="button" class="lnk danger" id="acDelAsk">${T("Borrar mi cuenta", "Delete my account")}</button></p>`;
+    loadRecent();
+    return;
+  }
+  const up = acMode === "up", reset = acMode === "reset";
+  $("acT").textContent = reset ? T("Cambiar tu contraseña", "Reset your password") : up ? T("Crear tu cuenta", "Create your account") : T("Entra a tu cuenta", "Sign in");
+  $("acP").textContent = reset ? T("Te enviamos un enlace por email.", "We'll email you a link.") : T("Tu nombre y teléfono se llenan solos en cada orden. También puedes ordenar sin cuenta.", "Your name and phone fill in by themselves on every order. You can still order without an account.");
+  if (reset) {
+    B.innerHTML = `<div class="fld"><label for="acEmail">Email</label><input id="acEmail" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>${msg}
+      <div class="acts"><button type="button" class="go" id="acReset"${acBusy ? " disabled" : ""}>${T("Enviar enlace", "Send link")}</button></div>
+      <p class="links"><button type="button" class="lnk" data-acm="in">${T("Volver a entrar", "Back to sign in")}</button></p>`;
+    return;
+  }
+  B.innerHTML = `<button type="button" class="gbtn" id="acGoogle"${acBusy ? " disabled" : ""}>${G_ICON}<span>${T("Continuar con Google", "Continue with Google")}</span></button>
+    <div class="or"><span>${T("o con tu email", "or with your email")}</span></div>
+    ${up ? `<div class="fld"><label for="acNewName">${T("Tu nombre", "Your name")}</label><input id="acNewName" autocomplete="name" maxlength="40"></div>` : ""}
+    <div class="fld"><label for="acEmail">Email</label><input id="acEmail" type="email" inputmode="email" autocomplete="${up ? "email" : "username"}" maxlength="120"></div>
+    <div class="fld"><label for="acPw">${T("Contraseña", "Password")}</label><input id="acPw" type="password" autocomplete="${up ? "new-password" : "current-password"}" maxlength="100">${up ? `<div class="hint">${T("6 caracteres o más.", "6 characters or more.")}</div>` : ""}</div>
+    ${msg}<div class="acts"><button type="button" class="go" id="acEmailGo"${acBusy ? " disabled" : ""}>${up ? T("Crear cuenta", "Create account") : T("Entrar", "Sign in")}</button></div>
+    <p class="links">${up ? `<button type="button" class="lnk" data-acm="in">${T("Ya tengo cuenta", "I already have an account")}</button>` : `<button type="button" class="lnk" data-acm="up">${T("Crear una cuenta", "Create an account")}</button> · <button type="button" class="lnk" data-acm="reset">${T("Olvidé mi contraseña", "Forgot my password")}</button>`}</p>`;
+}
+let recentGen = 0;
+async function loadRecent() {
+  const g = ++recentGen, ids = (prof && prof.recent) || [];
+  if (!ids.length) return;
+  let rows = [];
+  try { await ensureApi(); rows = (await Promise.all(ids.slice(0, 5).map(id => api.getOrder(id).then(d => d && { ...d, id }).catch(() => null)))).filter(Boolean); } catch (e) {}
+  if (g !== recentGen || openSheet !== "acSheet" || !$("acRecent")) return;
+  $("acRecent").innerHTML = rows.length ? rows.map(d => { const ls = d.lines || [], tot = typeof d.tot === "number" ? d.tot : cents(d.est);
+    return `<div class="rec"><div class="tx"><b>${d.at ? esc(shortDate(d.at) + " · " + clock(d.at)) : ""} · ${money(tot)}</b><small>${esc(STL(d.status))} · ${esc(ls.map(l => l.q + " " + dn(l.n)).join(", "))}</small></div>${ls.length ? `<button type="button" class="ghost" data-again="${esc(d.id)}">${T("Otra vez", "Again")}</button>` : ""}</div>`; }).join("")
+    : `<p style="color:var(--mut);margin:4px 0">${T("No pudimos cargar tus órdenes ahora.", "We couldn't load your orders right now.")}</p>`;
+  loadRecent.rows = rows;
+}
+$("meBtn").addEventListener("click", () => { acMode = user ? "me" : "in"; acMsg = null; drawAccount(); showSheet("acSheet"); });
+$("acSheet").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const say = (kind, text) => { acMsg = text ? [kind, text] : null; const keep = ["acEmail", "acNewName", "acName", "acPhone"].map(k => [k, $(k) && $(k).value]); drawAccount(); keep.forEach(([k, v]) => { if (v != null && $(k)) $(k).value = v; }); };
+  const busy = async fn => { if (acBusy) return; acBusy = true; try { await fn(); } finally { acBusy = false; if (openSheet === "acSheet") $("acSheet").querySelectorAll(".go,.gbtn").forEach(x => { x.disabled = false; }); } };
+  if (b.id === "acX") { hideSheet(); return; }
+  if (b.dataset.acm) { acMode = b.dataset.acm; say(); return; }
+  if (b.id === "acGoogle") return busy(async () => { b.disabled = true; try { await ensureApi(); await api.google(lang); } catch (x) { if (!QUIET.includes(x && x.code)) say("bad", authErr(x)); else b.disabled = false; } });
+  if (b.id === "acEmailGo") return busy(async () => {
+    const up = acMode === "up", em = ($("acEmail").value || "").trim(), pw = $("acPw").value || "", nm = up ? ($("acNewName").value || "").replace(/\s+/g, " ").trim().slice(0, 40) : "";
+    if (up && !nm) { say("bad", T("Escribe tu nombre.", "Type your name.")); $("acNewName").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { say("bad", T("Escribe tu email.", "Type your email.")); $("acEmail").focus(); return; }
+    if (pw.length < 6) { say("bad", up ? T("La contraseña necesita 6 caracteres o más.", "The password needs 6 characters or more.") : T("Escribe tu contraseña.", "Type your password.")); $("acPw").focus(); return; }
+    b.disabled = true;
+    try { await ensureApi(); if (up) { pendingName = nm; await api.emailUp(nm, em, pw); } else await api.emailIn(em, pw); }
+    catch (x) { pendingName = null; say("bad", authErr(x)); }
+  });
+  if (b.id === "acReset") return busy(async () => {
+    const em = ($("acEmail").value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { say("bad", T("Escribe tu email.", "Type your email.")); return; }
+    b.disabled = true;
+    try { await ensureApi(); await api.reset(em, lang); say("ok", T("Si hay una cuenta con ese email, el enlace va de camino. Mira también en correo no deseado.", "If there's an account with that email, the link is on its way. Check your spam folder too.")); }
+    catch (x) { say("bad", authErr(x)); }
+  });
+  if (b.id === "acSave") return busy(async () => {
+    const nm = ($("acName").value || "").replace(/\s+/g, " ").trim().slice(0, 40), raw = $("acPhone").value || "", ph = phoneDigits(raw);
+    $("acNameE").hidden = !!nm; $("acNameE").textContent = T("Escribe tu nombre.", "Type your name.");
+    const phBad = raw.trim() && ph.length !== 10; $("acPhoneE").hidden = !phBad; $("acPhoneE").textContent = T("Escribe un teléfono de 10 números, como 787-555-1234.", "Type a 10-digit phone, like 787-555-1234.");
+    if (!nm || phBad) return;
+    b.disabled = true;
+    try { await saveProf({ name: nm, phone: ph }); say("ok", T("Guardado.", "Saved.")); }
+    catch (x) { say("bad", T("No se pudo guardar. Revisa tu conexión.", "Couldn't save. Check your connection.")); }
+  });
+  if (b.id === "acOut") { try { await ensureApi(); await api.out(); } catch (x) {} hideSheet(); toast(T("Saliste de tu cuenta", "You signed out")); return; }
+  if (b.id === "acDelAsk") { acMode = "del"; say(); return; }
+  if (b.id === "acDelNo") { acMode = "me"; say(); return; }
+  if (b.id === "acDelYes") return busy(async () => {
+    const pw = $("acDelPw") ? $("acDelPw").value : null;
+    if (pw !== null && !pw) { say("bad", T("Escribe tu contraseña.", "Type your password.")); return; }
+    b.disabled = true;
+    try { await ensureApi(); await api.del(pw); hideSheet(); toast(T("Tu cuenta se borró", "Your account was deleted")); }
+    catch (x) { if (QUIET.includes(x && x.code)) say(); else say("bad", authErr(x)); }
+  });
+  if (b.dataset.again) {
+    const d = (loadRecent.rows || []).find(r => r.id === b.dataset.again); if (!d || !menu) return;
+    if (active && !["done", "dec", "cxl"].includes(live && live.status)) { toast(T("Espera a que termine tu orden de ahora", "Wait until your current order is finished")); return; }
+    const ls = (d.lines || []).map(fromSent).filter(l => findItem(l.c, l.n, l.s) && !sold(l.c, l.n, l.s) && !blocked(l.c));
+    if (!ls.length) { toast(T("Esos artículos no están disponibles ahora", "Those items aren't available right now")); return; }
+    if (active) endActive();
+    cart = ls; saveCart(); renderAll(); hideSheet(true); drawCart(); showSheet("cartSheet");
+    if (ls.length < (d.lines || []).length) toast(T("Algunos artículos ya no están disponibles", "Some items aren't available anymore"));
+  }
+});
+
+/* ---------- privacy ---------- */
+function drawInfo() {
+  $("inT").textContent = T("Privacidad", "Privacy");
+  $("inBody").innerHTML = `<div class="prose"><p>${T("Usamos tu nombre y teléfono solo para preparar tu orden y llamarte si hace falta. No los vendemos ni los usamos para anuncios.", "We use your name and phone only to prepare your order and call you if needed. We don't sell them or use them for ads.")}</p>
+  <h3>${T("En este teléfono", "On this phone")}</h3><p>${T("Tu orden en progreso, tu idioma y, si lo marcas, tu nombre y teléfono se guardan solo en este teléfono. Puedes borrarlos abajo.", "Your order in progress, your language and, if you tick the box, your name and phone are kept only on this phone. You can erase them below.")}</p>
+  <h3>${T("En el restaurante", "At the restaurant")}</h3><p>${T("El restaurante guarda la orden (artículos, nombre y teléfono) en su sistema de ventas, como cualquier orden.", "The restaurant keeps the order (items, name and phone) in its sales system, like any other order.")}</p>
+  <h3>${T("Si creas una cuenta", "If you create an account")}</h3><p>${T("Guardamos tu nombre, teléfono, email y la lista de tus últimas 10 órdenes, para llenar tus datos solos. Solo tú puedes verlos desde la app. Puedes cambiarlos o borrar tu cuenta cuando quieras en Tu cuenta. Si entras con Google, Google nos da tu nombre y email.", "We keep your name, phone, email and a list of your last 10 orders, so your details fill in by themselves. Only you can see them in the app. You can change them or delete your account any time in Your account. If you sign in with Google, Google gives us your name and email.")}</p>
+  <h3>${T("Si escaneas tu ID", "If you scan your ID")}</h3><p>${T("Para bebidas con alcohol, la app lee el código de barras de tu licencia o ID en este teléfono. Solo toma tu nombre y fecha de nacimiento, y revisa que tengas 18 años o más y que no esté vencida. La foto no se guarda ni se envía a nadie. Tu nombre y fecha se quedan solo en este teléfono, y el restaurante solo ve tu primer nombre y el año, por ejemplo FULANO ****, **/***/1960. Puedes borrarlo cuando quieras.", "For alcoholic drinks, the app reads the barcode on your license or ID on this phone. It only takes your name and date of birth, and checks that you're 18 or older and that it isn't expired. The photo is never kept or sent to anyone. Your name and date stay only on this phone, and the restaurant only sees your first name and the year, for example FULANO ****, **/***/1960. You can erase it any time.")}</p>
+  <h3>${T("Sin cookies de rastreo", "No tracking cookies")}</h3><p>${T("Esta app no usa cookies de anuncios ni de rastreo.", "This app doesn't use ad or tracking cookies.")}</p>
+  <h3>${T("Preguntas", "Questions")}</h3><p>${esc(shopInfo().name)} · <a href="${esc(telHref(shopInfo().tel))}">${esc(shopInfo().tel)}</a></p>
+  <div class="acts"><button type="button" class="ghost danger" id="inErase">${T("Borrar mis datos de este teléfono", "Erase my data from this phone")}</button></div></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lang) { setLang(b.dataset.lang); return; }
+  if (b.dataset.jump) { const el = $(b.dataset.jump), fromSheet = openSheet === "catSheet"; if (fromSheet) hideSheet(true); if (el) el.scrollIntoView({ behavior: reduceMotion() || fromSheet ? "auto" : "smooth", block: "start" }); if (fromSheet && el) { const f = el.querySelector(".item"); if (f) try { f.focus({ preventScroll: true }); } catch (er) {} } return; }
+  if (b.dataset.allcats) { drawCats(); showSheet("catSheet"); return; }
+  if (b.dataset.catnext) { const p = $("cats"); p.scrollBy({ left: p.clientWidth * .7, behavior: reduceMotion() ? "auto" : "smooth" }); return; }
+  if (b.dataset.jumptop || b.id === "toTop") { if (openSheet) hideSheet(true); scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }); return; }
+  if (b.id === "cgX") { hideSheet(); return; }
+  if (b.id === "idX") { hideSheet(); idThen = null; return; }
+  if (b.dataset.add) { const [c, n, s] = JSON.parse(b.dataset.add); if (b.getAttribute("aria-disabled") === "true") { toast(blocked(c) ? T("Pronto, con verificación de ID", "Coming soon, with an ID check") : T("Agotado por hoy", "Sold out for today")); return; } startItem(c, n, s); return; }
+  if (b.id === "privBtn") { drawInfo(); showSheet("infoSheet"); return; }
+  if (b.id === "inX") { hideSheet(); return; }
+  if (b.id === "inErase") { if (active && !["done", "dec", "cxl"].includes(live && live.status)) { toast(T("Espera a recoger tu orden primero", "Wait until you pick up your order first")); return; } ["mdp-me", K("cart"), K("active"), K("menu"), "mdp-lang", "mdp-id"].forEach(k => LS.del(k)); cart = []; active = null; live = null; hideSheet(); renderAll(); toast(T("Listo, se borró", "Done, erased")); return; }
+});
+$("scrim").addEventListener("click", () => hideSheet());
+
+/* ---------- Firebase, or the demo stand-in ---------- */
+let apiP = null;
+function ensureApi() {
+  if (api) return Promise.resolve(api);
+  if (apiP) return apiP;
+  apiP = (DEMO ? demoApi() : fbApi()).then(a => (api = a)).catch(e => { apiP = null; throw e; });
+  return apiP;
+}
+async function fbApi() {
+  const [{ initializeApp }, fs, au] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-firestore.js"), import(FB + "firebase-auth.js").catch(e => { console.warn("Auth", e); return null; })]);
+  const app = initializeApp(CFG, "madera-pickup");
+  /* accounts are optional: if sign-in can't load, ordering as a guest still works */
+  let auth = null; try { if (au) auth = au.getAuth(app); } catch (e) { console.warn("Auth", e); }
+  const db = fs.getFirestore(app);
+  { const em = window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.emulator; if (em) { const h = em.host || "127.0.0.1"; fs.connectFirestoreEmulator(db, h, em.firestore || 8080); if (auth) au.connectAuthEmulator(auth, "http://" + h + ":" + (em.auth || 9099), { disableWarnings: true }); } }   /* testing only */
+  const needAuth = () => { if (!auth) throw { code: "auth/network-request-failed" }; };
+  if (auth) au.getRedirectResult(auth).catch(e => { if (!QUIET.includes(e && e.code)) setTimeout(() => toast(authErr(e)), 500); });
+  const who = u => u ? { uid: u.uid, email: u.email || "", name: u.displayName || "", prov: (u.providerData[0] && u.providerData[0].providerId) || "password" } : null;
+  const gp = () => { const p = new au.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); return p; };
+  const popOr = async (fn, redirect) => { try { return await fn(); } catch (e) { const c = e && e.code; if (redirect && ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"].includes(c)) return redirect(); throw e; } };
+  /* a copy that only exists on this phone (not yet on the server) is ignored, so "sent" always means the restaurant has it */
+  const snap = (ref, cb, err) => fs.onSnapshot(ref, { includeMetadataChanges: true }, s => { if (s.metadata.hasPendingWrites) return; cb(s.exists() ? { ...s.data(), at: s.data().at && s.data().at.toMillis ? s.data().at.toMillis() : null } : null); }, err || (e => console.warn(e)));
+  return {
+    menu: cb => fs.onSnapshot(fs.doc(db, "biz", BID, "pub", "menu"), s => cb(s.exists() ? s.data() : null), e => { console.warn("Menu", e); cb(undefined); }),
+    create: async (id, body) => {
+      const ref = fs.doc(db, "biz", BID, "pickup", id);
+      const put = b => fs.setDoc(ref, { ...b, at: fs.serverTimestamp() });
+      try { await put(body); }
+      catch (e) {
+        const s = await fs.getDoc(ref).catch(() => null); if (s && s.exists()) return;     /* a second try of an order that already arrived */
+        if (e && e.code === "permission-denied" && body.uid) { const { uid, ...b } = body; await put(b); return; }   /* rules from Drop 1 still live: send it as a guest order */
+        throw e;
+      }
+    },
+    watch: (id, cb) => snap(fs.doc(db, "biz", BID, "pickup", id), cb),
+    cancel: id => fs.updateDoc(fs.doc(db, "biz", BID, "pickup", id), { status: "cxl", cxAt: fs.serverTimestamp() }),
+    getOrder: async id => { const s = await fs.getDoc(fs.doc(db, "biz", BID, "pickup", id)); if (!s.exists()) return null; const d = s.data(); return { ...d, at: d.at && d.at.toMillis ? d.at.toMillis() : null }; },
+    onUser: cb => auth ? au.onAuthStateChanged(auth, u => cb(who(u))) : () => {},
+    google: l => { needAuth(); auth.languageCode = l; return popOr(() => au.signInWithPopup(auth, gp()), () => au.signInWithRedirect(auth, gp())); },
+    emailIn: (e, p) => { needAuth(); return au.signInWithEmailAndPassword(auth, e, p); },
+    emailUp: async (n, e, p) => { needAuth(); const c = await au.createUserWithEmailAndPassword(auth, e, p); try { await au.updateProfile(c.user, { displayName: n }); } catch (x) {} },
+    reset: (e, l) => { needAuth(); auth.languageCode = l; return au.sendPasswordResetEmail(auth, e); },
+    out: async () => { if (auth) await au.signOut(auth); },
+    getProf: async uid => { const s = await fs.getDoc(fs.doc(db, "customers", uid)); return s.exists() ? s.data() : null; },
+    setProf: (uid, p) => fs.setDoc(fs.doc(db, "customers", uid), { name: p.name, phone: p.phone, lang: p.lang, recent: p.recent, up: fs.serverTimestamp() }),
+    del: async pw => {
+      const u = auth && auth.currentUser; if (!u) return;
+      if (pw != null) await au.reauthenticateWithCredential(u, au.EmailAuthProvider.credential(u.email, pw));
+      else await popOr(() => au.reauthenticateWithPopup(u, gp()));
+      await fs.deleteDoc(fs.doc(db, "customers", u.uid));
+      await au.deleteUser(u);
+    }
+  };
+}
+let demoCb = null;
+const demoWho = () => { try { return JSON.parse(localStorage.getItem("demo-tbtp-user") || "null"); } catch (e) { return null; } };
+const demoUsers = () => { try { return JSON.parse(localStorage.getItem("demo-tbtp-users") || "{}"); } catch (e) { return {}; } };
+function demoSet(w) { if (w) localStorage.setItem("demo-tbtp-user", JSON.stringify(w)); else localStorage.removeItem("demo-tbtp-user"); if (demoCb) setTimeout(() => demoCb(w), 0); }
+async function demoApi() {
+  const KEY = "demo-tbtp-orders", all = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }, put = o => localStorage.setItem(KEY, JSON.stringify(o));
+  const view = id => { const o = all()[id]; if (!o) return null; const age = Date.now() - o.at; if (o.status === "cxl") return o;
+    const r = { ...o }; if (age > 8000) { r.status = "acc"; r.no = 101; r.eta = o.at + prep() * 6e4; r.tot = cents(o.est); } if (age > 25000) r.status = "rdy"; if (age > 60000) r.status = "done"; return r; };
+  return {
+    menu: cb => { cb({ json: JSON.stringify(DEMO_MENU) }); return () => {}; },
+    create: async (id, body) => { await new Promise(r => setTimeout(r, 600)); const a = all(); a[id] = { ...body, at: Date.now() }; put(a); },
+    watch: (id, cb) => { cb(view(id)); const t = setInterval(() => cb(view(id)), 1500); return () => clearInterval(t); },
+    cancel: async id => { const a = all(), o = a[id], v = view(id); if (!o || v.status !== "new") throw new Error("accepted"); o.status = "cxl"; put(a); },
+    getOrder: async id => view(id),
+    /* demo accounts: kept on this phone only. Any email works; the password is checked against what was typed at sign-up. */
+    onUser: cb => { demoCb = cb; cb(demoWho()); return () => {}; },
+    google: async () => { await new Promise(r => setTimeout(r, 500)); demoSet({ uid: "demoGoogleUser000000000000", email: "cliente.demo@gmail.com", name: "Cliente Demo", prov: "google.com" }); },
+    emailIn: async (e, p) => { await new Promise(r => setTimeout(r, 400)); const u = demoUsers()[e.toLowerCase()]; if (!u || u.pw !== p) throw { code: "auth/invalid-credential" }; demoSet(u.who); },
+    emailUp: async (n, e, p) => { await new Promise(r => setTimeout(r, 400)); const us = demoUsers(), k = e.toLowerCase(); if (us[k]) throw { code: "auth/email-already-in-use" }; const w = { uid: "demo" + rid().slice(0, 24), email: e, name: n, prov: "password" }; us[k] = { pw: p, who: w }; localStorage.setItem("demo-tbtp-users", JSON.stringify(us)); demoSet(w); },
+    reset: async () => { await new Promise(r => setTimeout(r, 400)); },
+    out: async () => demoSet(null),
+    getProf: async uid => { try { return JSON.parse(localStorage.getItem("demo-tbtp-prof-" + uid) || "null"); } catch (e) { return null; } },
+    setProf: async (uid, p) => localStorage.setItem("demo-tbtp-prof-" + uid, JSON.stringify(p)),
+    del: async pw => { const w = demoWho(); if (!w) return; if (w.prov === "password") { const us = demoUsers(), k = w.email.toLowerCase(); if (!us[k] || us[k].pw !== pw) throw { code: "auth/invalid-credential" }; delete us[k]; localStorage.setItem("demo-tbtp-users", JSON.stringify(us)); } localStorage.removeItem("demo-tbtp-prof-" + w.uid); demoSet(null); }
+  };
+}
+
+/* ---------- start ---------- */
+function useMenu(doc) {
+  if (doc === undefined) { if (!menu) $("list").innerHTML = `<div class="load">${T("No se pudo cargar el menú. Revisa tu conexión.", "Couldn't load the menu. Check your connection.")}</div>`; return; }
+  if (!doc || typeof doc.json !== "string") { if (!menu) $("list").innerHTML = `<div class="load">${T("El menú todavía no está publicado. Llámanos para ordenar.", "The menu isn't published yet. Call us to order.")}</div>`; return; }
+  try { const m = JSON.parse(doc.json); if (!m || !Array.isArray(m.food) || !Array.isArray(m.drinks)) return; menu = m; LS.set(K("menu"), doc.json); } catch (e) { return; }
+  cart.forEach(l => { const it = findItem(l.c, l.n, l.s); if (it) l.inc = !!it[3]; });
+  renderAll();
+  if (openSheet === "cartSheet") drawCart();
+}
+function start() {
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.documentElement.lang = lang;
+  document.title = T("Ordena para recoger · ", "Order for pickup · ") + ((menu && menu.shop && menu.shop.name) || "Madera Pickup");
+  $("demoBar").hidden = !DEMO;
+  if (DEMO) $("demoBar").textContent = T("Demo: nada se envía al restaurante. Todo se queda en este teléfono.", "Demo: nothing is sent to the restaurant. Everything stays on this phone.");
+  const cached = LS.get(K("menu"), null); if (cached) useMenu({ json: cached });
+  renderAll();
+  ensureApi().then(a => { a.menu(useMenu); a.onUser(onUser); if (active) follow(); }).catch(e => { console.warn("Firebase", e); useMenu(undefined); renderStatus(); setTimeout(() => { apiP = null; start2(); }, 15000); });
+  setInterval(() => { renderTop(); if (active) renderStatus(); }, 30000);
+}
+function start2() { ensureApi().then(a => { a.menu(useMenu); a.onUser(onUser); if (active) follow(); }).catch(() => setTimeout(start2, 15000)); }
+addEventListener("online", () => { if (!api) start2(); });
+
+/* Madera Pickup · opened without a business in the address */
+function noBiz() {
+  const es = !/^en/i.test(navigator.language || "");
+  try { const sp = document.getElementById("splash"); if (sp) sp.remove(); } catch (e) {}
+  document.body.innerHTML = `<main style="max-width:520px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;text-align:center">
+    <h1 style="font-size:28px;margin:0 0 8px">Madera Pickup</h1>
+    <p>${es ? "Para ordenar, abre el enlace o el código QR que te dio el restaurante." : "To order, open the link or QR code the restaurant gave you."}</p>
+    <p style="color:#666">${es ? "Cada restaurante que usa Madera POS tiene su propio enlace." : "Every restaurant that uses Madera POS has its own link."}</p></main>`;
+}
+if (!BID && !DEMO) noBiz(); else start();
+
+</script>
+</body>
+</html>
