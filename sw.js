@@ -1,5 +1,5 @@
 /* INDEXPOS service worker: keeps the POS working offline, with a short wait for a slow connection ("Lie-Fi"). */
-const V = "indexpos-v21";   /* Version 6 · Main Menu pages, order writing, Customizations groups, Madera Pickup, French and Portuguese */   /* change this name when you publish a new index.html, so every device picks it up */
+const V = "indexpos-v22";   /* Version 6.1 · Main Menu: 4, 6 or 9 per page, simpler editing, pictures fill by themselves */   /* change this name when you publish a new index.html, so every device picks it up */
 const SHELL = ["./", "index.html", "config.js", "manifest.json", "icon-512.png", "icon-192.png", "icon-180.png"];
 const PAGES = ["privacy.html", "terms.html", "refunds.html", "cookies.html", "accessibility.html"];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
