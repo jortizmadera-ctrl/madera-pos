@@ -1,0 +1,23 @@
+{
+  "id": "/order/",
+  "name": "Madera Pickup",
+  "short_name": "Pickup",
+  "description": "Order ahead and pick up · Ordena y recoge",
+  "start_url": "/order/?from=home",
+  "scope": "/order/",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#2f6b34",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
