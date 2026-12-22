@@ -4,7 +4,7 @@
   "description": "Order ahead and pick up · Ordena y recoge",
   "scope": "/order/",
   "display": "standalone",
-  "background_color": "#f6f2ea",
+  "background_color": "#230b00",
   "theme_color": "#2f6b34",
   "icons": [
     {
