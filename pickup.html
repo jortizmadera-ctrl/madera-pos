@@ -263,6 +263,8 @@ footer button{border:0;background:none;color:var(--mut);text-decoration:underlin
 
 /* Version 6.3 · order alerts */
 .alertc b { display: block; font-size: 1.05rem; } .alertc p { margin: 6px 0 12px; color: var(--mut); } .alertc .go { width: 100%; } .alertok, .alertios { margin-top: 12px; }
+/* Version 6.6 · the code to show the server */
+.codebox { text-align: center; padding: 6px 0 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line); } .codebox small { display: block; font-weight: 800; letter-spacing: .14em; font-size: .78rem; color: var(--mut); } .codebox b { display: block; font-size: 2.7rem; line-height: 1.1; letter-spacing: .2em; margin-top: 4px; font-variant-numeric: tabular-nums; }
 </style>
 <style>
 /* ===== Version 3 · start animation, the same as INDEXPOS's: types TBT PICKUP, deletes UP, types -UP in green, then the tagline.
@@ -392,7 +394,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 6.4";
+const APP_VER = "Madera Pickup · Version 6.6";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -956,13 +958,14 @@ async function send() {
   const id = rid();
   if (user && prof) saveProf({ ...(rem ? { name, phone: ph } : {}), recent: [id].concat(prof.recent || []) }).catch(e => console.warn("Profile", e));
   active = { id, body, sent: false, at: Date.now() }; LS.set(K("active"), active);
+  const alertAsk = alertAskNow();   /* Version 6.6 · asked inside the tap, as phones require */
   sending = true; $("ctGo").disabled = true; $("ctGo").innerHTML = `<span>${T("Enviando…", "Sending…")}</span>`;
   const ok = await push();
   sending = false;
   /* If it didn't go through, the order is kept on this phone (and Firebase keeps trying in the background). The status screen offers Try again. */
   cart = []; saveCart(); when = "asap"; hideSheet(); if (ok) chime("add"); else toast(T("Todavía no se envió. Revisa tu conexión.", "Not sent yet. Check your connection."));
   scrollTo(0, 0); follow(); renderAll();
-  if (ok) setTimeout(a2hsShow, 2500); if (ok) posNewPing();   /* Version 6.2 */
+  if (ok) setTimeout(a2hsShow, 2500); if (ok) posNewPing(); if (ok) alertAuto(alertAsk);   /* Version 6.2 */
 }
 async function push() {
   try {
@@ -982,6 +985,8 @@ const alertIsOn = () => !!(active && LS.get("mdp-alert-" + active.id, false));
 function alertCard(s) {
   if (!active || !active.sent || !["new", "acc"].includes(s)) return "";
   if (alertIsOn()) return `<p class="note alertok" role="status">🔔 ${esc(T("Alertas activadas: te avisamos cuando la acepten y cuando esté lista.", "Alerts on: we'll let you know when it's accepted and when it's ready.", "Alertes activées : nous vous prévenons quand elle est acceptée et quand elle est prête.", "Alertas ativados: avisamos quando for aceito e quando estiver pronto."))}</p>`;
+  if (alertBusy) return `<p class="note alertok" role="status">🔔 ${esc(T("Activando alertas…", "Turning on alerts…", "Activation des alertes…", "Ativando alertas…"))}</p>`;
+  if (alertCan() && Notification.permission === "denied") return `<p class="note alertios">🔔 ${esc(T("Las alertas están bloqueadas en este teléfono. Para recibirlas, permite las notificaciones de esta página en los ajustes del teléfono.", "Alerts are blocked on this phone. To get them, allow notifications for this page in the phone's settings.", "Les alertes sont bloquées sur ce téléphone. Pour les recevoir, autorisez les notifications de cette page dans les réglages du téléphone.", "Os alertas estão bloqueados neste celular. Para recebê-los, permita as notificações desta página nos ajustes do celular."))}</p>`;
   if (alertCan() && Notification.permission !== "denied") return `<div class="card alertc"><b>🔔 ${esc(T("¿Te avisamos cuando esté lista?", "Want an alert when it's ready?", "Une alerte quand elle est prête ?", "Quer um aviso quando estiver pronto?"))}</b><p>${esc(T("Te llega una notificación aunque cierres esta página.", "You'll get a notification even if you close this page.", "Vous recevrez une notification même si vous fermez cette page.", "Você recebe uma notificação mesmo se fechar esta página."))}</p><button type="button" class="go" id="stAlert">${esc(T("Activar alertas", "Turn on alerts", "Activer les alertes", "Ativar alertas"))}</button></div>`;
   if (alertIOS()) return `<p class="note alertios">🔔 ${esc(T("En iPhone, añade esta página a tu pantalla de inicio y ordena desde ahí para recibir alertas.", "On iPhone, add this page to your Home Screen and order from there to get alerts.", "Sur iPhone, ajoutez cette page à l’écran d’accueil et commandez depuis là pour recevoir des alertes.", "No iPhone, adicione esta página à tela de início e peça por lá para receber alertas."))}</p>`;
   return "";
@@ -1030,12 +1035,43 @@ async function alertDemo(d) {
 /* Version 6.4 · tell the POS devices that turned on online-order alerts ("New online order from …"); the alerts server reads the real order, once */
 function posNewPing() { try { if (DEMO || !active) return; fetch(ALERT_URL + "/pos-new", { method: "POST", mode: "no-cors", keepalive: true, headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: BID, o: active.id }) }).catch(() => {}); } catch (e) {} }
 
+/* ===== Version 6.6 · alerts ask once: the first order asks the phone; after that every order gets alerts by itself.
+   Dismissed → asked again on the next order. Blocked → the page says how to allow them in the phone's settings. ===== */
+let alertBusy = false, liveGone = false;
+function alertAskNow() { try { if (alertCan() && Notification.permission === "default") return Notification.requestPermission(); } catch (e) {} return null; }
+async function alertSubscribe() {
+    const reg = await alertActive(await navigator.serviceWorker.register("/pickup-sw.js", { scope: "/order/" }));
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: alertKey() });
+    if (!DEMO) {
+      const r = await fetch(ALERT_URL + "/sub", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: BID, o: active.id, sub: sub.toJSON(), l: lang, n: String(shopInfo().name || "").slice(0, 40), u: "/order/" + BID }) });
+      if (!r.ok) throw new Error("sub " + r.status);
+    }
+    LS.set("mdp-alert-" + active.id, true);
+}
+async function alertAuto(askP) {
+  try {
+    if (!alertCan() || !active || !active.sent || alertBusy) return;
+    let perm = Notification.permission;
+    if (askP) { try { perm = await askP; } catch (e) {} }
+    if (perm !== "granted" || alertIsOn()) { renderStatus(); return; }
+    alertBusy = true; renderStatus();
+    await alertSubscribe();
+  } catch (e) { console.warn("Alerts", e); }
+  alertBusy = false; renderStatus();
+}
+/* Version 6.6 · the code to show the server: 4 digits (1000-9999) worked out from the order, the same on this phone and on the POS */
+function pkCode(id) { let h = 0; for (const c of String(id)) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return String(1000 + h % 9000); }
+
 /* ---------- following the order ---------- */
 function follow() {
   if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
   if (!active) return;
   ensureApi().then(() => {
-    unsub = api.watch(active.id, d => {
+    liveGone = false;
+    unsub = api.watch(active.id, (d, fc) => {
+      liveGone = !d && fc === false && !!active.sent;   /* Version 6.6 · gone from the server (cleared by the restaurant): never shown as waiting */
+      if (d && (d.status === "new" || d.status === "acc") && alertCan() && Notification.permission === "granted" && !alertIsOn() && !alertBusy) alertAuto(null);
       const prev = live && live.status; live = d;
       if (d && !active.sent) { active.sent = true; LS.set(K("active"), active); }
       if (!d && active.sent && Date.now() - active.at > 60000) { /* gone from the server: the shop removed it */ }
@@ -1049,9 +1085,9 @@ function flashTitle() { clearInterval(flashT); let n = 0; const base = document.
 const STEPS = ["new", "acc", "rdy", "done"];
 function renderStatus() {
   if (!active) return;
-  const d = live || (active.sent ? null : null), s = d ? d.status : (active.sent ? "new" : "unsent"), b = (d || active.body), shop = shopInfo();
+  const d = live || (active.sent ? null : null), s = d ? d.status : liveGone ? "gone" : (active.sent ? "new" : "unsent"), b = (d || active.body), shop = shopInfo();
   const lines = (b.lines || []), est = cents(b.est), tot = d && typeof d.tot === "number" ? d.tot : est;
-  const code = String(active.id).slice(-4).toUpperCase(), no = d && d.no;
+  const code = pkCode(active.id), no = d && d.no;
   const eta = d && typeof d.eta === "number" ? d.eta : null, wantAt = typeof b.when === "number" ? b.when : null;
   const ix = STEPS.indexOf(s), waitLong = s === "new" && d && d.at && Date.now() - d.at > 10 * 6e4;
   let icon = "⏳", h1 = "", sub = "", cls = "wait";
@@ -1062,12 +1098,13 @@ function renderStatus() {
   else if (s === "done") { icon = "🙌"; cls = ""; h1 = T("¡Gracias, buen provecho!", "Thank you, enjoy!"); sub = T("Ya recogiste esta orden.", "You picked up this order."); }
   else if (s === "dec") { icon = "✕"; cls = "bad"; h1 = T("No pudimos aceptar tu orden", "We couldn't accept your order"); sub = ({ busy: T("Estamos muy llenos ahora mismo.", "We're very busy right now."), closing: T("Estamos por cerrar.", "We're about to close."), item: T("Algo de tu orden no está disponible.", "Something in your order isn't available."), other: T("Llámanos si tienes preguntas.", "Call us if you have questions.") })[d.why] || T("Llámanos si tienes preguntas.", "Call us if you have questions."); }
   else if (s === "cxl") { icon = "✕"; cls = "bad"; h1 = T("Cancelaste esta orden", "You cancelled this order"); sub = ""; }
+  else if (s === "gone") { icon = "ℹ️"; cls = ""; h1 = T("El restaurante cerró esta orden", "The restaurant closed this order", "Le restaurant a clôturé cette commande", "O restaurante encerrou este pedido"); sub = T("Ya no está activa. Llámanos si tienes preguntas.", "It's no longer active. Call us if you have questions.", "Elle n'est plus active. Appelez-nous si vous avez des questions.", "Ele não está mais ativo. Ligue para nós se tiver dúvidas."); }
   const track = ix >= 0 ? `<ol class="track" aria-label="${T("Progreso", "Progress")}"><span class="bar" style="width:${Math.max(0, ix) / 3 * 76}%"></span>${[T("Enviada", "Sent"), T("Aceptada", "Accepted"), T("Lista", "Ready"), T("Recogida", "Picked up")].map((x, i) => `<li class="${i < ix || (i === ix && s === "done") ? "done" : i === ix ? "now" : ""}"${i === ix ? ' aria-current="step"' : ""}><i></i>${x}</li>`).join("")}</ol>` : "";
   const miss = d && Array.isArray(d.miss) && d.miss.length ? `<p class="note closed" style="margin-top:12px">${T("No había: ", "Not available: ")}${esc(d.miss.map(dn).join(", "))}. ${T("Lo quitamos de tu orden.", "We took it off your order.")}</p>` : "";
-  const fin = ["done", "dec", "cxl"].includes(s);
+  const fin = ["done", "dec", "cxl", "gone"].includes(s);
   $("statusView").innerHTML = `<div class="st" aria-live="polite">
     <div class="badge ${cls}" aria-hidden="true">${icon}</div><h1>${esc(h1)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}${track}${miss}${alertCard(s)}
-    <div class="card"><div class="row"><span>${no ? T("Número de orden", "Order number") : T("Código", "Code")}</span><span class="big">${no ? "#" + esc(no) : esc(code)}</span></div>
+    <div class="card">${["dec", "cxl", "gone"].includes(s) ? "" : `<div class="codebox"><small>${T("MUESTRA AL MESERO", "SHOW TO SERVER", "À MONTRER AU SERVEUR", "MOSTRE AO GARÇOM")}</small><b translate="no" aria-label="${esc(code.split("").join(" "))}">${esc(code)}</b></div>`}${no ? `<div class="row"><span>${T("Número de orden", "Order number")}</span><span class="big">#${esc(no)}</span></div>` : ""}
       <div class="row"><span>${T("A nombre de", "Name")}</span><b>${esc(b.name)}</b></div>
       <div class="row"><span>${T("Recogido", "Pickup")}</span><b>${eta && s === "acc" ? T("cerca de las ", "around ") + clock(eta) : wantAt ? clock(wantAt) : T("lo antes posible", "as soon as possible")}</b></div>
       <div class="row"><span>${T("Total", "Total")}${d && typeof d.tot === "number" && d.tot !== est ? " " + T("(confirmado)", "(confirmed)") : ""}</span><b>${money(tot)}</b></div>
@@ -1321,7 +1358,7 @@ async function fbApi() {
   const gp = () => { const p = new au.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); return p; };
   const popOr = async (fn, redirect) => { try { return await fn(); } catch (e) { const c = e && e.code; if (redirect && ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"].includes(c)) return redirect(); throw e; } };
   /* a copy that only exists on this phone (not yet on the server) is ignored, so "sent" always means the restaurant has it */
-  const snap = (ref, cb, err) => fs.onSnapshot(ref, { includeMetadataChanges: true }, s => { if (s.metadata.hasPendingWrites) return; cb(s.exists() ? { ...s.data(), at: s.data().at && s.data().at.toMillis ? s.data().at.toMillis() : null } : null); }, err || (e => console.warn(e)));
+  const snap = (ref, cb, err) => fs.onSnapshot(ref, { includeMetadataChanges: true }, s => { if (s.metadata.hasPendingWrites) return; cb(s.exists() ? { ...s.data(), at: s.data().at && s.data().at.toMillis ? s.data().at.toMillis() : null } : null, s.metadata.fromCache); }, err || (e => console.warn(e)));
   return {
     menu: cb => fs.onSnapshot(fs.doc(db, "biz", BID, "pub", "menu"), s => cb(s.exists() ? s.data() : null), e => { console.warn("Menu", e); cb(undefined); }),
     create: async (id, body) => {
