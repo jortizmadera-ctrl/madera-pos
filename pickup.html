@@ -328,11 +328,11 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
 @keyframes spShine { from { background-position: 130% 0; } to { background-position: -40% 0; } }
 #spB { transform: scaleY(1.15); } #spB.green { color: #12891f; margin-left: .012em; }
 #spS { position: absolute !important; left: 0; top: 0; transform: scaleY(1.15); visibility: hidden; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,248,230,.45) 45.5%, #fffdf6 50%, rgba(255,248,230,.45) 54.5%, transparent 60%) 125% 0 / 200% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-#spS span + span { margin-left: .012em; } #spS.go { visibility: visible; animation: spSweep calc(1.05s * var(--k, 1)) cubic-bezier(.42,.05,.45,1) both; } @keyframes spSweep { from { background-position: 125% 0; } to { background-position: -25% 0; } }
+#spS span + span { margin-left: .012em; } #spS.spgo { visibility: visible; animation: spSweep calc(1.05s * var(--k, 1)) cubic-bezier(.42,.05,.45,1) both; } @keyframes spSweep { from { background-position: 125% 0; } to { background-position: -25% 0; } }
 .wlogo { display: inline-flex; font: 900 min(31px, 7.8vw)/1.15 "MaderaWood", Montserrat, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.022em; white-space: nowrap; text-transform: none; transform: scaleY(1.15); } .wlogo b { font-weight: 900; } .wlogo > span { color: #12891f; margin-left: .012em; }
 @media (forced-colors: active) { .wlogo b { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; } }
 .sptr { position: absolute; left: 0; top: 0; width: .5em; min-width: 26px; height: auto; z-index: 3; opacity: 0; transform: translate(var(--px, 5em), var(--py, 3em)) scale(var(--ps, 1)); transition: transform var(--pd, .42s) cubic-bezier(.3,.8,.3,1), opacity .18s ease; filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); } .sptr.on { opacity: 1; }
-.spring { position: absolute; z-index: 2; width: .7em; height: .7em; margin: -.35em 0 0 -.35em; border-radius: 50%; border: 2px solid rgba(255,246,234,.9); opacity: 0; pointer-events: none; } .spring.go { animation: spRing .3s ease-out; } @keyframes spRing { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
+.spring { position: absolute; z-index: 2; width: .7em; height: .7em; margin: -.35em 0 0 -.35em; border-radius: 50%; border: 2px solid rgba(255,246,234,.9); opacity: 0; pointer-events: none; } .spring.spgo { animation: spRing .3s ease-out; } @keyframes spRing { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
 .spmenu { position: absolute !important; left: 50%; bottom: calc(100% + 12px); display: flex !important; font: 600 15px/1 ui-sans-serif, system-ui, -apple-system, sans-serif; letter-spacing: 0; background: #fffaf2; color: #2b1206; border-radius: 11px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transform: translate(-50%, 8px) scale(.9); transition: opacity .13s ease, transform .16s ease; } .spmenu.on { opacity: 1; transform: translate(-50%, 0); } .spmenu b { font-weight: 600; padding: 11px 16px; } .spmenu b + b { border-left: 1px solid rgba(43,18,6,.16); } .spmenu b.hit { background: #12891f; color: #fff; }
 .splash-screen .tagline { color: #e8d9c6; letter-spacing: .2em; margin-top: 1rem; font-size: clamp(.68rem, 2.6vw, .98rem); padding-left: .2em; }
 @media (prefers-reduced-motion: reduce) { #spA.wood, #spA.shine::after { animation: none; } }
@@ -390,7 +390,7 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
     const wide = s => { M.textContent = s; return M.getBoundingClientRect().width / fs; }, room = (em, ms) => { line.style.transition = ms ? "width " + ms * k + "ms cubic-bezier(.4,0,.2,1)" : "none"; line.style.width = em.toFixed(3) + "em"; };
     const wM = wide(WOOD), wS = wide(" " + TAIL), wP = wide(TAIL); room(wide(NAME), 0);
     const at = (el, fx, fy, ms) => { const l = line.getBoundingClientRect(), r = el.getBoundingClientRect(), x = r.left - l.left + r.width * fx, y = r.top - l.top + r.height * fy; P.style.setProperty("--pd", ms * k + "ms"); P.style.setProperty("--px", x + "px"); P.style.setProperty("--py", y + "px"); R.style.left = x + "px"; R.style.top = y + "px"; };
-    const click = async () => { P.style.setProperty("--pd", 60 * k + "ms"); P.style.setProperty("--ps", ".84"); R.classList.remove("go"); void R.offsetWidth; R.classList.add("go"); await sleep(65); P.style.setProperty("--ps", "1"); await sleep(65); };
+    const click = async () => { P.style.setProperty("--pd", 60 * k + "ms"); P.style.setProperty("--ps", ".84"); R.classList.remove("spgo"); void R.offsetWidth; R.classList.add("spgo"); await sleep(65); P.style.setProperty("--ps", "1"); await sleep(65); };
     const type = async (el, s, from, to, total) => { const n = Math.abs(to - from) + (from ? 0 : -1) + 1; for (let i = from; from < to ? i <= to : i >= to; i += from < to ? 1 : -1) { if (done) return; el.textContent = s.slice(0, i); await sleep(total / n); } };
     // 1. Type the name
     await type(A, NAME, 1, NAME.length, 372); if (done) return;
@@ -408,7 +408,7 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
     room(wM + .012 + wP, 150); await sleep(150); B.className = "green";
     await type(B, TAIL, 1, TAIL.length, 270); await sleep(80); if (done) return;
     // 5. One shine across the whole logo, the line under it, then the app
-    cursorEl.classList.add("is-hidden"); taglineEl.classList.add("is-visible"); S.classList.add("go");
+    cursorEl.classList.add("is-hidden"); taglineEl.classList.add("is-visible"); S.classList.add("spgo");
     await sleep(1230); finishSplash();
   }
   runSplash().catch(finishSplash);
