@@ -1734,8 +1734,11 @@ window.addEventListener("load", function () {
   let done = false;
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+  /* The strip around the phone's clock is brown like the opening, then goes back to the app's color */
+  const tcM = document.createElement("meta"); tcM.name = "theme-color"; tcM.id = "spTC"; tcM.content = "#280d00";
+  try { document.querySelector('meta[name="theme-color"]').before(tcM); } catch (e) {}
   function finishSplash() {
-    if (done) return; done = true;
+    if (done) return; done = true; tcM.remove();
     removeEventListener("pointerdown", skip, true); removeEventListener("keydown", skip, true);
     splash.classList.add("is-done");
     const gone = () => { if (splash.parentNode) splash.remove(); };
@@ -5506,7 +5509,7 @@ function applyLookBase() {
   const st = document.documentElement.style, L = look || {};
   ["--bg", "--panel", "--line", "--fg", "--muted", "--accent", "--accent-fg", "--accent-soft", "--warn", "--danger", "--ok", "--scrim", "--font-body", "--font-display"].forEach(v => st.removeProperty(v));
   st.colorScheme = "";
-  const tc = document.querySelector('meta[name="theme-color"]');
+  const tc = document.querySelector('meta[name="theme-color"]:not(#spTC)');
   if (L.bg && /^#[0-9a-f]{6}$/i.test(L.bg)) {
     const [r, g, b] = hexRGB(L.bg);
     const isDark = lumOf(L.bg) < .32;
@@ -6711,7 +6714,7 @@ const AC_DOT = { green: "#2f6b34", blue: "#1f5fa8", teal: "#0e6f6a", gold: "#8a5
 function osMore() { try { return !!(window.matchMedia && matchMedia("(prefers-contrast: more)").matches); } catch (e) { return false; } }   /* the phone or computer itself asks for more contrast */
 function applyDvc() {                                             /* adds this device's overrides on top of whatever applyLook just set */
   const r = document.documentElement, st = r.style, hcOn = !!dvc.hc || osMore();
-  try { document.querySelectorAll('meta[name="theme-color"]').forEach(m => { if (!m.dataset.c) m.dataset.c = m.content; m.content = r.dataset.theme === "dark" ? "#111510" : r.dataset.theme === "light" ? "#2f6b34" : m.dataset.c; }); } catch (e) {}   /* Version 6.7 · the top of the screen follows the theme */
+  try { document.querySelectorAll('meta[name="theme-color"]:not(#spTC)').forEach(m => { if (!m.dataset.c) m.dataset.c = m.content; m.content = r.dataset.theme === "dark" ? "#111510" : r.dataset.theme === "light" ? "#2f6b34" : m.dataset.c; }); } catch (e) {}   /* Version 6.7 · the top of the screen follows the theme */
   const dark = r.dataset.theme === "dark" || (r.dataset.theme !== "light" && !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)) || !!(look && look.bg && /^#[0-9a-f]{6}$/i.test(look.bg) && lumOf(look.bg) < .32);
   if (dvc.pw && dvc.pw !== 72) st.setProperty("--prw", dvc.pw + "mm"); else st.removeProperty("--prw");          /* Version 5.1 · receipt width on this device's printer */
   if (dvc.fz) st.setProperty("--fz", String([1, 1.1, 1.22, 1.38][dvc.fz])); else st.removeProperty("--fz");
