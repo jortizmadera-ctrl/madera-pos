@@ -60,12 +60,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (prefers-color-scheme:dark){.demo{background:#3a3014;color:#f3dc9a}}
 
 main{max-width:760px;margin:0 auto;padding:0 16px calc(120px + var(--safe-b))}
-.hero{margin:6px 0 14px;padding:22px 20px;border-radius:24px;background:linear-gradient(135deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 70%,#1a2a14) 100%);color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero{margin:6px 0 14px;padding:22px 20px;border-radius:24px;background:linear-gradient(135deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 70%,#1a2a14) 100%);color:var(--on-solid,#fff);box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
 .hero h1{margin:0 0 4px;font-size:clamp(24px,6vw,32px);line-height:1.1;letter-spacing:-.5px}
 .hero p{margin:0;opacity:.92}
 .hero .info{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.hero .info a,.hero .info span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.hero .info a,.hero .info span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:var(--on-solid,#fff);text-decoration:none;font-size:14px;font-weight:600}
 .note{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .note.closed{border-color:color-mix(in srgb,var(--warm) 50%,var(--line));background:color-mix(in srgb,var(--warm) 9%,var(--card))}
 
@@ -95,11 +95,11 @@ main{max-width:760px;margin:0 auto;padding:0 16px calc(120px + var(--safe-b))}
 .idacts input{position:absolute;width:1px;height:1px;opacity:0}
 .idacts label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 .idmsg{margin-top:10px;font-weight:600}
-.idcam{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;background:#000;color:#fff}
+.idcam{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;background:#000;color:var(--on-solid,#fff)}
 .idcam video{display:block;width:100%;max-height:52vh;object-fit:cover}
 .idcam .idframe{position:absolute;left:4%;right:4%;top:22%;height:36%;border:3px solid #22c55e;border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
 .idcam p{margin:0;padding:10px 12px;font-size:14px;background:#111}
-.idcam button{position:absolute;top:8px;right:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font-weight:700}
+.idcam button{position:absolute;top:8px;right:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:var(--on-solid,#fff);font-weight:700}
 .idmsg.bad{color:var(--bad)}.idmsg.ok{color:var(--ok)}
 .alcid{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));font-size:14px}
 @media (prefers-reduced-motion:reduce){.totop{transition:none}}
@@ -279,6 +279,20 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
 .askrow{display:flex;gap:10px}.askrow button{flex:1}
 @keyframes shUp{from{transform:translateY(100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.askcard{animation:none}}
+
+/* ===== Version 7 of the checklist · menu rows share one section, close on the left, shadows only on things that float ===== */
+:root{--on-solid:#fff}
+@media (max-width:639.98px){
+.items{gap:0;grid-template-columns:1fr;background:var(--card);border-radius:18px;overflow:hidden}
+.items .item{border:0;border-radius:0;box-shadow:none;background:transparent;position:relative}
+.items .item:active{transform:none;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.items .item+.item::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line);pointer-events:none}
+.items .item:focus-visible{outline-offset:-3px}
+}
+.hero,.lang button[aria-pressed="true"],.langsel select{box-shadow:none}
+.sh{align-items:center}.sh .x{order:-1}
+.sh .shok{flex:none;background:none;border:0;color:var(--acc);font:inherit;font-weight:700;font-size:17px;padding:10px 4px;min-height:44px}.sh .shok[hidden]{display:none}
+@supports (corner-shape:squircle){.items,.card,.sheet,.askcard,.hero{corner-shape:squircle}}
 </style>
 <style>
 /* ===== Version 3 · start animation, the same as INDEXPOS's: types TBT PICKUP, deletes UP, types -UP in green, then the tagline.
@@ -408,7 +422,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 6.7";
+const APP_VER = "Madera Pickup · Version 7";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -694,7 +708,7 @@ function drawCats() {
     const vis = cats.map((c, ci) => [c, ci]).filter(([c]) => catShown(k, c) && (c[2] || []).length);
     if (!vis.length) return "";
     return `<div class="cgh">${k === "food" ? T("Comida", "Food") : T("Bebidas", "Drinks")}</div><div class="cgrid">${vis.map(([c, ci]) => { const n = (c[2] || []).length, id = "cat-" + k + "-" + ci;
-      return `<button type="button" data-jump="${id}"${curCat === id ? ' aria-current="true"' : ""}><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}<small>${n} ${n === 1 ? T("artículo", "item") : T("artículos", "items")}${blocked(c[0]) ? " · 🔞" : ""}</small></button>`; }).join("")}</div>`;
+      return `<button type="button" data-jump="${id}"${curCat === id ? ' aria-current="true"' : ""}><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}<small>${n} ${n === 1 ? T("artículo", "item") : T("artículos", "items")}${blocked(c[0]) ? " · 18+" : ""}</small></button>`; }).join("")}</div>`;
   }).join("") + `<div class="idacts"><button type="button" data-jumptop="1">↑ ${T("Volver arriba", "Back to top")}</button></div>`;
 }
 
@@ -902,7 +916,7 @@ function addPicked() {
   if (same) same.q = Math.min(40, same.q + line.q); else cart.push(line);
   if (cart.length > MAX_LINES) { cart.pop(); toast(T("Tu orden ya tiene muchos artículos. Llámanos para órdenes grandes.", "Your order is already very large. Call us for big orders.")); }
   saveCart(); hideSheet(); pick = null;
-  if (p.edit != null) { drawCart(); showSheet("cartSheet"); } else { toast(T("Añadido: ", "Added: ") + dn(line.n)); bumpCart(); chime("add"); }
+  if (p.edit != null) { drawCart(); showSheet("cartSheet"); } else { srSay(T("Añadido: ", "Added: ") + dn(line.n)); haptic(); bumpCart(); chime("add"); }
   renderMenu(); renderCartBar();
 }
 const saveCart = () => LS.set(K("cart"), cart);
@@ -979,7 +993,7 @@ async function send() {
   /* If it didn't go through, the order is kept on this phone (and Firebase keeps trying in the background). The status screen offers Try again. */
   cart = []; saveCart(); when = "asap"; hideSheet(); if (ok) chime("add"); else toast(T("Todavía no se envió. Revisa tu conexión.", "Not sent yet. Check your connection."));
   scrollTo(0, 0); follow(); renderAll();
-  if (ok) setTimeout(a2hsShow, 2500); if (ok) posNewPing(); if (ok) alertAuto(alertAsk);   /* Version 6.2 */
+  if (ok) setTimeout(a2hsShow, 2500); if (ok) posNewPing(); if (ok) { haptic(); alertAuto(alertAsk); }   /* Version 6.2 */
 }
 async function push() {
   try {
@@ -1161,6 +1175,27 @@ function ask(msg, yes, no) {
     m.classList.add("on"); setTimeout(() => { try { n.focus(); } catch (e) {} }, 40);
   });
 }
+
+/* ===== Version 7 of the checklist ===== */
+let hapEl = null;
+function haptic() { try { if (navigator.vibrate) { navigator.vibrate(12); return; } if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) return; if (!hapEl) { hapEl = document.createElement("label"); hapEl.setAttribute("aria-hidden", "true"); hapEl.style.cssText = "position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden"; hapEl.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(hapEl); } hapEl.click(); } catch (e) {} }
+function srSay(m) { let r = document.getElementById("srLive"); if (!r) { r = document.createElement("div"); r.id = "srLive"; r.setAttribute("aria-live", "polite"); r.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"; document.body.appendChild(r); } r.textContent = ""; setTimeout(() => { r.textContent = m; }, 40); }
+/* sheets: close on the left, the main button on the right of the top bar too; drag the top down to close */
+(function () {
+  const OK = { itemSheet: ["itGo", () => T("Añadir", "Add")], cartSheet: ["ctGo", () => T("Enviar", "Send")] };
+  document.querySelectorAll("section.sheet").forEach(sh => {
+    const o = OK[sh.id], h = sh.querySelector(".sh"); if (!o || !h) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "shok"; b.hidden = true; h.appendChild(b);
+    b.addEventListener("click", () => { const t = document.getElementById(o[0]); if (t && !t.disabled) t.click(); });
+    const sync = () => { const t = document.getElementById(o[0]), l = o[1](); if (b.textContent !== l) b.textContent = l; b.hidden = !t || t.hidden || t.disabled; };
+    if (window.MutationObserver) new MutationObserver(sync).observe(sh, { attributes: true, attributeFilter: ["class", "disabled", "hidden"], childList: true, subtree: true });
+  });
+  const PH = matchMedia("(max-width: 700px)"); let st = null;
+  document.addEventListener("touchstart", e => { const sh = e.target.closest && e.target.closest("section.sheet.on"); if (!sh || !PH.matches || e.touches.length !== 1 || e.target.closest("input, textarea, select")) return; const y = e.touches[0].clientY; if (y - sh.getBoundingClientRect().top > 64) return; const x = sh.querySelector(".sh .x"); if (x) { st = { sh, x, y0: y, dy: 0 }; sh.style.transition = "none"; } }, { passive: true });
+  document.addEventListener("touchmove", e => { if (!st) return; st.dy = Math.max(0, e.touches[0].clientY - st.y0); st.sh.style.transform = st.dy ? "translateY(" + st.dy + "px)" : ""; }, { passive: true });
+  const end = () => { if (!st) return; const { sh, x, dy } = st; st = null; sh.style.transition = ""; sh.style.transform = ""; if (dy > 90) x.click(); };
+  document.addEventListener("touchend", end, { passive: true }); document.addEventListener("touchcancel", end, { passive: true });
+})();
 function endActive() { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } active = null; live = null; LS.del(K("active")); scrollTo(0, 0); renderAll(); }
 
 /* ---------- customer accounts (Drop 2) ----------
