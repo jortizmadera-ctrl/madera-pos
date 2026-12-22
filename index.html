@@ -12651,7 +12651,7 @@ function ask(msg, opt) {
   const PH = window.matchMedia ? matchMedia("(max-width: 700px)") : null, EASE = "cubic-bezier(.22,1.35,.36,1)";
   const CL = /^(cancel|cancelar|close|cerrar|annuler|fermer|fechar)$/i;
   const closer = m => [...m.querySelectorAll("button")].find(b => b.offsetParent !== null && CL.test((b.textContent || "").trim()));
-  const soft = (v, max) => max * (1 - Math.exp(-v / (max * 1.6))); let st = null;
+  const soft = (v, max) => max * (1 - Math.exp(-v / (max * 1.15))); let st = null;
   const clean = c => { c.classList.add("noin"); c.style.transition = c.style.transform = c.style.height = c.style.animation = c.style.boxSizing = ""; };
   document.addEventListener("touchstart", e => {
     if (!PH || !PH.matches || e.touches.length !== 1 || st) return;
@@ -12662,8 +12662,8 @@ function ask(msg, opt) {
   }, { passive: true });
   function move(e) {
     if (!st) return; if (e.cancelable) e.preventDefault(); const { c } = st, raw = st.raw = e.touches[0].clientY - st.y0;
-    if (raw < 0) { c.style.transform = ""; c.style.height = st.h0 + (st.pin ? soft(-raw, 46) : Math.min(-raw, Math.max(0, st.max - st.h0))) + "px"; }
-    else { c.style.height = ""; c.style.transform = "translateY(" + (st.b ? raw : soft(raw, 64)) + "px)"; }
+    if (raw < 0) { c.style.transform = ""; c.style.height = st.h0 + (st.pin ? soft(-raw, 110) : Math.min(-raw, Math.max(0, st.max - st.h0))) + "px"; }
+    else { c.style.height = ""; c.style.transform = "translateY(" + (st.b ? raw : soft(raw, 90)) + "px)"; }
   }
   function end() {
     if (!st) return; const { c, b, pin, raw, h0, max } = st; st = null; const go = "transform .34s " + EASE + ", height .34s " + EASE;
