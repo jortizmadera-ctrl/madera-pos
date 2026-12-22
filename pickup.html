@@ -1187,7 +1187,7 @@ function srSay(m) { let r = document.getElementById("srLive"); if (!r) { r = doc
     const o = OK[sh.id], h = sh.querySelector(".sh"); if (!o || !h) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "shok"; b.hidden = true; h.appendChild(b);
     b.addEventListener("click", () => { const t = document.getElementById(o[0]); if (t && !t.disabled) t.click(); });
-    const sync = () => { const t = document.getElementById(o[0]), l = o[1](); if (b.textContent !== l) b.textContent = l; b.hidden = !t || t.hidden || t.disabled; };
+    const sync = () => { const t = document.getElementById(o[0]), l = o[1](); if (b.textContent !== l) b.textContent = l; const off = !t || t.hidden || t.disabled; if (b.hidden !== off) b.hidden = off; };
     if (window.MutationObserver) new MutationObserver(sync).observe(sh, { attributes: true, attributeFilter: ["class", "disabled", "hidden"], childList: true, subtree: true });
   });
   const PH = matchMedia("(max-width: 700px)"); let st = null;
