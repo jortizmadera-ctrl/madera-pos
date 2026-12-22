@@ -1,6 +1,6 @@
 /* INDEXPOS service worker: keeps the POS working offline, with a short wait for a slow connection ("Lie-Fi"). */
-const V = "indexpos-v22";   /* Version 6.1 · Main Menu: 4, 6 or 9 per page, simpler editing, pictures fill by themselves */   /* change this name when you publish a new index.html, so every device picks it up */
-const SHELL = ["./", "index.html", "config.js", "manifest.json", "icon-512.png", "icon-192.png", "icon-180.png"];
+const V = "indexpos-v23";   /* Version 6.2 · front page, French and Portuguese load only when used, Madera Pickup in 4 languages and on the home screen */   /* change this name when you publish a new index.html, so every device picks it up */
+const SHELL = ["./", "index.html", "config.js", "manifest.json", "icon-512.png", "icon-192.png", "icon-180.png", "lang-frpt.json"];
 const PAGES = ["privacy.html", "terms.html", "refunds.html", "cookies.html", "accessibility.html"];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
 const NET_TIMEOUT_MS = 3500;
@@ -58,7 +58,7 @@ self.addEventListener("fetch", e => {
   /* Only the POS's own files are kept. Any other page on this address passes straight through and can never replace the POS's offline copy. */
   const here = new URL("./", location).pathname, name = u.pathname.slice(here.length);
   if (u.pathname === here || name === "index.html") return netFirst(e, r, ["index.html", "./"]);
-  if (name === "config.js" || PAGES.includes(name)) return netFirst(e, r, [name]);
+  if (name === "config.js" || name === "lang-frpt.json" || PAGES.includes(name)) return netFirst(e, r, [name]);
   if (name === "icon-512.png" || name === "icon-192.png" || name === "icon-180.png" || name === "manifest.json") {
     e.respondWith(
       caches.match(name).then(m => m || fetch(r).then(res => {
