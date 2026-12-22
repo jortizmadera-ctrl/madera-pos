@@ -485,7 +485,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 7.1";
+const APP_VER = "Madera Pickup · Version 7";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
