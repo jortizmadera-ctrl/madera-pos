@@ -257,7 +257,6 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
   html.hastbar #tabs > #tabHelp { width: 42px; height: 42px; min-width: 0; padding: 0; margin: 0; border: 0; border-radius: 50%; position: static; background: var(--accent); color: var(--accent-fg); font-size: 19px; }
   html.hastbar :is(#posView, #listView, #simpleView, #staffView, #cashView, #tablesView, #giftView) > .top, html.hastbar #onlineView .onlhead { padding-right: 56px; }
   html.hastbar .top [data-go="pos"] { display: none !important; }
-  html.hastbar.barhome :is(#listView, #simpleView, #staffView, #cashView, #tablesView, #giftView) > .top [data-back] { display: none !important; }
   html.hastbar .top { gap: 6px 14px; }
   html.scrolled :is(#listView, #simpleView, #staffView, #cashView, #tablesView, #giftView) > .top .who { display: none; }
   html.hastbar .toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
@@ -302,6 +301,12 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
   .modal > .pcard { transition: none; } .modal > .pcard.shfull { height: calc(100% - 20px); }
 }
 :root { --bk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }
+@media (max-width: 700px) {
+  html.hastbar .top .who { text-align: left !important; align-items: flex-start; margin-left: 0 !important; justify-content: flex-start; }
+  html.hastbar section[id$="View"]:not(#posView) > .top .brand { flex: 1 1 0; min-width: 0; }
+  #homeView .helpb, #homeHelp { background: var(--glass) !important; color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent), var(--glassl) !important; border: 0 !important; }
+}
+:root { --glass: color-mix(in srgb, var(--panel) 84%, transparent); }
 </style>
 <title>Madera POS · Point of sale for bars and restaurants in Puerto Rico</title>
 <meta name="description" content="Madera POS is a point of sale for bars and restaurants in Puerto Rico. Works offline, in English, Spanish, French and Portuguese: orders, kitchen screen, cash drawer, staff and reports.">
@@ -12545,7 +12550,7 @@ onReady(() => { const L = document.getElementById("lines"); if (!L || !window.Mu
 /* an error shows right under the box it is about (or under the button you tapped), not as a message at the bottom */
 let lastFld = null;
 document.addEventListener("focusin", e => { if (e.target.matches && e.target.matches("input, textarea, select")) lastFld = e.target; });
-const ERRQ = /(^|[^a-z])(type|enter|choose|pick|fill|must|needs?|at least|can't be|cannot be|don't match|wrong|already|is too|must be|valid|first|empty|keep at|escrib[ea]|escog[ea]|elig[ea]|selecciona|pon|llena|deben?|necesitas?|al menos|no puede|no coinciden|incorrect[oa]|v[aá]lid[oa]|ya est[aá]|ya existe|ya se us|primero|saisissez|tapez|entrez|choisissez|sélectionnez|doit|doivent|au moins|déjà|d’abord|digite|escolha|selecione|devem?|pelo menos|primeiro|já|incorreta|não pode|não coincidem)([^a-z]|$)/i;
+const ERRQ = /(^|[^a-z])(type|enter|choose|pick|fill|must|needs?|at least|can't be|cannot be|give it|are from|between|up to|like \d|ponle|son de|entre|hasta|donnez|sont de|dê um|são de|don't match|wrong|already|is too|must be|valid|first|empty|keep at|escrib[ea]|escog[ea]|elig[ea]|selecciona|pon|llena|deben?|necesitas?|al menos|no puede|no coinciden|incorrect[oa]|v[aá]lid[oa]|ya est[aá]|ya existe|ya se us|primero|saisissez|tapez|entrez|choisissez|sélectionnez|doit|doivent|au moins|déjà|d’abord|digite|escolha|selecione|devem?|pelo menos|primeiro|já|incorreta|não pode|não coincidem)([^a-z]|$)/i;
 function ferrOff(root) { (root || document).querySelectorAll(".ferr").forEach(x => x.remove()); document.querySelectorAll('[aria-invalid="true"][data-ferr]').forEach(x => { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); delete x.dataset.ferr; }); }
 function errInline(msg) {
   const m = String(msg || "").trim(), b0 = lastBtn; if (!m || m.length > 130 || !ERRQ.test(m) || view === "pos" && !(b0 && b0.closest(".modal")) || Date.now() - lastBtnAt > 2500 || !b0 || b0.closest("#tbar, #tabs, .pmenu")) return false;
@@ -12594,7 +12599,7 @@ function gsPaint() {
   const grp = (h, r) => r.length ? `<h3 class="gsh">${esc(h)}</h3><div class="gsg">${r.join("")}</div>` : "", row = (a, main, sub, end) => `<button type="button" data-gs="${esc(a)}"><span>${esc(main)}${sub ? `<small>${esc(sub)}</small>` : ""}</span>${end ? `<b>${esc(end)}</b>` : ""}</button>`;
   const scr = TB_OPTS.map(o => o[0]).concat(["custom", "inv"]).filter(v => (v === "home" || smShows(v)) && (adm || !["reports", "staff", "stock", "cust", "custom", "inv"].includes(v)) && (v !== "online" || pkCfg().on));
   if (!tk.length) { box.innerHTML = grp(L4("Recent", "Recientes", "Récents", "Recentes"), seenV.filter(v => v !== "search" && viewName(v)).slice(0, 6).map(v => row("v:" + v, viewName(v)))); return; }
-  const it = []; for (const k of ["Food", "Drinks"]) for (const c of M[k]) for (const i of c[2]) if (it.length < 14 && hit([i[0], dn(i[0]), i[1], c[0], dc(c[0])].join(" "))) it.push(row("i:" + dn(i[0]), dn(i[0]), [i[1] ? ds(i[1]) : "", dc(c[0])].filter(Boolean).join(" · "), typeof i[2] === "number" ? money(i[2]) : ""));
+  const it = []; for (const k of ["Food", "Drinks"]) for (const c of M[k]) for (const i of c[2]) if (it.length < 14 && hit([i[0], dn(i[0]), i[1], c[0], dc(c[0])].join(" "))) it.push(row("i:" + dn(i[0]), dn(i[0]), [i[1] ? ds(i[1]) : "", dc(c[0])].filter(Boolean).join(" · "), typeof i[2] === "number" ? money(Math.round(i[2] * 100)) : ""));
   const od = liveOpens().filter(o => hit("#" + o.no + " " + (o.label || "") + " " + (o.user || ""))).slice(0, 8).map(o => row("o:" + o.no, "#" + o.no + (o.label ? " · " + o.label : ""), o.user || ""));
   const h = grp(L4("Menu items", "Artículos del menú", "Articles du menu", "Itens do cardápio"), it) + grp(L4("Open orders", "Órdenes abiertas", "Commandes ouvertes", "Pedidos abertos"), od) + grp(L4("Screens", "Pantallas", "Écrans", "Telas"), scr.filter(v => hit(viewName(v))).map(v => row("v:" + v, viewName(v)))) + (adm ? grp(L4("Settings", "Ajustes", "Réglages", "Ajustes"), fsFind(gsV).slice(0, 7).map(n => row("s:" + n, L2(FS_IDX[n][1], FS_IDX[n][2])))) : "");
   box.innerHTML = (h || `<p class="fsnone">${L4("Nothing found here.", "No se encontró nada aquí.", "Rien trouvé ici.", "Nada encontrado aqui.")}</p>`) + (smShows("paid") ? grp("", [row("t:" + gsV, L4("Look in Transactions for ", "Buscar en Transacciones: ", "Chercher dans Transactions : ", "Procurar em Transações: ") + "“" + gsV + "”")]).replace('<h3 class="gsh"></h3>', '<div style="height:18px"></div>') : "");
