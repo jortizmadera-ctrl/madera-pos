@@ -146,6 +146,21 @@ html:not(.noanim) .pkpill.hot { animation: pkGlow 1.6s ease-in-out infinite; }
 }
 /* Version 6.3 · error report in Help */
 .erwrap .erdev { border-top: 1px solid var(--line); padding: 8px 0; } .erwrap .erdev small { display: block; color: var(--muted); } .erwrap ul { margin: 6px 0 0; padding-left: 18px; } .erwrap li { margin: 4px 0; word-break: break-word; } .erwrap time { color: var(--muted); font-size: .9em; } .erwrap .ern { font-weight: 700; color: var(--warn); } .erwrap .erok { color: var(--ok); font-weight: 600; }
+/* Version 6.4 · pinned settings, alerts on this device */
+#simpleBody .skpanel.pinable { position: relative; } #simpleBody .skpanel.pinable > .pinbtn + * { padding-right: 44px; }
+.pinbtn { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font-size: 16px; line-height: 1; padding: 0; cursor: pointer; opacity: .5; filter: grayscale(1); }
+.pinbtn[aria-pressed="true"] { opacity: 1; filter: none; border-color: var(--accent); background: var(--accent-soft); } .pinbtn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.pinrow { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); } .pinrow .pinnote { margin: 0; }
+.pinhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; } .pinhead .pinedit { min-height: 36px; padding: 4px 14px; }
+.pintiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .pintile { display: flex; flex-direction: column; gap: 4px; }
+.pinopen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; font-size: .85em; line-height: 1.2; text-align: center; cursor: pointer; }
+.pinopen svg, .pinpick svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pintile.on .pinopen { border-color: var(--accent); background: var(--accent-soft); }
+.pinctl { display: flex; gap: 4px; justify-content: center; } .pinctl button { min-width: 30px; min-height: 30px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); } .pinctl button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pinpick { margin-top: 10px; } .pinpick .hicons { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin-top: 6px; } .pinpick .hicons button { height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); } .pinpick .hicons button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+#simpleBody .skpanel.pinhid { display: none; } #simpleBody .skpanel.pinfoc { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pinbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-weight: 600; }
+.pacard .pachk { display: block; margin-top: 8px; } .pacard .pachk small { display: block; color: var(--muted); font-weight: normal; margin: 2px 0 0 26px; }
 </style>
 <title>Madera POS · Point of sale for bars and restaurants in Puerto Rico</title>
 <meta name="description" content="Madera POS is a point of sale for bars and restaurants in Puerto Rico. Works offline, in English, Spanish, French and Portuguese: orders, kitchen screen, cash drawer, staff and reports.">
@@ -2004,7 +2019,7 @@ const DEFAULT_MENU = JSON.stringify({ food: M.Food, drinks: M.Drinks, sides: SID
 const LANGKEY = "indexpos-lang-v1";
 const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español", fr: "Français", pt: "Português" }, LOCMAP = { en: "en-US", es: "es-PR", fr: "fr-FR", pt: "pt-BR" };
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
-const LXD = Object.create(null); LXD["Version 6.3 · Madera Pickup customers can turn on alerts and get a notification when their order is accepted and when it's ready. The Help button is a round ?, and Help has an error report with the recent errors from every device."] = ["Version 6.3 · Les clients de Madera Pickup peuvent activer les alertes et recevoir une notification quand leur commande est acceptée et quand elle est prête. Le bouton d’aide est un ? rond, et l’Aide contient un rapport avec les erreurs récentes de tous les appareils.", "Versão 6.3 · Os clientes do Madera Pickup podem ativar alertas e receber uma notificação quando o pedido é aceito e quando fica pronto. O botão de Ajuda é um ? redondo, e a Ajuda tem um relatório com os erros recentes de todos os dispositivos."];   /* Version 6.2 · filled from lang-frpt.json when French or Portuguese is used (see lxLoad) */
+const LXD = Object.create(null); LXD["Version 6.4 · Alerts on this device: each phone, tablet or computer can get a notification when another device takes a payment (“Order #6 paid with cash”) and when a new online order comes in, even with the POS closed (Customizations > This device). Pin your favorite settings with 📌 to keep them at the top of Customizations, with an icon you can change."] = ["Version 6.4 · Alertes sur cet appareil : chaque téléphone, tablette ou ordinateur peut recevoir une notification quand un autre appareil encaisse (« Commande n°6 payée en espèces ») et quand une nouvelle commande en ligne arrive, même POS fermé (Personnalisations > Cet appareil). Épinglez vos réglages favoris avec 📌 pour les garder en haut des Personnalisations, avec une icône modifiable.", "Versão 6.4 · Alertas neste dispositivo: cada celular, tablet ou computador pode receber uma notificação quando outro dispositivo recebe um pagamento (“Pedido #6 pago em dinheiro”) e quando chega um novo pedido online, mesmo com o POS fechado (Personalizações > Este aparelho). Fixe seus ajustes favoritos com 📌 para mantê-los no topo das Personalizações, com um ícone que você pode trocar."]; LXD["Version 6.3 · Madera Pickup customers can turn on alerts and get a notification when their order is accepted and when it's ready. The Help button is a round ?, and Help has an error report with the recent errors from every device."] = ["Version 6.3 · Les clients de Madera Pickup peuvent activer les alertes et recevoir une notification quand leur commande est acceptée et quand elle est prête. Le bouton d’aide est un ? rond, et l’Aide contient un rapport avec les erreurs récentes de tous les appareils.", "Versão 6.3 · Os clientes do Madera Pickup podem ativar alertas e receber uma notificação quando o pedido é aceito e quando fica pronto. O botão de Ajuda é um ? redondo, e a Ajuda tem um relatório com os erros recentes de todos os dispositivos."];   /* Version 6.2 · filled from lang-frpt.json when French or Portuguese is used (see lxLoad) */
 LXD["Version 6.2 · New visitors see a front page that explains Madera POS, with Try it and Sign in. French and Portuguese load only when someone uses them, so the app opens faster. Madera Pickup comes in Spanish, English, French and Portuguese, and customers can add it to their home screen, where it opens their restaurant. Pickup orders show the customer's language."] = ["Version 6.2 · Les nouveaux visiteurs voient une page d'accueil qui présente Madera POS, avec Essayer et Se connecter. Le français et le portugais ne se chargent que lorsque quelqu'un les utilise, donc l'appli s'ouvre plus vite. Madera Pickup existe en espagnol, anglais, français et portugais, et les clients peuvent l'ajouter à leur écran d'accueil, où il ouvre leur restaurant. Les commandes à retirer affichent la langue du client.", "Versão 6.2 · Quem visita pela primeira vez vê uma página inicial que explica o Madera POS, com Experimentar e Entrar. O francês e o português só carregam quando alguém usa, então o app abre mais rápido. O Madera Pickup vem em espanhol, inglês, francês e português, e os clientes podem adicioná-lo à tela de início, onde ele abre o restaurante deles. Os pedidos para retirada mostram o idioma do cliente."];
 /* Version 6.2 · French and Portuguese for the front page (kept here so the first screen never waits) */
 Object.assign(LXD, {"The point of sale for bars and restaurants in Puerto Rico": ["Le point de vente des bars et restaurants de Porto Rico", "O ponto de venda para bares e restaurantes de Porto Rico"], "Take orders, send them to the kitchen, run tables and bar tabs, count the drawer and see your sales, on the phones, tablets and computers you already have.": ["Prenez les commandes, envoyez-les en cuisine, gérez les tables et les comptes du bar, comptez la caisse et suivez vos ventes, sur les téléphones, tablettes et ordinateurs que vous avez déjà.", "Anote pedidos, envie para a cozinha, controle mesas e comandas do bar, confira o caixa e veja suas vendas, nos celulares, tablets e computadores que você já tem."], "Orders to the kitchen and bar": ["Commandes en cuisine et au bar", "Pedidos para a cozinha e o bar"], "Tickets show up on the kitchen screen or print in one tap.": ["Les tickets s'affichent sur l'écran de la cuisine ou s'impriment en un geste.", "Os pedidos aparecem na tela da cozinha ou são impressos com um toque."], "Tables and bar tabs": ["Tables et comptes du bar", "Mesas e comandas do bar"], "Split, move and combine checks without losing track.": ["Partagez, déplacez et regroupez les additions sans rien perdre.", "Divida, mova e junte contas sem se perder."], "Keeps selling offline": ["Continue de vendre hors ligne", "Continua vendendo sem internet"], "If the internet drops, keep going. It catches up by itself.": ["Si internet coupe, continuez. Tout se synchronise tout seul.", "Se a internet cair, continue. Tudo se atualiza sozinho depois."], "Online pickup orders": ["Commandes en ligne à retirer", "Pedidos online para retirada"], "Your own ordering page and QR sign with Madera Pickup.": ["Votre propre page de commande et votre affiche QR avec Madera Pickup.", "Sua própria página de pedidos e seu cartaz com QR com o Madera Pickup."], "Team, time clock and tips": ["Équipe, pointage et pourboires", "Equipe, ponto e gorjetas"], "Each person has a PIN, clocks in and out, and sees their tips.": ["Chacun a son code PIN, pointe à l'arrivée et au départ, et voit ses pourboires.", "Cada pessoa tem seu PIN, bate o ponto e vê suas gorjetas."], "Sales, drawer and IVU": ["Ventes, caisse et IVU", "Vendas, caixa e IVU"], "IVU on every receipt, the drawer count and the nightly close.": ["L'IVU sur chaque ticket, le comptage de la caisse et la clôture du soir.", "O IVU em cada recibo, a conferência do caixa e o fechamento da noite."], "In English, Spanish, French and Portuguese.": ["En anglais, espagnol, français et portugais.", "Em inglês, espanhol, francês e português."], "No account needed: it opens a practice business with a sample menu.": ["Aucun compte nécessaire : cela ouvre un établissement d'essai avec un menu d'exemple.", "Não precisa de conta: abre um estabelecimento de teste com um cardápio de exemplo."], "Made in Puerto Rico.": ["Conçu à Porto Rico.", "Feito em Porto Rico."]});
@@ -2562,7 +2577,7 @@ function charge() {
   sale.createdBy = orig ? orig.user : user; sale.edits = orig ? (orig.edits || []).slice() : [];
   if (orig && sig(sale.lines) !== sig(orig.lines) && user !== orig.user && !sale.edits.includes(user)) sale.edits.push(user);
   if (gft && gft.short) giftPush("load", gft.code, gft.short, { m: gcTop, topup: 1, no: sale.no, ...(gcTop !== "Cash" && $("payRef").value.trim() ? { ref: $("payRef").value.trim().slice(0, 30) } : {}) });
-  sales.push(sale); saveSales(sales); lastSale = sale;
+  sales.push(sale); saveSales(sales); lastSale = sale; paPaid(sale);
   if (gft) method = "Cash";
   if (sale.tipWaived) audit("tipw", { no: sale.no, pct: sale.tipWaived.pct, lost: sale.tipWaived.lost, appr: sale.tipWaived.by });
   if (heldN && !(look && look.autoK)) toast(L2(heldN + " held item" + (heldN === 1 ? " was" : "s were") + " never sent to the kitchen", heldN + (heldN === 1 ? " artículo retenido nunca se envió" : " artículos retenidos nunca se enviaron") + " a la cocina"));
@@ -5564,7 +5579,7 @@ function renderCustom() {
       <p class="pinnote">Background and font are saved for every device.</p></div>`;
   }
   $("simpleBody").innerHTML = h;
-  try { fsPaint(); fsRe(); } catch (e) {}
+  try { fsPaint(); fsRe(); } catch (e) {}   try { pinDecorate(); } catch (e) {}
   try { setNotes(); } catch (e) {}
 }
 
@@ -6584,7 +6599,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 6.3", APP_BUILD = "2026-12-22", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 6.4", APP_BUILD = "2026-12-22", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
   const ios = /iPhone|iPad|iPod/.test(u), ipad = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
@@ -10205,7 +10220,7 @@ function devTabHTML() {
     <div class="sidegrp">${L2("Kitchen alert on this device", "Alerta de cocina en este dispositivo")}</div>${chips("sv", [["off", L2("Sound only (as set in Appearance)", "Solo sonido (según Apariencia)")], ["flash", L2("Sound and a flashing border", "Sonido y un borde que parpadea")], ["only", L2("Flashing border only (silent here)", "Solo el borde que parpadea (en silencio aquí)")]], c.sv)}
     <p class="pinnote">${L2("A new, cancelled or late kitchen order flashes a colored border around the screen: blue for new, red for cancelled, orange for late. It is a slow pulse, never more than one flash every 1.4 seconds. Tap a choice to see it.", "Una orden de cocina nueva, cancelada o tardía hace parpadear un borde de color alrededor de la pantalla: azul para nueva, rojo para cancelada, naranja para tardía. Es un pulso lento, nunca más de un destello cada 1.4 segundos. Toca una opción para verlo.")}</p>
     <div class="confirm"><button type="button" class="ghost" data-dv="comfort0">${L2("Back to standard comfort", "Volver a la comodidad estándar")}</button></div></div>`;
-  h += devCheckHTML() + installHTML();
+  h += devCheckHTML() + installHTML() + posAlertHTML();
   if (!adm) return h + `<p class="pinnote">${L2("Only Admin-level roles can change the register and screen options for this device.", "Solo los roles de Admin pueden cambiar las opciones de registro y pantallas de este dispositivo.")}</p>`;
   const tiles = [...document.querySelectorAll("#homeView .tiles > .tile[data-go]")].filter(t => DVC_TILES.includes(t.dataset.go)).map(t => [t.dataset.go, [...t.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(" ").trim()]);
   return h + `<div class="skpanel"><b>${L2("Register and screens on this device", "Registro y pantallas en este dispositivo")}</b>
@@ -12106,9 +12121,157 @@ document.addEventListener("click", async e => {
   }
 });
 
+/* ===== Version 6.4 · Alerts on this device: "Order #6 paid with cash" from the other devices, and "New online order from …".
+   Each device chooses for itself (Customizations > This device). The alerts server checks this device's sign-in before it saves it or sends for it. ===== */
+const PA_URL = "https://madera-alerts.jortizmadera.workers.dev", PA_PUB = "BLC2q1G2-qerk19ydoSSRPuEjQDBuAQ2dsTP4NU5n0pcLGn8y9Iv2LvlTVU7syx35rfyCoozWZgryyk0RVme-qk", PA_KEY = "tbt-posalert";
+const paIds = () => ({ p: "m", b: (window.__ix && window.__ix.biz) || "" });
+const paReady = () => !!window.__idTok && !(window.__ix && window.__ix.demo);
+const paGet = () => { try { return Object.assign({ paid: false, online: false }, JSON.parse(localStorage.getItem(PA_KEY) || "{}")); } catch (e) { return { paid: false, online: false }; } };
+const paKeep = v => { try { localStorage.setItem(PA_KEY, JSON.stringify({ paid: !!v.paid, online: !!v.online })); } catch (e) {} };
+const paCan = () => { try { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; } catch (e) { return false; } };
+let paBusy = false, paMsg = "";
+function posAlertHTML() {
+  const v = paGet(), perm = paCan() ? Notification.permission : "none", on = (v.paid || v.online) && perm === "granted";
+  let h = `<div class="skpanel pacard" id="paCard"><b>🔔 ${L4("Alerts on this device", "Alertas en este dispositivo", "Alertes sur cet appareil", "Alertas neste dispositivo")}</b><p class="pinnote">${L4("Get a notification on this device, even when the POS is closed. Each device chooses its own alerts.", "Recibe una notificación en este dispositivo, aunque el POS esté cerrado. Cada dispositivo escoge sus alertas.", "Recevez une notification sur cet appareil, même quand le POS est fermé. Chaque appareil choisit ses alertes.", "Receba uma notificação neste dispositivo, mesmo com o POS fechado. Cada dispositivo escolhe seus alertas.")}</p>`;
+  if (!paReady()) return h + `<p class="pinnote">${(window.__ix && window.__ix.demo) ? L4("Alerts work on real businesses, not the practice one.", "Las alertas funcionan en negocios reales, no en el de práctica.", "Les alertes fonctionnent pour les vrais commerces, pas pour celui d’essai.", "Os alertas funcionam nos negócios reais, não no de prática.") : L4("Alerts need this device to be signed in and online. Try again in a moment.", "Las alertas necesitan que este dispositivo esté conectado y con internet. Trata otra vez en un momento.", "Les alertes demandent que cet appareil soit connecté et en ligne. Réessayez dans un instant.", "Os alertas precisam que este dispositivo esteja conectado e online. Tente de novo em instantes.")}</p></div>`;
+  if (!paCan()) return h + `<p class="pinnote">${(uaInfo().ios && !isStandalone()) ? L4("On iPhone and iPad, install the POS on the Home Screen first (see “Install the POS as an app” above), then open it from there.", "En iPhone y iPad, primero instala el POS en la pantalla de inicio (mira “Instalar el POS como app” arriba) y ábrelo desde ahí.", "Sur iPhone et iPad, installez d’abord le POS sur l’écran d’accueil (voir plus haut), puis ouvrez-le depuis là.", "No iPhone e iPad, instale primeiro o POS na tela de início (veja acima) e abra por lá.") : L4("This browser can't show alerts. Try Chrome, Edge or Safari.", "Este navegador no puede mostrar alertas. Prueba Chrome, Edge o Safari.", "Ce navigateur ne peut pas afficher d’alertes. Essayez Chrome, Edge ou Safari.", "Este navegador não mostra alertas. Tente Chrome, Edge ou Safari.")}</p></div>`;
+  if (perm === "denied") return h + `<p class="pinnote">${L4("Notifications are blocked for the POS on this device. Allow them in the device or browser settings, then come back here.", "Las notificaciones del POS están bloqueadas en este dispositivo. Permítelas en los ajustes del dispositivo o del navegador y vuelve aquí.", "Les notifications du POS sont bloquées sur cet appareil. Autorisez-les dans les réglages de l’appareil ou du navigateur, puis revenez ici.", "As notificações do POS estão bloqueadas neste dispositivo. Permita nos ajustes do dispositivo ou do navegador e volte aqui.")}</p></div>`;
+  const row = (k, t, ex) => `<label class="ordname pachk"><input type="checkbox" data-pa-opt="${k}"${v[k] ? " checked" : ""}> ${t}<small>${ex}</small></label>`;
+  h += row("paid", L4("Paid orders from other devices", "Órdenes pagadas en otros dispositivos", "Commandes payées sur les autres appareils", "Pedidos pagos em outros dispositivos"), L4("“Order #6 paid with cash · $22.50 · Steven”", "«Orden #6 pagada en efectivo · $22.50 · Steven»", "« Commande n°6 payée en espèces · $22.50 · Steven »", "“Pedido #6 pago em dinheiro · $22.50 · Steven”"));
+  h += row("online", L4("New online orders", "Órdenes en línea nuevas", "Nouvelles commandes en ligne", "Novos pedidos online"), L4("“New online order from Fulani DeTal”", "«Nueva orden en línea de Fulani DeTal»", "« Nouvelle commande en ligne de Fulani DeTal »", "“Novo pedido online de Fulani DeTal”"));
+  h += `<div class="confirm"><button type="button" class="savebtn" data-pa="save"${paBusy ? " disabled" : ""}>${paBusy ? L4("Saving…", "Guardando…", "Enregistrement…", "Salvando…") : L4("Save alerts", "Guardar alertas", "Enregistrer les alertes", "Salvar alertas")}</button>${on ? ` <button type="button" class="ghost" data-pa="test"${paBusy ? " disabled" : ""}>${L4("Send a test alert", "Enviar una alerta de prueba", "Envoyer une alerte test", "Enviar um alerta de teste")}</button>` : ""}</div>`;
+  if (paMsg) h += `<p class="pinnote pamsg" role="status">${esc(paMsg)}</p>`;
+  return h + `</div>`;
+}
+const paPaint = () => { try { if (view === "custom" && custTab === "device") renderCustom(); } catch (e) {} };
+function paActive(reg) {
+  return new Promise((ok, no) => {
+    if (reg.active) return ok(reg);
+    const w = reg.installing || reg.waiting; if (!w) return no(new Error("no worker"));
+    const t = setTimeout(() => no(new Error("worker timeout")), 15000);
+    w.addEventListener("statechange", () => { if (w.state === "activated") { clearTimeout(t); ok(reg); } });
+  });
+}
+const paKeyBytes = () => { const s = atob(PA_PUB.replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+async function paCall(path, extra) {
+  const t = await window.__idTok(); if (!t) throw new Error("auth");
+  const r = await fetch(PA_URL + path, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ ...paIds(), t, dev: ERR_DK, ...extra }) });
+  if (r.status === 403) throw new Error("auth");
+  if (!r.ok) throw new Error(path + " " + r.status);
+  return r.json();
+}
+async function paSaveNow() {
+  const want = { paid: !!(document.querySelector('[data-pa-opt="paid"]') || {}).checked, online: !!(document.querySelector('[data-pa-opt="online"]') || {}).checked };
+  paBusy = true; paMsg = ""; paPaint();
+  try {
+    let sub = null;
+    if (want.paid || want.online) {
+      if (await Notification.requestPermission() !== "granted") throw new Error("perm");
+      const reg = await paActive(await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }));
+      sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: paKeyBytes() });
+    }
+    await paCall("/pos-sub", { sub: sub ? sub.toJSON() : null, paid: want.paid, online: want.online, l: lang });
+    paKeep(want);
+    paMsg = want.paid || want.online ? L4("Alerts saved. Tap “Send a test alert” to check them.", "Alertas guardadas. Toca “Enviar una alerta de prueba” para comprobarlas.", "Alertes enregistrées. Touchez « Envoyer une alerte test » pour vérifier.", "Alertas salvos. Toque em “Enviar um alerta de teste” para conferir.") : L4("Alerts are off on this device.", "Las alertas están apagadas en este dispositivo.", "Les alertes sont désactivées sur cet appareil.", "Os alertas estão desligados neste dispositivo.");
+  } catch (e) {
+    console.warn("POS alerts", e);
+    const m = String(e && e.message || "");
+    paMsg = m === "perm" ? L4("Notifications weren't allowed. Allow them for the POS and try again.", "No se permitieron las notificaciones. Permítelas para el POS y trata otra vez.", "Les notifications n’ont pas été autorisées. Autorisez-les pour le POS et réessayez.", "As notificações não foram permitidas. Permita para o POS e tente de novo.")
+      : m === "auth" ? L4("This device isn't signed in to the business. Sign in and try again.", "Este dispositivo no está conectado al negocio. Conéctalo y trata otra vez.", "Cet appareil n’est pas connecté au commerce. Connectez-le et réessayez.", "Este dispositivo não está conectado ao negócio. Conecte e tente de novo.")
+      : L4("Couldn't save the alerts. Check the connection and try again.", "No se pudieron guardar las alertas. Revisa la conexión y trata otra vez.", "Impossible d’enregistrer les alertes. Vérifiez la connexion et réessayez.", "Não foi possível salvar os alertas. Verifique a conexão e tente de novo.");
+  }
+  paBusy = false; paPaint();
+}
+async function paTest() {
+  paBusy = true; paMsg = ""; paPaint();
+  try { const r = await paCall("/pos-test", {}); paMsg = r.sent ? L4("Test alert sent. It should show in a few seconds.", "Alerta de prueba enviada. Debe salir en unos segundos.", "Alerte test envoyée. Elle devrait s’afficher dans quelques secondes.", "Alerta de teste enviado. Deve aparecer em alguns segundos.") : L4("The test alert didn't go out. Tap “Save alerts” again.", "La alerta de prueba no salió. Toca “Guardar alertas” otra vez.", "L’alerte test n’est pas partie. Touchez de nouveau « Enregistrer les alertes ».", "O alerta de teste não saiu. Toque em “Salvar alertas” de novo."); }
+  catch (e) { paMsg = L4("Couldn't send the test alert. Check the connection and try again.", "No se pudo enviar la alerta de prueba. Revisa la conexión y trata otra vez.", "Impossible d’envoyer l’alerte test. Vérifiez la connexion et réessayez.", "Não foi possível enviar o alerta de teste. Verifique a conexão e tente de novo."); }
+  paBusy = false; paPaint();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-pa]"); if (!b || paBusy) return; if (b.dataset.pa === "save") paSaveNow(); else if (b.dataset.pa === "test") paTest(); });
+/* a payment on this device: tell the other devices that turned on paid alerts (refunds and voids are not sent) */
+function paPaid(s) {
+  try {
+    if (!paReady() || !s || s.refundOf) return;
+    const m = s.gift ? "Gift card" : String(s.method || "");
+    window.__idTok().then(t => { if (!t) return; fetch(PA_URL + "/pos-paid", { method: "POST", mode: "no-cors", keepalive: true, headers: { "content-type": "text/plain" }, body: JSON.stringify({ ...paIds(), t, dev: ERR_DK, no: s.no, total: Math.round(+s.total || 0), m, card: s.card || "", who: String(s.user || "").slice(0, 30), lbl: String(s.label || s.table || "").slice(0, 40) }) }).catch(() => {}); }).catch(() => {});
+  } catch (e) {}
+}
+
+/* ===== Version 6.4 · Pinned settings: tap 📌 on any card in Customizations to keep it at the top, as a button with an icon you can change.
+   Tapping a pinned button shows that card alone, with its real controls. Saved on this device. ===== */
+const PIN_KEY = "tbt-pins", PIN_ADMIN = ["layout", "rules", "d4", "bar", "team", "shop", "modes", "footer", "rcpt"];
+const PIN_IC = { look: "sun", layout: "home", rcpt: "note", lang: "globe", bar: "beer", rules: "tag", d4: "key", team: "people", modes: "box", device: "phone", footer: "flag", shop: "chart" };
+let pinFocus = null, pinEdit = false, pinPick = null;
+const pinList = () => { try { const a = JSON.parse(localStorage.getItem(PIN_KEY) || "[]"); return Array.isArray(a) ? a.filter(p => p && typeof p.k === "string" && typeof p.t === "string").slice(0, 12) : []; } catch (e) { return []; } };
+const pinKeep = a => { try { localStorage.setItem(PIN_KEY, JSON.stringify(a.slice(0, 12))); } catch (e) {} };
+function pinPanels() { const body = $("simpleBody"); if (!body) return []; return [...body.querySelectorAll(".skpanel")].filter(p => !p.parentElement.closest(".skpanel") && !p.closest("#fsBox") && !p.closest("#pinRow")); }
+function pinKeyOf(p, i) {
+  const idEl = p.querySelector("[id]");
+  if (idEl && idEl.id) return custTab + "|#" + idEl.id;
+  for (const el of p.querySelectorAll("*")) { const a = [...el.attributes].find(x => x.name.startsWith("data-") && !x.name.startsWith("data-pin")); if (a) return custTab + "|" + a.name + "=" + a.value; }
+  return custTab + "|n" + i;
+}
+const pinTitle = p => { const t = p.querySelector("h3, h4, b, strong"); return String(t ? t.textContent : p.textContent).replace(/📌/g, "").replace(/\s+/g, " ").trim().slice(0, 40); };
+const pinSvg = ic => `<svg viewBox="0 0 24 24" aria-hidden="true">${HICONS[ic] || HICONS.star}</svg>`;
+function pinRowHTML(list) {
+  const adm = isAdmin(user), vis = list.filter(p => adm || !PIN_ADMIN.includes(p.t));
+  let h = `<div class="pinrow" id="pinRow"><div class="pinhead"><b>📌 ${L4("Pinned", "Fijados", "Épinglés", "Fixados")}</b>${vis.length ? `<button type="button" class="ghost pinedit" data-pinedit="1" aria-pressed="${pinEdit}">${pinEdit ? L4("Done", "Listo", "Terminé", "Pronto") : L4("Edit", "Editar", "Modifier", "Editar")}</button>` : ""}</div>`;
+  if (!vis.length) return h + `<p class="pinnote">${L4("Tap 📌 on any setting below to pin it here.", "Toca 📌 en cualquier ajuste de abajo para fijarlo aquí.", "Touchez 📌 sur un réglage ci-dessous pour l’épingler ici.", "Toque em 📌 em qualquer ajuste abaixo para fixá-lo aqui.")}</p></div>`;
+  const lab = { ic: L4("Change icon", "Cambiar ícono", "Changer l’icône", "Trocar ícone"), l: L4("Move left", "Mover a la izquierda", "Déplacer à gauche", "Mover para a esquerda"), r: L4("Move right", "Mover a la derecha", "Déplacer à droite", "Mover para a direita"), x: L4("Unpin", "Quitar", "Désépingler", "Desafixar") };
+  h += `<div class="pintiles">` + vis.map((p, i) => `<div class="pintile${pinFocus === p.k ? " on" : ""}"><button type="button" class="pinopen" data-pinopen="${esc(p.k)}" aria-pressed="${pinFocus === p.k}">${pinSvg(p.i)}<span>${esc((p.nl && p.nl[lang]) || p.n)}</span></button>`
+    + (pinEdit ? `<div class="pinctl"><button type="button" data-pinic="${esc(p.k)}" aria-label="${esc(lab.ic)}" title="${esc(lab.ic)}" aria-pressed="${pinPick === p.k}">🎨</button><button type="button" data-pinmv="${esc(p.k)}~-1" aria-label="${esc(lab.l)}" title="${esc(lab.l)}"${i === 0 ? " disabled" : ""}>◀</button><button type="button" data-pinmv="${esc(p.k)}~1" aria-label="${esc(lab.r)}" title="${esc(lab.r)}"${i === vis.length - 1 ? " disabled" : ""}>▶</button><button type="button" data-pinx="${esc(p.k)}" aria-label="${esc(lab.x)}" title="${esc(lab.x)}">✕</button></div>` : "") + `</div>`).join("") + `</div>`;
+  if (pinEdit && pinPick) { const cur = (list.find(x => x.k === pinPick) || {}).i; h += `<div class="pinpick"><span class="pinnote">${L4("Pick an icon", "Escoge un ícono", "Choisissez une icône", "Escolha um ícone")}</span><div class="hicons" role="group">` + Object.keys(HICONS).map(k => `<button type="button" data-pinset="${esc(pinPick)}~${k}" aria-label="${k}" aria-pressed="${cur === k}">${pinSvg(k)}</button>`).join("") + `</div></div>`; }
+  return h + `</div>`;
+}
+function pinDecorate() {
+  const body = $("simpleBody"); if (!body) return;
+  const old = $("pinRow"); if (old) old.remove();
+  if (custTab === "help") return;
+  const list = pinList(), panels = pinPanels(); let changed = false;
+  const lp = L4("Pin to the top", "Fijar arriba", "Épingler en haut", "Fixar no topo"), lu = L4("Unpin", "Quitar", "Désépingler", "Desafixar");
+  panels.forEach((p, i) => {
+    const k = pinKeyOf(p, i), on = list.find(x => x.k === k);
+    p.dataset.pinkey = k; p.classList.add("pinable");
+    if (on) { const n = pinTitle(p); if (n && (n !== on.n || !on.nl || on.nl[lang] !== n)) { on.n = n; on.nl = Object.assign({}, on.nl, { [lang]: n }); changed = true; } }
+    let b = p.querySelector(":scope > .pinbtn");
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "pinbtn"; p.prepend(b); }
+    b.dataset.pin = k; b.textContent = "📌"; b.setAttribute("aria-pressed", on ? "true" : "false"); b.title = on ? lu : lp; b.setAttribute("aria-label", on ? lu : lp);
+  });
+  if (changed) pinKeep(list);
+  const f = pinFocus && list.find(x => x.k === pinFocus);
+  if (f && f.t === custTab) {
+    const tgt = panels.find(p => p.dataset.pinkey === f.k);
+    if (tgt) {
+      panels.forEach(p => { if (p !== tgt) p.classList.add("pinhid"); }); tgt.classList.add("pinfoc");
+      const bar = document.createElement("div"); bar.className = "pinbar"; bar.innerHTML = `<span>📌 ${esc((f.nl && f.nl[lang]) || f.n)}</span><button type="button" class="ghost" data-pinall="1">${L4("Show all settings", "Ver todos los ajustes", "Voir tous les réglages", "Ver todos os ajustes")}</button>`; tgt.before(bar);
+    } else pinFocus = null;
+  } else if (pinFocus) pinFocus = null;
+  body.insertAdjacentHTML("afterbegin", pinRowHTML(list));
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-ctab]")) pinFocus = null; }, true);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pin],[data-pinopen],[data-pinall],[data-pinedit],[data-pinic],[data-pinmv],[data-pinx],[data-pinset]"); if (!b) return;
+  const d = b.dataset; let list = pinList();
+  if (d.pin) {
+    const k = d.pin, i = list.findIndex(x => x.k === k);
+    if (i >= 0) { list.splice(i, 1); if (pinFocus === k) pinFocus = null; }
+    else { if (list.length >= 12) { toast(L4("You can pin up to 12 settings.", "Puedes fijar hasta 12 ajustes.", "Vous pouvez épingler jusqu’à 12 réglages.", "Você pode fixar até 12 ajustes.")); return; } const p = b.closest(".skpanel"); const n = (p && pinTitle(p)) || k; list.push({ k, t: custTab, n, nl: { [lang]: n }, i: PIN_IC[custTab] || "star" }); toast(L4("Pinned to the top.", "Fijado arriba.", "Épinglé en haut.", "Fixado no topo.")); }
+    pinKeep(list); renderCustom(); return;
+  }
+  if (d.pinopen) { if (pinEdit) return; const p = list.find(x => x.k === d.pinopen); if (!p) return; if (pinFocus === p.k) pinFocus = null; else { pinFocus = p.k; custTab = p.t; } renderCustom(); try { $("simpleBody").scrollIntoView({ block: "start" }); } catch (x) {} return; }
+  if (d.pinall) { pinFocus = null; renderCustom(); return; }
+  if (d.pinedit) { pinEdit = !pinEdit; pinPick = null; renderCustom(); return; }
+  if (d.pinic) { pinPick = pinPick === d.pinic ? null : d.pinic; renderCustom(); return; }
+  if (d.pinset) { const c = d.pinset.lastIndexOf("~"), k = d.pinset.slice(0, c), ic = d.pinset.slice(c + 1), p = list.find(x => x.k === k); if (p && HICONS[ic]) { p.i = ic; pinKeep(list); } pinPick = null; renderCustom(); return; }
+  if (d.pinmv) { const c = d.pinmv.lastIndexOf("~"), k = d.pinmv.slice(0, c), i = list.findIndex(x => x.k === k), j = i + Number(d.pinmv.slice(c + 1)); if (i >= 0 && j >= 0 && j < list.length) { const t = list[i]; list[i] = list[j]; list[j] = t; pinKeep(list); } renderCustom(); return; }
+  if (d.pinx) { list = list.filter(x => x.k !== d.pinx); pinKeep(list); if (pinFocus === d.pinx) pinFocus = null; if (!list.length) { pinEdit = false; pinPick = null; } renderCustom(); return; }
+});
+
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 6.4 · Alerts on this device: each phone, tablet or computer can get a notification when another device takes a payment (“Order #6 paid with cash”) and when a new online order comes in, even with the POS closed (Customizations > This device). Pin your favorite settings with 📌 to keep them at the top of Customizations, with an icon you can change.", "Versión 6.4 · Alertas en este dispositivo: cada teléfono, tableta o computadora puede recibir una notificación cuando otro dispositivo cobra («Orden #6 pagada en efectivo») y cuando entra una orden en línea nueva, aunque el POS esté cerrado (Personalizaciones > Este dispositivo). Fija tus ajustes favoritos con 📌 para tenerlos arriba en Personalizaciones, con un ícono que puedes cambiar."),
     L2("Version 6.3 · Madera Pickup customers can turn on alerts and get a notification when their order is accepted and when it's ready. The Help button is a round ?, and Help has an error report with the recent errors from every device.", "Versión 6.3 · Los clientes de Madera Pickup pueden activar alertas y recibir una notificación cuando aceptan su orden y cuando está lista. El botón de Ayuda es un ? redondo, y la Ayuda tiene un informe de errores con los errores recientes de todos los dispositivos."),
     L2("Version 6.2 · New visitors see a front page that explains Madera POS, with Try it and Sign in. French and Portuguese load only when someone uses them, so the app opens faster. Madera Pickup comes in Spanish, English, French and Portuguese, and customers can add it to their home screen, where it opens their restaurant. Pickup orders show the customer's language.", "Versión 6.2 · Los visitantes nuevos ven una portada que explica Madera POS, con Pruébalo y Entrar. El francés y el portugués solo se cargan cuando alguien los usa, así que la app abre más rápido. Madera Pickup viene en español, inglés, francés y portugués, y los clientes pueden añadirlo a su pantalla de inicio, donde abre su restaurante. Las órdenes para recoger muestran el idioma del cliente."),
     L2("Version 6.1 · Main Menu: each device picks 4, 6 or 9 per page (Edit Layout). While editing, tap anything to change its name, icon or size, and one small round button hides it. What you drag follows your finger, and pages keep turning while you hold it at the edge. A note's text grows to fill its card, and pictures fill their space by themselves: if the corners are one color (black or white, say), that color fills the rest.", "Versión 6.1 · Menú principal: cada dispositivo escoge 4, 6 o 9 por página (Editar diseño). Al editar, toca cualquier cosa para cambiar su nombre, ícono o tamaño, y un botoncito redondo la oculta. Lo que arrastras sigue tu dedo, y las páginas siguen pasando mientras lo dejas en el borde. El texto de una nota crece para llenar su tarjeta, y las fotos llenan su espacio solas: si las esquinas son de un solo color (negro o blanco, por ejemplo), ese color llena el resto."),
@@ -13633,7 +13796,7 @@ async function connect() {
   try {
     const base = "https://www.gstatic.com/firebasejs/10.12.2/";
     const [{ initializeApp }, fs, au] = await tmo(Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")]), 30000);
-    const fbApp = initializeApp(FB), db = fs.getFirestore(fbApp), auth = au.getAuth(fbApp), B = IX.biz;
+    const fbApp = initializeApp(FB), db = fs.getFirestore(fbApp), auth = au.getAuth(fbApp), B = IX.biz; window.__idTok = () => (auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve(null));   /* Version 6.4 · POS alerts */
     if (IXC.emulator) {                            /* for testing on a computer with the Firebase emulators; leave it out in real use */
       const h = IXC.emulator.host || "127.0.0.1";
       fs.connectFirestoreEmulator(db, h, IXC.emulator.firestore || 8080); au.connectAuthEmulator(auth, "http://" + h + ":" + (IXC.emulator.auth || 9099), { disableWarnings: true });
