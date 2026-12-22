@@ -392,7 +392,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 6.3";
+const APP_VER = "Madera Pickup · Version 6.4";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -962,7 +962,7 @@ async function send() {
   /* If it didn't go through, the order is kept on this phone (and Firebase keeps trying in the background). The status screen offers Try again. */
   cart = []; saveCart(); when = "asap"; hideSheet(); if (ok) chime("add"); else toast(T("Todavía no se envió. Revisa tu conexión.", "Not sent yet. Check your connection."));
   scrollTo(0, 0); follow(); renderAll();
-  if (ok) setTimeout(a2hsShow, 2500);   /* Version 6.2 */
+  if (ok) setTimeout(a2hsShow, 2500); if (ok) posNewPing();   /* Version 6.2 */
 }
 async function push() {
   try {
@@ -1026,6 +1026,9 @@ async function alertDemo(d) {
     reg.showNotification((shopInfo().name || "Pickup") + (d.no ? " · #" + d.no : ""), { body, tag: "order-" + active.id, icon: "/icon-192.png" });
   } catch (e) {}
 }
+
+/* Version 6.4 · tell the POS devices that turned on online-order alerts ("New online order from …"); the alerts server reads the real order, once */
+function posNewPing() { try { if (DEMO || !active) return; fetch(ALERT_URL + "/pos-new", { method: "POST", mode: "no-cors", keepalive: true, headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: BID, o: active.id }) }).catch(() => {}); } catch (e) {} }
 
 /* ---------- following the order ---------- */
 function follow() {

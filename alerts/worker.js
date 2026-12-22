@@ -1,9 +1,14 @@
-/* Madera alerts · Version 6.3
+/* Madera alerts · Version 6.4
    Sends a phone notification to a pickup customer when their order is accepted, ready, or declined.
    Serves Madera Pickup (every Madera POS business) and TBT Pickup (El Taburete).
    - POST /sub     {p, b, o, sub, l, n, u}  the pickup page saves this phone for one order
    - POST /notify  {p, b, o}                the POS says "this order changed"; the real status is read from Firebase
    - GET  /key                              the public key the pickup pages use
+   Version 6.4 · POS alerts, for the POS devices that turned them on in Customizations > This device:
+   - POST /pos-sub   {p, b, t, dev, sub, paid, online, l}  save or remove this device (t = the device's Firebase sign-in, checked with Firebase)
+   - POST /pos-test  {p, b, t, dev}                         a test alert to this device
+   - POST /pos-paid  {p, b, t, dev, no, total, m, card, who, lbl}  "Order #6 paid with cash" to the other devices
+   - POST /pos-new   {p, b, o}                              "New online order from …" (read from the real order in Firebase, once per order)
    The message always comes from the order's real status in Firebase, so a call to /notify can't send made-up text. */
 
 const PROJ = {
@@ -72,14 +77,17 @@ async function order(p, b, o) {
   if (r.status === 404) return null;
   if (!r.ok) throw new Error("firestore " + r.status);
   const f = (await r.json()).fields || {};
-  return { status: val(f.status), no: val(f.no), eta: val(f.eta), lang: val(f.lang) };
+  const lines = f.lines && f.lines.arrayValue && Array.isArray(f.lines.arrayValue.values) ? f.lines.arrayValue.values : [];
+  const items = lines.reduce((n, x) => n + (Number(val(((x.mapValue || {}).fields || {}).q)) || 1), 0);
+  const at = f.at && f.at.timestampValue ? Date.parse(f.at.timestampValue) : null;
+  return { status: val(f.status), no: val(f.no), eta: val(f.eta), lang: val(f.lang), name: val(f.name), est: val(f.est), when: val(f.when), items, at };
 }
 
 /* ---------- the words on the phone ---------- */
 const LOC = { es: "es-PR", en: "en-US", fr: "fr-FR", pt: "pt-BR" };
 function words(d, l, shop) {
   l = LOC[l] ? l : "es";
-  const t = typeof d.eta === "number" && d.eta > 0 ? new Intl.DateTimeFormat(LOC[l], { hour: "numeric", minute: "2-digit", timeZone: "America/Puerto_Rico" }).format(new Date(d.eta)) : "";
+  const t = typeof d.eta === "number" && d.eta > 0 ? clock(d.eta, l) : "";
   const W = {
     acc: t ? { es: `¡Tu orden fue aceptada! Estará lista cerca de las ${t}.`, en: `Your order was accepted! It'll be ready around ${t}.`, fr: `Votre commande est acceptée ! Elle sera prête vers ${t}.`, pt: `Seu pedido foi aceito! Vai ficar pronto por volta das ${t}.` }
            : { es: "¡Tu orden fue aceptada! Ya la estamos preparando.", en: "Your order was accepted! We're making it now.", fr: "Votre commande est acceptée ! Nous la préparons.", pt: "Seu pedido foi aceito! Já estamos preparando." },
@@ -88,6 +96,93 @@ function words(d, l, shop) {
   };
   const no = d.no ? ` · #${d.no}` : "";
   return { title: (shop || "Pickup") + no, body: W[d.status][l] };
+}
+
+/* ---------- Version 6.4 · POS alerts ---------- */
+const clock = (ms, l) => new Intl.DateTimeFormat(LOC[l] || "es-PR", { hour: "numeric", minute: "2-digit", timeZone: "America/Puerto_Rico" }).format(new Date(ms));
+const usd = c => "$" + (Math.max(0, Number(c) || 0) / 100).toFixed(2);
+const PAYW = {
+  Cash: { en: "with cash", es: "en efectivo", fr: "en espèces", pt: "em dinheiro" },
+  Card: { en: "by card", es: "con tarjeta", fr: "par carte", pt: "no cartão" },
+  "ATH Móvil": { en: "with ATH Móvil", es: "con ATH Móvil", fr: "avec ATH Móvil", pt: "com ATH Móvil" },
+  "Gift card": { en: "with a gift card", es: "con tarjeta de regalo", fr: "avec une carte cadeau", pt: "com cartão-presente" }
+};
+export function paidWords(q, l) {
+  l = LOC[l] ? l : "es";
+  const how = PAYW[q.m] ? PAYW[q.m][l] + (q.m === "Card" && q.card ? " (" + q.card + ")" : "") : "";
+  const n = q.no != null && q.no !== "" ? String(q.no) : "";
+  const title = { en: `Order ${n ? "#" + n + " " : ""}paid${how ? " " + how : ""}`, es: `Orden ${n ? "#" + n + " " : ""}pagada${how ? " " + how : ""}`,
+    fr: `Commande ${n ? "n°" + n + " " : ""}payée${how ? " " + how : ""}`, pt: `Pedido ${n ? "#" + n + " " : ""}pago${how ? " " + how : ""}` }[l];
+  return { title, body: [usd(q.total), q.who, q.lbl].filter(Boolean).join(" · ") };
+}
+export function newWords(d, l) {
+  l = LOC[l] ? l : "es";
+  const name = String(d.name || "").slice(0, 40), n = d.items || 0;
+  const it = { en: n === 1 ? "1 item" : n + " items", es: n === 1 ? "1 artículo" : n + " artículos", fr: n === 1 ? "1 article" : n + " articles", pt: n === 1 ? "1 item" : n + " itens" }[l];
+  const t = typeof d.when === "number" ? clock(d.when, l) : "";
+  const pick = t ? { en: "pickup at " + t, es: "recoger a las " + t, fr: "retrait à " + t, pt: "retirada às " + t }[l]
+                 : { en: "pickup as soon as possible", es: "recoger lo antes posible", fr: "retrait dès que possible", pt: "retirada o quanto antes" }[l];
+  const title = { en: `New online order from ${name}`, es: `Nueva orden en línea de ${name}`, fr: `Nouvelle commande en ligne de ${name}`, pt: `Novo pedido online de ${name}` }[l];
+  return { title, body: [n ? it : "", typeof d.est === "number" ? "$" + d.est.toFixed(2) : "", pick].filter(Boolean).join(" · ") };
+}
+const TESTW = { en: ["Alerts are on", "This device will get the alerts you picked."], es: ["Alertas activadas", "Este dispositivo recibirá las alertas que escogiste."],
+  fr: ["Alertes activées", "Cet appareil recevra les alertes choisies."], pt: ["Alertas ativados", "Este dispositivo vai receber os alertas escolhidos."] };
+/* the device proves it belongs to the business with its own Firebase sign-in: Firebase checks it, and the rules only let members read this record */
+const MEMBER_DOC = { m: (b, uid) => `biz/${b}/members/${uid}`, t: () => "meta/lock" };
+function jwtUid(t) { try { const p = JSON.parse(new TextDecoder().decode(ub64(t.split(".")[1]))); return String(p.user_id || p.sub || ""); } catch (e) { return ""; } }
+export async function isMember(p, b, t) {
+  if (typeof t !== "string" || t.length < 100 || t.length > 4096 || t.split(".").length !== 3) return false;
+  const uid = jwtUid(t); if (!/^[A-Za-z0-9_-]{6,128}$/.test(uid)) return false;
+  const P = PROJ[p];
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${P.id}/databases/(default)/documents/${MEMBER_DOC[p](b, uid)}`, { headers: { Authorization: "Bearer " + t } });
+  return r.status === 200 || r.status === 404;
+}
+const posKey = (p, b) => `pos|${p}|${b}`;
+const okDev = d => typeof d === "string" && /^[A-Za-z0-9]{4,24}$/.test(d);
+async function posList(env, p, b) { return (JSON.parse(await env.SUBS.get(posKey(p, b)) || "null") || { subs: [] }).subs || []; }
+async function fanout(env, p, b, list, msgFor) {
+  let sent = 0, dead = [];
+  for (const s of list) {
+    try { const st = await sendPush(s, msgFor(s), env); if (st >= 200 && st < 300) sent++; else if (st === 404 || st === 410) dead.push(s.dev); } catch (e) {}
+  }
+  if (dead.length) { const all = await posList(env, p, b); await env.SUBS.put(posKey(p, b), JSON.stringify({ subs: all.filter(x => !dead.includes(x.dev)) })); }
+  return sent;
+}
+async function posRoute(req, env, path) {
+  const q = await readJson(req), p = String(q.p || ""), b = p === "t" ? "tbt" : String(q.b || "");
+  if (!PROJ[p] || !/^[A-Za-z0-9_-]{2,64}$/.test(b)) return out(req, 400, { error: "ids" });
+  if (path === "/pos-new") {
+    const o = String(q.o || ""); if (!okIds(p, b, o)) return out(req, 400, { error: "ids" });
+    const d = await order(p, b, o);
+    if (!d || d.status !== "new" || !d.at || Date.now() - d.at > 20 * 60000) return out(req, 200, { sent: 0 });
+    const dk = `n|${p}|${b}|${o}`; if (await env.SUBS.get(dk)) return out(req, 200, { sent: 0, dup: true });
+    await env.SUBS.put(dk, "1", { expirationTtl: 86400 });
+    const list = (await posList(env, p, b)).filter(s => s.online);
+    return out(req, 200, { sent: await fanout(env, p, b, list, s => ({ ...newWords(d, s.l), url: "/", tag: "new-" + o })) });
+  }
+  if (!okDev(q.dev)) return out(req, 400, { error: "dev" });
+  if (!(await isMember(p, b, q.t))) return out(req, 403, { error: "auth" });
+  if (path === "/pos-sub") {
+    let list = (await posList(env, p, b)).filter(s => s.dev !== q.dev);
+    const s = q.sub || null, k = (s && s.keys) || {};
+    if (s && (q.paid || q.online)) {
+      if (!okEndpoint(s.endpoint) || typeof k.p256dh !== "string" || typeof k.auth !== "string" || k.p256dh.length > 120 || k.auth.length > 40) return out(req, 400, { error: "sub" });
+      list = [{ dev: q.dev, e: s.endpoint, k: { p256dh: k.p256dh, auth: k.auth }, paid: !!q.paid, online: !!q.online, l: ["es", "en", "fr", "pt"].includes(q.l) ? q.l : "es", at: Date.now() }, ...list].slice(0, 25);
+    }
+    await env.SUBS.put(posKey(p, b), JSON.stringify({ subs: list }));
+    return out(req, 200, { ok: true, devices: list.length });
+  }
+  if (path === "/pos-test") {
+    const me = (await posList(env, p, b)).filter(s => s.dev === q.dev);
+    if (!me.length) return out(req, 404, { error: "not on" });
+    return out(req, 200, { sent: await fanout(env, p, b, me, s => { const w = TESTW[s.l] || TESTW.es; return { title: w[0], body: w[1], url: "/", tag: "test" }; }) });
+  }
+  if (path === "/pos-paid") {
+    const pay = { no: String(q.no == null ? "" : q.no).slice(0, 8), total: Math.min(1e9, Math.max(0, Math.round(Number(q.total) || 0))), m: String(q.m || "").slice(0, 20), card: String(q.card || "").slice(0, 20), who: String(q.who || "").slice(0, 30), lbl: String(q.lbl || "").slice(0, 40) };
+    const list = (await posList(env, p, b)).filter(s => s.paid && s.dev !== q.dev);
+    return out(req, 200, { sent: await fanout(env, p, b, list, s => ({ ...paidWords(pay, s.l), url: "/", tag: "paid-" + pay.no + "-" + pay.total })) });
+  }
+  return out(req, 404, { error: "not found" });
 }
 
 /* ---------- small helpers ---------- */
@@ -144,6 +239,7 @@ export default {
         return out(req, 200, { sent });
       }
 
+      if (req.method === "POST" && ["/pos-sub", "/pos-test", "/pos-paid", "/pos-new"].includes(url.pathname)) return await posRoute(req, env, url.pathname);
       if (url.pathname === "/") return new Response("Madera alerts", { headers: { "content-type": "text/plain" } });
       return out(req, 404, { error: "not found" });
     } catch (e) {
