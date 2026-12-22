@@ -132,7 +132,10 @@ html:not(.noanim) .pkpill.hot { animation: pkGlow 1.6s ease-in-out infinite; }
 
 /* ===== Version 6.2 · Main Menu header: ? Help at the top right, the other buttons lined up together below ===== */
 #homeView .homebar.hb62 { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px 14px; }
-#homeView .hb62 .hbhelp { grid-column: 2; grid-row: 1; align-self: start; min-height: 42px; padding: 6px 16px; white-space: nowrap; }
+#homeView .hb62 .hbhelp { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; width: 46px; height: 46px; min-height: 46px; padding: 0; margin: 2px 4px 0 0; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-fg); font-size: 1.4rem; font-weight: 800; line-height: 1; display: grid; place-items: center; box-shadow: 0 0 0 4px var(--accent-soft), 0 2px 6px rgba(0,0,0,.18); cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+#homeView .hb62 .hbhelp:hover { box-shadow: 0 0 0 6px var(--accent-soft), 0 3px 8px rgba(0,0,0,.22); }
+#homeView .hb62 .hbhelp:active { transform: scale(.94); }
+#homeView .hb62 .hbhelp:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
 #homeView .hb62 .homeactions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 #homeView .hb62 .homeactions > button { min-height: 44px; margin: 0; }
 #homeView .hb62 .homeactions .syncNow { order: -1; font-size: inherit; padding: 8px 16px; }
@@ -141,6 +144,8 @@ html:not(.noanim) .pkpill.hot { animation: pkGlow 1.6s ease-in-out infinite; }
   #homeView .hb62 .homeactions { display: grid; grid-template-columns: 1fr 1fr; }
   #homeView .hb62 .homeactions > button { width: 100%; padding-inline: 8px; }
 }
+/* Version 6.3 · error report in Help */
+.erwrap .erdev { border-top: 1px solid var(--line); padding: 8px 0; } .erwrap .erdev small { display: block; color: var(--muted); } .erwrap ul { margin: 6px 0 0; padding-left: 18px; } .erwrap li { margin: 4px 0; word-break: break-word; } .erwrap time { color: var(--muted); font-size: .9em; } .erwrap .ern { font-weight: 700; color: var(--warn); } .erwrap .erok { color: var(--ok); font-weight: 600; }
 </style>
 <title>Madera POS · Point of sale for bars and restaurants in Puerto Rico</title>
 <meta name="description" content="Madera POS is a point of sale for bars and restaurants in Puerto Rico. Works offline, in English, Spanish, French and Portuguese: orders, kitchen screen, cash drawer, staff and reports.">
@@ -1626,7 +1631,7 @@ window.addEventListener("load", function () {
   <h1 class="sr" id="homeH" tabindex="-1"></h1>
   <div class="homebar hb62">
     <div class="hbinfo"><div class="clock"></div><div class="signed">Signed in as <b class="whoName"></b></div><div class="syncState" data-s="connecting">Connecting…</div></div>
-    <button type="button" class="ghost hbhelp" id="homeHelp" data-help="1" aria-haspopup="dialog">? Help</button>
+    <button type="button" class="hbhelp" id="homeHelp" data-help="1" aria-haspopup="dialog" aria-label="Help and tours" title="Help and tours" translate="no">?</button>
     <div class="homeactions">
       <button type="button" class="ghost syncNow" translate="no">Sync now</button>
       <button type="button" class="ghost" data-lang-toggle translate="no">Español</button>
@@ -1999,7 +2004,7 @@ const DEFAULT_MENU = JSON.stringify({ food: M.Food, drinks: M.Drinks, sides: SID
 const LANGKEY = "indexpos-lang-v1";
 const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español", fr: "Français", pt: "Português" }, LOCMAP = { en: "en-US", es: "es-PR", fr: "fr-FR", pt: "pt-BR" };
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
-const LXD = Object.create(null);   /* Version 6.2 · filled from lang-frpt.json when French or Portuguese is used (see lxLoad) */
+const LXD = Object.create(null); LXD["Version 6.3 · Madera Pickup customers can turn on alerts and get a notification when their order is accepted and when it's ready. The Help button is a round ?, and Help has an error report with the recent errors from every device."] = ["Version 6.3 · Les clients de Madera Pickup peuvent activer les alertes et recevoir une notification quand leur commande est acceptée et quand elle est prête. Le bouton d’aide est un ? rond, et l’Aide contient un rapport avec les erreurs récentes de tous les appareils.", "Versão 6.3 · Os clientes do Madera Pickup podem ativar alertas e receber uma notificação quando o pedido é aceito e quando fica pronto. O botão de Ajuda é um ? redondo, e a Ajuda tem um relatório com os erros recentes de todos os dispositivos."];   /* Version 6.2 · filled from lang-frpt.json when French or Portuguese is used (see lxLoad) */
 LXD["Version 6.2 · New visitors see a front page that explains Madera POS, with Try it and Sign in. French and Portuguese load only when someone uses them, so the app opens faster. Madera Pickup comes in Spanish, English, French and Portuguese, and customers can add it to their home screen, where it opens their restaurant. Pickup orders show the customer's language."] = ["Version 6.2 · Les nouveaux visiteurs voient une page d'accueil qui présente Madera POS, avec Essayer et Se connecter. Le français et le portugais ne se chargent que lorsque quelqu'un les utilise, donc l'appli s'ouvre plus vite. Madera Pickup existe en espagnol, anglais, français et portugais, et les clients peuvent l'ajouter à leur écran d'accueil, où il ouvre leur restaurant. Les commandes à retirer affichent la langue du client.", "Versão 6.2 · Quem visita pela primeira vez vê uma página inicial que explica o Madera POS, com Experimentar e Entrar. O francês e o português só carregam quando alguém usa, então o app abre mais rápido. O Madera Pickup vem em espanhol, inglês, francês e português, e os clientes podem adicioná-lo à tela de início, onde ele abre o restaurante deles. Os pedidos para retirada mostram o idioma do cliente."];
 /* Version 6.2 · French and Portuguese for the front page (kept here so the first screen never waits) */
 Object.assign(LXD, {"The point of sale for bars and restaurants in Puerto Rico": ["Le point de vente des bars et restaurants de Porto Rico", "O ponto de venda para bares e restaurantes de Porto Rico"], "Take orders, send them to the kitchen, run tables and bar tabs, count the drawer and see your sales, on the phones, tablets and computers you already have.": ["Prenez les commandes, envoyez-les en cuisine, gérez les tables et les comptes du bar, comptez la caisse et suivez vos ventes, sur les téléphones, tablettes et ordinateurs que vous avez déjà.", "Anote pedidos, envie para a cozinha, controle mesas e comandas do bar, confira o caixa e veja suas vendas, nos celulares, tablets e computadores que você já tem."], "Orders to the kitchen and bar": ["Commandes en cuisine et au bar", "Pedidos para a cozinha e o bar"], "Tickets show up on the kitchen screen or print in one tap.": ["Les tickets s'affichent sur l'écran de la cuisine ou s'impriment en un geste.", "Os pedidos aparecem na tela da cozinha ou são impressos com um toque."], "Tables and bar tabs": ["Tables et comptes du bar", "Mesas e comandas do bar"], "Split, move and combine checks without losing track.": ["Partagez, déplacez et regroupez les additions sans rien perdre.", "Divida, mova e junte contas sem se perder."], "Keeps selling offline": ["Continue de vendre hors ligne", "Continua vendendo sem internet"], "If the internet drops, keep going. It catches up by itself.": ["Si internet coupe, continuez. Tout se synchronise tout seul.", "Se a internet cair, continue. Tudo se atualiza sozinho depois."], "Online pickup orders": ["Commandes en ligne à retirer", "Pedidos online para retirada"], "Your own ordering page and QR sign with Madera Pickup.": ["Votre propre page de commande et votre affiche QR avec Madera Pickup.", "Sua própria página de pedidos e seu cartaz com QR com o Madera Pickup."], "Team, time clock and tips": ["Équipe, pointage et pourboires", "Equipe, ponto e gorjetas"], "Each person has a PIN, clocks in and out, and sees their tips.": ["Chacun a son code PIN, pointe à l'arrivée et au départ, et voit ses pourboires.", "Cada pessoa tem seu PIN, bate o ponto e vê suas gorjetas."], "Sales, drawer and IVU": ["Ventes, caisse et IVU", "Vendas, caixa e IVU"], "IVU on every receipt, the drawer count and the nightly close.": ["L'IVU sur chaque ticket, le comptage de la caisse et la clôture du soir.", "O IVU em cada recibo, a conferência do caixa e o fechamento da noite."], "In English, Spanish, French and Portuguese.": ["En anglais, espagnol, français et portugais.", "Em inglês, espanhol, francês e português."], "No account needed: it opens a practice business with a sample menu.": ["Aucun compte nécessaire : cela ouvre un établissement d'essai avec un menu d'exemple.", "Não precisa de conta: abre um estabelecimento de teste com um cardápio de exemplo."], "Made in Puerto Rico.": ["Conçu à Porto Rico.", "Feito em Porto Rico."]});
@@ -6579,7 +6584,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 6.2", APP_BUILD = "2026-12-22", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 6.3", APP_BUILD = "2026-12-22", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
   const ios = /iPhone|iPad|iPod/.test(u), ipad = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
@@ -6821,7 +6826,7 @@ function applySimple() {
     const b = $("smOpts"), a = $("smAllBtn"), hb = $("homeHelp");
     if (b) { b.textContent = smOpen ? L2("Fewer options ▴", "Menos opciones ▴") : L2("More options ▾", "Más opciones ▾"); b.setAttribute("aria-expanded", String(smOpen)); }
     if (a) { a.textContent = smAll ? L2("Fewer screens", "Menos pantallas") : L2("More screens", "Más pantallas"); a.setAttribute("aria-pressed", String(smAll)); }
-    if (hb) { hb.textContent = L2("? Help", "? Ayuda"); hb.setAttribute("aria-label", L2("Help and tours", "Ayuda y recorridos")); }
+    if (hb) { const hl = (lang === "fr" || lang === "pt") && LXD["Help and tours"] ? LXD["Help and tours"][lang === "fr" ? 0 : 1] : L2("Help and tours", "Ayuda y recorridos"); hb.textContent = "?"; hb.setAttribute("aria-label", hl); hb.title = hl; }
     const r = $("rate"); if (r) r.readOnly = on && !smOpen;
     const k = on + "|" + smAll + "|" + (on ? smCfg().screens.join() : "");        /* a change that came from another device (or from Customizations) redraws the Main Menu and the tab strip at once */
     if (k !== smKey) { smKey = k; try { renderTabs(); applyHome(); } catch (e) {} }
@@ -7056,7 +7061,7 @@ function renderHelp() {
   $("hpBody").innerHTML = (here ? `<div class="hpgo"><button type="button" class="primaryb" data-tr="start" data-id="${here}">${L2("Tour of this screen", "Recorrido de esta pantalla")}: ${esc(defs[here].name)}</button></div>` : "")
     + `<p class="dpp">${L2("Tap a question for a short answer. “Show me” points at the real buttons. Nothing changes while a tour runs.", "Toca una pregunta para ver una respuesta corta. “Muéstrame” señala los botones reales. Nada cambia mientras corre un recorrido.")}</p>`
     + helpCards().map(c => `<details class="hpcard"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p>${c.list ? "<ul>" + c.list.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : ""}${c.tour && defs[c.tour] ? `<button type="button" class="ghost" data-tr="start" data-id="${c.tour}">${L2("Show me", "Muéstrame")}</button>` : ""}</details>`).join("")
-    + `<div class="hpmore"><button type="button" class="ghost" data-hp="keys">${L2("Keyboard shortcuts", "Atajos de teclado")}</button><button type="button" class="ghost" data-hp="reset">${L2("Offer the tours again", "Ofrecer los recorridos otra vez")}</button></div>`;
+    + errHelpHTML() + `<div class="hpmore"><button type="button" class="ghost" data-hp="keys">${L2("Keyboard shortcuts", "Atajos de teclado")}</button><button type="button" class="ghost" data-hp="reset">${L2("Offer the tours again", "Ofrecer los recorridos otra vez")}</button></div>`;
 }
 function openHelp() { if (!user) return; try { tourEnd(); } catch (e) {} renderHelp(); $("helpModal").hidden = false; }
 document.addEventListener("click", e => {
@@ -12041,9 +12046,70 @@ document.addEventListener("click", e => {
   else if (v.startsWith("view:")) go(v.slice(5));
 });
 
+/* ===== Version 6.3 · order alerts: when an online order is accepted, ready or declined, tell the alerts server.
+   The server reads the real status from Firebase and only then sends the customer's notification. ===== */
+function alertPing(id, st) {
+  if (!["acc", "rdy", "dec"].includes(st)) return;
+  const ix = window.__ix; if (!ix || !ix.biz || ix.demo) return; const body = { p: "m", b: ix.biz, o: String(id) };
+  try { fetch("https://madera-alerts.jortizmadera.workers.dev/notify", { method: "POST", mode: "no-cors", keepalive: true, headers: { "content-type": "text/plain" }, body: JSON.stringify(body) }).catch(() => {}); } catch (e) {}
+}
+
+/* ===== Version 6.3 · Error report: each device copies its recent errors (the same list as Device check) to the cloud,
+   so the owner can see every device's errors in Help, from any phone. ===== */
+const L4 = (en, es, fr, pt) => lang === "fr" ? fr : lang === "pt" ? pt : L2(en, es);
+const ERR_DK = (() => { try { let k = localStorage.getItem("tbt-errdev"); if (!k) { k = Math.random().toString(36).slice(2, 12); localStorage.setItem("tbt-errdev", k); } return k; } catch (e) { return "x" + Math.random().toString(36).slice(2, 10); } })();
+function errDevName() {
+  const u = navigator.userAgent;
+  const os = /iPad|Macintosh.*Mobile/.test(u) ? "iPad" : /iPhone/.test(u) ? "iPhone" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /CrOS/.test(u) ? "Chromebook" : /Mac OS X/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "Device";
+  const br = /Edg\//.test(u) ? "Edge" : /CriOS|Chrome\//.test(u) ? "Chrome" : /FxiOS|Firefox\//.test(u) ? "Firefox" : /Safari\//.test(u) ? "Safari" : "";
+  return os + (br ? " · " + br : "");
+}
+let errSent = null;
+function errUpload() {
+  try {
+    const U = window.__errUp; if (!U || !navigator.onLine) return;
+    const l = (window.__tbtErr ? window.__tbtErr.list() : []).slice(-8), sig = JSON.stringify(l);
+    if (sig === errSent) return;
+    if (!l.length) { if (errSent && errSent !== "[]") U.del("err_" + ERR_DK).catch(() => {}); errSent = sig; return; }
+    U.put("err_" + ERR_DK, { kind: "errlog", dev: errDevName(), who: String(user || "").slice(0, 40), ver: APP_VER, up: Date.now(), list: l.map(x => ({ t: x.t, m: String(x.m).slice(0, 220), n: x.n || 1 })) }).then(() => { errSent = sig; }).catch(() => {});
+  } catch (e) {}
+}
+setTimeout(errUpload, 20000); setInterval(errUpload, 60000);
+let errRows = undefined, errBusy = false;
+const errWhen = t => { try { return new Date(t).toLocaleString(lang === "es" ? "es-PR" : lang === "fr" ? "fr-FR" : lang === "pt" ? "pt-BR" : "en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+const errAgo = t => { const m = Math.round((Date.now() - t) / 6e4); if (m < 2) return L4("just now", "ahora mismo", "à l’instant", "agora mesmo"); if (m < 60) return L4(m + " min ago", "hace " + m + " min", "il y a " + m + " min", "há " + m + " min"); const h = Math.round(m / 60); if (h < 48) return L4(h + " h ago", "hace " + h + " h", "il y a " + h + " h", "há " + h + " h"); const d = Math.round(h / 24); return L4(d + " days ago", "hace " + d + " días", "il y a " + d + " jours", "há " + d + " dias"); };
+function errBodyHTML() {
+  if (!window.__errUp) return (window.__ix && window.__ix.demo) ? `<p class="dpp">${L4("The error report works on real businesses, not the practice one.", "El informe de errores funciona en negocios reales, no en el de práctica.", "Le rapport d’erreurs fonctionne pour les vrais commerces, pas pour celui d’essai.", "O relatório de erros funciona nos negócios reais, não no de prática.")}</p>`
+    : `<p class="dpp">${L4("This device isn't connected to the cloud yet. Try again in a moment.", "Este dispositivo todavía no está conectado a la nube. Trata otra vez en un momento.", "Cet appareil n’est pas encore connecté au cloud. Réessayez dans un instant.", "Este dispositivo ainda não está conectado à nuvem. Tente de novo em instantes.")}</p>`;
+  if (errBusy) return `<p class="dpp">${L4("Loading…", "Cargando…", "Chargement…", "Carregando…")}</p>`;
+  if (errRows === undefined) return `<button type="button" class="ghost" data-er="load">${L4("Show the report", "Ver el informe", "Voir le rapport", "Ver o relatório")}</button>`;
+  if (errRows === null) return `<p class="dpp">${L4("Couldn't read the report. Check the connection and try again.", "No se pudo leer el informe. Revisa la conexión y trata otra vez.", "Impossible de lire le rapport. Vérifiez la connexion et réessayez.", "Não foi possível ler o relatório. Verifique a conexão e tente de novo.")}</p><button type="button" class="ghost" data-er="load">${L4("Try again", "Tratar otra vez", "Réessayer", "Tentar de novo")}</button>`;
+  const wk = Date.now() - 7 * 864e5, rows = errRows.filter(d => d && d.up > wk && Array.isArray(d.list) && d.list.length).sort((a, b) => b.up - a.up);
+  const refresh = `<button type="button" class="ghost" data-er="load">${L4("Refresh", "Actualizar", "Actualiser", "Atualizar")}</button>`;
+  if (!rows.length) return `<p class="dpp erok">✓ ${L4("No errors on any device in the last 7 days.", "Ningún error en ningún dispositivo en los últimos 7 días.", "Aucune erreur sur aucun appareil ces 7 derniers jours.", "Nenhum erro em nenhum dispositivo nos últimos 7 dias.")}</p>` + refresh;
+  return rows.map(d => `<div class="erdev"><b>${esc(d.dev || "?")}${d.who ? " · " + esc(d.who) : ""}</b><small>${esc(d.ver || "")} · ${L4("updated", "actualizado", "mis à jour", "atualizado")} ${esc(errAgo(d.up))}</small><ul>${d.list.slice().reverse().map(x => `<li><time>${esc(errWhen(x.t))}</time>${x.n > 1 ? ` <span class="ern">×${esc(x.n)}</span>` : ""} ${esc(x.m)}</li>`).join("")}</ul></div>`).join("")
+    + `<div class="hpmore">${refresh}<button type="button" class="ghost" data-er="clear">${L4("Clear the report", "Borrar el informe", "Effacer le rapport", "Limpar o relatório")}</button></div>`;
+}
+function errHelpHTML() {
+  if (!isAdmin(user)) return "";
+  return `<details class="hpcard erwrap" id="erWrap"${errRows !== undefined ? " open" : ""}><summary>${L4("Error report (all devices)", "Informe de errores (todos los dispositivos)", "Rapport d’erreurs (tous les appareils)", "Relatório de erros (todos os dispositivos)")}</summary><p>${L4("Each device sends its recent errors here. If something looks wrong, send a screenshot of this list.", "Cada dispositivo manda aquí sus errores recientes. Si algo se ve mal, manda una captura de esta lista.", "Chaque appareil envoie ici ses erreurs récentes. Si quelque chose semble anormal, envoyez une capture de cette liste.", "Cada dispositivo envia aqui os erros recentes. Se algo parecer errado, envie uma captura desta lista.")}</p><div id="erBody">${errBodyHTML()}</div></details>`;
+}
+const errPaint = () => { const b = $("erBody"); if (b) b.innerHTML = errBodyHTML(); };
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-er]"); if (!b || errBusy || !window.__errUp || !isAdmin(user)) return;
+  if (b.dataset.er === "load") { errUpload(); errBusy = true; errPaint(); try { errRows = await window.__errUp.all(); } catch (x) { errRows = null; } errBusy = false; errPaint(); }
+  else if (b.dataset.er === "clear") {
+    if (!confirm(L4("Clear the error report for every device?", "¿Borrar el informe de errores de todos los dispositivos?", "Effacer le rapport d’erreurs de tous les appareils ?", "Limpar o relatório de erros de todos os dispositivos?"))) return;
+    errBusy = true; errPaint();
+    for (const d of (errRows || [])) { try { await window.__errUp.del(d.id); } catch (x) {} }
+    errRows = []; errBusy = false; errPaint(); toast(L4("Report cleared.", "Informe borrado.", "Rapport effacé.", "Relatório limpo."));
+  }
+});
+
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 6.3 · Madera Pickup customers can turn on alerts and get a notification when their order is accepted and when it's ready. The Help button is a round ?, and Help has an error report with the recent errors from every device.", "Versión 6.3 · Los clientes de Madera Pickup pueden activar alertas y recibir una notificación cuando aceptan su orden y cuando está lista. El botón de Ayuda es un ? redondo, y la Ayuda tiene un informe de errores con los errores recientes de todos los dispositivos."),
     L2("Version 6.2 · New visitors see a front page that explains Madera POS, with Try it and Sign in. French and Portuguese load only when someone uses them, so the app opens faster. Madera Pickup comes in Spanish, English, French and Portuguese, and customers can add it to their home screen, where it opens their restaurant. Pickup orders show the customer's language.", "Versión 6.2 · Los visitantes nuevos ven una portada que explica Madera POS, con Pruébalo y Entrar. El francés y el portugués solo se cargan cuando alguien los usa, así que la app abre más rápido. Madera Pickup viene en español, inglés, francés y portugués, y los clientes pueden añadirlo a su pantalla de inicio, donde abre su restaurante. Las órdenes para recoger muestran el idioma del cliente."),
     L2("Version 6.1 · Main Menu: each device picks 4, 6 or 9 per page (Edit Layout). While editing, tap anything to change its name, icon or size, and one small round button hides it. What you drag follows your finger, and pages keep turning while you hold it at the edge. A note's text grows to fill its card, and pictures fill their space by themselves: if the corners are one color (black or white, say), that color fills the rest.", "Versión 6.1 · Menú principal: cada dispositivo escoge 4, 6 o 9 por página (Editar diseño). Al editar, toca cualquier cosa para cambiar su nombre, ícono o tamaño, y un botoncito redondo la oculta. Lo que arrastras sigue tu dedo, y las páginas siguen pasando mientras lo dejas en el borde. El texto de una nota crece para llenar su tarjeta, y las fotos llenan su espacio solas: si las esquinas son de un solo color (negro o blanco, por ejemplo), ese color llena el resto."),
     L2("Version 6 · The Main Menu works like a phone: buttons, notes, pictures and the shop summary sit on pages you swipe left and right, with dots below (on a computer, use the arrows, the dots or the mouse wheel). Admins press and hold anything to start editing, drag it to another page, and drop it on the empty last page to start a new one. Writing orders: items whose choices are all “pick one” go on the order as soon as you tap the last choice; quick notes (No onions, Well done…) show without setup; Open orders on the Register switches between open orders in two taps; after Send to kitchen, Open again brings the order back; lines already sent say “✓ sent”. Customizations come in six groups with plain names and a short note under each setting. Madera Pickup: every business gets its own ordering page and QR sign (Customizations › Team and safety › Speed and safety). French and Portuguese.", "Versión 6 · El Menú principal funciona como un teléfono: los botones, notas, fotos y el resumen del negocio están en páginas que pasas a la izquierda y a la derecha, con puntos abajo (en una computadora, usa las flechas, los puntos o la rueda del ratón). Los Admin dejan presionado cualquier cosa para empezar a editar, la arrastran a otra página y la sueltan en la última página vacía para empezar una nueva. Al escribir órdenes: los artículos cuyas opciones son todas “escoge una” se añaden en cuanto tocas la última opción; las notas rápidas (Sin cebolla, Bien cocido…) salen sin configurar nada; Órdenes abiertas en el Registro cambia de orden en dos toques; después de Enviar a cocina, Abrir otra vez trae la orden de vuelta; las líneas ya enviadas dicen “✓ enviado”. Personalizaciones viene en seis grupos con nombres sencillos y una nota corta debajo de cada ajuste. Madera Pickup: cada negocio tiene su propia página para ordenar y su letrero QR (Personalizaciones › Equipo y seguridad › Velocidad y seguridad). Francés y portugués."),
@@ -12265,7 +12331,7 @@ function pkDraw() {
 async function pkSet(id, patch, okMsg) {
   const P = window.__pk; if (!P) { toast(L2("Not connected. Try again in a moment.", "Sin conexión. Trata otra vez en un momento.")); return false; }
   pkBusy.add(id); pkDraw();
-  try { await Promise.race([P.set(id, patch), new Promise((_, r) => setTimeout(() => r(new Error("timeout")), 12000))]); if (okMsg) toast(okMsg); return true; }
+  try { await Promise.race([P.set(id, patch), new Promise((_, r) => setTimeout(() => r(new Error("timeout")), 12000))]); if (okMsg) toast(okMsg); alertPing(id, patch && patch.status); return true; }
   catch (e) { console.warn("Online order", e); toast(L2("Couldn't update the online order. Check the connection and try again.", "No se pudo actualizar la orden en línea. Revisa la conexión y trata otra vez.")); return false; }
   finally { pkBusy.delete(id); if (!$("pkModal").hidden) pkDraw(); }
 }
@@ -13008,7 +13074,7 @@ function startSync() {
     watch: (id, cb) => T.onSnapshot(T.doc(T.db, "prq", id), s => cb(s.exists() ? s.data() : null), () => {}),
     relisten: () => prqListen()
   };
-  window.__pk = (window.__ix && window.__ix.demo) ? null : { pubH: null, set: (id, patch) => T.updateDoc(T.doc(T.db, "pickup", String(id)), patch), pub: d => T.setDoc(T.doc(T.db, "pub", "menu"), { ...d, at: T.serverTimestamp() }) };   /* Version 6 · Madera Pickup: online orders for every business (never for the practice business) */
+  window.__pk = (window.__ix && window.__ix.demo) ? null : { pubH: null, set: (id, patch) => T.updateDoc(T.doc(T.db, "pickup", String(id)), patch), pub: d => T.setDoc(T.doc(T.db, "pub", "menu"), { ...d, at: T.serverTimestamp() }) }; /* Version 6.3 · error report: each device's recent errors, kept in meta/err_<device> */ window.__errUp = (window.__ix && window.__ix.demo) ? null : { put: (id, d) => T.setDoc(T.doc(T.db, "meta", id), d), del: id => T.deleteDoc(T.doc(T.db, "meta", id)), all: () => new Promise(res => { let last = null, done = false, un = null; const fin = v => { if (done) return; done = true; setTimeout(() => { try { un && un(); } catch (e) {} }, 0); res(v); }; un = T.onSnapshot(T.query(T.collection(T.db, "meta"), T.where("kind", "==", "errlog")), { includeMetadataChanges: true }, s => { last = s.docs.map(d => ({ id: d.id, ...d.data() })); if (!s.metadata.fromCache) fin(last); }, () => fin(last)); if (done) { try { un(); } catch (e) {} } setTimeout(() => fin(last), 8000); }) };   /* Version 6 · Madera Pickup: online orders for every business (never for the practice business) */
   link = true; SI.on = true; SI.broken = false; clearTimeout(relT); relT = 0; relMs = 4000;
   listenAll();
   /* Next order number for today, plus "extra" spare numbers reserved for this device. The counter never goes below the highest number this device has seen (floor). */
