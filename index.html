@@ -268,6 +268,11 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
 :where(select) { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; font: inherit; font-size: 16px; }
 :where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--accent); }
 .rdybadge, .ixdemo { color: var(--accent-fg) !important; }
+@media (max-width: 700px) {
+  html.hastbar #posView > .top { padding-right: 0; } html.hastbar #posView > .top .brand { margin-right: 56px; }
+  html.hastbar .top .who { text-align: left; }
+}
+.toast.hasundo { width: max-content; }
 </style>
 <title>Madera POS · Point of sale for bars and restaurants in Puerto Rico</title>
 <meta name="description" content="Madera POS is a point of sale for bars and restaurants in Puerto Rico. Works offline, in English, Spanish, French and Portuguese: orders, kitchen screen, cash drawer, staff and reports.">
