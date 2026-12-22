@@ -298,7 +298,7 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
   html.hastbar section[id$="View"]:not(#posView) > .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; padding: 8px 56px 8px 0; gap: 6px 12px; background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); }
   html.hastbar section[id$="View"]:not(#posView) > .top .brand { font-size: 30px; line-height: 1.12; transition: font-size .18s ease; } html.hastbar.scrolled section[id$="View"]:not(#posView) > .top .brand { font-size: 19px; } html.hastbar section[id$="View"]:not(#posView) > .top .who { flex-basis: 100%; } html.hastbar.scrolled section[id$="View"]:not(#posView) > .top .who { display: none; }
   .modal:not(#paidPop) { background: var(--dim); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .modal > .pcard { transition: none; } .modal > .pcard.shfull { height: calc(100% - 20px); }
+  .modal > .pcard { transition: none; } .modal > .pcard.shfull { height: calc(100% - 20px); box-sizing: border-box; }
 }
 :root { --bk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }
 @media (max-width: 700px) {
@@ -307,6 +307,7 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
   #homeView .helpb, #homeHelp { background: var(--glass) !important; color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent), var(--glassl) !important; border: 0 !important; }
 }
 :root { --glass: color-mix(in srgb, var(--panel) 84%, transparent); }
+.modal > .pcard.noin { animation: none; }
 </style>
 <title>Madera POS · Point of sale for bars and restaurants in Puerto Rico</title>
 <meta name="description" content="Madera POS is a point of sale for bars and restaurants in Puerto Rico. Works offline, in English, Spanish, French and Portuguese: orders, kitchen screen, cash drawer, staff and reports.">
@@ -12508,7 +12509,7 @@ function removeWithUndo(id, k) {
   function build(m) {
     const card = m.querySelector(":scope > .pcard"); if (!card) return;
     let bar = card.querySelector(":scope > .shbar");
-    const off = () => { if (bar) bar.remove(); card.querySelectorAll(".shmoved").forEach(x => x.classList.remove("shmoved")); m.__shsig = ""; if (m.hidden) card.classList.remove("shfull"); };
+    const off = () => { if (bar) bar.remove(); card.querySelectorAll(".shmoved").forEach(x => x.classList.remove("shmoved")); m.__shsig = ""; if (m.hidden) card.classList.remove("shfull", "noin"); };
     if (!PH || !PH.matches || m.hidden || SKIP.includes(m.id)) return off();
     const btns = [...card.querySelectorAll("button")].filter(b => !b.closest(".shbar") && (b.offsetParent !== null || b.classList.contains("shmoved")));
     const cl = btns.find(b => CL.test(txt(b)));
@@ -12651,13 +12652,13 @@ function ask(msg, opt) {
   const CL = /^(cancel|cancelar|close|cerrar|annuler|fermer|fechar)$/i;
   const closer = m => [...m.querySelectorAll("button")].find(b => b.offsetParent !== null && CL.test((b.textContent || "").trim()));
   const soft = (v, max) => max * (1 - Math.exp(-v / (max * 1.6))); let st = null;
-  const clean = c => { c.style.transition = c.style.transform = c.style.height = c.style.animation = ""; };
+  const clean = c => { c.classList.add("noin"); c.style.transition = c.style.transform = c.style.height = c.style.animation = c.style.boxSizing = ""; };
   document.addEventListener("touchstart", e => {
     if (!PH || !PH.matches || e.touches.length !== 1 || st) return;
     const c = e.target.closest && e.target.closest(".modal > .pcard"); if (!c) return;
     const m = c.parentElement; if (m.id === "paidPop" || m.hidden || e.target.closest("input, textarea, select, button, a")) return;
     const y = e.touches[0].clientY, pin = m.id === "pinModal"; if (y - c.getBoundingClientRect().top > (pin ? 120 : 52)) return;
-    hook(m); st = { c, m, b: closer(m), pin, y0: y, raw: 0, h0: c.offsetHeight, max: m.clientHeight - 20 }; c.style.transition = "none"; c.style.animation = "none";
+    hook(m); st = { c, m, b: closer(m), pin, y0: y, raw: 0, h0: c.offsetHeight, max: m.clientHeight - 20 }; c.style.transition = "none"; c.style.animation = "none"; c.style.boxSizing = "border-box";
   }, { passive: true });
   function move(e) {
     if (!st) return; if (e.cancelable) e.preventDefault(); const { c } = st, raw = st.raw = e.touches[0].clientY - st.y0;
@@ -12669,7 +12670,7 @@ function ask(msg, opt) {
     if (raw < -40 && !pin && max > h0) { c.style.transition = "height .3s cubic-bezier(.2,.8,.2,1)"; c.style.height = max + "px"; setTimeout(() => { c.classList.add("shfull"); clean(c); }, 310); return; }
     if (raw > 90 && c.classList.contains("shfull")) { c.classList.remove("shfull"); c.style.height = ""; const h = c.offsetHeight; c.style.height = max + "px"; void c.offsetHeight; c.style.transition = go; c.style.transform = "translateY(0)"; c.style.height = h + "px"; setTimeout(() => clean(c), 360); return; }
     if (raw > 90 && b) { c.style.transition = "transform .2s ease-in"; c.style.transform = "translateY(105%)"; setTimeout(() => { b.click(); setTimeout(() => clean(c), 30); }, 190); return; }
-    if (c.style.height === "") c.style.height = ""; c.style.transition = go; c.style.transform = "translateY(0)"; if (c.style.height) c.style.height = h0 + "px"; setTimeout(() => clean(c), 360);
+    c.style.transition = go; c.style.transform = "translateY(0)"; if (c.style.height) c.style.height = h0 + "px"; setTimeout(() => clean(c), 360);
   }
   function hook(m) { if (m.__drag) return; m.__drag = 1; m.addEventListener("touchmove", move, { passive: false }); m.addEventListener("touchend", end, { passive: true }); m.addEventListener("touchcancel", end, { passive: true }); }
   const all = () => document.querySelectorAll(".modal").forEach(hook); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
