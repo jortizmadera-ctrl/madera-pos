@@ -307,7 +307,7 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
   #homeView .helpb, #homeHelp { background: var(--glass) !important; color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent), var(--glassl) !important; border: 0 !important; }
 }
 :root { --glass: color-mix(in srgb, var(--panel) 84%, transparent); }
-.modal > .pcard.noin { animation: none; }
+.modal:not(#paidPop) > .pcard.noin { animation: none; }
 </style>
 <title>Madera POS · Point of sale for bars and restaurants in Puerto Rico</title>
 <meta name="description" content="Madera POS is a point of sale for bars and restaurants in Puerto Rico. Works offline, in English, Spanish, French and Portuguese: orders, kitchen screen, cash drawer, staff and reports.">
