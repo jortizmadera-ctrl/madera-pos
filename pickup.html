@@ -904,7 +904,7 @@ $("itemSheet").addEventListener("input", e => { if (e.target.id === "itNote" && 
 function refocus(b) { const sel = ["sty", "mg", "sd", "md"].map(k => b.dataset[k] !== undefined ? `[data-${k}="${CSS.escape(b.dataset[k])}"]` : "").find(Boolean); const n = sel && $("itBody").querySelector(sel); if (n) n.focus(); }
 function addPicked() {
   const p = pick, need = needLeft();
-  if (need.length) { toast(T("Escoge primero: ", "Choose first: ") + need.map(g => g.t).join(", ")); const gi = mgFor(p.c, p.it[0]).indexOf(need[0]), el = $("mg" + gi); if (el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); el.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" }); } return; }
+  if (need.length) { const whyN = T("Escoge primero: ", "Choose first: ") + need.map(g => g.t).join(", "), gi = mgFor(p.c, p.it[0]).indexOf(need[0]), el = $("mg" + gi); if (el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); let er = el.querySelector(".err"); if (!er) { er = document.createElement("div"); er.className = "err"; er.setAttribute("role", "alert"); el.appendChild(er); } er.textContent = whyN; el.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" }); } else toast(whyN); return; }
   const mg = mgFor(p.c, p.it[0]), sg = sidesFor(p.c), ms = modsFor(p.c);
   const sd = [].concat(...sg.map((g, gi) => g.o.filter(o => p.sides[gi].includes(o))), ...mg.map((g, gi) => p.mg[gi].slice().sort((a, b) => a - b).map(i => g.o[i].n)));
   const md = p.md.slice().sort((a, b) => a - b).map(i => ms[i].n);
