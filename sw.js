@@ -1,6 +1,6 @@
 /* INDEXPOS service worker: keeps the POS working offline, with a short wait for a slow connection ("Lie-Fi"). */
-const V = "indexpos-v33";   /* Version 6.2 · front page, French and Portuguese load only when used, Madera Pickup in 4 languages and on the home screen */   /* change this name when you publish a new index.html, so every device picks it up */
-const SHELL = ["./", "index.html", "config.js", "manifest.json", "icon-512.png", "icon-192.png", "icon-180.png", "lang-frpt.json"];
+const V = "indexpos-v34";   /* Version 6.2 · front page, French and Portuguese load only when used, Madera Pickup in 4 languages and on the home screen */   /* change this name when you publish a new index.html, so every device picks it up */
+const SHELL = ["./", "index.html", "config.js", "manifest.json", "pos-icon-512.png", "pos-icon-192.png", "pos-icon-180.png", "lang-frpt.json"];
 const PAGES = ["privacy.html", "terms.html", "refunds.html", "cookies.html", "accessibility.html", "logo-wood.webp"];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
 const NET_TIMEOUT_MS = 3500;
@@ -12,10 +12,14 @@ function fetchWithTimeout(req, ms) {
   return fetch(new URL(req.url).href, { signal: ctrl.signal, cache: "no-store", credentials: "same-origin" }).finally(() => clearTimeout(id));
 }
 
+/* Version 7.1 · Cloudflare answers index.html and the legal pages with a redirect, and a browser refuses a redirected answer for a page. A plain copy of the same answer works, online and offline. */
+const plain = res => res && res.redirected ? res.blob().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers })) : res;
+const save = (c, u, req) => fetch(req).then(res => { if (!res.ok) throw new Error(u); return plain(res); }).then(res => c.put(u, res));
+
 self.addEventListener("install", e => {
   e.waitUntil(
     caches.open(V)
-      .then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: "reload" })).catch(() => {}))).then(() => Promise.all(PAGES.map(p => c.add(p).catch(() => {})))))   /* a missing legal page never blocks the install */
+      .then(c => Promise.all(SHELL.map(u => save(c, u, new Request(u, { cache: "reload" })).catch(() => {}))).then(() => Promise.all(PAGES.map(p => save(c, p, p).catch(() => {})))))   /* a missing legal page never blocks the install */
       .then(() => self.skipWaiting())
   );
 });
@@ -31,12 +35,12 @@ self.addEventListener("activate", e => {
 /* Network first (so a new version shows up), the saved copy when offline. */
 function netFirst(e, r, keys) {
   e.respondWith(
-    fetchWithTimeout(r, NET_TIMEOUT_MS)
+    fetchWithTimeout(r, NET_TIMEOUT_MS).then(plain)
       .then(res => {
         if (res.ok) { const cs = keys.map(() => res.clone()); e.waitUntil(caches.open(V).then(ch => Promise.all(keys.map((k, i) => ch.put(k, cs[i]))))); }
         return res;
       })
-      .catch(() => caches.match(keys[0]).then(m => m || caches.match(keys[keys.length - 1])).then(m => m || new Response("Offline", { status: 503 })))
+      .catch(() => caches.match(keys[0]).then(m => m || caches.match(keys[keys.length - 1])).then(m => m ? plain(m) : new Response("Offline", { status: 503 })))
   );
 }
 
@@ -59,7 +63,7 @@ self.addEventListener("fetch", e => {
   const here = new URL("./", location).pathname, name = u.pathname.slice(here.length);
   if (u.pathname === here || name === "index.html") return netFirst(e, r, ["index.html", "./"]);
   if (name === "config.js" || name === "lang-frpt.json" || PAGES.includes(name)) return netFirst(e, r, [name]);
-  if (name === "icon-512.png" || name === "icon-192.png" || name === "icon-180.png" || name === "manifest.json") {
+  if (name === "pos-icon-512.png" || name === "pos-icon-192.png" || name === "pos-icon-180.png" || name === "manifest.json") {
     e.respondWith(
       caches.match(name).then(m => m || fetch(r).then(res => {
         if (res.ok) { const c = res.clone(); e.waitUntil(caches.open(V).then(ch => ch.put(name, c))); }
@@ -72,7 +76,7 @@ self.addEventListener("fetch", e => {
 /* Version 6.4 · POS alerts: show "Order #6 paid with cash" and "New online order from …" and open the POS when tapped */
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(String(d.title || "Madera POS").slice(0, 80), { body: String(d.body || "").slice(0, 240), tag: String(d.tag || "order"), renotify: true, icon: "icon-192.png", badge: "icon-192.png", data: { url: typeof d.url === "string" ? d.url : "/" } }));
+  e.waitUntil(self.registration.showNotification(String(d.title || "Madera POS").slice(0, 80), { body: String(d.body || "").slice(0, 240), tag: String(d.tag || "order"), renotify: true, icon: "pos-icon-192.png", badge: "pos-icon-192.png", data: { url: typeof d.url === "string" ? d.url : "/" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
