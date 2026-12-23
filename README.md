@@ -1,8 +1,10 @@
 # Madera POS
 
-A free, open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and is fully bilingual (English and Spanish).
+[![Tests](https://github.com/jortizmadera-ctrl/madera-pos/actions/workflows/tests.yml/badge.svg)](https://github.com/jortizmadera-ctrl/madera-pos/actions/workflows/tests.yml)
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
+
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 7.2 (2026-12-23) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -18,18 +20,22 @@ A free, open-source **point-of-sale web app for bars and restaurants in Puerto R
 - **Offline first:** orders are saved on the device and sync when the connection returns.
 - **Backups:** automatic cloud copies about every 3 hours, one-tap **Test restore** (changes nothing), and a restore that only adds missing orders.
 - **Device check:** a screen that shows connection, backup age and recent errors, with a copy button for support.
+- **Online orders (Madera Pickup):** each business gets its own ordering link. Orders land in the POS, the customer's phone gets an alert when the order is accepted and ready, and a limit stops fake orders.
+- **Phone alerts** for the staff devices that turn them on: paid orders and new online orders.
 - **Multi-business:** many businesses on one install, kept apart by database security rules. Staff join with single-use invite codes.
-- **Sign-in:** Google or email and password, with password reset.
-- **Bilingual:** switch between English and Spanish at any time.
+- **Sign-in:** Google or email and password, with email confirmation and password reset. People can delete their own account.
+- **Four languages:** English, Spanish, French and Portuguese, at any time.
+- **Error report:** what failed on any device or on a customer's phone, inside Help.
 
 ## How it works
 
 | Piece | Choice |
 | --- | --- |
-| App | One self-contained `index.html`. No build step and no framework to install. |
+| App | One self-contained `index.html`, and `pickup.html` for the customers' ordering page. No build step and no framework to install. |
 | Data | Firebase Authentication and Cloud Firestore |
 | Hosting | Cloudflare Pages (any static host works) |
 | Offline | Service worker (`sw.js`) plus a local cache and sync queue |
+| Alerts, order limit, error reports | A small Cloudflare Worker with a D1 database (`alerts/`) |
 | Install | Web app manifest, so it can be added to a home screen |
 
 The Firebase settings in `config.js` are **not secrets**. They identify a project; they don't unlock it. What keeps each business's data private is the set of **Firestore security rules** in your Firebase project.
@@ -38,16 +44,36 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole application |
+| `index.html` | Madera POS, the whole application |
+| `pickup.html`, `pickup-sw.js`, `pickup.webmanifest`, `pickup-*` | Madera Pickup, the customers' ordering page (`/order/<business>`) |
+| `lang-frpt.json` | French and Portuguese, loaded only when used |
 | `config.js` | The one file you edit to run your own copy (Firebase project, who runs it, contact email) |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `404.html` | Search-engine and AI-crawler files, and a real "not found" page |
 | `sw.js` | Service worker for offline use. Bump its cache name when you change the app. |
-| `manifest.json`, `icon-*.png` | Install-to-home-screen settings and icons |
+| `_redirects` | Sends `/order/…` to the ordering page (Cloudflare Pages) |
+| `manifest.json`, `icon-*.png`, `pos-icon-*.png` | Install-to-home-screen settings and icons |
+| `alerts/` | The Worker behind phone alerts, the order limit and error reports, and its database tables |
+| `tests/`, `.github/workflows/` | The tests, and the two jobs GitHub runs by itself |
 | `privacy.html`, `terms.html`, `refunds.html`, `cookies.html`, `accessibility.html`, `operator.html` | Legal and information pages, filled in from `config.js` |
 | `SETUP.md` | Step-by-step guide to run your own copy |
 | `ROLLBACK.md` | How to go back to the last good version in one step |
 | `TEST-CHECKLIST.md` | Checks to run before relying on it in a real shop |
 | `SECURITY.md`, `CONTRIBUTING.md` | Reporting problems and contributing |
+
+## Tests
+
+GitHub runs them by itself: **Tests** on every change, and **Is everything up?** about every 15 minutes, which opens the live addresses and emails the owner if one stops answering.
+
+They open the real app in a browser with a pretend cloud and sell, refund, send to the kitchen, back up and restore, order online, work without internet, delete an account, and try every screen in four languages. To run them on your computer you need Node 22 or newer:
+
+```
+cd tests
+npm ci
+npx playwright install chromium
+npm test
+```
+
+One group only: `node run.mjs selling`.
 
 ## Run your own copy
 
@@ -55,7 +81,7 @@ Read [SETUP.md](SETUP.md). In short: create a Firebase project, put its settings
 
 ## Important notes
 
-- **Security rules are required.** Never run this against a Firebase project without Firestore rules that keep each business's data apart. A copy of the rules is not in this repository yet.
+- **Security rules are required.** Never run this against a Firebase project without Firestore rules that keep each business's data apart. The rules are not in this repository.
 - **Money and tax.** Madera POS is a tool for keeping records. You are responsible for your own tax filings and for checking that totals are right. See the [terms](terms.html).
 - **Legal pages are a template** written for one operator in Puerto Rico. If you run your own copy, replace them with text that fits you, and have a local attorney review them.
 

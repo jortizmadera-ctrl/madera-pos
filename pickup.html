@@ -10,6 +10,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Madera Pickup">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madera Pickup">
+<meta property="og:title" content="Ordena y recoge · Order ahead">
+<meta property="og:description" content="Mira el menú, ordena desde tu teléfono y recoge en el restaurante. See the menu, order from your phone and pick up.">
+<meta property="og:image" content="https://maderapos.pages.dev/pickup-share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Madera Pickup: ordena y recoge">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="192x192" href="/pickup-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/pickup-icon-180.png">
 <link rel="manifest" href="/pickup.webmanifest">
@@ -293,6 +301,7 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
 .sh{align-items:center}.sh .x{order:-1}
 .sh .shok{flex:none;background:none;border:0;color:var(--acc);font:inherit;font-weight:700;font-size:17px;padding:10px 4px;min-height:44px}.sh .shok[hidden]{display:none}
 @supports (corner-shape:squircle){.items,.card,.sheet,.askcard,.hero{corner-shape:squircle}}
+.load .ldT{display:block;font-size:19px;font-weight:700;color:var(--fg)}.load p{margin:6px auto 16px;max-width:30ch}.load .go{flex:none;display:inline-flex;min-width:190px}
 </style>
 <style>
 /* ===== Version 3 · start animation, the same as INDEXPOS's: types TBT PICKUP, deletes UP, types -UP in green, then the tagline.
@@ -337,6 +346,28 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
 .splash-screen .tagline { color: #e8d9c6; letter-spacing: .2em; margin-top: 1rem; font-size: clamp(.68rem, 2.6vw, .98rem); padding-left: .2em; }
 @media (prefers-reduced-motion: reduce) { #spA.wood, #spA.shine::after { animation: none; } }
 </style>
+<script>
+/* Version 7.2 · when something fails on a customer's phone, the restaurant can see it in the POS (Help > Error report).
+   Only what failed, the version and the kind of phone are sent: never names, phones or orders. */
+(function () {
+  var n = 0, seen = {}, URL_ = "https://madera-alerts.jortizmadera.workers.dev/err";
+  function who() { return (location.pathname.match(/\/(?:order|o)\/([A-Za-z0-9]{6,40})/) || location.search.match(/[?&]b=([A-Za-z0-9]{6,40})/) || [])[1] || "unknown"; }
+  function phone() { var u = navigator.userAgent, o = /iPad|Macintosh.*Mobile/.test(u) ? "iPad" : /iPhone/.test(u) ? "iPhone" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac OS X/.test(u) ? "Mac" : "Other", b = /Edg\//.test(u) ? "Edge" : /FBA[NV]|Instagram/.test(u) ? "Facebook" : /CriOS|Chrome\//.test(u) ? "Chrome" : /FxiOS|Firefox\//.test(u) ? "Firefox" : /Safari\//.test(u) ? "Safari" : ""; return o + (b ? " " + b : ""); }
+  function tell(m) {
+    try {
+      m = String(m || "").slice(0, 220);
+      if (!m || n >= 3 || seen[m] || /ResizeObserver|^Script error|extension|offline|unavailable|network|failed to fetch|load failed|importing|dynamically imported|abort|timeout|timed out|permission-denied|quota|NotAllowed/i.test(m)) return;
+      if (/[?&]demo/.test(location.search) || /^(localhost|127\.|192\.|10\.)/.test(location.hostname)) return;
+      seen[m] = 1; n++;
+      var b = JSON.stringify({ p: "m", b: who(), m: m, v: "Madera Pickup 7.2", u: phone() });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, b))) fetch(URL_, { method: "POST", mode: "no-cors", keepalive: true, headers: { "content-type": "text/plain" }, body: b }).catch(function () {});
+    } catch (x) {}
+  }
+  addEventListener("error", function (e) { if (e && e.message) tell(e.message + (e.filename ? " @" + String(e.filename).split("?")[0].split("/").pop() + ":" + e.lineno : "")); });
+  addEventListener("unhandledrejection", function (e) { var r = e && e.reason; tell("Promise: " + ((r && (r.code || r.message)) || r || "")); });
+  window.__pkTell = tell;
+})();
+</script>
 <script src="/config.js"></script>
 </head>
 <body>
@@ -485,7 +516,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 7";
+const APP_VER = "Madera Pickup · Version 7.2";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -692,7 +723,7 @@ function renderTop() {
   mb.hidden = !authReady; mb.classList.toggle("in", !!user);
   mb.innerHTML = user ? esc((nm.trim()[0] || (user.email || "?")[0] || "?").toUpperCase()) : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
   mb.setAttribute("aria-label", user ? T("Tu cuenta: ", "Your account: ") + (nm || user.email || "") : T("Entrar o crear cuenta", "Sign in or create an account"));
-  $("openTxt").textContent = !menu ? T("Cargando…", "Loading…") : st.open ? T("Recogido abierto · ~" + prep() + " min", "Pickup open · ~" + prep() + " min", "Retrait ouvert · ~" + prep() + " min", "Retirada aberta · ~" + prep() + " min") : T("Recogido cerrado ahora", "Pickup closed now");
+  $("openTxt").textContent = !menu ? (menuErr ? T("Sin conexión", "No connection", "Pas de connexion", "Sem conexão") : T("Cargando…", "Loading…")) : st.open ? T("Recogido abierto · ~" + prep() + " min", "Pickup open · ~" + prep() + " min", "Retrait ouvert · ~" + prep() + " min", "Retirada aberta · ~" + prep() + " min") : T("Recogido cerrado ahora", "Pickup closed now");
 }
 function renderMenu() {
   if (!menu) return;
@@ -713,8 +744,8 @@ function renderMenu() {
       <div class="cat${blocked(c[0]) ? " alc" : ""}" id="cat-${k}-${ci}" data-cat="${esc(c[0])}"><h3><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}</h3>${blocked(c[0]) ? `<p class="alcNote"><i class=ico-id aria-hidden=true></i> ${T("Las bebidas con alcohol se piden en el restaurante, con tu ID.", "Alcoholic drinks are ordered at the restaurant, with your ID.")}</p>` : ""}
       <div class="items">${(c[2] || []).map(it => {
         const al = blocked(c[0]), so = al || sold(c[0], it[0], it[1]), n = inCart[c[0] + "|" + it[0] + "|" + (it[1] || "")];
-        return `<button type="button" class="item" data-add="${esc(JSON.stringify([c[0], it[0], it[1] || ""]))}"${so ? ' aria-disabled="true"' : ""} aria-label="${esc(dn(it[0]) + (it[1] ? ", " + ds(it[1]) : "") + ", " + money(cents(it[2])) + (so ? ", " + (al ? T("solo en el restaurante", "at the restaurant only") : T("agotado", "sold out")) : ""))}">
-          <span class="tx"><b>${esc(dn(it[0]))}</b>${it[1] ? `<small>${esc(ds(it[1]))}</small>` : ""}${al ? `<span class="tag soon">${T("Solo en el restaurante", "At the restaurant only")}</span>` : so ? `<span class="tag">${T("Agotado hoy", "Sold out today")}</span>` : it[3] ? `<small>${T("IVU incluido", "IVU included")}</small>` : ""}</span>
+        return `<button type="button" class="item" data-add="${esc(JSON.stringify([c[0], it[0], it[1] || ""]))}"${so ? ' aria-disabled="true"' : ""} aria-label="${esc([dn(it[0]), it[1] ? ds(it[1]) : "", al ? T("Solo en el restaurante", "At the restaurant only") : so ? T("Agotado hoy", "Sold out today") : it[3] ? T("IVU incluido", "IVU included") : "", money(cents(it[2]))].filter(Boolean).join(", "))}">
+          <span class="tx"><b>${esc(dn(it[0]))}</b>${it[1] ? ` <small>${esc(ds(it[1]))}</small>` : ""}${al ? ` <span class="tag soon">${T("Solo en el restaurante", "At the restaurant only")}</span>` : so ? ` <span class="tag">${T("Agotado hoy", "Sold out today")}</span>` : it[3] ? ` <small>${T("IVU incluido", "IVU included")}</small>` : ""}</span>
           <span class="pr">${money(cents(it[2]))}</span>${n ? `<span class="inCart" aria-hidden="true">${n}</span>` : so ? "" : `<span class="plus" aria-hidden="true">+</span>`}</button>`;
       }).join("")}</div></div>`).join("")}</section>`;
   }).join("");
@@ -736,7 +767,7 @@ function bumpCart() { const b = $("cartBar"); if (reduceMotion()) return; b.clas
 function renderAll() {
   renderTop();
   $("menuView").hidden = !!active; $("statusView").hidden = !active;
-  if (!menu) { $("list").innerHTML = `<div class="load"><div class="spin"></div>${T("Cargando el menú…", "Loading the menu…")}</div>`; }
+  if (!menu) { $("heroT").textContent = T("Ordena y recoge", "Order ahead, pick up"); $("list").innerHTML = menuErr ? noMenuHTML() : `<div class="load"><div class="spin"></div>${T("Cargando el menú…", "Loading the menu…")}</div>`; }
   else renderMenu();
   if (active) renderStatus();
   renderCartBar();
@@ -1054,16 +1085,23 @@ async function send() {
   const ok = await push();
   sending = false;
   /* If it didn't go through, the order is kept on this phone (and Firebase keeps trying in the background). The status screen offers Try again. */
-  cart = []; saveCart(); when = "asap"; hideSheet(); if (ok) chime("add"); else toast(T("Todavía no se envió. Revisa tu conexión.", "Not sent yet. Check your connection."));
+  cart = []; saveCart(); when = "asap"; hideSheet(); if (ok) chime("add"); else toast(active.many ? T("Ahora mismo no entran más órdenes en línea. Espera unos minutos.", "No more online orders fit right now. Wait a few minutes.", "Pas d’autres commandes en ligne pour le moment. Attendez quelques minutes.", "No momento não cabem mais pedidos online. Aguarde alguns minutos.") : T("Todavía no se envió. Revisa tu conexión.", "Not sent yet. Check your connection."));
   scrollTo(0, 0); follow(); renderAll();
   if (ok) setTimeout(a2hsShow, 2500); if (ok) posNewPing(); if (ok) { haptic(); alertAuto(alertAsk); }   /* Version 6.2 */
+}
+async function orderTicket(id) {
+  try {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 4000);
+    const r = await fetch(ALERT_URL + "/ticket", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: BID, o: id }), signal: c.signal }).finally(() => clearTimeout(t));
+    if (!r.ok) return null; const j = await r.json(); return j && j.k && j.x ? j : null;
+  } catch (e) { return null; }
 }
 async function push() {
   try {
     await ensureApi();
     await Promise.race([api.create(active.id, active.body), new Promise((_, r) => setTimeout(() => r(new Error("timeout")), 15000))]);
-    active.sent = true; LS.set(K("active"), active); return true;
-  } catch (e) { console.warn("Send failed", e); return false; }
+    active.sent = true; delete active.many; LS.set(K("active"), active); return true;
+  } catch (e) { console.warn("Send failed", e); active.many = !!(e && e.code === "many"); LS.set(K("active"), active); return false; }
 }
 
 /* ===== Version 6.3 · order alerts: a notification on this phone when the restaurant accepts the order and when it's ready.
@@ -1182,7 +1220,8 @@ function renderStatus() {
   const eta = d && typeof d.eta === "number" ? d.eta : null, wantAt = typeof b.when === "number" ? b.when : null;
   const ix = STEPS.indexOf(s), waitLong = s === "new" && d && d.at && Date.now() - d.at > 10 * 6e4;
   let icon = "<i class=ico-wait aria-hidden=true></i>", h1 = "", sub = "", cls = "wait";
-  if (s === "unsent") { icon = "<i class=ico-warn aria-hidden=true></i>"; cls = "bad"; h1 = T("Tu orden todavía no se envió", "Your order hasn't been sent yet"); sub = T("Revisa tu conexión y trata otra vez. Si ya llegó, esta pantalla cambia sola.", "Check your connection and try again. If it already arrived, this screen changes by itself."); }
+  if (s === "unsent") { icon = "<i class=ico-warn aria-hidden=true></i>"; cls = "bad"; h1 = T("Tu orden todavía no se envió", "Your order hasn't been sent yet"); sub = T("Revisa tu conexión y trata otra vez. Si ya llegó, esta pantalla cambia sola.", "Check your connection and try again. If it already arrived, this screen changes by itself.");
+    if (active.many) sub = T("El restaurante no puede recibir más órdenes en línea ahora mismo. Espera unos minutos y trata otra vez, o llámanos.", "The restaurant can't take more online orders right now. Wait a few minutes and try again, or call us.", "Le restaurant ne peut pas recevoir d’autres commandes en ligne pour le moment. Attendez quelques minutes et réessayez, ou appelez-nous.", "O restaurante não pode receber mais pedidos online agora. Aguarde alguns minutos e tente de novo, ou ligue para nós."); }
   else if (s === "new") { h1 = T("Orden enviada", "Order sent"); sub = waitLong ? T("Está tardando más de lo normal. Puedes llamarnos.", "This is taking longer than usual. You can call us.") : T("Esperando que el restaurante la acepte.", "Waiting for the restaurant to accept it."); }
   else if (s === "acc") { icon = "<i class=ico-flame aria-hidden=true></i>"; cls = ""; h1 = T("¡Aceptada! La estamos preparando", "Accepted! We're making it"); sub = eta ? T("Estará lista cerca de las " + clock(eta) + ".", "It'll be ready around " + clock(eta) + ".", "Elle sera prête vers " + clock(eta) + ".", "Vai ficar pronto por volta das " + clock(eta) + ".") : ""; }
   else if (s === "rdy") { icon = "<i class=ico-check aria-hidden=true></i>"; cls = "ready-burst"; h1 = T("¡Tu orden está lista!", "Your order is ready!"); sub = T("Pasa a recogerla. Pagas al recoger.", "Come pick it up. You pay at pickup."); }
@@ -1214,7 +1253,7 @@ $("statusView").addEventListener("click", async e => {
     if (!(await ask(T("¿Cancelar esta orden?", "Cancel this order?"), T("Sí, cancelar", "Yes, cancel"), T("No, mantenerla", "Keep it")))) return;
     try { await ensureApi(); await api.cancel(active.id); toast(T("Orden cancelada", "Order cancelled")); }
     catch (x) { toast(T("Ya la aceptaron o no hay conexión. Llámanos para cancelar.", "It was already accepted or there's no connection. Call us to cancel.")); }
-  } else if (b.id === "stRetry") { b.disabled = true; const ok = await push(); if (ok) { follow(); renderStatus(); } else { b.disabled = false; toast(T("Todavía no hay conexión.", "Still no connection.")); } }
+  } else if (b.id === "stRetry") { b.disabled = true; const ok = await push(); if (ok) { follow(); renderStatus(); } else { renderStatus(); toast(active.many ? T("Ahora mismo no entran más órdenes en línea. Espera unos minutos.", "No more online orders fit right now. Wait a few minutes.", "Pas d’autres commandes en ligne pour le moment. Attendez quelques minutes.", "No momento não cabem mais pedidos online. Aguarde alguns minutos.") : T("Todavía no hay conexión.", "Still no connection.")); } }
   else if (b.id === "stBack") { cart = (active.body.lines || []).map(fromSent); saveCart(); endActive(); drawCart(); showSheet("cartSheet"); }
   else if (b.id === "stAgain") { const ls = ((live || active.body).lines || []).map(fromSent).filter(l => findItem(l.c, l.n, l.s) && !sold(l.c, l.n, l.s) && !blocked(l.c)); cart = ls; saveCart(); endActive(); if (cart.length) { drawCart(); showSheet("cartSheet"); } }
   else if (b.id === "stNew") endActive();
@@ -1444,7 +1483,8 @@ function drawInfo() {
   <h3>${T("En el restaurante", "At the restaurant")}</h3><p>${T("El restaurante guarda la orden (artículos, nombre y teléfono) en su sistema de ventas, como cualquier orden.", "The restaurant keeps the order (items, name and phone) in its sales system, like any other order.")}</p>
   <h3>${T("Si creas una cuenta", "If you create an account")}</h3><p>${T("Guardamos tu nombre, teléfono, email y la lista de tus últimas 10 órdenes, para llenar tus datos solos. Solo tú puedes verlos desde la app. Puedes cambiarlos o borrar tu cuenta cuando quieras en Tu cuenta. Si entras con Google, Google nos da tu nombre y email.", "We keep your name, phone, email and a list of your last 10 orders, so your details fill in by themselves. Only you can see them in the app. You can change them or delete your account any time in Your account. If you sign in with Google, Google gives us your name and email.")}</p>
   <h3>${T("Si escaneas tu ID", "If you scan your ID")}</h3><p>${T("Para bebidas con alcohol, la app lee el código de barras de tu licencia o ID en este teléfono. Solo toma tu nombre y fecha de nacimiento, y revisa que tengas 18 años o más y que no esté vencida. La foto no se guarda ni se envía a nadie. Tu nombre y fecha se quedan solo en este teléfono, y el restaurante solo ve tu primer nombre y el año, por ejemplo FULANO ****, **/***/1960. Puedes borrarlo cuando quieras.", "For alcoholic drinks, the app reads the barcode on your license or ID on this phone. It only takes your name and date of birth, and checks that you're 18 or older and that it isn't expired. The photo is never kept or sent to anyone. Your name and date stay only on this phone, and the restaurant only sees your first name and the year, for example FULANO ****, **/***/1960. You can erase it any time.")}</p>
-  <h3>${T("Sin cookies de rastreo", "No tracking cookies")}</h3><p>${T("Esta app no usa cookies de anuncios ni de rastreo.", "This app doesn't use ad or tracking cookies.")}</p>
+  <h3>${T("Alertas, límite y errores", "Alerts, limit and errors", "Alertes, limite et erreurs", "Alertas, limite e erros")}</h3><p>${T("Si activas las alertas, guardamos la dirección de notificaciones de este teléfono hasta 2 días. Para frenar órdenes falsas, guardamos por 1 día un código que no dice quién eres ni dónde estás. Si algo falla en esta página, se envía qué falló y el tipo de teléfono, nunca tu nombre, tu teléfono ni tu orden.", "If you turn on alerts, we keep this phone's notification address for up to 2 days. To stop fake orders, we keep a code for 1 day that doesn't say who or where you are. If something fails on this page, what failed and the kind of phone are sent, never your name, phone or order.", "Si vous activez les alertes, nous gardons l’adresse de notification de ce téléphone jusqu’à 2 jours. Pour empêcher les fausses commandes, nous gardons pendant 1 jour un code qui ne dit ni qui ni où vous êtes. Si quelque chose échoue sur cette page, ce qui a échoué et le type de téléphone sont envoyés, jamais votre nom, votre téléphone ni votre commande.", "Se você ativar os alertas, guardamos o endereço de notificações deste celular por até 2 dias. Para impedir pedidos falsos, guardamos por 1 dia um código que não diz quem você é nem onde está. Se algo falhar nesta página, enviamos o que falhou e o tipo de celular, nunca seu nome, telefone ou pedido.")}</p>
+    <h3>${T("Sin cookies de rastreo", "No tracking cookies")}</h3><p>${T("Esta app no usa cookies de anuncios ni de rastreo.", "This app doesn't use ad or tracking cookies.")}</p>
   <h3>${T("Preguntas", "Questions")}</h3><p>${esc(shopInfo().name)} · <a href="${esc(telHref(shopInfo().tel))}">${esc(shopInfo().tel)}</a></p>
   <div class="acts"><button type="button" class="ghost danger" id="inErase">${T("Borrar mis datos de este teléfono", "Erase my data from this phone")}</button></div></div>`;
 }
@@ -1487,16 +1527,24 @@ async function fbApi() {
   /* a copy that only exists on this phone (not yet on the server) is ignored, so "sent" always means the restaurant has it */
   const snap = (ref, cb, err) => fs.onSnapshot(ref, { includeMetadataChanges: true }, s => { if (s.metadata.hasPendingWrites) return; cb(s.exists() ? { ...s.data(), at: s.data().at && s.data().at.toMillis ? s.data().at.toMillis() : null } : null, s.metadata.fromCache); }, err || (e => console.warn(e)));
   return {
-    menu: cb => fs.onSnapshot(fs.doc(db, "biz", BID, "pub", "menu"), s => cb(s.exists() ? s.data() : null), e => { console.warn("Menu", e); cb(undefined); }),
+    menu: cb => fs.onSnapshot(fs.doc(db, "biz", BID, "pub", "menu"), s => cb(s.exists() ? s.data() : s.metadata.fromCache ? undefined : null), e => { console.warn("Menu", e); cb(undefined); }),   /* Version 7.2 · an empty answer from this phone's memory means no internet, not "no menu" */
+    /* Version 7.2 · one phone can only send a few orders. The alerts server gives a ticket for each order (a few every 10 minutes per connection) and the
+       Firebase rules check it. If there is no ticket, the order goes in the slow lane: 8 orders every 10 minutes for the whole restaurant. */
     create: async (id, body) => {
       const ref = fs.doc(db, "biz", BID, "pickup", id);
-      const put = b => fs.setDoc(ref, { ...b, at: fs.serverTimestamp() });
-      try { await put(body); }
-      catch (e) {
-        const s = await fs.getDoc(ref).catch(() => null); if (s && s.exists()) return;     /* a second try of an order that already arrived */
-        if (e && e.code === "permission-denied" && body.uid) { const { uid, ...b } = body; await put(b); return; }   /* rules from Drop 1 still live: send it as a guest order */
-        throw e;
-      }
+      const there = async () => { const s = await fs.getDoc(ref).catch(() => null); return !!(s && s.exists()); };
+      const no = e => { if (e && e.code === "permission-denied") return false; throw e; };
+      const put = b => fs.setDoc(ref, { ...b, at: fs.serverTimestamp() }).then(() => true, no);
+      const slow = gs => { const w = fs.writeBatch(db); w.set(fs.doc(db, "biz", BID, "gate", gs), { at: fs.serverTimestamp(), o: id }); w.set(ref, { ...body, gs, at: fs.serverTimestamp() }); return w.commit().then(() => true, no); };
+      const tk = await orderTicket(id);
+      if (tk && await put({ ...body, tx: tk.x, tk: tk.k })) return;
+      if (await put(body)) return;                                                        /* the rules from before Version 7.2 */
+      if (await there()) return;                                                          /* a second try of an order that already arrived */
+      const n = Math.floor(Math.random() * 8);
+      for (const i of [0, 3, 6, 1]) if (await slow("s" + (n + i) % 8)) return;            /* four of the eight places in the slow lane */
+      if (tk && body.uid) { const { uid, ...guest } = body; if (await put({ ...guest, tx: tk.x, tk: tk.k })) return; }   /* the account wasn't accepted: send it as a guest */
+      if (await there()) return;
+      throw { code: "many" };
     },
     watch: (id, cb) => snap(fs.doc(db, "biz", BID, "pickup", id), cb),
     cancel: id => fs.updateDoc(fs.doc(db, "biz", BID, "pickup", id), { status: "cxl", cxAt: fs.serverTimestamp() }),
@@ -1546,8 +1594,12 @@ async function demoApi() {
 }
 
 /* ---------- start ---------- */
+let menuErr = false;   /* Version 7.2 · the menu couldn't load: say so, with a button to try again */
+const noMenuHTML = () => `<div class="load" role="status"><b class="ldT">${T("No se pudo cargar el menú", "The menu couldn't load", "Le menu n’a pas pu se charger", "O cardápio não carregou")}</b><p>${T("Revisa tu internet y trata otra vez.", "Check your internet and try again.", "Vérifiez votre connexion et réessayez.", "Verifique sua internet e tente de novo.")}</p><button type="button" class="go" id="menuRetry">${T("Tratar otra vez", "Try again")}</button></div>`;
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#menuRetry")) location.reload(); });
 function useMenu(doc) {
-  if (doc === undefined) { if (!menu) $("list").innerHTML = `<div class="load">${T("No se pudo cargar el menú. Revisa tu conexión.", "Couldn't load the menu. Check your connection.")}</div>`; return; }
+  menuErr = doc === undefined && !menu;
+  if (doc === undefined) { if (!menu) { $("list").innerHTML = noMenuHTML(); renderTop(); } return; }
   if (!doc || typeof doc.json !== "string") { if (!menu) $("list").innerHTML = `<div class="load">${T("El menú todavía no está publicado. Llámanos para ordenar.", "The menu isn't published yet. Call us to order.")}</div>`; return; }
   try { const m = JSON.parse(doc.json); if (!m || !Array.isArray(m.food) || !Array.isArray(m.drinks)) return; menu = m; LS.set(K("menu"), doc.json); } catch (e) { return; }
   cart.forEach(l => { const it = findItem(l.c, l.n, l.s); if (it) l.inc = !!it[3]; });

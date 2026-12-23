@@ -13,7 +13,10 @@ Use this if a new update breaks something and you need the old version back **no
 Nothing stored in the app is lost by a rollback: orders, staff and settings live in the cloud and on the device, not in the app file.
 
 ## Second way (from GitHub)
-Every released version is saved in this repository. Ask Claude: "Restore madera-pos to tag known-good-2026-12-20 and deploy it." The tags are listed under **Releases / Tags** on the repo page.
+Every version since 7.1 is saved here with its number. Ask Claude: "Put Madera POS v7.1 back." The list is under **Tags** on the repository page. Madera Pickup is in the same tag.
+
+## If the problem is the Firebase rules
+Online orders or sign-ups not going in right after new rules were published? In console.firebase.google.com open the project, then **Firestore Database**, then **Rules**. The list on the left has every version you published, with its date. Click the last good one, copy all of it, paste it over the current rules and tap **Publish**.
 
 ## After a rollback
 - Tell Claude what broke so it can be fixed before the next update.

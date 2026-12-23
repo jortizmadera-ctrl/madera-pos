@@ -1,0 +1,31 @@
+name: Tests
+# Every change runs all the tests by itself. If one fails, GitHub emails whoever made the change.
+on:
+  push:
+    branches: [main, "work-*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    name: All the tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Get the two test tools
+        run: npm ci
+      - name: Get the test browser
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Run the tests
+        run: npm test

@@ -1,6 +1,6 @@
-/* Madera alerts · Version 6.4
+/* Madera alerts · Version 7.2
    Sends a phone notification to a pickup customer when their order is accepted, ready, or declined.
-   Serves Madera Pickup (every Madera POS business) and TBT Pickup (El Taburete).
+   Serves Madera Pickup (every Madera POS business) and Taburete Pickup (El Taburete).
    - POST /sub     {p, b, o, sub, l, n, u}  the pickup page saves this phone for one order
    - POST /notify  {p, b, o}                the POS says "this order changed"; the real status is read from Firebase
    - GET  /key                              the public key the pickup pages use
@@ -9,7 +9,13 @@
    - POST /pos-test  {p, b, t, dev}                         a test alert to this device
    - POST /pos-paid  {p, b, t, dev, no, total, m, card, who, lbl}  "Order #6 paid with cash" to the other devices
    - POST /pos-new   {p, b, o}                              "New online order from …" (read from the real order in Firebase, once per order)
-   The message always comes from the order's real status in Firebase, so a call to /notify can't send made-up text. */
+   Version 7.2 · fake-order limit and error reports from the ordering pages (kept in the D1 database "madera-guard"):
+   - POST /ticket    {p, b, o}        permission to send ONE order. One connection gets a few every 10 minutes; the Firebase rules check the ticket
+   - POST /err       {p, b, m, v, u}  the ordering page tells what failed on a customer's phone (never names, phones or orders)
+   - POST /pos-errs  {p, b, t, dev, clear}  the POS reads (or clears) that list; only for signed-in members of the business
+   The message always comes from the order's real status in Firebase, so a call to /notify can't send made-up text.
+   Settings it needs in Cloudflare: SUBS (a KV store), DB (a D1 database made with schema.sql), and two secrets: VAPID_JWK (the key that signs
+   notifications) and TICKET_KEY (any long random word; the same word goes in the Firebase rules, in the part about new orders). */
 
 const PROJ = {
   m: { id: "actually-1nd3xp05", key: "AIzaSyA0ehm7wRtrZsn9F6EFQ7pMy4BfjJo-ukg", path: (b, o) => `biz/${b}/pickup/${o}` },
@@ -148,6 +154,60 @@ async function fanout(env, p, b, list, msgFor) {
   if (dead.length) { const all = await posList(env, p, b); await env.SUBS.put(posKey(p, b), JSON.stringify({ subs: all.filter(x => !dead.includes(x.dev)) })); }
   return sent;
 }
+/* ---------- Version 7.2 · order tickets ----------
+   A ticket is a signature of one order's id and an end time, made with a key that only this server and the Firebase rules know.
+   Without a ticket the rules still let a few orders through every 10 minutes for the whole business (the slow lane), so if this
+   server is ever down, ordering keeps working. The connection's address is never kept, only a scrambled code of it, for one day. */
+const MIN = 60000, DAY = 86400000, LIMIT = { conn10: 4, connDay: 30, biz10: 60, err60: 10 };
+const hex = async str => [...new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(str)))].map(x => x.toString(16).padStart(2, "0")).join("");
+/* an IPv6 home or phone owns a whole block of addresses (the first 4 groups), so the block counts as one connection */
+export function netOf(ip) {
+  ip = String(ip || "0"); if (!ip.includes(":")) return ip;
+  const [a, b] = ip.split("::"), h = a ? a.split(":") : [], t = b ? b.split(":") : [];
+  while (ip.includes("::") && h.length + t.length < 8) h.push("0");
+  return h.concat(t).slice(0, 4).map(x => (parseInt(x, 16) || 0).toString(16)).join(":");
+}
+const connKey = async (req, env) => (await hex(env.TICKET_KEY + "|conn|" + netOf(req.headers.get("CF-Connecting-IP")))).slice(0, 20);
+export const ticketFor = async (env, p, b, o, x) => hex([env.TICKET_KEY, p, b, o, x, env.TICKET_KEY].join("|"));
+const tidy = env => env.DB.batch([env.DB.prepare("DELETE FROM hits WHERE t < ?1").bind(Date.now() - DAY), env.DB.prepare("DELETE FROM errs WHERE t < ?1").bind(Date.now() - 14 * DAY)]).catch(() => {});
+async function ticketRoute(req, env, ctx) {
+  const q = await readJson(req), p = String(q.p || ""), b = p === "t" ? "tbt" : String(q.b || ""), o = String(q.o || "");
+  if (!okIds(p, b, o)) return out(req, 400, { error: "ids" });
+  if (!env.DB || !env.TICKET_KEY) return out(req, 503, { error: "off" });
+  const now = Date.now(), biz = p + ":" + b, k = await connKey(req, env);
+  const [mine, all] = await env.DB.batch([
+    env.DB.prepare("SELECT COUNT(*) AS d, COALESCE(SUM(t > ?3), 0) AS m, COALESCE(SUM(o = ?4), 0) AS same FROM hits WHERE b = ?1 AND k = ?2 AND t > ?5").bind(biz, k, now - 10 * MIN, o, now - DAY),
+    env.DB.prepare("SELECT COUNT(*) AS m FROM hits WHERE b = ?1 AND t > ?2").bind(biz, now - 10 * MIN)
+  ]);
+  const me = mine.results[0], biz10 = all.results[0].m;
+  if (!me.same) {      /* asking again for the same order (Try again) doesn't count twice */
+    if (me.m >= LIMIT.conn10 || me.d >= LIMIT.connDay || biz10 >= LIMIT.biz10) return out(req, 429, { error: "many" });
+    await env.DB.prepare("INSERT OR IGNORE INTO hits (o, b, k, t) VALUES (?1, ?2, ?3, ?4)").bind(o, biz, k, now).run();
+  }
+  if (Math.random() < 0.05) ctx.waitUntil(tidy(env));
+  const x = now + 10 * MIN;
+  return out(req, 200, { x, k: await ticketFor(env, p, b, o, x) });
+}
+
+/* ---------- Version 7.2 · errors on customers' phones ---------- */
+export const cleanErr = m => String(m || "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/[^\s@]+@[^\s@]+/g, "(email)").replace(/\d[\d\s().-]{6,}\d/g, "(number)").replace(/https?:\/\/\S*\//g, "").replace(/\s+/g, " ").trim().slice(0, 200);
+async function errRoute(req, env, ctx) {
+  const q = await readJson(req), p = String(q.p || ""), b = p === "t" ? "tbt" : String(q.b || "");
+  if (!PROJ[p] || !/^[A-Za-z0-9_-]{2,64}$/.test(b)) return out(req, 400, { error: "ids" });
+  const m = cleanErr(q.m), v = String(q.v || "").replace(/[^\w .·-]/g, "").slice(0, 40), u = String(q.u || "").replace(/[^\w .·-]/g, "").slice(0, 30);
+  if (!m) return out(req, 400, { error: "empty" });
+  if (!env.DB || !env.TICKET_KEY) return out(req, 503, { error: "off" });
+  const now = Date.now(), k = await connKey(req, env);
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM hits WHERE b = 'err' AND k = ?1 AND t > ?2").bind(k, now - 60 * MIN).first();
+  if (r.n >= LIMIT.err60) return out(req, 429, { error: "many" });
+  await env.DB.batch([
+    env.DB.prepare("INSERT OR IGNORE INTO hits (o, b, k, t) VALUES (?1, 'err', ?2, ?3)").bind("e" + crypto.randomUUID(), k, now),
+    env.DB.prepare("INSERT INTO errs (b, m, v, u, n, t) VALUES (?1, ?2, ?3, ?4, 1, ?5) ON CONFLICT (b, m, v) DO UPDATE SET n = n + 1, t = excluded.t, u = excluded.u").bind(p + ":" + b, m, v, u, now),
+    env.DB.prepare("DELETE FROM errs WHERE rowid IN (SELECT rowid FROM errs ORDER BY t DESC LIMIT -1 OFFSET 2000)")
+  ]);
+  if (Math.random() < 0.05) ctx.waitUntil(tidy(env));
+  return out(req, 200, { ok: true });
+}
 async function posRoute(req, env, path) {
   const q = await readJson(req), p = String(q.p || ""), b = p === "t" ? "tbt" : String(q.b || "");
   if (!PROJ[p] || !/^[A-Za-z0-9_-]{2,64}$/.test(b)) return out(req, 400, { error: "ids" });
@@ -162,6 +222,12 @@ async function posRoute(req, env, path) {
   }
   if (!okDev(q.dev)) return out(req, 400, { error: "dev" });
   if (!(await isMember(p, b, q.t))) return out(req, 403, { error: "auth" });
+  if (path === "/pos-errs") {
+    if (!env.DB) return out(req, 200, { list: [] });
+    if (q.clear) { await env.DB.prepare("DELETE FROM errs WHERE b = ?1").bind(p + ":" + b).run(); return out(req, 200, { list: [] }); }
+    const r = await env.DB.prepare("SELECT m, v, u, n, t FROM errs WHERE b = ?1 AND t > ?2 ORDER BY t DESC LIMIT 20").bind(p + ":" + b, Date.now() - 14 * DAY).all();
+    return out(req, 200, { list: r.results });
+  }
   if (path === "/pos-sub") {
     let list = (await posList(env, p, b)).filter(s => s.dev !== q.dev);
     const s = q.sub || null, k = (s && s.keys) || {};
@@ -239,7 +305,9 @@ export default {
         return out(req, 200, { sent });
       }
 
-      if (req.method === "POST" && ["/pos-sub", "/pos-test", "/pos-paid", "/pos-new"].includes(url.pathname)) return await posRoute(req, env, url.pathname);
+      if (url.pathname === "/ticket" && req.method === "POST") return await ticketRoute(req, env, ctx);
+      if (url.pathname === "/err" && req.method === "POST") return await errRoute(req, env, ctx);
+      if (req.method === "POST" && ["/pos-sub", "/pos-test", "/pos-paid", "/pos-new", "/pos-errs"].includes(url.pathname)) return await posRoute(req, env, url.pathname);
       if (url.pathname === "/") return new Response("Madera alerts", { headers: { "content-type": "text/plain" } });
       return out(req, 404, { error: "not found" });
     } catch (e) {

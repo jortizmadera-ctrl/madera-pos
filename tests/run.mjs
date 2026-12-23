@@ -1,0 +1,8 @@
+/* Runs every test file, one after the other, and says how it went. usage: node run.mjs [name ...]   for example: node run.mjs selling backup */
+import { readdirSync, appendFileSync } from "node:fs"; import { spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url";
+const here = fileURLToPath(new URL(".", import.meta.url)), only = process.argv.slice(2), files = readdirSync(here).filter(f => f.endsWith(".test.mjs") && (!only.length || only.some(o => f.startsWith(o)))).sort(), rows = []; let bad = 0;
+for (const f of files) { const t = Date.now(); let r, out; for (let i = 0; i < 2; i++) { r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", f], { cwd: here, encoding: "utf8", timeout: 8 * 60000, maxBuffer: 1e8 }); out = (r.stdout || "") + (r.status ? (r.stderr || "").slice(-1500) : ""); if (r.status === null) { r.status = 1; out += `\nFAIL ${f} didn't finish in 8 minutes`; } if (!r.status) break; if (!i) console.log(out + "\n(one more try, in case the machine was slow)"); }
+  console.log(out.trimEnd()); const n = (out.match(/^ok /gm) || []).length, no = r.status ? Math.max(1, (out.match(/^FAIL /gm) || []).length) : 0; bad += no; rows.push([f.replace(".test.mjs", ""), n, no, Math.round((Date.now() - t) / 1000)]); }
+console.log("\n" + rows.map(([f, n, no, s]) => `${no ? "FAIL" : "ok  "} ${f.padEnd(10)} ${n} passed${no ? `, ${no} failed` : ""} (${s} s)`).join("\n") + `\n${bad ? bad + " FAILED" : "Everything passed"}`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${bad ? "❌ " + bad + " failed" : "✅ Everything passed"}\n\n| Tests | Passed | Failed | Seconds |\n|---|---|---|---|\n${rows.map(r => "| " + r.join(" | ") + " |").join("\n")}\n`);
+process.exit(bad ? 1 : 0);
