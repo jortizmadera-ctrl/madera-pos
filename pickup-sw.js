@@ -5,7 +5,7 @@ self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 /* Version 6.3 · order alerts: show the notification the alerts server sends, and open the order when it's tapped */
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(String(d.title || "Madera Pickup").slice(0, 80), { body: String(d.body || "").slice(0, 240), tag: String(d.tag || "order"), renotify: true, icon: "/icon-192.png", badge: "/icon-192.png", data: { url: typeof d.url === "string" ? d.url : "/order/" } }));
+  e.waitUntil(self.registration.showNotification(String(d.title || "Madera Pickup").slice(0, 80), { body: String(d.body || "").slice(0, 240), tag: String(d.tag || "order"), renotify: true, icon: "/pickup-icon-192.png", badge: "/pickup-icon-192.png", data: { url: typeof d.url === "string" ? d.url : "/order/" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();

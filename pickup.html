@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Madera Pickup">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/pickup-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/pickup-icon-180.png">
 <link rel="manifest" href="/pickup.webmanifest">
 <style>
 :root{
@@ -1119,7 +1119,7 @@ async function alertDemo(d) {
     const body = d.status === "rdy" ? T("¡Tu orden está lista! Ya puedes pasar a recogerla.", "Your order is ready! You can come pick it up.", "Votre commande est prête ! Vous pouvez venir la chercher.", "Seu pedido está pronto! Já pode vir buscar.")
       : d.status === "acc" ? T("¡Tu orden fue aceptada! Ya la estamos preparando.", "Your order was accepted! We're making it now.", "Votre commande est acceptée ! Nous la préparons.", "Seu pedido foi aceito! Já estamos preparando.")
       : T("Lo sentimos, el restaurante no pudo aceptar tu orden.", "Sorry, the restaurant couldn't take your order.", "Désolé, le restaurant n’a pas pu accepter votre commande.", "Desculpe, o restaurante não pôde aceitar seu pedido.");
-    reg.showNotification((shopInfo().name || "Pickup") + (d.no ? " · #" + d.no : ""), { body, tag: "order-" + active.id, icon: "/icon-192.png" });
+    reg.showNotification((shopInfo().name || "Pickup") + (d.no ? " · #" + d.no : ""), { body, tag: "order-" + active.id, icon: "/pickup-icon-192.png" });
   } catch (e) {}
 }
 
