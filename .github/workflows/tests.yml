@@ -46,6 +46,6 @@ jobs:
       - name: Get the test browser
         run: npx playwright install --with-deps webkit
       - name: Run the tests
-        run: node run.mjs keep account selling inside backup      # the other browser tests need things this engine does not have on Linux (service workers without internet, made-up addresses, the real letters)
+        run: node run.mjs keep account selling orders inside backup      # the others need things this engine does not have on Linux (service workers without internet, the real letters)
         env:
           ENGINE: webkit
