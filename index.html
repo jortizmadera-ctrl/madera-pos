@@ -159,6 +159,17 @@ html:not(.noanim) .pkpill.hot::after { content: ""; position: absolute; inset: -
 @keyframes aS2 { 0% { transform: translate(0%, 0%); animation-timing-function: cubic-bezier(.5,0,.85,.4); } 11% { transform: translate(0%, 37.92%); animation-timing-function: linear; } 25% { transform: translate(0%, 37.92%); animation-timing-function: cubic-bezier(.3,1.7,.45,1); } 41%, 100% { transform: translate(0%, 0%); } }
 @keyframes aS3 { 0% { transform: translate(0%, 0%); animation-timing-function: cubic-bezier(.5,0,.85,.4); } 14% { transform: translate(0%, 53.75%); animation-timing-function: linear; } 37% { transform: translate(0%, 53.75%); animation-timing-function: cubic-bezier(.3,1.7,.45,1); } 55%, 100% { transform: translate(0%, 0%); } }
 @keyframes aSc { 0%, 45% { transform: translate(0%, 12.5%) scale(.3); opacity: 0; animation-timing-function: linear; } 45.1% { transform: translate(0%, 12.5%) scale(.3); opacity: 1; animation-timing-function: cubic-bezier(.15,.7,.3,1); } 60% { transform: translate(0%, -19.17%) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.5,0,.85,.4); } 74% { transform: translate(0%, -5%) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.5,0,.85,.4); } 82%, 100% { transform: translate(0%, -2.5%) scale(.4); opacity: 0; } }
+/* Option 1 · the slides of show.js tell the story, so here the sign-in goes first and every row of the list opens its own slide */
+.ixfirst .ixhero { border-top: 1px solid var(--line); padding-top: 18px; }
+@media (min-width: 880px) { .ixfirst .ixsign { grid-area: 1 / 2; } .ixfirst .ixhero { grid-area: 1 / 1; border: 0; padding: 0; } }
+.ixfirst .ixfeat li { position: relative; cursor: pointer; } .ixsee { all: unset; cursor: pointer; font-weight: inherit; } .ixsee::after { content: ""; position: absolute; inset: -7px -6px; border-radius: 12px; } .ixsee:focus-visible::after { outline: 3px solid var(--accent); } @media (hover: hover) { .ixfirst .ixfeat li:hover b { color: var(--accent); } }
+.ixbtn.ixwatch { margin: 0; padding: 6px 18px 6px 12px; line-height: 1.25; } .ixwatch svg { flex: none; width: 30px; height: 30px; } @media (min-width: 880px) { .ixbtn.ixwatch { grid-column: 1 / -1; width: auto; justify-self: center; } }
+.ixfirst .ixsign .ixtry { margin-top: 14px; }
+/* the page is the last slide: once it is in, its pieces arrive one after the other */
+@keyframes ixIn { from { transform: translateX(-64px); opacity: 0; } to { transform: translateX(0px); opacity: 1; } } @keyframes ixTap { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.045); } }
+.ixin .ixtop, .ixin .ixsign > :not(form), .ixin #ixEmailForm > *, .ixin .ixhero > *, .ixin .ixwatch { animation: ixIn .6s cubic-bezier(.18, 1, .26, 1) .3s both; }
+.ixin .ixsign > :nth-child(1) { animation-delay: .36s; } .ixin .ixsign > :nth-child(2) { animation-delay: .43s; } .ixin .ixsign > :nth-child(3) { animation-delay: .5s; } .ixin #ixEmailForm > :nth-child(-n+2) { animation-delay: .56s; } .ixin #ixEmailForm > :nth-child(3), .ixin #ixEmailForm > :nth-child(4) { animation-delay: .63s; } .ixin #ixEmailForm > :nth-child(5) { animation-delay: .7s; } .ixin .ixsign > .ixrow { animation-delay: .77s; } .ixin .ixsign > .ixtry { animation-delay: .84s; } .ixin .ixsign > .ixnote { animation-delay: .9s; }
+.ixin .ixhero > :nth-child(2) { animation-delay: .38s; } .ixin .ixhero > :nth-child(3) { animation-delay: .46s; } .ixin .ixhero > :nth-child(n+4) { animation-delay: .54s; } @media (max-width: 879px) { .ixin .ixhero > * { animation-delay: .96s !important; } } .ixsign #ixSignGo.ixhey { animation: ixTap .5s ease-in-out 1; }
 .ixfeat b { display: block; line-height: 1.2; }
 .ixfeat div > span { display: block; font-size: .9em; color: var(--muted); line-height: 1.35; margin-top: 2px; }
 .ixcard p.ixlangs { margin: 4px 0 6px; font-weight: 600; color: var(--fg); }
@@ -14119,9 +14130,9 @@ function gateOpen() {
   g.hidden = false; document.documentElement.classList.add("ixopen"); const app = ixId("app"); if (app) app.inert = true;
   ixId("ixLang").onclick = () => { const n = ixNext(); IX.raw.set("indexpos-lang-v1", n); try { if (typeof setLang === "function") setLang(n); } catch (e) {} if (gateDraw) gateDraw(); if ((n === "fr" || n === "pt") && window.lxLoad) window.lxLoad().then(() => { if (gateDraw) gateDraw(); }); };
 }
-function gateClose() { const g = ixId("ixGate"); if (g) g.hidden = true; document.documentElement.classList.remove("ixopen"); if (window.a11yView) setTimeout(window.a11yView, 60); if (window.ixStrip && !document.getElementById("splash")) window.ixStrip(false); const app = ixId("app"); if (app && ixId("lock").hidden) app.inert = false; }
+function gateClose() { showOff(); const g = ixId("ixGate"); if (g) g.hidden = true; document.documentElement.classList.remove("ixopen"); if (window.a11yView) setTimeout(window.a11yView, 60); if (window.ixStrip && !document.getElementById("splash")) window.ixStrip(false); const app = ixId("app"); if (app && ixId("lock").hidden) app.inert = false; }
 function gateShow(html, after) {
-  gateOpen();
+  showOff(); gateOpen();
   const paint = () => {
     ixId("ixLang").textContent = LNAME[ixNext()]; ixId("ixLang").lang = ixNext();
     document.documentElement.lang = ixLang(); document.title = "Madera POS · " + tx("Point of sale for bars and restaurants in Puerto Rico", "Punto de venta para bares y restaurantes en Puerto Rico");
@@ -14256,7 +14267,7 @@ const actsStill = () => document.documentElement.classList.contains("noanim") ||
 function actPlay(li) { if (!li || actsStill() || li.classList.contains("on")) return; li.classList.add("on"); setTimeout(() => li.classList.remove("on"), ACT_MS[li.dataset.act] + 60); }
 function actsGo() {
   clearTimeout(ACT.t); const g = ixId("ixGate"), ul = ixId("ixBody") && ixId("ixBody").querySelector(".ixfeat"); if (!ul || !g || g.hidden) return; let next = 400; const a = document.activeElement;
-  if (!(actsOff() || actsStill() || document.hidden || document.getElementById("splash") || (a && a.matches && a.matches("#ixBody input")))) {
+  if (!(actsOff() || actsStill() || document.hidden || (SHOW.m && SHOW.m.playing()) || document.getElementById("splash") || (a && a.matches && a.matches("#ixBody input")))) {
     const all = [...ul.children], see = all.filter(li => { const r = li.firstElementChild.getBoundingClientRect(); return r.top > -4 && r.bottom < innerHeight + 4; });
     if (see.length) { const n = see.find(li => all.indexOf(li) > ACT.i) || see[0], end = n === see[see.length - 1]; ACT.i = end ? -1 : all.indexOf(n); actPlay(n); next = ACT_MS[n.dataset.act] * (end ? 1 : .56) + (end ? 1800 : 0); }
   }
@@ -14267,17 +14278,28 @@ function actsStart() {
   if (b) { const name = () => { b.textContent = actsOff() ? tx("Play the animations", "Activar las animaciones") : tx("Pause the animations", "Pausar las animaciones"); }; b.hidden = actsStill(); name(); b.onclick = () => { try { localStorage.setItem(ACT.key, actsOff() ? "1" : "0"); } catch (e) {} name(); ACT.i = -1; actsGo(); }; }
   ACT.i = -1; actsGo();
 }
-function landHTML() {
+/* Option 1 · the first page as a short ad (show.js). It plays by itself the first time a device opens Madera POS, and from the list whenever someone asks. With Reduce Motion or Smooth animations off, the page stays the way it was */
+const SHOW = { key: "madera-show-v1", m: null, auto: false, stay: false };
+const showCan = () => !actsStill() && !!(Element.prototype.attachShadow && Element.prototype.animate), showOff = () => { if (SHOW.m && !SHOW.stay) SHOW.m.stop(); };
+const showNew = () => IX.raw.get(SHOW.key) !== "1" && !IX.raw.get((IX.keys && IX.keys.PROF) || "-");      /* a device that already opened a business never gets it by itself */
+async function showPlay(k) {
+  try { SHOW.m = SHOW.m || await import("./show.js"); } catch (e) { return; }
+  const g = ixId("ixGate"), c = g && g.querySelector(".ixcard"); if (!c || g.hidden || !c.querySelector(".ixfirst")) return;
+  SHOW.m.play({ gate: g, card: c, lang: ixLang(), at: Math.max(0, SHOW.m.slides.indexOf(k)), done: () => { IX.raw.set(SHOW.key, "1"); const h = ixId("ixT"), b = ixId("ixSignGo"); if (h) try { h.focus({ preventScroll: true }); } catch (e) {} if (b) setTimeout(() => { b.classList.add("ixhey"); setTimeout(() => b.classList.remove("ixhey"), 700); }, 900); } });
+}
+const watchHTML = () => `<button type="button" class="ixbtn ixwatch" data-see="orders"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="var(--accent)"/><path d="M14.5 11.2v13.6L25 18z" fill="var(--accent-fg)"/></svg>${tx("Watch it in half a minute", "Míralo en medio minuto")}</button>`;
+const tryHTML = () => IXC.demo === false ? "" : `<button type="button" class="ixbtn ixtry" id="ixDemo">${tx("Try it on this device first", "Pruébalo primero en este dispositivo")}</button><p class="ixnote ixtrynote">${tx("No account needed: it opens a practice business with a sample menu.", "No necesitas cuenta: abre un negocio de práctica con un menú de ejemplo.")}</p>`;
+function landHTML(first) {
   const f = [["orders", tx("Orders to the kitchen and bar", "Órdenes a la cocina y la barra"), tx("Tickets show up on the kitchen screen or print in one tap.", "Los tickets salen en la pantalla de cocina o se imprimen con un toque.")], ["tables", tx("Tables and bar tabs", "Mesas y cuentas de barra"), tx("Split, move and combine checks without losing track.", "Divide, mueve y junta cuentas sin perderte.")], ["offline", tx("Keeps selling offline", "Sigue vendiendo sin internet"), tx("If the internet drops, keep going. It catches up by itself.", "Si se va el internet, sigue. Se pone al día solo.")], ["pickup", tx("Online pickup orders", "Órdenes en línea para recoger"), tx("Your own ordering page and QR sign with Madera Pickup.", "Tu propia página para ordenar y tu letrero QR con Madera Pickup.")], ["team", tx("Team, time clock and tips", "Equipo, reloj y propinas"), tx("Each person has a PIN, clocks in and out, and sees their tips.", "Cada persona tiene su PIN, marca entrada y salida, y ve sus propinas.")], ["sales", tx("Sales, drawer and IVU", "Ventas, caja e IVU"), tx("IVU on every receipt, the drawer count and the nightly close.", "El IVU en cada recibo, el cuadre de caja y el cierre de la noche.")] ];
   return `<section class="ixhero" aria-labelledby="ixH1"><h1 id="ixH1">${tx("The point of sale for bars and restaurants in Puerto Rico", "El punto de venta para bares y restaurantes de Puerto Rico")}</h1><p class="ixsub">${tx("Take orders, send them to the kitchen, run tables and bar tabs, count the drawer and see your sales, on the phones, tablets and computers you already have.", "Toma órdenes, envíalas a la cocina, maneja mesas y cuentas de barra, cuadra la caja y mira tus ventas, en los teléfonos, tabletas y computadoras que ya tienes.")}</p>
-    <ul class="ixfeat">${f.map(([k, t, d]) => `<li data-act="${k}"><i class="fs" aria-hidden="true">${LAND_FS[k]}</i><div><b>${t}</b><span>${d}</span></div></li>`).join("")}</ul>
+    <ul class="ixfeat">${f.map(([k, t, d]) => `<li data-act="${k}"><i class="fs" aria-hidden="true">${LAND_FS[k]}</i><div><b>${first ? `<button type="button" class="ixsee" data-see="${k}">${t}</button>` : t}</b><span>${d}</span></div></li>`).join("")}</ul>
     <p class="ixlangs">${tx("In English, Spanish, French and Portuguese.", "En inglés, español, francés y portugués.")}</p>
-    ${IXC.demo === false ? "" : `<button type="button" class="ixbtn ixtry" id="ixDemo">${tx("Try it on this device first", "Pruébalo primero en este dispositivo")}</button><p class="ixnote ixtrynote">${tx("No account needed: it opens a practice business with a sample menu.", "No necesitas cuenta: abre un negocio de práctica con un menú de ejemplo.")}</p>`}
+    ${first ? "" : tryHTML()}
     <p class="ixmade"><span>${tx("Made in Puerto Rico.", "Hecho en Puerto Rico.")}</span><button type="button" class="ixlink ixstill" id="ixStill"></button></p></section>`;
 }
 function gateSignIn(note, em) {
-  const { au, auth } = IXF, kept = acList().length > 0;      /* Version 7.3 · with accounts kept here, only the sign-in part, and a way back to them */
-  gateShow(() => `<div class="${kept ? "ixonly" : "ixland"}">${kept ? "" : landHTML()}<div class="ixsign"><h2 id="ixT">${tx("Sign in", "Entrar")}</h2>
+  const { au, auth } = IXF, kept = acList().length > 0, first = !kept && showCan(); SHOW.stay = true;      /* Version 7.3 · with accounts kept here, only the sign-in part, and a way back to them */
+  gateShow(() => `<div class="${kept ? "ixonly" : first ? "ixland ixfirst" : "ixland"}">${kept || first ? "" : landHTML()}<div class="ixsign"><h2 id="ixT">${tx("Sign in", "Entrar")}</h2>
     ${IX_SIGN.google ? `<button type="button" class="ixbtn" id="ixGoogle">${G_ICON}${tx("Continue with Google", "Continuar con Google")}</button>` : ""}
     ${IX_SIGN.apple ? `<button type="button" class="ixbtn" id="ixApple">${A_ICON}${tx("Continue with Apple", "Continuar con Apple")}</button>` : ""}
     ${IX_SIGN.email ? `${IX_SIGN.google || IX_SIGN.apple ? `<div class="ixor">${tx("or with email", "o con correo")}</div>` : ""}
@@ -14287,11 +14309,11 @@ function gateSignIn(note, em) {
       <button type="submit" class="ixbtn ixmain" id="ixSignGo">${tx("Sign in", "Entrar")}</button>
     </form>
     <div class="ixrow"><button type="button" class="ixlink" id="ixNew">${tx("Create an account", "Crear una cuenta")}</button><button type="button" class="ixlink" id="ixForgot">${tx("Forgot password?", "¿Olvidaste la contraseña?")}</button></div>` : ""}
-    <p id="ixMsg" role="alert"></p>${kept ? `
+    <p id="ixMsg" role="alert"></p>${first ? tryHTML() : ""}${kept ? `
     <button type="button" class="ixlink" id="ixToAcs">‹ ${tx("Back to the accounts", "Volver a las cuentas")}</button>` : ""}
-    <p class="ixnote">${tx("Madera POS only keeps what it needs on this device to run. No ads and no tracking.", "Madera POS solo guarda en este dispositivo lo que necesita para funcionar. Sin anuncios ni rastreo.")}</p></div></div>`,
+    <p class="ixnote">${tx("Madera POS only keeps what it needs on this device to run. No ads and no tracking.", "Madera POS solo guarda en este dispositivo lo que necesita para funcionar. Sin anuncios ni rastreo.")}</p></div>${first ? landHTML(true) + watchHTML() : ""}</div>`,
     () => {
-      if (note) gateMsg(note.t, note.ok); actsStart();
+      if (note) gateMsg(note.t, note.ok); actsStart(); if (first) ixId("ixBody").querySelectorAll("[data-see]").forEach(b => { b.onclick = () => showPlay(b.dataset.see); });
       const prov = async (p, btn) => { busy(btn, true); await gateProv(p); busy(btn, false); };
       if (kept) ixId("ixToAcs").onclick = () => gateAccounts(); if (em) { const w = ixId("ixPw"); if (w) try { w.focus(); } catch (e) {} }
       const g = ixId("ixGoogle"); if (g) g.onclick = () => { const p = new au.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); prov(p, g); };
@@ -14310,6 +14332,7 @@ function gateSignIn(note, em) {
       }
       bindDemo();
     });
+  SHOW.stay = false; if (first && !SHOW.auto && !note && !em && showNew()) { SHOW.auto = true; showPlay("orders"); }
 }
 function gateCreate() {
   const { au, auth } = IXF;
