@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 7.3 (2026-12-23) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 7.4 (2026-12-23) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -21,7 +21,7 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 - **Backups:** automatic cloud copies about every 3 hours, one-tap **Test restore** (changes nothing), and a restore that only adds missing orders.
 - **Device check:** a screen that shows connection, backup age and recent errors, with a copy button for support.
 - **Online orders (Madera Pickup):** each business gets its own ordering link. Orders land in the POS, the customer's phone gets an alert when the order is accepted and ready, and a limit stops fake orders.
-- **Phone alerts** for the staff devices that turn them on: paid orders and new online orders.
+- **Phone alerts** for the staff devices that turn them on: paid orders and new online orders. Whoever runs the apps also gets one if something stops working.
 - **Multi-business:** many businesses on one install, kept apart by database security rules. Staff join with single-use invite codes.
 - **Sign-in:** Google or email and password, with email confirmation and password reset. A device can keep several accounts and open each one with one tap. People can delete their own account.
 - **Four languages:** English, Spanish, French and Portuguese, at any time.
@@ -35,7 +35,7 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 | Data | Firebase Authentication and Cloud Firestore |
 | Hosting | Cloudflare Pages (any static host works) |
 | Offline | Service worker (`sw.js`) plus a local cache and sync queue |
-| Alerts, order limit, error reports | A small Cloudflare Worker with a D1 database (`alerts/`) |
+| Alerts, order limit, error reports, a check every 5 minutes | A small Cloudflare Worker with a D1 database (`alerts/`) |
 | Install | Web app manifest, so it can be added to a home screen |
 
 The Firebase settings in `config.js` are **not secrets**. They identify a project; they don't unlock it. What keeps each business's data private is the set of **Firestore security rules** in your Firebase project.
@@ -52,7 +52,7 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | `sw.js` | Service worker for offline use. Bump its cache name when you change the app. |
 | `_redirects` | Sends `/order/…` to the ordering page (Cloudflare Pages) |
 | `manifest.json`, `icon-*.png`, `pos-icon-*.png` | Install-to-home-screen settings and icons |
-| `alerts/` | The Worker behind phone alerts, the order limit and error reports, and its database tables |
+| `alerts/` | The Worker behind phone alerts, the order limit, error reports and the 5-minute check, and its database tables |
 | `tests/`, `.github/workflows/` | The tests, and the two jobs GitHub runs by itself |
 | `privacy.html`, `terms.html`, `refunds.html`, `cookies.html`, `accessibility.html`, `operator.html` | Legal and information pages, filled in from `config.js` |
 | `SETUP.md` | Step-by-step guide to run your own copy |
@@ -64,7 +64,9 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 
 GitHub runs them by itself: **Tests** on every change, and **Is everything up?** about once an hour (GitHub picks the exact minute), which opens the live addresses and emails the owner if one stops answering.
 
-They open the real app in a browser with a pretend cloud and sell, refund, send to the kitchen, back up and restore, order online, work without internet, keep and delete accounts, and try every screen in four languages. The main ones also run in the engine iPhones use. To run them on your computer you need Node 22 or newer:
+The Worker in `alerts/` looks more often: every 5 minutes it opens every page and asks both databases. If something fails twice in a row, it sends an alert to the devices that turned on **If something stops working**, and another one when it is back. The hourly job also checks that the Worker itself keeps looking.
+
+They open the real app in a browser with a pretend cloud and sell, refund, send to the kitchen, back up and restore, order online, work without internet, keep and delete accounts, turn alerts on and off, and try every screen in four languages. The main ones also run in the engine iPhones use. To run them on your computer you need Node 22 or newer:
 
 ```
 cd tests

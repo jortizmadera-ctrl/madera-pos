@@ -1,4 +1,4 @@
-/* Madera alerts · Version 7.2
+/* Madera alerts · Version 7.4
    Sends a phone notification to a pickup customer when their order is accepted, ready, or declined.
    Serves Madera Pickup (every Madera POS business) and Taburete Pickup (El Taburete).
    - POST /sub     {p, b, o, sub, l, n, u}  the pickup page saves this phone for one order
@@ -13,8 +13,13 @@
    - POST /ticket    {p, b, o}        permission to send ONE order. One connection gets a few every 10 minutes; the Firebase rules check the ticket
    - POST /err       {p, b, m, v, u}  the ordering page tells what failed on a customer's phone (never names, phones or orders)
    - POST /pos-errs  {p, b, t, dev, clear}  the POS reads (or clears) that list; only for signed-in members of the business
+   Version 7.4 · is everything up? Every 5 minutes Cloudflare wakes this up (a Cron Trigger) and it opens every page and asks both databases:
+   - POST /pos-up    {p, b, t, dev, on, sub, l}  a device turns that alert on or off, and reads how the last check went; only for whoever runs Madera POS and for El Taburete
+   - GET  /up                                    when the last check was, so GitHub can tell if the checks themselves stop
    The message always comes from the order's real status in Firebase, so a call to /notify can't send made-up text.
-   Settings it needs in Cloudflare: SUBS (a KV store), DB (a D1 database made with schema.sql), and two secrets: VAPID_JWK (the key that signs
+   Settings it needs in Cloudflare: SUBS (a KV store), DB (a D1 database made with schema.sql), HOME_BIZ (the id of the business that belongs to
+   whoever runs Madera POS), a Cron Trigger every 5 minutes, the compatibility flag global_fetch_strictly_public (without it Cloudflare doesn't let
+   this open its own workers.dev pages), and two secrets: VAPID_JWK (the key that signs
    notifications) and TICKET_KEY (any long random word; the same word goes in the Firebase rules, in the part about new orders). */
 
 const PROJ = {
@@ -91,11 +96,12 @@ async function order(p, b, o) {
 
 /* ---------- the words on the phone ---------- */
 const LOC = { es: "es-PR", en: "en-US", fr: "fr-FR", pt: "pt-BR" };
+const las = t => (/^1:/.test(t) ? "la " : "las ") + t;      /* Spanish: "la 1:05", "las 2:05" */
 function words(d, l, shop) {
   l = LOC[l] ? l : "es";
   const t = typeof d.eta === "number" && d.eta > 0 ? clock(d.eta, l) : "";
   const W = {
-    acc: t ? { es: `¡Tu orden fue aceptada! Estará lista cerca de las ${t}.`, en: `Your order was accepted! It'll be ready around ${t}.`, fr: `Votre commande est acceptée ! Elle sera prête vers ${t}.`, pt: `Seu pedido foi aceito! Vai ficar pronto por volta das ${t}.` }
+    acc: t ? { es: `¡Tu orden fue aceptada! Estará lista cerca de ${las(t)}.`, en: `Your order was accepted! It'll be ready around ${t}.`, fr: `Votre commande est acceptée ! Elle sera prête vers ${t}.`, pt: `Seu pedido foi aceito! Vai ficar pronto por volta das ${t}.` }
            : { es: "¡Tu orden fue aceptada! Ya la estamos preparando.", en: "Your order was accepted! We're making it now.", fr: "Votre commande est acceptée ! Nous la préparons.", pt: "Seu pedido foi aceito! Já estamos preparando." },
     rdy: { es: "¡Tu orden está lista! Ya puedes pasar a recogerla.", en: "Your order is ready! You can come pick it up.", fr: "Votre commande est prête ! Vous pouvez venir la chercher.", pt: "Seu pedido está pronto! Já pode vir buscar." },
     dec: { es: "Lo sentimos, el restaurante no pudo aceptar tu orden. Abre la página para ver por qué.", en: "Sorry, the restaurant couldn't take your order. Open the page to see why.", fr: "Désolé, le restaurant n'a pas pu accepter votre commande. Ouvrez la page pour voir pourquoi.", pt: "Desculpe, o restaurante não pôde aceitar seu pedido. Abra a página para ver o motivo." }
@@ -126,7 +132,7 @@ export function newWords(d, l) {
   const name = String(d.name || "").slice(0, 40), n = d.items || 0;
   const it = { en: n === 1 ? "1 item" : n + " items", es: n === 1 ? "1 artículo" : n + " artículos", fr: n === 1 ? "1 article" : n + " articles", pt: n === 1 ? "1 item" : n + " itens" }[l];
   const t = typeof d.when === "number" ? clock(d.when, l) : "";
-  const pick = t ? { en: "pickup at " + t, es: "recoger a las " + t, fr: "retrait à " + t, pt: "retirada às " + t }[l]
+  const pick = t ? { en: "pickup at " + t, es: "recoger a " + las(t), fr: "retrait à " + t, pt: "retirada às " + t }[l]
                  : { en: "pickup as soon as possible", es: "recoger lo antes posible", fr: "retrait dès que possible", pt: "retirada o quanto antes" }[l];
   const title = { en: `New online order from ${name}`, es: `Nueva orden en línea de ${name}`, fr: `Nouvelle commande en ligne de ${name}`, pt: `Novo pedido online de ${name}` }[l];
   return { title, body: [n ? it : "", typeof d.est === "number" ? "$" + d.est.toFixed(2) : "", pick].filter(Boolean).join(" · ") };
@@ -146,6 +152,8 @@ export async function isMember(p, b, t) {
 const posKey = (p, b) => `pos|${p}|${b}`;
 const okDev = d => typeof d === "string" && /^[A-Za-z0-9]{4,24}$/.test(d);
 async function posList(env, p, b) { return (JSON.parse(await env.SUBS.get(posKey(p, b)) || "null") || { subs: [] }).subs || []; }
+/* Version 7.4 · the POS renews its alerts every day it's open. A device that hasn't in 30 days (sold, lost, or no longer let in) stops getting the shop's sales */
+const fresh = s => !s.at || Date.now() - s.at < 30 * DAY;
 async function fanout(env, p, b, list, msgFor) {
   let sent = 0, dead = [];
   for (const s of list) {
@@ -208,6 +216,71 @@ async function errRoute(req, env, ctx) {
   if (Math.random() < 0.05) ctx.waitUntil(tidy(env));
   return out(req, 200, { ok: true });
 }
+/* ---------- Version 7.4 · is everything up? ----------
+   Every 5 minutes: does each page answer, and does each database? One failure can be a hiccup, so each thing is tried twice, and only two checks in a
+   row (5 to 10 minutes) send an alert. There's one alert when it stops and one when it's back. "limit" is Firebase saying the free amount for the day
+   ran out. The table "up" keeps the time of the last check (the line "-") and a line for each thing that isn't answering. It asks for as little as it
+   can, because Cloudflare's free plan gives each run 10 milliseconds of work; what each page says inside is checked once an hour from GitHub. */
+export const UP = [
+  { id: "madera-pos", n: "Madera POS", u: "https://maderapos.pages.dev/" },
+  { id: "madera-pickup", n: "Madera Pickup", u: "https://maderapos.pages.dev/order/" },
+  { id: "taburete-pos", n: "Taburete POS", u: "https://eltaburete-maderapos.jortizmadera.workers.dev/" },
+  { id: "taburete-pickup", n: "Taburete Pickup", u: "https://eltaburete-pickup.jortizmadera.workers.dev/" },
+  { id: "madera-data", db: "m", n: { en: "Madera's database", es: "La base de datos de Madera", fr: "La base de données de Madera", pt: "O banco de dados do Madera" } },
+  { id: "taburete-data", db: "t", n: { en: "Taburete's database", es: "La base de datos de Taburete", fr: "La base de données de Taburete", pt: "O banco de dados do Taburete" } }
+];
+async function upLook(x) {      /* "" when it answers well, or why not */
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 15000), P = x.db && PROJ[x.db], h = { "user-agent": "Mozilla/5.0 (compatible; Madera up check)", "cache-control": "no-cache" };
+  try {
+    if (!P) { const r = await fetch(x.u, { method: "HEAD", signal: c.signal, headers: h }); return r.status !== 200 ? "answered " + r.status : /text\/html/.test(r.headers.get("content-type") || "") ? "" : "answered something else"; }
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${P.id}/databases/(default)/documents/${x.db === "m" ? "biz/up-check/pub/menu" : "pub/menu"}?key=${P.key}&mask.fieldPaths=v`, { signal: c.signal, headers: h });
+    if (r.body) await r.body.cancel().catch(() => {}); return r.status === 429 ? "limit" : r.status >= 500 ? "answered " + r.status : "";      /* any other answer, even "there's no such record", means the database is there */
+  } catch (e) { return e && e.name === "AbortError" ? "took more than 15 seconds" : "didn't answer"; } finally { clearTimeout(t); }
+}
+export function upWords(l, list, back, now) {
+  l = LOC[l] ? l : "es"; const nm = x => typeof x.n === "string" ? x.n : x.n[l], one = list.length === 1 ? nm(list[0]) : "", all = list.map(nm).join(", "), t = clock(Math.min(...list.map(x => x.since)), l), min = Math.max(5, Math.round((now - Math.min(...list.map(x => x.since))) / MIN));
+  const long = min < 100 ? { en: min + " minutes", es: min + " minutos", fr: min + " minutes", pt: min + " minutos" }[l] : { en: Math.round(min / 60) + " hours", es: Math.round(min / 60) + " horas", fr: Math.round(min / 60) + " heures", pt: Math.round(min / 60) + " horas" }[l], db = list.some(x => x.db);
+  if (back) return { title: one ? { en: `${one} is working again`, es: `${one} ya funciona otra vez`, fr: `${one} fonctionne à nouveau`, pt: `${one} voltou a funcionar` }[l] : { en: "Working again", es: "Ya funcionan otra vez", fr: "De nouveau en marche", pt: "Voltaram a funcionar" }[l],
+    body: one ? { en: `It didn't answer for about ${long}.`, es: `Estuvo sin responder cerca de ${long}.`, fr: `Sans réponse pendant environ ${long}.`, pt: `Ficou sem responder por cerca de ${long}.` }[l]
+              : all + ". " + { en: `They didn't answer for about ${long}.`, es: `Estuvieron sin responder cerca de ${long}.`, fr: `Sans réponse pendant environ ${long}.`, pt: `Ficaram sem responder por cerca de ${long}.` }[l] };
+  if (one && list[0].why === "limit") return { title: { en: `${one} reached today's free limit`, es: `${one} llegó al límite gratis de hoy`, fr: `${one} a atteint la limite gratuite du jour`, pt: `${one} chegou ao limite grátis de hoje` }[l],
+    body: { en: "The POS keeps selling on each device and sends it later. Online orders wait until it opens again, early in the morning.", es: "El POS sigue vendiendo en cada equipo y lo envía después. Las órdenes en línea esperan hasta que abra otra vez, de madrugada.", fr: "Le POS continue de vendre sur chaque appareil et enverra tout plus tard. Les commandes en ligne attendent sa réouverture, tôt le matin.", pt: "O POS continua vendendo em cada aparelho e envia depois. Os pedidos online esperam até reabrir, de madrugada." }[l] };
+  const pos = db ? { en: " The POS keeps selling on each device.", es: " El POS sigue vendiendo en cada equipo.", fr: " Le POS continue de vendre sur chaque appareil.", pt: " O POS continua vendendo em cada aparelho." }[l] : "";
+  return { title: one ? { en: `${one} isn't answering`, es: `${one} no responde`, fr: `${one} ne répond pas`, pt: `${one} não está respondendo` }[l] : { en: "Several things aren't answering", es: "Varias cosas no responden", fr: "Plusieurs choses ne répondent pas", pt: "Várias coisas não estão respondendo" }[l],
+    body: (one ? "" : all + ". ") + { en: `Since ${t}. You'll get another alert when it's back.`, es: `Desde ${las(t)}. Recibirás otra alerta cuando vuelva.`, fr: `Depuis ${t}. Vous recevrez une autre alerte à son retour.`, pt: `Desde as ${t}. Você recebe outro alerta quando voltar.` }[l] + pos };
+}
+export async function upCheck(env, now = Date.now(), wait = 15000) {
+  const got = await Promise.all(UP.map(async x => { if (!(await upLook(x))) return ""; await new Promise(ok => setTimeout(ok, wait)); return upLook(x); }));
+  const [, r] = await env.DB.batch([env.DB.prepare("INSERT OR REPLACE INTO up (id, bad, since, told, why, at) VALUES ('-', 0, 0, 0, '', ?1)").bind(now), env.DB.prepare("SELECT id, bad, since, told FROM up WHERE bad > 0")]);
+  const was = new Map(r.results.map(x => [x.id, x])); if (!was.size && got.every(x => !x)) return;      /* almost always: all is well */
+  const rows = UP.map((x, i) => { const o = was.get(x.id) || { bad: 0, since: now, told: 0 }; return { ...x, why: got[i], bad: got[i] ? o.bad + 1 : 0, since: o.since, told: o.told }; }).filter(x => x.bad || was.has(x.id));
+  const down = rows.filter(x => x.bad > 1 && !x.told), back = rows.filter(x => !x.bad && x.told);
+  if (down.length || back.length) {
+    const list = await posList(env, "up", "all"), tell = async (l, b) => !l.length || !list.length || await fanout(env, "up", "all", list, s => ({ ...upWords(s.l, l, b, now), url: "/", tag: b ? "up-back" : "up-down" })) > 0;
+    if (await tell(down, false)) for (const x of down) x.told = now;      /* if no device could be reached, it tries again in 5 minutes */
+    await tell(back, true);
+  }
+  await env.DB.batch(rows.map(x => x.bad ? env.DB.prepare("INSERT OR REPLACE INTO up (id, bad, since, told, why, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(x.id, x.bad, x.since, x.told, x.why, now) : env.DB.prepare("DELETE FROM up WHERE id = ?1").bind(x.id)));
+}
+/* whoever runs Madera POS: a member of the business in HOME_BIZ, or an account listed in "operators" in Firebase. El Taburete: every device of the shop */
+async function runsIt(env, p, b, t) {
+  if (p === "t" || (env.HOME_BIZ && b === env.HOME_BIZ)) return true;
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJ.m.id}/databases/(default)/documents/operators/${jwtUid(t)}`, { headers: { Authorization: "Bearer " + t } }); return r.status === 200;
+}
+async function upRoute(req, env, p, b, q) {
+  if (!env.DB || !(await runsIt(env, p, b, q.t))) return out(req, 200, { can: false });
+  let list = await posList(env, "up", "all");
+  if (typeof q.on === "boolean") {
+    const s = q.sub || {}, k = s.keys || {}; list = list.filter(x => x.dev !== q.dev);
+    if (q.on) {
+      if (!okEndpoint(s.endpoint) || typeof k.p256dh !== "string" || typeof k.auth !== "string" || k.p256dh.length > 120 || k.auth.length > 40) return out(req, 400, { error: "sub" });
+      list = [{ dev: q.dev, e: s.endpoint, k: { p256dh: k.p256dh, auth: k.auth }, l: LOC[q.l] ? q.l : "es", at: Date.now() }, ...list].slice(0, 15);
+    }
+    await env.SUBS.put(posKey("up", "all"), JSON.stringify({ subs: list }));
+  }
+  const r = (await env.DB.prepare("SELECT id, bad, since, at FROM up").all()).results;
+  return out(req, 200, { can: true, on: list.some(x => x.dev === q.dev), at: Math.max(0, ...r.map(x => x.at)), down: r.filter(x => x.bad > 1).map(x => { const i = UP.find(y => y.id === x.id); return { n: i ? i.n : x.id, since: x.since }; }) });
+}
 async function posRoute(req, env, path) {
   const q = await readJson(req), p = String(q.p || ""), b = p === "t" ? "tbt" : String(q.b || "");
   if (!PROJ[p] || !/^[A-Za-z0-9_-]{2,64}$/.test(b)) return out(req, 400, { error: "ids" });
@@ -217,11 +290,12 @@ async function posRoute(req, env, path) {
     if (!d || d.status !== "new" || !d.at || Date.now() - d.at > 20 * 60000) return out(req, 200, { sent: 0 });
     const dk = `n|${p}|${b}|${o}`; if (await env.SUBS.get(dk)) return out(req, 200, { sent: 0, dup: true });
     await env.SUBS.put(dk, "1", { expirationTtl: 86400 });
-    const list = (await posList(env, p, b)).filter(s => s.online);
+    const list = (await posList(env, p, b)).filter(s => s.online && fresh(s));
     return out(req, 200, { sent: await fanout(env, p, b, list, s => ({ ...newWords(d, s.l), url: "/", tag: "new-" + o })) });
   }
   if (!okDev(q.dev)) return out(req, 400, { error: "dev" });
   if (!(await isMember(p, b, q.t))) return out(req, 403, { error: "auth" });
+  if (path === "/pos-up") return await upRoute(req, env, p, b, q);
   if (path === "/pos-errs") {
     if (!env.DB) return out(req, 200, { list: [] });
     if (q.clear) { await env.DB.prepare("DELETE FROM errs WHERE b = ?1").bind(p + ":" + b).run(); return out(req, 200, { list: [] }); }
@@ -239,13 +313,14 @@ async function posRoute(req, env, path) {
     return out(req, 200, { ok: true, devices: list.length });
   }
   if (path === "/pos-test") {
-    const me = (await posList(env, p, b)).filter(s => s.dev === q.dev);
+    let at = [p, b], me = (await posList(env, p, b)).filter(s => s.dev === q.dev);
+    if (!me.length) { at = ["up", "all"]; me = (await posList(env, ...at)).filter(s => s.dev === q.dev); }      /* a device that only wants to know if something stops working */
     if (!me.length) return out(req, 404, { error: "not on" });
-    return out(req, 200, { sent: await fanout(env, p, b, me, s => { const w = TESTW[s.l] || TESTW.es; return { title: w[0], body: w[1], url: "/", tag: "test" }; }) });
+    return out(req, 200, { sent: await fanout(env, ...at, me, s => { const w = TESTW[s.l] || TESTW.es; return { title: w[0], body: w[1], url: "/", tag: "test" }; }) });
   }
   if (path === "/pos-paid") {
     const pay = { no: String(q.no == null ? "" : q.no).slice(0, 8), total: Math.min(1e9, Math.max(0, Math.round(Number(q.total) || 0))), m: String(q.m || "").slice(0, 20), card: String(q.card || "").slice(0, 20), who: String(q.who || "").slice(0, 30), lbl: String(q.lbl || "").slice(0, 40) };
-    const list = (await posList(env, p, b)).filter(s => s.paid && s.dev !== q.dev);
+    const list = (await posList(env, p, b)).filter(s => s.paid && s.dev !== q.dev && fresh(s));
     return out(req, 200, { sent: await fanout(env, p, b, list, s => ({ ...paidWords(pay, s.l), url: "/", tag: "paid-" + pay.no + "-" + pay.total })) });
   }
   return out(req, 404, { error: "not found" });
@@ -307,11 +382,13 @@ export default {
 
       if (url.pathname === "/ticket" && req.method === "POST") return await ticketRoute(req, env, ctx);
       if (url.pathname === "/err" && req.method === "POST") return await errRoute(req, env, ctx);
-      if (req.method === "POST" && ["/pos-sub", "/pos-test", "/pos-paid", "/pos-new", "/pos-errs"].includes(url.pathname)) return await posRoute(req, env, url.pathname);
+      if (req.method === "POST" && ["/pos-sub", "/pos-test", "/pos-paid", "/pos-new", "/pos-errs", "/pos-up"].includes(url.pathname)) return await posRoute(req, env, url.pathname);
+      if (url.pathname === "/up" && req.method === "GET") { const r = await env.DB.prepare("SELECT MAX(at) AS at, SUM(bad > 1) AS down FROM up").first(); return out(req, 200, { at: r.at || 0, down: r.down || 0 }); }
       if (url.pathname === "/") return new Response("Madera alerts", { headers: { "content-type": "text/plain" } });
       return out(req, 404, { error: "not found" });
     } catch (e) {
       return out(req, 500, { error: String(e && e.message || e).slice(0, 120) });
     }
-  }
+  },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(upCheck(env)); }
 };

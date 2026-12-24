@@ -9,8 +9,16 @@ export function d1() {
   return { prepare, batch: async l => { db.exec("BEGIN"); try { const r = l.map(x => x.now()); db.exec("COMMIT"); return r; } catch (e) { db.exec("ROLLBACK"); throw e; } } };
 }
 export function kv() { const m = new Map(); return { get: async k => m.has(k) ? m.get(k) : null, put: async (k, v) => { m.set(k, String(v)); }, delete: async k => { m.delete(k); }, m }; }
-/* code: the text of worker.js · env: its settings · net: what answers when the service calls Firebase or a push server */
+/* a pretend phone that gets notifications: it opens them the way a real one does (RFC 8291) */
+export async function phonePush(name) {
+  const EC = { name: "ECDH", namedCurve: "P-256" }, sub = crypto.subtle, cat = (...a) => Buffer.concat(a.map(x => Buffer.from(x))), kp = await sub.generateKey(EC, true, ["deriveBits"]), pub = Buffer.from(await sub.exportKey("raw", kp.publicKey)), auth = Buffer.from(crypto.getRandomValues(new Uint8Array(16)));
+  const hk = async (salt, ikm, info, n) => new Uint8Array(await sub.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info }, await sub.importKey("raw", ikm, "HKDF", false, ["deriveBits"]), n * 8));
+  return { endpoint: "https://web.push.apple.com/" + name, toJSON() { return { endpoint: this.endpoint, keys: { p256dh: pub.toString("base64url"), auth: auth.toString("base64url") } }; },
+    async read(body) { const b = Buffer.from(body), salt = b.subarray(0, 16), as = b.subarray(21, 21 + b[20]), shared = await sub.deriveBits({ name: "ECDH", public: await sub.importKey("raw", as, EC, false, []) }, kp.privateKey, 256), ikm = await hk(auth, shared, cat("WebPush: info\0", pub, as), 32), key = await sub.importKey("raw", await hk(salt, ikm, cat("Content-Encoding: aes128gcm\0"), 16), "AES-GCM", false, ["decrypt"]);
+      const t = Buffer.from(await sub.decrypt({ name: "AES-GCM", iv: await hk(salt, ikm, cat("Content-Encoding: nonce\0"), 12) }, key, b.subarray(21 + b[20]))); return JSON.parse(t.subarray(0, t.lastIndexOf(2)).toString()); } };
+}
+/* code: the text of worker.js · env: its settings · net: what answers when the service calls Firebase, a page or a push server. The answer's .mod has the service's own functions */
 export async function service(code, env, net) {
   const mod = await import("data:text/javascript;base64," + Buffer.from(code).toString("base64")); globalThis.fetch = async (u, o) => net(new Request(u, o));
-  return async (path, o = {}) => { const later = [], r = await mod.default.fetch(new Request("https://alerts.test" + path, o), env, { waitUntil: p => later.push(p), passThroughOnException() {} }); await Promise.all(later); return r; };
+  const send = async (path, o = {}) => { const later = [], r = await mod.default.fetch(new Request("https://alerts.test" + path, o), env, { waitUntil: p => later.push(p), passThroughOnException() {} }); await Promise.all(later); return r; }; send.mod = mod; return send;
 }

@@ -23,7 +23,7 @@ const SAFARI = process.env.ENGINE === "webkit";      /* ENGINE=webkit runs the t
 export const browser = () => SAFARI ? webkit.launch() : chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--host-resolver-rules=MAP *.test 127.0.0.1"] });
 export async function phone(b, o = {}) {
   const base = o.wide ? { viewport: { width: 1200, height: 800 } } : { viewport: { width: o.w || 390, height: 844 }, isMobile: true, hasTouch: true, ...(SAFARI ? { userAgent: devices["iPhone 15"].userAgent, deviceScaleFactor: 3 } : {}) };
-  const c = await b.newContext({ ...base, locale: "en-US", timezoneId: "America/Puerto_Rico", serviceWorkers: o.sw ? "allow" : "block", colorScheme: o.dark ? "dark" : "light", ...o.ctx }), pg = await c.newPage(), errors = []; pg.setDefaultTimeout(15000);
+  const c = await b.newContext({ ...base, locale: "en-US", timezoneId: "America/Puerto_Rico", serviceWorkers: o.sw ? "allow" : "block", colorScheme: o.dark ? "dark" : "light", ...o.ctx }); if (o.init) await c.addInitScript(o.init); const pg = await c.newPage(), errors = []; pg.setDefaultTimeout(15000);
   pg.on("pageerror", e => { if (!/ResizeObserver loop/.test(String(e))) errors.push(String((e && e.stack) || e).slice(0, 300)); }); await c.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, r => r.abort()); return { c, pg, errors, close: () => c.close() };
 }
 export function suite(name) {

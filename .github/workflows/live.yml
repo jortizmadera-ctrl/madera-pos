@@ -1,9 +1,9 @@
 name: Is everything up?
-# Opens the live addresses about every 15 minutes, the way a phone would.
+# Opens the live addresses about once an hour, the way a phone would, and checks that the alerts service keeps doing its own check every 5 minutes.
 # If one doesn't answer three times in a row, this fails and GitHub emails the owner.
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"
+    - cron: "19 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
