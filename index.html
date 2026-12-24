@@ -235,6 +235,7 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
 @media (max-width: 700px) {
   html.hastbar .tbar { left: 10px; right: 10px; bottom: max(8px, env(safe-area-inset-bottom, 0px)); border-radius: 26px; border: .5px solid color-mix(in srgb, var(--line) 70%, transparent); padding: 4px 6px; box-shadow: 0 6px 24px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.08); }
   html.hastbar body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  html.hastbar.onpos body { padding-bottom: calc(84px + 76px * var(--fz, 1) + env(safe-area-inset-bottom, 0px)); }   /* Version 7.5 · room for the Total bar too, so it never sits on top of Charge */
   html.hastbar .bar { left: 10px; right: 10px; bottom: calc(68px + max(8px, env(safe-area-inset-bottom, 0px))); border-radius: 18px; border: .5px solid var(--line); padding-bottom: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.10); }
   .tbar button { min-height: 52px; }
   .modal > .pcard > .shbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin: -2px 0 10px; position: sticky; top: -1px; z-index: 2; background: inherit; padding: 2px 0 6px; }
@@ -529,6 +530,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .dsx h3 { margin-top: 18px; }
 .dsx .r { white-space: nowrap; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; min-width: 460px; }
+@media (max-width: 700px) { table { min-width: 0; } .logwrap th, .logwrap td { padding-inline: 4px; } .logwrap th { letter-spacing: .03em; } .logwrap table:has(tr > :nth-child(5)) { font-size: calc(13px * var(--fz, 1)); } .logwrap table:has(tr > :nth-child(5)) :is(th, td) { padding-inline: 2px; } .logwrap table:has(tr > :nth-child(5)) th { font-size: calc(10px * var(--fz, 1)); letter-spacing: 0; } }   /* Version 7.5 · the numbers were off the edge of a phone */
 th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-size: calc(11px * var(--fz, 1)); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 td.r, th.r { text-align: right; }
@@ -541,6 +543,7 @@ table.kv { min-width: 0; } table.kv td { overflow-wrap: anywhere; } table.kv td.
 .confirm .danger { background: var(--danger); color: var(--accent-fg); border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 600; }
 .bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); justify-content: space-between; align-items: center; gap: 12px; z-index: 5; }
 .bar b { font-family: var(--font-display); font-size: calc(26px * var(--fz, 1)); font-variant-numeric: tabular-nums; }
+.bar { transition: opacity .18s ease, visibility .18s; } html.tkseen .bar { opacity: 0; visibility: hidden; }   /* Version 7.5 · the order is already on the screen */
 .bar button { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 8px; padding: 12px 18px; font-weight: 600; }
 .home { min-height: calc(100vh - 110px); min-height: calc(100dvh - 110px); display: flex; flex-direction: column; }
 .homebtns { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; padding-block: 12px; }
@@ -567,7 +570,7 @@ table.kv { min-width: 0; } table.kv td { overflow-wrap: anywhere; } table.kv td.
 .oact button { padding: 9px 14px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; font-weight: 500; }
 .oact .primaryb { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
 .oact .dangerb { background: var(--danger); color: var(--accent-fg); border-color: var(--danger); font-weight: 600; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; z-index: 20; font-weight: 500; max-width: calc(100vw - 32px); text-align: center; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 28px; z-index: 20; font-weight: 500; width: max-content; max-width: min(calc(100vw - 32px), 560px); box-sizing: border-box; text-align: center; }
 /* users, clock, tip, card */
 .homebar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 4px 0; }
 .homebar .clock { font-family: var(--font-display); font-size: calc(28px * var(--fz, 1)); font-weight: 600; letter-spacing: .03em; }
@@ -611,7 +614,7 @@ table.kv { min-width: 0; } table.kv td { overflow-wrap: anywhere; } table.kv td.
 .tk.old1 { border-color: #d98a1f; } .tk.old2 { border-color: #c0392b; } .tk.rdy { border-color: var(--ok); background: var(--panel); box-shadow: inset 0 0 0 1px var(--ok); }
 .tk .tkh { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .tk .tkh .tkage { margin-left: auto; font-weight: 700; } .tk .tkb { padding: 10px 12px; display: grid; gap: 6px; font-size: calc(17px * var(--fz, 1)); flex: 1; }
-.tk .tkf { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; align-items: center; } .tk .tkf button { flex: 1; min-height: 44px; font-weight: 700; }
+.tk .tkf { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; align-items: center; } .tk .tkf button { flex: 1; min-height: 44px; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); } .tk .tkf .primaryb { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .badge.rdybadge { background: var(--ok); color: var(--on-solid, #fff); border-color: var(--ok); font-weight: 700; }
 .badge.srvdbadge { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 700; }
 .badge.srvbadge { background: var(--bg); color: var(--fg); border-color: var(--line); font-weight: 600; text-transform: none; letter-spacing: .02em; font-size: calc(12px * var(--fz, 1)); }
@@ -1562,7 +1565,7 @@ html:not(.noanim) .tiles.lediting > .tile:not(.ldrag), html:not(.noanim) .tiles.
 .cgrp .cgi svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .cgrp b { font-size: calc(16px * var(--fz, 1)); line-height: 1.2; }
 .cgrp small { color: var(--muted); font-weight: 500; font-size: calc(12.5px * var(--fz, 1)); line-height: 1.35; }
-.cgrp[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.cgrp[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); } .cgrp { border: 0; }
 .cgrp[aria-pressed="true"] small { color: inherit; opacity: .9; }
 .csub { margin-top: 4px; }
 .setnote { margin: 4px 0 10px; color: var(--muted); font-size: calc(13px * var(--fz, 1)); line-height: 1.4; max-width: 70ch; }
@@ -1733,8 +1736,9 @@ html.ixopen #tbar, html.ixopen .ixpill { display: none !important; }
 .ixcard a, .ixbiz a { color: var(--accent); }
 .brand .ixdemo { font-family: var(--font-body); font-size: 11px; letter-spacing: .08em; padding: 2px 7px; margin: 4px 0 0; line-height: 1.3; }
 /* Madera POS 1.1 · the plan notice at the bottom of the POS */
-.ixpill { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 2147480000; display: flex; align-items: stretch; max-width: calc(100vw - 24px); border-radius: 999px; background: var(--panel); color: var(--fg); border: 2px solid var(--warn); box-shadow: 0 8px 26px rgba(0,0,0,.28); font-weight: 600; }
+.ixpill { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 88; display: flex; align-items: stretch; width: max-content; max-width: min(calc(100vw - 24px), 560px); box-sizing: border-box; border-radius: 26px; background: var(--panel); color: var(--fg); border: 2px solid var(--warn); box-shadow: 0 8px 26px rgba(0,0,0,.28); font-weight: 600; }
 .ixpill[hidden] { display: none; }
+html.hastbar .ixpill { bottom: calc(80px + max(8px, env(safe-area-inset-bottom, 0px))); } html.hastbar.onpos .ixpill { bottom: calc(154px + max(8px, env(safe-area-inset-bottom, 0px))); } html.hastbar.onpos.tkseen .ixpill { visibility: hidden; }   /* Version 7.5 */
 .ixpill[data-ph="late"], .ixpill[data-ph="locked"] { border-color: var(--danger); }
 .ixpill button { background: none; border: 0; color: inherit; font: inherit; min-height: 44px; }
 .ixpillgo { padding: 8px 6px 8px 18px; text-align: left; line-height: 1.25; }
@@ -2235,7 +2239,8 @@ const DEFAULT_MENU = JSON.stringify({ food: M.Food, drinks: M.Drinks, sides: SID
 const LANGKEY = "indexpos-lang-v1";
 const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español", fr: "Français", pt: "Português" }, LOCMAP = { en: "en-US", es: "es-PR", fr: "fr-FR", pt: "pt-BR" };
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
-const LXD = Object.create(null); LXD["Version 7.4 · Madera POS now checks itself every 5 minutes, day and night, so a problem is noticed right away. Signing out completely, or losing access to a business, also turns off its alerts on that device."] = ["Version 7.4 · Madera POS se vérifie maintenant tout seul toutes les 5 minutes, jour et nuit, pour qu’un problème se remarque tout de suite. Se déconnecter complètement, ou perdre l’accès à un commerce, désactive aussi ses alertes sur cet appareil.", "Versão 7.4 · O Madera POS agora se verifica sozinho a cada 5 minutos, dia e noite, para que um problema seja notado na hora. Sair por completo, ou perder o acesso a um negócio, também desliga os alertas dele nesse aparelho."];
+const LXD = Object.create(null); LXD["Version 7.5 · On a phone, the Total bar no longer covers the Charge button, and the reports use the whole screen instead of hiding their amounts off the edge. Ready and Served are easy to see again on the kitchen screen, and a new owner goes straight in after making the PIN."] = ["Version 7.5 · Sur un téléphone, la barre du total ne cache plus le bouton Encaisser, et les rapports utilisent tout l’écran au lieu de cacher leurs montants hors du bord. Prêt et Servi sont de nouveau bien visibles sur l’écran de cuisine, et un nouveau propriétaire entre directement après avoir créé son code PIN.", "Versão 7.5 · No celular, a barra do total não cobre mais o botão Cobrar, e os relatórios usam a tela toda em vez de esconder os valores fora da borda. Pronto e Servido voltaram a ficar bem visíveis na tela da cozinha, e um novo dono entra direto depois de criar o PIN."];
+LXD["Version 7.4 · Madera POS now checks itself every 5 minutes, day and night, so a problem is noticed right away. Signing out completely, or losing access to a business, also turns off its alerts on that device."] = ["Version 7.4 · Madera POS se vérifie maintenant tout seul toutes les 5 minutes, jour et nuit, pour qu’un problème se remarque tout de suite. Se déconnecter complètement, ou perdre l’accès à un commerce, désactive aussi ses alertes sur cet appareil.", "Versão 7.4 · O Madera POS agora se verifica sozinho a cada 5 minutos, dia e noite, para que um problema seja notado na hora. Sair por completo, ou perder o acesso a um negócio, também desliga os alertas dele nesse aparelho."];
 LXD["Version 7.3 · Madera POS can keep your accounts on this device: when you sign out, tap Keep it on this device, and next time it opens with one tap, without going to Google. You can keep several and switch between them, or take one off. The sign-in page now scrolls like a normal page, so an iPhone doesn't cut it in half."] = ["Version 7.3 · Madera POS peut garder vos comptes sur cet appareil : en vous déconnectant, touchez Le garder sur cet appareil, et la prochaine fois il s’ouvre d’une seule touche, sans passer par Google. Vous pouvez en garder plusieurs et passer de l’un à l’autre, ou en retirer un. La page de connexion défile maintenant comme une page normale, donc l’iPhone ne la coupe plus en deux.", "Versão 7.3 · O Madera POS pode manter suas contas neste aparelho: ao sair, toque em Manter neste aparelho, e da próxima vez ela abre com um toque, sem passar pelo Google. Você pode manter várias e trocar entre elas, ou tirar uma. A página de entrada agora rola como uma página normal, então o iPhone não a corta pela metade."];
 LXD["Version 7.2 · Online orders have a limit now: one phone can send 4 every 10 minutes, so nobody can flood you with fake ones. The error report in Help also shows what fails on your customers' phones. If a customer has no internet, the ordering page says so and offers to try again, and its link shows a picture when you share it. You can delete your own account from the Welcome screen or the Business button. On Madera Pickup, orders with alcohol go through again."] = ["Version 7.2 · Les commandes en ligne ont maintenant une limite : un téléphone peut en envoyer 4 toutes les 10 minutes, donc personne ne peut vous inonder de fausses commandes. Le rapport d’erreurs dans l’Aide montre aussi ce qui échoue sur les téléphones de vos clients. Si un client n’a pas Internet, la page de commande le dit et propose de réessayer, et son lien affiche une image quand vous le partagez. Vous pouvez supprimer votre propre compte depuis l’écran d’accueil ou le bouton Commerce. Sur Madera Pickup, les commandes avec alcool passent à nouveau.", "Versão 7.2 · Os pedidos online agora têm um limite: um celular pode enviar 4 a cada 10 minutos, então ninguém consegue encher você de pedidos falsos. O relatório de erros na Ajuda também mostra o que falha nos celulares dos seus clientes. Se um cliente estiver sem internet, a página de pedidos avisa e deixa tentar de novo, e o link mostra uma imagem quando você o compartilha. Você pode excluir sua própria conta na tela de boas-vindas ou no botão Negócio. No Madera Pickup, os pedidos com álcool voltam a passar."];
 LXD["Version 7.1 · On phones, a piece of glass slides between the buttons of the bottom bar: tap one, or press the bar and slide your finger to the screen you want. The quick cash buttons round the total up with the bills people use, so $23 shows $25, $40, $50 and $100. Every money box uses a dot, even if the phone's keypad only has a comma. Deleted Orders has one button that deletes them all forever. Before you delete, you see each order with its date, and the * shows what it has."] = ["Version 7.1 · Sur les téléphones, un verre glisse entre les boutons de la barre du bas : touchez un bouton, ou appuyez sur la barre et glissez le doigt jusqu’à l’écran voulu. Les boutons d’espèces rapides arrondissent le total avec les billets courants : 23 $ propose 25, 40, 50 et 100 $. Toutes les cases d’argent utilisent un point, même si le clavier du téléphone n’a qu’une virgule. Commandes supprimées a un bouton qui les supprime toutes définitivement. Avant de supprimer, vous voyez chaque commande avec sa date, et le * montre son contenu.", "Versão 7.1 · Nos celulares, um vidro desliza entre os botões da barra de baixo: toque em um, ou pressione a barra e deslize o dedo até a tela que quiser. Os botões de dinheiro rápido arredondam o total com as notas que as pessoas usam: US$ 23 mostra 25, 40, 50 e 100. Todos os campos de dinheiro usam ponto, mesmo que o teclado do celular só tenha vírgula. Pedidos Excluídos tem um botão que exclui todos para sempre. Antes de excluir, você vê cada pedido com a data, e o * mostra o que ele tem."];
@@ -3780,6 +3785,7 @@ document.addEventListener("click", e => {
   else if (b.id === "wipeYes") { if (!isAdmin(user)) return; const ts = Date.now(); const gone = new Set(); sales.forEach(s => { if (!s.deleted && !s.refundOf && s.day === today() && s.user === user) { s.deleted = { by: user, ts }; gone.add(String(s.id)); } }); sales.forEach(s => { if (s.refundOf && !s.deleted && gone.has(String(s.refundOf))) s.deleted = { by: user, ts }; }); saveSales(sales); showLog(); renderOrder(); }
   else if (b.id === "barGo") $("ticket").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+try { new IntersectionObserver(l => document.documentElement.classList.toggle("tkseen", l[l.length - 1].isIntersecting), { rootMargin: "0px 0px -45% 0px" }).observe($("ticket")); } catch (e) {}      /* Version 7.5 · the Total bar steps aside while the order is on the screen */
 $("q").addEventListener("input", onSearch);
 $("rate").addEventListener("input", () => renderOrder());
 $("tend").addEventListener("input", () => renderPay());
@@ -3834,7 +3840,7 @@ async function warmNo() {
 function nextNo() {
   if (TRAIN) return trainSeq++;
   let n;
-  if (heldOk()) { n = held.n; held = null; } else { n = poolTake(); if (!n) { n = seq() + 1; if (!window.__nextNo || navigator.onLine === false) setTimeout(() => toast("Could not reach the shared order counter, and no spare order numbers were left. Another device may use the same number. Check numbers after reconnecting."), 400);   /* 5.1 · only when the counter really is out of reach */ } }
+  if (heldOk()) { n = held.n; held = null; } else { n = poolTake(); if (!n) { n = seq() + 1; if (!(window.__ix && window.__ix.demo) && (!window.__nextNo || navigator.onLine === false)) setTimeout(() => toast("Could not reach the shared order counter, and no spare order numbers were left. Another device may use the same number. Check numbers after reconnecting."), 400);   /* 5.1 · only when the counter really is out of reach */ } }
   const last = readJSON(SKEY, {}); writeJSON(SKEY, { day: today(), n: Math.max(n, last.day === today() ? last.n || 0 : 0) }); return n;
 }
 async function holdNo() {
@@ -5855,7 +5861,9 @@ function renderCustom() {
       <div class="confirm"><button type="button" class="ghost" data-look="reset">Reset look to original</button></div>
       <p class="pinnote">Background and font are saved for every device.</p></div>`;
   }
+  const cgL = ($("simpleBody").querySelector(".cgroups") || {}).scrollLeft || 0;
   $("simpleBody").innerHTML = h;
+  try { const g = $("simpleBody").querySelector(".cgroups"), c = g.querySelector('[aria-pressed="true"]'); g.scrollLeft = cgL; const a = c.getBoundingClientRect(), b = g.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) g.scrollLeft += a.left - b.left - 14; } catch (e) {}   /* Version 7.5 */
   try { fsPaint(); fsRe(); } catch (e) {}   try { pinDecorate(); } catch (e) {}
   try { setNotes(); } catch (e) {}
 }
@@ -6872,7 +6880,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 7.4", APP_BUILD = "2026-12-23", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 7.5", APP_BUILD = "2026-12-24", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
   const ios = /iPhone|iPad|iPod/.test(u), ipad = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
@@ -9245,17 +9253,18 @@ async function createPin(st, cancellable, title) {
     msg = "PINs did not match. Start again.";
   }
 }
-async function ensureSetup() {
+async function ensureSetup(who) {
   if (setupBusy || !pinsReady || adminsWithPin().length) return;
   const ad = staff.find(x => isAdminRole(x.role)); if (!ad) return;
-  setupBusy = true; await createPin(ad, false, "First setup · " + fullName(ad) + " (" + ad.role + ")"); setupBusy = false; go("users");
+  setupBusy = true; const made = await createPin(ad, false, "First setup · " + fullName(ad) + " (" + ad.role + ")"); setupBusy = false;
+  if (made && (!who || who === fullName(ad))) setUser(fullName(ad)); else go("users");      /* Version 7.5 · it was just typed twice */
 }
 async function pickUser(name) {
   if (name === user) { go(startView()); return; }
   const st = findStaff(name); if (!st) return;
   if (!adminsWithPin().length) {
     if (!pinsReady) { toast("Still connecting to the shop. Try again in a moment."); return; }
-    await ensureSetup(); if (!adminsWithPin().length) return;
+    await ensureSetup(name); if (!adminsWithPin().length || user === name) return;
   }
   if (!pinMap[st.id]) {
     /* An Admin-level account that has no PIN yet needs an existing Admin's PIN first, or anyone could claim it. */
@@ -12915,6 +12924,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 7.5 · On a phone, the Total bar no longer covers the Charge button, and the reports use the whole screen instead of hiding their amounts off the edge. Ready and Served are easy to see again on the kitchen screen, and a new owner goes straight in after making the PIN.", "Versión 7.5 · En un teléfono, la barra del Total ya no tapa el botón de Cobrar, y los reportes usan toda la pantalla en vez de esconder los números fuera del borde. Listo y Servido se ven bien otra vez en la pantalla de cocina, y un dueño nuevo entra directo después de hacer su PIN."),
     L2("Version 7.4 · Madera POS now checks itself every 5 minutes, day and night, so a problem is noticed right away. Signing out completely, or losing access to a business, also turns off its alerts on that device.", "Versión 7.4 · Madera POS ahora se revisa solo cada 5 minutos, de día y de noche, así un problema se nota enseguida. Salir por completo, o perder el acceso a un negocio, también apaga sus alertas en ese equipo."),
     L2("Version 7.3 · Madera POS can keep your accounts on this device: when you sign out, tap Keep it on this device, and next time it opens with one tap, without going to Google. You can keep several and switch between them, or take one off. The sign-in page now scrolls like a normal page, so an iPhone doesn't cut it in half.", "Versión 7.3 · Madera POS puede guardar tus cuentas en este equipo: cuando salgas, toca Dejarla en este equipo, y la próxima vez abre con un toque, sin pasar por Google. Puedes dejar varias y cambiar entre ellas, o quitar una. La página para entrar ahora baja como una página normal, así el iPhone no la corta por la mitad."),
     L2("Version 7.2 · Online orders have a limit now: one phone can send 4 every 10 minutes, so nobody can flood you with fake ones. The error report in Help also shows what fails on your customers' phones. If a customer has no internet, the ordering page says so and offers to try again, and its link shows a picture when you share it. You can delete your own account from the Welcome screen or the Business button. On Madera Pickup, orders with alcohol go through again.", "Versión 7.2 · Las órdenes en línea ahora tienen un límite: un teléfono puede enviar 4 cada 10 minutos, así nadie puede llenarte de órdenes falsas. El informe de errores en Ayuda también muestra lo que falla en los teléfonos de tus clientes. Si un cliente no tiene internet, la página para ordenar lo dice y le deja tratar otra vez, y su enlace muestra una foto cuando lo compartes. Puedes borrar tu propia cuenta desde la pantalla de bienvenida o el botón Negocio. En Madera Pickup, las órdenes con alcohol vuelven a pasar."),

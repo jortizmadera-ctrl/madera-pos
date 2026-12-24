@@ -48,7 +48,7 @@ export async function enter(b, site, o = {}) {
   if (cfg.app !== "madera") who = await (await import("../taburete.mjs")).signIn(x, o);
   else if (!fake) { await pg.evaluate(() => document.getElementById("ixDemo").click()); await pg.locator("#ixDemoGo").click(); await typePin(pg); await typePin(pg); }
   else { await pg.fill("#ixEm", o.email || "ana@test.pr"); await pg.fill("#ixPw", o.pw || "correct-horse"); await pg.locator("#ixSignGo").click(); await pg.locator("[data-ixb='0']").click(); await pg.waitForFunction(() => typeof APP_VER === "string" && !document.getElementById("splash") && document.getElementById("ixGate").hidden && window.__linkUp, null, { timeout: 25000 }); if (!o.pins) { await typePin(pg); await typePin(pg); } }
-  const me = pg.getByRole("button", { name: who }).first(); if (await me.waitFor({ state: "visible", timeout: 4000 }).then(() => true, () => false)) { await me.click(); await pg.waitForTimeout(300); await typePin(pg); }
+  const me = pg.getByRole("button", { name: who }).first(); if (!(await pg.evaluate(() => !!user)) && await me.waitFor({ state: "visible", timeout: 4000 }).then(() => true, () => false)) { await me.click(); await pg.waitForTimeout(300); await typePin(pg); }
   await pg.waitForFunction(() => user && view === "home", null, { timeout: 15000 });
   if (o.lang) { await pg.evaluate(l => setLang(l), o.lang); await pg.waitForTimeout(700); }
   x.go = async v => { await pg.evaluate(v => { document.querySelectorAll(".modal:not([hidden])").forEach(m => m.hidden = true); if (typeof hideReceipt === "function") hideReceipt(); go(v); }, v); await pg.waitForTimeout(280); };
