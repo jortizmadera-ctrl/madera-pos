@@ -8,7 +8,9 @@ export const initializeApp = (cfg, name = "[DEFAULT]") => ({ cfg, name }), delet
 export class Timestamp { constructor(ms) { this.ms = ms; } toMillis() { return this.ms; } toDate() { return new Date(this.ms); } static fromMillis(m) { return new Timestamp(m); } static now() { return new Timestamp(Date.now()); } valueOf() { return this.ms; } }
 export const getFirestore = app => ({ app }), connectFirestoreEmulator = () => {}, serverTimestamp = () => ({ __st: 1 });
 const join = (a, p) => [a && a.path, ...p].filter(Boolean).join("/");
-export const doc = (a, ...p) => { const path = join(a, p); return { t: "d", path, id: path.split("/").pop() }; }, collection = (a, ...p) => ({ t: "c", path: join(a, p) });
+/* doc(a collection) makes up an ID of 20 letters and numbers, like the real one */
+const autoId = () => Array.from(crypto.getRandomValues(new Uint8Array(20)), n => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[n % 62]).join("");
+export const doc = (a, ...p) => { const path = join(a, a && a.t === "c" && !p.length ? [autoId()] : p); return { t: "d", path, id: path.split("/").pop() }; }, collection = (a, ...p) => ({ t: "c", path: join(a, p) });
 export const where = (f, o, v) => ({ w: [f, o, enc(v)] }), limit = n => ({ l: n }), orderBy = (f, d) => ({ o: [f, d] }), query = (c, ...k) => ({ ...c, k: [...(c.k || []), ...k] });
 const meta = { fromCache: false, hasPendingWrites: false }, dsnap = (path, d) => ({ id: path.split("/").pop(), ref: { t: "d", path, id: path.split("/").pop() }, exists: () => d != null, data: () => d == null ? undefined : dec(d), metadata: meta });
 const qsnap = l => { const docs = l.map(([p, d]) => dsnap(p, d)); return { docs, size: docs.length, empty: !docs.length, forEach: f => docs.forEach(f), metadata: meta, docChanges: () => docs.map(doc => ({ type: "added", doc })) }; };

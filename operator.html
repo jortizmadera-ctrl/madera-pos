@@ -97,8 +97,8 @@ async function load() {
   card("Loading businesses…");
   const snap = await fs.getDocs(fs.collection(db, "biz"));
   rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
-  const counts = await Promise.all(rows.map(r => fs.getDocs(fs.collection(db, "biz", r.id, "members")).then(s => s.size).catch(() => "?")));
-  rows.forEach((r, i) => r.members = counts[i]);
+  const counts = await Promise.all(rows.map(r => fs.getDocs(fs.collection(db, "biz", r.id, "members")).then(s => { const o = s.docs.map(d => d.data()).find(m => m.role === "owner"); return { n: s.size, mail: (o && o.email) || "" }; }).catch(() => ({ n: "?", mail: "" }))));
+  rows.forEach((r, i) => { r.members = counts[i].n; r.mail = counts[i].mail; });
   draw();
 }
 
@@ -108,7 +108,7 @@ function draw() {
     <button type="button" id="re" style="margin-left:10px">Reload</button></div>
     <div class="card" style="overflow-x:auto"><table><thead><tr><th>Business</th><th>Plan</th><th>Where it stands</th><th>Devices</th><th></th></tr></thead><tbody>
     ${rows.map((r, i) => { const [ph, end] = phase(r), b = r.billing || {}; return `<tr>
-      <td><b>${E(r.name)}</b><br><small>${E(r.town || "")} · ${E(r.tel || "")}<br><code>${E(r.id)}</code></small></td>
+      <td><b>${E(r.name)}</b><br><small>${E([r.town, r.tel, r.mail].filter(Boolean).join(" · "))}<br><code>${E(r.id)}</code></small></td>
       <td>${E(r.plan || "pilot")}<br><small>${E(b.status || "")}${b.by ? " · by " + E(b.by) : ""}</small></td>
       <td class="ph-${ph}">${E(ph)}<br><small>${end ? (ph === "ok" || ph === "soon" ? "until " : "since ") + day(end) : ""}</small></td>
       <td${r.plan === "esencial" && r.members > (+((BIL.plans || {}).esencial || {}).devices || 2) ? ' class="ph-late"' : ""}>${E(r.members)}</td>

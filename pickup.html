@@ -516,7 +516,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 7.2";
+const APP_VER = "Madera Pickup · Version 7.6";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -732,7 +732,7 @@ function renderMenu() {
   if (!st.open) closedTxt = st.why === "hours" && st.next ? T("Ahora no estamos tomando órdenes para recoger. Abrimos el " + dayName(st.next) + " a las " + clock(st.next) + ". Puedes ver el menú.", "We're not taking pickup orders right now. We open " + dayName(st.next) + " at " + clock(st.next) + ". You can still browse the menu.", "Nous ne prenons pas de commandes à retirer pour le moment. Nous ouvrons " + dayName(st.next) + " à " + clock(st.next) + ". Vous pouvez consulter le menu.", "No momento não estamos aceitando pedidos para retirada. Abrimos " + dayName(st.next) + " às " + clock(st.next) + ". Você ainda pode ver o cardápio.") : T("Ahora no estamos tomando órdenes para recoger. Puedes ver el menú y llamarnos.", "We're not taking pickup orders right now. You can still browse the menu or call us.");
   $("heroT").textContent = T("Ordena y recoge", "Order ahead, pick up");
   $("heroP").textContent = T("Escoge del menú, envía tu orden y paga cuando la recojas.", "Pick from the menu, send your order and pay when you pick it up.");
-  $("heroInfo").innerHTML = `<span><i class=ico-mappin aria-hidden=true></i> ${esc(s.addr)}</span><a href="${esc(telHref(s.tel))}"><i class=ico-phone aria-hidden=true></i> ${esc(s.tel)}</a>`;
+  $("heroInfo").hidden = !s.addr && !s.tel; $("heroInfo").innerHTML = (s.addr ? `<span><i class=ico-mappin aria-hidden=true></i> ${esc(s.addr)}</span>` : "") + (s.tel ? `<a href="${esc(telHref(s.tel))}"><i class=ico-phone aria-hidden=true></i> ${esc(s.tel)}</a>` : "");      /* Version 7.6 · a business that has not added them yet */
   $("closedNote").hidden = st.open; $("closedNote").textContent = closedTxt;
   const msg = typeof pk.msg === "string" ? pk.msg.trim() : "";
   $("shopMsg").hidden = !msg; $("shopMsg").textContent = msg;
@@ -1240,8 +1240,8 @@ function renderStatus() {
       <div class="row"><span>${T("Total", "Total")}${d && typeof d.tot === "number" && d.tot !== est ? " " + T("(confirmado)", "(confirmed)") : ""}</span><b>${money(tot)}</b></div>
       <div class="row"><span>${T("Pago", "Payment")}</span><b>${T("al recoger", "at pickup")}</b></div></div>
     <div class="card"><h3>${T("Tu orden", "Your order")}</h3>${lines.map(l => `<div class="row"><span>${l.q} × ${esc(dn(l.n))}${lineDesc(l) ? `<br><small>${esc(lineDesc(l))}</small>` : ""}</span><b>${money(cents(l.p) * l.q)}</b></div>`).join("")}${b.note ? `<p class="sub" style="margin:8px 0 0"><i class=ico-edit aria-hidden=true></i> ${esc(b.note)}</p>` : ""}</div>
-    <div class="card"><h3>${esc(shop.name)}</h3><p style="margin:0;color:var(--mut)">${esc(shop.addr)}</p>
-      <div class="acts"><a class="ghost" href="${esc(telHref(shop.tel))}"><i class=ico-phone aria-hidden=true></i> ${T("Llamar", "Call")}</a><a class="ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name + ", " + shop.addr)}"><i class=ico-mappin aria-hidden=true></i> ${T("Cómo llegar", "Directions")}</a></div></div>
+    <div class="card"><h3>${esc(shop.name)}</h3>${shop.addr ? `<p style="margin:0;color:var(--mut)">${esc(shop.addr)}</p>` : ""}
+      ${shop.tel || shop.addr ? `<div class="acts">${shop.tel ? `<a class="ghost" href="${esc(telHref(shop.tel))}"><i class=ico-phone aria-hidden=true></i> ${T("Llamar", "Call")}</a>` : ""}${shop.addr ? `<a class="ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name + ", " + shop.addr)}"><i class=ico-mappin aria-hidden=true></i> ${T("Cómo llegar", "Directions")}</a>` : ""}</div>` : ""}</div>
     <div class="acts">${s === "unsent" ? `<button type="button" class="go" id="stRetry">${T("Tratar otra vez", "Try again")}</button>` : ""}
       ${s === "new" ? `<button type="button" class="ghost danger" id="stCancel">${T("Cancelar orden", "Cancel order")}</button>` : ""}
       ${fin ? `<button type="button" class="go" id="stAgain">${T("Ordenar lo mismo", "Order the same again")}</button><button type="button" class="ghost" id="stNew">${T("Nueva orden", "New order")}</button>` : ""}</div>
