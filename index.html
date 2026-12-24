@@ -628,7 +628,7 @@ table.kv { min-width: 0; } table.kv td { overflow-wrap: anywhere; } table.kv td.
 .skrow { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .skrow input, .skrow select { width: 100%; min-width: 0; } .skrow.hd { font-size: calc(11px * var(--fz, 1)); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .skrow .lowb { color: var(--danger); font-weight: 700; } .skpanel { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 10px 0; background: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.clbig { font-size: calc(20px * var(--fz, 1)); padding: 16px; min-height: 60px; font-weight: 700; }
+.clbig { font-size: calc(20px * var(--fz, 1)); padding: 16px; min-height: 60px; font-weight: 700; } .clbig.primaryb { background: var(--accent); color: var(--accent-fg); border: 1px solid var(--accent); border-radius: 8px; }
 .schrow { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .sch1 { display: flex; align-items: center; gap: 10px; } .sch1 label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; min-height: 40px; flex: 1 1 auto; } .sch1 input[type=checkbox] { width: 22px; height: 22px; flex: none; }
 .sch2 { display: flex; align-items: center; gap: 8px; } .sch2 input[type=time], .sch2 input[type=date] { flex: 1 1 110px; min-width: 0; max-width: 100%; box-sizing: border-box; min-height: 42px; padding: 8px 10px; font: inherit; font-size: calc(16px * var(--fz, 1)); border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
@@ -1666,7 +1666,13 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
 </style>
 <style>
 /* ===== Madera POS · sign-in, business setup and the Business window ===== */
-.ixgate { position: fixed; inset: 0; z-index: 2147481000; overflow-y: auto; overscroll-behavior: contain; background: #230b00 radial-gradient(120% 60% at 50% 46%, #3a1604 0%, #230b00 75%); color: #f8fafc;
+/* Version 7.3 · the first screen is part of the page and the page itself scrolls. Before, it was a box that scrolled on its own over the POS, and an iPhone could leave
+   half of it undrawn after the keyboard or Google's window closed. The POS waits behind it, out of the way. */
+html.ixopen, html.ixopen body { overflow: visible !important; height: auto !important; }
+html.ixopen body { padding: 0 !important; }
+html.ixopen #app { position: fixed; inset: 0; overflow: hidden; visibility: hidden; }
+html.ixopen #tbar, html.ixopen .ixpill { display: none !important; }
+.ixgate { position: relative; z-index: 2147481000; min-height: 100vh; min-height: 100dvh; background: #230b00 radial-gradient(120% 60% at 50% 46%, #3a1604 0%, #230b00 75%); color: #f8fafc;
   display: flex; align-items: flex-start; justify-content: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .ixcard { width: 100%; max-width: 440px; margin: auto 0; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 16px; box-shadow: 0 18px 50px rgba(0,0,0,.35); text-align: left; }
 .ixtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -1687,6 +1693,15 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
 .ixor { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 14px 0 4px; font-size: .9em; }
 .ixor::before, .ixor::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .ixrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 6px; }
+/* Version 7.3 · the accounts kept on this device */
+.ixaccts { display: grid; gap: 10px; margin: 14px 0 0; }
+.ixacct { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); overflow: hidden; }
+.ixacct .ixacgo { flex: 1 1 auto; min-width: 0; margin: 0; border: 0; border-radius: 0; background: none; justify-content: flex-start; text-align: left; gap: 12px; padding: 10px 4px 10px 12px; min-height: 64px; } .ixacct .ixacgo:hover { background: var(--accent-soft); } .ixacct button:focus-visible { outline-offset: -3px; }
+.ixav { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 18px; text-transform: uppercase; }
+.ixactx { min-width: 0; display: grid; gap: 2px; } .ixactx b { font-weight: 600; overflow-wrap: anywhere; line-height: 1.25; } .ixactx small { color: var(--muted); font-weight: 400; overflow-wrap: anywhere; } .ixactx small.ixagain { color: var(--warn-fg, var(--fg)); font-weight: 600; }
+.ixacx { flex: none; width: 44px; border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; } .ixacx:hover { color: var(--danger); background: var(--accent-soft); }
+.ixtwol { flex-direction: column; align-items: flex-start !important; justify-content: center; gap: 3px !important; text-align: left; padding: 11px 16px; } .ixtwol b { font-weight: 700; } .ixtwol small { font-weight: 400; line-height: 1.35; opacity: .92; }
+.ixwho { overflow-wrap: anywhere; } .ixonly .ixsign { border: 0; padding: 0; }
 .ixcheck { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; margin: 14px 0 4px !important; line-height: 1.4; }
 .ixcheck input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--accent); }
 .ixlegal { display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: center; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 8px; font-size: .88em; }
@@ -2220,7 +2235,8 @@ const DEFAULT_MENU = JSON.stringify({ food: M.Food, drinks: M.Drinks, sides: SID
 const LANGKEY = "indexpos-lang-v1";
 const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español", fr: "Français", pt: "Português" }, LOCMAP = { en: "en-US", es: "es-PR", fr: "fr-FR", pt: "pt-BR" };
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
-const LXD = Object.create(null); LXD["Version 7.2 · Online orders have a limit now: one phone can send 4 every 10 minutes, so nobody can flood you with fake ones. The error report in Help also shows what fails on your customers' phones. If a customer has no internet, the ordering page says so and offers to try again, and its link shows a picture when you share it. You can delete your own account from the Welcome screen or the Business button. On Madera Pickup, orders with alcohol go through again."] = ["Version 7.2 · Les commandes en ligne ont maintenant une limite : un téléphone peut en envoyer 4 toutes les 10 minutes, donc personne ne peut vous inonder de fausses commandes. Le rapport d’erreurs dans l’Aide montre aussi ce qui échoue sur les téléphones de vos clients. Si un client n’a pas Internet, la page de commande le dit et propose de réessayer, et son lien affiche une image quand vous le partagez. Vous pouvez supprimer votre propre compte depuis l’écran d’accueil ou le bouton Commerce. Sur Madera Pickup, les commandes avec alcool passent à nouveau.", "Versão 7.2 · Os pedidos online agora têm um limite: um celular pode enviar 4 a cada 10 minutos, então ninguém consegue encher você de pedidos falsos. O relatório de erros na Ajuda também mostra o que falha nos celulares dos seus clientes. Se um cliente estiver sem internet, a página de pedidos avisa e deixa tentar de novo, e o link mostra uma imagem quando você o compartilha. Você pode excluir sua própria conta na tela de boas-vindas ou no botão Negócio. No Madera Pickup, os pedidos com álcool voltam a passar."];
+const LXD = Object.create(null); LXD["Version 7.3 · Madera POS can keep your accounts on this device: when you sign out, tap Keep it on this device, and next time it opens with one tap, without going to Google. You can keep several and switch between them, or take one off. The sign-in page now scrolls like a normal page, so an iPhone doesn't cut it in half."] = ["Version 7.3 · Madera POS peut garder vos comptes sur cet appareil : en vous déconnectant, touchez Le garder sur cet appareil, et la prochaine fois il s’ouvre d’une seule touche, sans passer par Google. Vous pouvez en garder plusieurs et passer de l’un à l’autre, ou en retirer un. La page de connexion défile maintenant comme une page normale, donc l’iPhone ne la coupe plus en deux.", "Versão 7.3 · O Madera POS pode manter suas contas neste aparelho: ao sair, toque em Manter neste aparelho, e da próxima vez ela abre com um toque, sem passar pelo Google. Você pode manter várias e trocar entre elas, ou tirar uma. A página de entrada agora rola como uma página normal, então o iPhone não a corta pela metade."];
+LXD["Version 7.2 · Online orders have a limit now: one phone can send 4 every 10 minutes, so nobody can flood you with fake ones. The error report in Help also shows what fails on your customers' phones. If a customer has no internet, the ordering page says so and offers to try again, and its link shows a picture when you share it. You can delete your own account from the Welcome screen or the Business button. On Madera Pickup, orders with alcohol go through again."] = ["Version 7.2 · Les commandes en ligne ont maintenant une limite : un téléphone peut en envoyer 4 toutes les 10 minutes, donc personne ne peut vous inonder de fausses commandes. Le rapport d’erreurs dans l’Aide montre aussi ce qui échoue sur les téléphones de vos clients. Si un client n’a pas Internet, la page de commande le dit et propose de réessayer, et son lien affiche une image quand vous le partagez. Vous pouvez supprimer votre propre compte depuis l’écran d’accueil ou le bouton Commerce. Sur Madera Pickup, les commandes avec alcool passent à nouveau.", "Versão 7.2 · Os pedidos online agora têm um limite: um celular pode enviar 4 a cada 10 minutos, então ninguém consegue encher você de pedidos falsos. O relatório de erros na Ajuda também mostra o que falha nos celulares dos seus clientes. Se um cliente estiver sem internet, a página de pedidos avisa e deixa tentar de novo, e o link mostra uma imagem quando você o compartilha. Você pode excluir sua própria conta na tela de boas-vindas ou no botão Negócio. No Madera Pickup, os pedidos com álcool voltam a passar."];
 LXD["Version 7.1 · On phones, a piece of glass slides between the buttons of the bottom bar: tap one, or press the bar and slide your finger to the screen you want. The quick cash buttons round the total up with the bills people use, so $23 shows $25, $40, $50 and $100. Every money box uses a dot, even if the phone's keypad only has a comma. Deleted Orders has one button that deletes them all forever. Before you delete, you see each order with its date, and the * shows what it has."] = ["Version 7.1 · Sur les téléphones, un verre glisse entre les boutons de la barre du bas : touchez un bouton, ou appuyez sur la barre et glissez le doigt jusqu’à l’écran voulu. Les boutons d’espèces rapides arrondissent le total avec les billets courants : 23 $ propose 25, 40, 50 et 100 $. Toutes les cases d’argent utilisent un point, même si le clavier du téléphone n’a qu’une virgule. Commandes supprimées a un bouton qui les supprime toutes définitivement. Avant de supprimer, vous voyez chaque commande avec sa date, et le * montre son contenu.", "Versão 7.1 · Nos celulares, um vidro desliza entre os botões da barra de baixo: toque em um, ou pressione a barra e deslize o dedo até a tela que quiser. Os botões de dinheiro rápido arredondam o total com as notas que as pessoas usam: US$ 23 mostra 25, 40, 50 e 100. Todos os campos de dinheiro usam ponto, mesmo que o teclado do celular só tenha vírgula. Pedidos Excluídos tem um botão que exclui todos para sempre. Antes de excluir, você vê cada pedido com a data, e o * mostra o que ele tem."];
 LXD["Version 7 · Finishes the app checklist. Lists are grouped in rounded sections with thin lines between rows. On phones, windows have a top bar with Cancel on the left and the main button on the right, big titles shrink when you scroll, and the bottom bar floats, gets smaller as you scroll, has 3 or 4 buttons plus Search, and replaces the old tabs across the top. Removing an item or clearing an order shows Undo. Errors show under the box they are about. Hold the back button to see your last screens. In the app on the home screen, swiping in from the left edge goes back. Saving shows a check on the button instead of a message, and important steps give a small vibration where the phone allows it. The last emoji are now drawn icons. A new opening with the logo in wood, in every app. Windows follow your finger when you pull the line at the top, the PIN window too. The wood logo also shows on the sign-in page and at the bottom of the Main Menu."] = ["Version 7 · Termine la liste de l’app. Les listes sont groupées en sections arrondies avec de fines lignes entre les rangées. Sur les téléphones, les fenêtres ont une barre en haut avec Annuler à gauche et le bouton principal à droite, les grands titres rétrécissent quand on fait défiler, et la barre du bas flotte, rétrécit quand on fait défiler, a 3 ou 4 boutons plus Rechercher, et remplace les anciens onglets du haut. Retirer un article ou effacer une commande affiche Annuler. Les erreurs s’affichent sous la case concernée. Maintenez le bouton retour pour voir vos derniers écrans. Dans l’app de l’écran d’accueil, glisser depuis le bord gauche fait revenir. Enregistrer affiche une coche sur le bouton au lieu d’un message, et les étapes importantes donnent une petite vibration quand le téléphone le permet. Les derniers emoji sont maintenant des icônes dessinées. Une nouvelle ouverture avec le logo en bois, dans toutes les apps. Les fenêtres suivent votre doigt quand vous tirez la ligne du haut, celle du PIN aussi. Le logo en bois apparaît aussi sur la page de connexion et en bas du menu principal.", "Versão 7 · Termina a lista do app. As listas ficam agrupadas em seções arredondadas com linhas finas entre as linhas. Nos celulares, as janelas têm uma barra em cima com Cancelar à esquerda e o botão principal à direita, os títulos grandes diminuem ao rolar, e a barra de baixo flutua, diminui ao rolar, tem 3 ou 4 botões mais Buscar, e substitui as abas antigas de cima. Remover um item ou limpar um pedido mostra Desfazer. Os erros aparecem embaixo da caixa. Segure o botão voltar para ver suas últimas telas. No app da tela inicial, deslizar a partir da borda esquerda volta. Salvar mostra um visto no botão em vez de uma mensagem, e os passos importantes dão uma pequena vibração quando o celular permite. Os últimos emoji agora são ícones desenhados. Uma abertura nova com o logo em madeira, em todos os apps. As janelas seguem seu dedo quando você puxa a linha de cima, a do PIN também. O logo em madeira também aparece na página de entrada e no fim do menu principal."]; LXD["Version 6.8 · On phones, the bottom bar also shows on the Register, and the Register shows only the order (the Main Menu and Daily sales are in the bar: Orders › Transactions). Online is a full screen with each order's name, code and order number. Admins pick the bar's buttons in Customizations › Speed and safety."] = ["Version 6.8 · Sur les téléphones, la barre du bas apparaît aussi sur la caisse, et la caisse ne montre que la commande (le menu principal et les ventes du jour sont dans la barre : Commandes › Transactions). En ligne est un écran complet avec le nom, le code et le numéro de chaque commande. Les Admins choisissent les boutons de la barre dans Personnalisation › Vitesse et sécurité.", "Versão 6.8 · Nos celulares, a barra de baixo também aparece no Caixa, e o Caixa mostra só o pedido (o Menu Principal e as Vendas do dia estão na barra: Pedidos › Transações). Online é uma tela cheia com o nome, o código e o número de cada pedido. Os Admins escolhem os botões da barra em Personalizações › Velocidade e segurança."]; LXD["Version 6.7 · On phones, windows slide up from the bottom; drag the small bar at the top down to close them. A bar at the bottom of phones goes to the Main Menu, Register, Orders, Online and Reports (the Main Menu stays). Yes/no questions open inside the app instead of the browser's box. Icons are drawn the same way everywhere, and the top of the screen follows dark mode."] = ["Version 6.7 · Sur les téléphones, les fenêtres montent depuis le bas ; faites glisser la petite barre du haut vers le bas pour les fermer. Une barre en bas des téléphones mène au menu principal, à la caisse, aux commandes, aux commandes en ligne et aux rapports (le menu principal reste). Les questions oui/non s’ouvrent dans l’app au lieu de la boîte du navigateur. Les icônes sont dessinées de la même façon partout, et le haut de l’écran suit le mode sombre.", "Versão 6.7 · Nos celulares, as janelas sobem de baixo; arraste a barrinha de cima para baixo para fechá-las. Uma barra embaixo nos celulares leva ao Menu Principal, ao Caixa, aos Pedidos, aos pedidos Online e aos Relatórios (o Menu Principal continua). Perguntas de sim ou não abrem dentro do app, não na caixa do navegador. Os ícones são desenhados do mesmo jeito em todo lugar, e a parte de cima da tela segue o modo escuro."]; LXD["Version 6.6 · Online orders carry a 4-digit code the customer shows the server; it's on the online order card and on the ONLINE open order. “Clear finished orders” hides them from the list, so the customer still sees why an order was declined; a day later they're removed for good. Customers allow alerts once and get them on every order. Alerts on this device renew themselves."] = ["Version 6.6 · Les commandes en ligne ont un code à 4 chiffres que le client montre au serveur ; il figure sur la carte de la commande et sur la commande ouverte EN LIGNE. « Effacer les commandes terminées » les masque de la liste, donc le client voit toujours pourquoi une commande a été refusée ; un jour après, elles sont supprimées pour de bon. Les clients autorisent les alertes une fois et les reçoivent à chaque commande. Les alertes de cet appareil se renouvellent seules.", "Versão 6.6 · Pedidos online têm um código de 4 números que o cliente mostra ao garçom; ele aparece no cartão do pedido online e no pedido aberto ONLINE. “Limpar pedidos finalizados” os esconde da lista, então o cliente continua vendo por que o pedido foi recusado; um dia depois, eles são apagados de vez. Os clientes permitem os alertas uma vez e recebem em todo pedido. Os alertas deste dispositivo se renovam sozinhos."]; LXD["Version 6.5 · “Clear finished orders” in Online orders works again and also clears picked-up orders. Accepted online orders open as ONLINE with the customer's name. New setting in Speed and safety: a paid order that is deleted, even forever, keeps counting in the cash count (on by default)."] = ["Version 6.5 · « Effacer les commandes terminées » dans Commandes en ligne fonctionne de nouveau et efface aussi les commandes retirées. Les commandes en ligne acceptées s’ouvrent comme EN LIGNE avec le nom du client. Nouveau réglage dans Vitesse et sécurité : une commande payée supprimée, même définitivement, compte toujours dans la caisse (activé par défaut).", "Versão 6.5 · “Limpar pedidos finalizados” em Pedidos online funciona de novo e também limpa os retirados. Pedidos online aceitos abrem como ONLINE com o nome do cliente. Novo ajuste em Velocidade e segurança: um pedido pago que é excluído, mesmo para sempre, continua contando no caixa (ligado de fábrica)."]; LXD["Version 6.4 · Alerts on this device: each phone, tablet or computer can get a notification when another device takes a payment (“Order #6 paid with cash”) and when a new online order comes in, even with the POS closed (Customizations > This device). Pin your favorite settings with 📌 to keep them at the top of Customizations, with an icon you can change."] = ["Version 6.4 · Alertes sur cet appareil : chaque téléphone, tablette ou ordinateur peut recevoir une notification quand un autre appareil encaisse (« Commande n°6 payée en espèces ») et quand une nouvelle commande en ligne arrive, même POS fermé (Personnalisations > Cet appareil). Épinglez vos réglages favoris avec 📌 pour les garder en haut des Personnalisations, avec une icône modifiable.", "Versão 6.4 · Alertas neste dispositivo: cada celular, tablet ou computador pode receber uma notificação quando outro dispositivo recebe um pagamento (“Pedido #6 pago em dinheiro”) e quando chega um novo pedido online, mesmo com o POS fechado (Personalizações > Este aparelho). Fixe seus ajustes favoritos com 📌 para mantê-los no topo das Personalizações, com um ícone que você pode trocar."]; LXD["Version 6.3 · Madera Pickup customers can turn on alerts and get a notification when their order is accepted and when it's ready. The Help button is a round ?, and Help has an error report with the recent errors from every device."] = ["Version 6.3 · Les clients de Madera Pickup peuvent activer les alertes et recevoir une notification quand leur commande est acceptée et quand elle est prête. Le bouton d’aide est un ? rond, et l’Aide contient un rapport avec les erreurs récentes de tous les appareils.", "Versão 6.3 · Os clientes do Madera Pickup podem ativar alertas e receber uma notificação quando o pedido é aceito e quando fica pronto. O botão de Ajuda é um ? redondo, e a Ajuda tem um relatório com os erros recentes de todos os dispositivos."];   /* Version 6.2 · filled from lang-frpt.json when French or Portuguese is used (see lxLoad) */
 LXD["Version 6.2 · New visitors see a front page that explains Madera POS, with Try it and Sign in. French and Portuguese load only when someone uses them, so the app opens faster. Madera Pickup comes in Spanish, English, French and Portuguese, and customers can add it to their home screen, where it opens their restaurant. Pickup orders show the customer's language."] = ["Version 6.2 · Les nouveaux visiteurs voient une page d'accueil qui présente Madera POS, avec Essayer et Se connecter. Le français et le portugais ne se chargent que lorsque quelqu'un les utilise, donc l'appli s'ouvre plus vite. Madera Pickup existe en espagnol, anglais, français et portugais, et les clients peuvent l'ajouter à leur écran d'accueil, où il ouvre leur restaurant. Les commandes à retirer affichent la langue du client.", "Versão 6.2 · Quem visita pela primeira vez vê uma página inicial que explica o Madera POS, com Experimentar e Entrar. O francês e o português só carregam quando alguém usa, então o app abre mais rápido. O Madera Pickup vem em espanhol, inglês, francês e português, e os clientes podem adicioná-lo à tela de início, onde ele abre o restaurante deles. Os pedidos para retirada mostram o idioma do cliente."];
@@ -6855,7 +6871,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 7.2", APP_BUILD = "2026-12-23", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 7.3", APP_BUILD = "2026-12-23", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
   const ios = /iPhone|iPad|iPod/.test(u), ipad = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
@@ -10089,14 +10105,15 @@ window.__remote = {
     document.querySelectorAll("[data-acct-box]").forEach(e => { e.hidden = !handle; });
   },
   async adminGate(title) { if (!adminsWithPin().length) return true; return await verifyLoop(null, title, "Enter " + adminLabel()); },
-  async confirmDeviceSignOut() {
+  async confirmDeviceSignOut(ask) {      /* Version 7.3 · ask: how to leave ("keep", "out", or "" to stay) */
     if (adminsWithPin().length) {
       const ok = await verifyLoop(null, "Sign out device", "Enter " + adminLabel());
       if (!ok) return false;
     }
+    const how = await ask(); if (!how) return false;
     signOutLocal();
     go("users");
-    return true;
+    return how;
   }
 };
 function boot() {
@@ -12872,6 +12889,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 7.3 · Madera POS can keep your accounts on this device: when you sign out, tap Keep it on this device, and next time it opens with one tap, without going to Google. You can keep several and switch between them, or take one off. The sign-in page now scrolls like a normal page, so an iPhone doesn't cut it in half.", "Versión 7.3 · Madera POS puede guardar tus cuentas en este equipo: cuando salgas, toca Dejarla en este equipo, y la próxima vez abre con un toque, sin pasar por Google. Puedes dejar varias y cambiar entre ellas, o quitar una. La página para entrar ahora baja como una página normal, así el iPhone no la corta por la mitad."),
     L2("Version 7.2 · Online orders have a limit now: one phone can send 4 every 10 minutes, so nobody can flood you with fake ones. The error report in Help also shows what fails on your customers' phones. If a customer has no internet, the ordering page says so and offers to try again, and its link shows a picture when you share it. You can delete your own account from the Welcome screen or the Business button. On Madera Pickup, orders with alcohol go through again.", "Versión 7.2 · Las órdenes en línea ahora tienen un límite: un teléfono puede enviar 4 cada 10 minutos, así nadie puede llenarte de órdenes falsas. El informe de errores en Ayuda también muestra lo que falla en los teléfonos de tus clientes. Si un cliente no tiene internet, la página para ordenar lo dice y le deja tratar otra vez, y su enlace muestra una foto cuando lo compartes. Puedes borrar tu propia cuenta desde la pantalla de bienvenida o el botón Negocio. En Madera Pickup, las órdenes con alcohol vuelven a pasar."),
     L2("Version 7.1 · On phones, a piece of glass slides between the buttons of the bottom bar: tap one, or press the bar and slide your finger to the screen you want. The quick cash buttons round the total up with the bills people use, so $23 shows $25, $40, $50 and $100. Every money box uses a dot, even if the phone's keypad only has a comma. Deleted Orders has one button that deletes them all forever. Before you delete, you see each order with its date, and the * shows what it has.", "Versión 7.1 · En los teléfonos, un cristal se desliza entre los botones de la barra de abajo: toca uno, o presiona la barra y desliza el dedo hasta la pantalla que quieres. Los botones de efectivo rápido redondean el total con los billetes que usa la gente, así que $23 muestra $25, $40, $50 y $100. Todas las cajas de dinero usan punto, aunque el teclado del teléfono solo tenga coma. Órdenes Eliminadas tiene un botón que las elimina todas para siempre. Antes de eliminar ves cada orden con su fecha, y el * enseña lo que tiene."),
     L2("Version 7 · Finishes the app checklist. Lists are grouped in rounded sections with thin lines between rows. On phones, windows have a top bar with Cancel on the left and the main button on the right, big titles shrink when you scroll, and the bottom bar floats, gets smaller as you scroll, has 3 or 4 buttons plus Search, and replaces the old tabs across the top. Removing an item or clearing an order shows Undo. Errors show under the box they are about. Hold the back button to see your last screens. In the app on the home screen, swiping in from the left edge goes back. Saving shows a check on the button instead of a message, and important steps give a small vibration where the phone allows it. The last emoji are now drawn icons. A new opening with the logo in wood, in every app. Windows follow your finger when you pull the line at the top, the PIN window too. The wood logo also shows on the sign-in page and at the bottom of the Main Menu.", "Versión 7 · Termina la lista de la app. Las listas se agrupan en secciones redondeadas con líneas finas entre filas. En teléfonos, las ventanas tienen una barra arriba con Cancelar a la izquierda y el botón principal a la derecha, los títulos grandes se achican al bajar, y la barra de abajo flota, se achica al bajar, tiene 3 o 4 botones más Buscar, y reemplaza las pestañas viejas de arriba. Al quitar un artículo o borrar una orden sale Deshacer. Los errores salen debajo de la caja que hay que arreglar. Mantén el botón de regresar para ver tus últimas pantallas. En la app de la pantalla de inicio, deslizar desde el borde izquierdo te regresa. Al guardar sale una marca en el botón en vez de un mensaje, y los pasos importantes dan una vibración pequeña donde el teléfono lo permite. Los últimos emoji ahora son íconos dibujados. Una apertura nueva con el logo en madera, en todas las apps. Las ventanas siguen tu dedo cuando halas la línea de arriba, la del PIN también. El logo en madera también sale en la página de entrada y al final del Menú Principal."),
@@ -13930,12 +13948,16 @@ const ixReload = () => { try { sessionStorage.setItem("tbt-splash-seen", "1"); s
 const LEGAL = [["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"]];
 const legalLinks = () => LEGAL.map(([h, en, es]) => `<a href="${h}" target="_blank" rel="noopener">${tx(en, es)}</a>`).join("");
 let gateDraw = null;
+/* Version 7.3 · moving the page a hair makes an iPhone draw all of it again, after Google's window or the keyboard closed */
+function gateNudge(y) { const g = ixId("ixGate"); if (!g || g.hidden) return; if (y == null) y = scrollY; const n = y > 0 ? y - 1 : 1; scrollTo(0, n); requestAnimationFrame(() => { if (Math.abs(scrollY - n) < 2) scrollTo(0, y); }); }      /* back to where it was, unless the person moved it meanwhile */
+document.addEventListener("visibilitychange", () => { if (!document.hidden) gateNudge(); }); addEventListener("pageshow", () => gateNudge());
+if (window.visualViewport) { let was = visualViewport.height; visualViewport.addEventListener("resize", () => { const h = visualViewport.height; if (h > was + 100) setTimeout(gateNudge, 60); was = h; }); }
 function gateOpen() {
   const g = ixId("ixGate"); if (!g) return; if (window.ixStrip) window.ixStrip(true);
-  g.hidden = false; const app = ixId("app"); if (app) app.inert = true;
+  g.hidden = false; document.documentElement.classList.add("ixopen"); const app = ixId("app"); if (app) app.inert = true;
   ixId("ixLang").onclick = () => { const n = ixNext(); IX.raw.set("indexpos-lang-v1", n); try { if (typeof setLang === "function") setLang(n); } catch (e) {} if (gateDraw) gateDraw(); if ((n === "fr" || n === "pt") && window.lxLoad) window.lxLoad().then(() => { if (gateDraw) gateDraw(); }); };
 }
-function gateClose() { const g = ixId("ixGate"); if (g) g.hidden = true; if (window.ixStrip && !document.getElementById("splash")) window.ixStrip(false); const app = ixId("app"); if (app && ixId("lock").hidden) app.inert = false; }
+function gateClose() { const g = ixId("ixGate"); if (g) g.hidden = true; document.documentElement.classList.remove("ixopen"); if (window.ixStrip && !document.getElementById("splash")) window.ixStrip(false); const app = ixId("app"); if (app && ixId("lock").hidden) app.inert = false; }
 function gateShow(html, after) {
   gateOpen();
   const paint = () => {
@@ -13947,7 +13969,7 @@ function gateShow(html, after) {
     Object.entries(keep).forEach(([k, v]) => { const i = ixId(k); if (i && v) i.value = v; });
     if (after) after();
   };
-  gateDraw = paint; paint();
+  gateDraw = paint; paint(); gateNudge(0);
   const h = ixId("ixBody").querySelector("h2"); if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
 }
 const gateMsg = (t, ok) => { const m = ixId("ixMsg"); if (m) { m.className = ok ? "ixok" : "ixerr"; m.textContent = t || ""; } };
@@ -13982,6 +14004,83 @@ function gateDemo() {
     });
 }
 
+/* ===== Version 7.3 · accounts kept on this device =====
+   Each account kept here has its own place in Firebase's memory on this device (its own app name), so it stays signed in while another one is being used.
+   indexpos-acct is the place in use now ("" is the one every device had before 7.3); indexpos-accts are the accounts the first screen shows:
+   { s: its place, uid, em: email, nm: name, pv: how it signs in, bz: the business it used last, at: when, x: 1 if it has to sign in again }.
+   Leaving an account always asks: keep it here, or sign out completely. ===== */
+const AC_MAX = 6, AC_COL = ["#2f6b34", "#7a3e12", "#1f5a8a", "#7a2f5a", "#5c4a10", "#3f3f8f"];
+const AC_NOW = (() => { const s = IX.raw.get("indexpos-acct") || ""; return /^[a-z0-9]{1,12}$/.test(s) ? s : ""; })();
+const acList = () => { try { const l = JSON.parse(IX.raw.get("indexpos-accts") || "[]"); return Array.isArray(l) ? l.filter(a => a && typeof a.uid === "string" && typeof a.s === "string") : []; } catch (e) { return []; } };
+const acSave = l => IX.raw.set("indexpos-accts", JSON.stringify(l));
+const acFresh = () => "a" + Math.random().toString(36).slice(2, 10);
+/* erase a place: the session in it leaves this device. The account itself isn't touched */
+async function acDrop(a) {
+  if (a.s !== AC_NOW) { const { ap, au } = IXF, app = a.s ? ap.initializeApp(FB, a.s) : ap.initializeApp(FB); try { await au.signOut(au.getAuth(app)); } finally { try { await ap.deleteApp(app); } catch (e) {} } }
+  acSave(acList().filter(y => y.uid !== a.uid));
+}
+/* put the account that is open now on the list, or bring it up to date there */
+function acPut(u, x) { const l = acList(), o = l.find(a => a.uid === u.uid) || {}; return acSave([{ ...o, s: AC_NOW, uid: u.uid, em: u.email || "", nm: u.displayName || "", pv: ((u.providerData || [])[0] || {}).providerId || "password", at: Date.now(), x: 0, ...x }, ...l.filter(a => a.uid !== u.uid)]); }
+/* leave the account but keep it: the next one starts in a new place */
+async function acKeep(u, bz) {
+  const o = acList().find(a => a.uid === u.uid);
+  if (acPut(u, { bz: bz || (o && o.bz) || "" })) { for (const a of acList().slice(AC_MAX)) { try { await acDrop(a); } catch (e) {} } IX.raw.set("indexpos-acct", acFresh()); }
+  else { try { await IXF.au.signOut(IXF.auth); } catch (e) {} }      /* no room to write it down: sign out for real */
+  ixDeactivate(); ixReload();
+}
+/* the same account came in again by hand: its older place isn't needed any more */
+async function acSeen(u) { const o = acList().find(a => a.uid === u.uid); if (!o) return; if (o.s !== AC_NOW) { try { await acDrop(o); } catch (e) {} } acPut(u, { bz: o.bz || "" }); }
+const acGo = a => { IX.raw.set("indexpos-acct", a.s); ixDeactivate(); ixReload(); };
+/* asks how to leave. Ends with "keep", "out" or "" (stay) */
+function acctLeave(u, inGate) {
+  return new Promise(res => {
+    const fin = v => { bizOnClose = null; if (!inGate) bizClose(); res(v); }, t = tx("Sign out of this account?", "¿Salir de esta cuenta?");
+    const html = () => `${inGate ? `<h2 id="ixT">${tx("Sign out of this account?", "¿Salir de esta cuenta?")}</h2>` : `<h4 style="margin-top:0">${t}</h4>`}<p><b class="ixwho">${ixE(u.email || u.displayName || "")}</b></p>
+    <button type="button" class="ixbtn ixmain ixtwol" id="ixKeep"><b>${tx("Keep it on this device", "Dejarla en este equipo")}</b><small>${tx("Next time it opens with one tap. Best on your own phone or computer.", "La próxima vez abre con un toque. Mejor en tu propio teléfono o computadora.")}</small></button>
+    <button type="button" class="ixbtn ixtwol" id="ixForget"><b>${tx("Sign out completely", "Salir por completo")}</b><small>${tx("Next time you sign in again from the start. Best on a device other people use.", "La próxima vez entras otra vez desde el principio. Mejor en un equipo que usan otras personas.")}</small></button>
+    ${inGate ? `<button type="button" class="ixbtn" id="ixStay">${tx("Cancel", "Cancelar")}</button>` : ""}`;      /* the Business window already has its own Close */
+    const bind = () => { ixId("ixKeep").onclick = () => fin("keep"); ixId("ixForget").onclick = () => fin("out"); if (inGate) ixId("ixStay").onclick = () => fin(""); };
+    if (inGate) gateShow(html, bind); else { bizLast = document.activeElement; bizShow(html(), bind); bizOnClose = () => res(""); }
+  });
+}
+/* sign in with Google or Apple in a window; if the browser won't open one, on the same page */
+async function gateProv(p) {
+  const { au, auth } = IXF; gateMsg("");
+  try { await au.signInWithPopup(auth, p); }
+  catch (e) {
+    const c = e && e.code;
+    if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported") { try { await au.signInWithRedirect(auth, p); return true; } catch (e2) { gateMsg(ixErr(e2)); } }
+    else if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") gateMsg(ixErr(e));
+  }
+}
+/* the first screen when this device keeps accounts: tap one and it opens */
+function gateAccounts(note) {
+  if (!acList().length) return gateSignIn(note);
+  gateShow(() => `<h2 id="ixT">${tx("Accounts on this device", "Cuentas en este equipo")}</h2>
+    <div class="ixaccts" role="list">${acList().map((a, i) => { const w = a.em || a.nm || "?"; return `<div class="ixacct" role="listitem"><button type="button" class="ixbtn ixacgo" data-ac="${i}"><span class="ixav" aria-hidden="true" style="background:${AC_COL[[...a.uid].reduce((n, c) => n + c.charCodeAt(0), 0) % AC_COL.length]}">${ixE([...(a.nm || w)][0])}</span><span class="ixactx"><b translate="no">${ixE(w).replace("@", "<wbr>@")}</b>${a.x ? `<small class="ixagain">${tx("Has to sign in again", "Tiene que entrar otra vez")}</small>` : a.bz || a.nm ? `<small>${ixE(a.bz || a.nm)}</small>` : ""}</span></button><button type="button" class="ixacx" data-acx="${i}" aria-label="${ixE(tx("Take off this device: ", "Quitar de este equipo: ") + w)}">×</button></div>`; }).join("")}</div>
+    <button type="button" class="ixbtn" id="ixOther">+ ${tx("Sign in with a different account", "Entrar con otra cuenta")}</button>
+    <p id="ixMsg" role="alert"></p>
+    <p class="ixnote">${tx("These accounts stay signed in here. Tap × to take one off this device.", "Estas cuentas siguen abiertas aquí. Toca × para quitar una de este equipo.")}</p>`, () => {
+    const l = acList(); if (note) gateMsg(note.t, note.ok);
+    ixId("ixOther").onclick = () => gateSignIn();
+    ixId("ixBody").querySelectorAll("[data-ac]").forEach(b => b.onclick = async () => {
+      const a = l[+b.dataset.ac]; b.disabled = true;
+      if (!a.x) return acGo(a);
+      if (a.pv === "google.com") { const p = new IXF.au.GoogleAuthProvider(); p.setCustomParameters({ login_hint: a.em }); await gateProv(p); b.disabled = false; return; }      /* Google already knows which one, so it doesn't ask */
+      gateSignIn({ t: tx("Type the password for this account.", "Escribe la contraseña de esta cuenta."), ok: true }, a.em);
+    });
+    ixId("ixBody").querySelectorAll("[data-acx]").forEach(b => b.onclick = () => gateForget(l[+b.dataset.acx]));
+  });
+}
+function gateForget(a) {
+  gateShow(() => `<h2 id="ixT">${tx("Take it off this device?", "¿Quitarla de este equipo?")}</h2><p><b class="ixwho" translate="no">${ixE(a.em || a.nm)}</b></p>
+    <p>${tx("To use it here again you'll have to sign in from the start. The account isn't deleted.", "Para usarla aquí otra vez tendrás que entrar desde el principio. La cuenta no se borra.")}</p>
+    <button type="button" class="ixbtn ixdanger" id="ixFgYes">${tx("Take it off", "Quitarla")}</button><button type="button" class="ixbtn" id="ixBack">${tx("Cancel", "Cancelar")}</button><p id="ixMsg" role="alert"></p>`, () => {
+    ixId("ixBack").onclick = () => gateAccounts();
+    ixId("ixFgYes").onclick = async () => { busy(ixId("ixFgYes"), true); try { await acDrop(a); } catch (x) { gateMsg(ixErr(x)); busy(ixId("ixFgYes"), false); return; } gateAccounts(); };
+  });
+}
+
 /* ---- sign in ---- */
 let signDone = null;
 /* Version 6.2 · the first screen is also Madera POS's front page: what it does, a way to try it, then sign in. Returning devices never see it (they open the POS). */
@@ -13994,32 +14093,25 @@ function landHTML() {
     ${IXC.demo === false ? "" : `<button type="button" class="ixbtn ixtry" id="ixDemo">${tx("Try it on this device first", "Pruébalo primero en este dispositivo")}</button><p class="ixnote ixtrynote">${tx("No account needed: it opens a practice business with a sample menu.", "No necesitas cuenta: abre un negocio de práctica con un menú de ejemplo.")}</p>`}
     <p class="ixmade">${tx("Made in Puerto Rico.", "Hecho en Puerto Rico.")}</p></section>`;
 }
-function gateSignIn(note) {
-  const { au, auth } = IXF;
-  gateShow(() => `<div class="ixland">${landHTML()}<div class="ixsign"><h2 id="ixT">${tx("Sign in", "Entrar")}</h2>
+function gateSignIn(note, em) {
+  const { au, auth } = IXF, kept = acList().length > 0;      /* Version 7.3 · with accounts kept here, only the sign-in part, and a way back to them */
+  gateShow(() => `<div class="${kept ? "ixonly" : "ixland"}">${kept ? "" : landHTML()}<div class="ixsign"><h2 id="ixT">${tx("Sign in", "Entrar")}</h2>
     ${IX_SIGN.google ? `<button type="button" class="ixbtn" id="ixGoogle">${G_ICON}${tx("Continue with Google", "Continuar con Google")}</button>` : ""}
     ${IX_SIGN.apple ? `<button type="button" class="ixbtn" id="ixApple">${A_ICON}${tx("Continue with Apple", "Continuar con Apple")}</button>` : ""}
     ${IX_SIGN.email ? `${IX_SIGN.google || IX_SIGN.apple ? `<div class="ixor">${tx("or with email", "o con correo")}</div>` : ""}
     <form id="ixEmailForm" novalidate>
-      <label for="ixEm">${tx("Email", "Correo electrónico")}</label><input id="ixEm" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required>
+      <label for="ixEm">${tx("Email", "Correo electrónico")}</label><input id="ixEm" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" value="${ixE(em || "")}" required>
       <label for="ixPw">${tx("Password", "Contraseña")}</label><input id="ixPw" type="password" autocomplete="current-password" required>
       <button type="submit" class="ixbtn ixmain" id="ixSignGo">${tx("Sign in", "Entrar")}</button>
     </form>
     <div class="ixrow"><button type="button" class="ixlink" id="ixNew">${tx("Create an account", "Crear una cuenta")}</button><button type="button" class="ixlink" id="ixForgot">${tx("Forgot password?", "¿Olvidaste la contraseña?")}</button></div>` : ""}
-    <p id="ixMsg" role="alert"></p>
+    <p id="ixMsg" role="alert"></p>${kept ? `
+    <button type="button" class="ixlink" id="ixToAcs">‹ ${tx("Back to the accounts", "Volver a las cuentas")}</button>` : ""}
     <p class="ixnote">${tx("Madera POS only keeps what it needs on this device to run. No ads and no tracking.", "Madera POS solo guarda en este dispositivo lo que necesita para funcionar. Sin anuncios ni rastreo.")}</p></div></div>`,
     () => {
       if (note) gateMsg(note.t, note.ok);
-      const prov = async (p, btn) => {
-        gateMsg(""); busy(btn, true);
-        try { await au.signInWithPopup(auth, p); }
-        catch (e) {
-          const c = e && e.code;
-          if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported") { try { await au.signInWithRedirect(auth, p); return; } catch (e2) { gateMsg(ixErr(e2)); } }
-          else if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") gateMsg(ixErr(e));
-        }
-        busy(btn, false);
-      };
+      const prov = async (p, btn) => { busy(btn, true); await gateProv(p); busy(btn, false); };
+      if (kept) ixId("ixToAcs").onclick = () => gateAccounts(); if (em) { const w = ixId("ixPw"); if (w) try { w.focus(); } catch (e) {} }
       const g = ixId("ixGoogle"); if (g) g.onclick = () => { const p = new au.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); prov(p, g); };
       const a = ixId("ixApple"); if (a) a.onclick = () => { const p = new au.OAuthProvider("apple.com"); p.addScope("email"); p.addScope("name"); try { p.setCustomParameters({ locale: { en: "en_US", es: "es_US", fr: "fr_FR", pt: "pt_BR" }[ixLang()] }); } catch (e) {} prov(p, a); };
       const f = ixId("ixEmailForm");
@@ -14157,7 +14249,7 @@ function gateWelcome(u, done) {
     <button type="button" class="ixlink" id="ixAcDel">${tx("Delete my account…", "Borrar mi cuenta…")}</button>`,
     () => {
       ixId("ixAcDel").onclick = () => acctDelete(u, true, () => gateWelcome(u, done));
-      ixId("ixMake").onclick = () => gateMake(u, done); ixId("ixJoin").onclick = () => gateJoin(u, done); ixId("ixOut").onclick = () => done({ out: true });
+      ixId("ixMake").onclick = () => gateMake(u, done); ixId("ixJoin").onclick = () => gateJoin(u, done); ixId("ixOut").onclick = async () => { const how = await acctLeave(u, true); how ? done({ out: how, bz: list[0] && list[0].prof.name }) : gateWelcome(u, done); };
       document.querySelectorAll("#ixBody [data-ixb]").forEach(b => b.onclick = async () => {
         const x = list[+b.dataset.ixb]; if (!x) return; busy(b, true); gateMsg("");
         try { await tmo(IXF.fs.setDoc(IXF.fs.doc(IXF.db, "users", u.uid), await ixUserDoc(u, x.id)), 20000); } catch (e) { console.warn("Last business not saved", e); }
@@ -14307,10 +14399,12 @@ async function gateFlow(firstUser) {
   for (;;) {
     if (!u) {
       await acctGone();
-      u = await new Promise(res => { signDone = res; gateSignIn(IX.redirectErr ? { t: ixErr(IX.redirectErr) } : null); IX.redirectErr = null; });
+      let nt = IX.redirectErr ? { t: ixErr(IX.redirectErr) } : null; IX.redirectErr = null;
+      { const l = acList(), d = l.find(a => a.s === AC_NOW && !a.x); if (d) { d.x = 1; acSave(l); nt = nt || { t: tx("That account has to sign in again.", "Esa cuenta tiene que entrar otra vez.") }; } }      /* it was kept here, but its session ended (a new password, for example) */
+      u = await new Promise(res => { signDone = res; gateAccounts(nt); });
       signDone = null;
     }
-    gateBusy(() => tx("Opening your account…", "Abriendo tu cuenta…"));
+    gateBusy(() => tx("Opening your account…", "Abriendo tu cuenta…")); await acSeen(u);
     let bizId = null, prof = null;
     /* Madera POS 5 · a business deleted on this account that wasn't fully cleared yet (the app was closed partway): finish it now */
     try { const as = await tmo(IXF.fs.getDoc(IXF.fs.doc(IXF.db, "accounts", u.uid)), 20000); const pg = as.exists() && as.data().purge;
@@ -14327,12 +14421,13 @@ async function gateFlow(firstUser) {
       if (bizId && (bizId !== ud.bizId || lost.length)) { try { await tmo(fs.setDoc(fs.doc(db, "users", u.uid), await ixUserDoc(u, bizId, { drop: lost })), 20000); } catch (x) { console.warn("Business list not updated", x); } }
     } catch (x) {
       await new Promise(res => gateShow(() => `<h2 id="ixT">${tx("Couldn't open your account", "No se pudo abrir tu cuenta")}</h2><p class="ixerr">${ixE(ixErr(x))}</p>
-        <button type="button" class="ixbtn ixmain" id="ixRetry">${tx("Try again", "Intentar otra vez")}</button>`, () => { ixId("ixRetry").onclick = res; }));
+        <button type="button" class="ixbtn ixmain" id="ixRetry">${tx("Try again", "Intentar otra vez")}</button>${acList().some(a => a.uid === u.uid) ? `<button type="button" class="ixbtn" id="ixBack">${tx("Back to the accounts", "Volver a las cuentas")}</button>` : ""}`, () => { ixId("ixRetry").onclick = res; const k = ixId("ixBack"); if (k) k.onclick = () => acGo({ s: acFresh() }); }));
       continue;
     }
     {   /* Version 6 · after signing in, always show "Welcome": the account's businesses to pick from, and Create a new business */
       const r = await new Promise(res => gateWelcome(u, res));
-      if (r.out) { try { await au.signOut(auth); } catch (x) {} u = null; IX.pendingName = null; continue; }
+      if (r.out === "keep") return acKeep(u, r.bz);
+      if (r.out) { acSave(acList().filter(a => a.uid !== u.uid)); try { await au.signOut(auth); } catch (x) {} u = null; IX.pendingName = null; continue; }
       bizId = r.bizId; prof = r.prof;
     }
     gateBusy(() => tx("Opening ", "Abriendo ") + (prof && prof.name ? prof.name : "Madera POS") + "…");
@@ -14427,6 +14522,7 @@ async function acctDelete(u, inGate, back) {
 /* after the page reloads: say it once, before the front page */
 async function acctGone() {
   let g = null; try { g = sessionStorage.getItem("ix-acct-gone"); sessionStorage.removeItem("ix-acct-gone"); } catch (e) {}
+  if (g) acSave(acList().filter(a => a.s !== AC_NOW));
   if (g) await new Promise(res => gateShow(() => `<h2 id="ixT">${tx("Your account was deleted.", "Tu cuenta fue borrada.")}</h2><button type="button" class="ixbtn ixmain" id="ixAcOk">${tx("Continue", "Continuar")}</button>`, () => { ixId("ixAcOk").onclick = res; }));
 }
 
@@ -14467,13 +14563,13 @@ async function connect() {
   connecting = true; clearTimeout(connTimer);
   try {
     const base = "https://www.gstatic.com/firebasejs/10.12.2/";
-    const [{ initializeApp }, fs, au] = await tmo(Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")]), 30000);
-    const fbApp = initializeApp(FB), db = fs.getFirestore(fbApp), auth = au.getAuth(fbApp), B = IX.biz; window.__idTok = () => (auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve(null));   /* Version 6.4 · POS alerts */
+    const [ap, fs, au] = await tmo(Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")]), 30000);
+    const fbApp = AC_NOW ? ap.initializeApp(FB, AC_NOW) : ap.initializeApp(FB), db = fs.getFirestore(fbApp), auth = au.getAuth(fbApp), B = IX.biz; window.__idTok = () => (auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve(null));   /* Version 6.4 · POS alerts */
     if (IXC.emulator) {                            /* for testing on a computer with the Firebase emulators; leave it out in real use */
       const h = IXC.emulator.host || "127.0.0.1";
       fs.connectFirestoreEmulator(db, h, IXC.emulator.firestore || 8080); au.connectAuthEmulator(auth, "http://" + h + ":" + (IXC.emulator.auth || 9099), { disableWarnings: true });
     }
-    IXF = { fs, au, db, auth };
+    IXF = { fs, au, db, auth, ap };
     /* Every path the POS uses goes under this business: biz/<id>/sales, biz/<id>/meta/lock, ... */
     T = { db, doc: (d, ...p) => fs.doc(d, "biz", B, ...p), collection: (d, ...p) => fs.collection(d, "biz", B, ...p), setDoc: fs.setDoc, deleteDoc: fs.deleteDoc, getDoc: fs.getDoc, onSnapshot: fs.onSnapshot, runTransaction: fs.runTransaction,
       query: fs.query, where: fs.where, updateDoc: fs.updateDoc, getDocs: fs.getDocs, limit: fs.limit, Timestamp: fs.Timestamp, serverTimestamp: fs.serverTimestamp,   /* Version 5 · printing from a phone to the computer */
@@ -14490,7 +14586,9 @@ async function connect() {
     if (first.email) { LS.set("indexpos-email-v1", first.email); if (R.acctEmail) R.acctEmail(first.email); }
     SI.uid = first.uid; SI.email = first.email || "";      /* Version 5 · the device check shows which account this device uses */
     window.__deviceSignOut = async () => {
-      if (R.confirmDeviceSignOut && !(await R.confirmDeviceSignOut())) return;
+      const me = auth.currentUser || first, how = await R.confirmDeviceSignOut(() => acctLeave(me)); if (!how) return;
+      if (how === "keep") { stopSync(); return acKeep(me, IX.prof && IX.prof.name); }
+      acSave(acList().filter(a => a.uid !== me.uid));
       try { await au.signOut(auth); } catch (e) { console.warn("Sign-out error", e); }
     };
     startSync();
@@ -14516,7 +14614,7 @@ const CODE_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode = () => { const a = new Uint32Array(8); crypto.getRandomValues(a); return Array.from(a, n => CODE_ABC[n % CODE_ABC.length]).join(""); };
 const showCode = c => c.slice(0, 4) + "-" + c.slice(4);
 const whenFmt = ms => new Date(ms).toLocaleString(LOCMAP[ixLang()], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-let bizOpen = false, bizLast = null, bizMine = [];
+let bizOpen = false, bizLast = null, bizMine = [], bizOnClose = null;
 function bizShow(html, after) {
   const m = ixId("ixBizModal"); m.hidden = false; bizOpen = true;
   ixId("ixBizT").textContent = (IX.prof && IX.prof.name) || tx("Business", "Negocio");
@@ -14524,7 +14622,7 @@ function bizShow(html, after) {
   ixId("ixBizBody").innerHTML = html;
   if (after) after();
 }
-function bizClose() { const m = ixId("ixBizModal"); if (m) m.hidden = true; bizOpen = false; if (bizLast && document.contains(bizLast)) { try { bizLast.focus(); } catch (e) {} } }
+function bizClose() { const m = ixId("ixBizModal"); if (m) m.hidden = true; bizOpen = false; if (bizLast && document.contains(bizLast)) { try { bizLast.focus(); } catch (e) {} } if (bizOnClose) { const f = bizOnClose; bizOnClose = null; f(); } }
 const bizMsg = (t, ok) => { const m = ixId("ixBizMsg"); if (m) { m.className = ok ? "ixok" : "ixerr"; m.textContent = t || ""; } };
 const profLines = p => {
   const ty = TYPES.find(t => t[0] === p.type);

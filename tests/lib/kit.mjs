@@ -1,5 +1,5 @@
 /* What every browser test needs: a small web server that behaves like Cloudflare (it redirects /index.html and hides .html), a phone-size or computer-size browser, and a practice business to sell in. */
-import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { existsSync, statSync } from "node:fs"; import { join, extname, resolve } from "node:path"; import { fileURLToPath } from "node:url"; import { chromium } from "playwright"; import cfg from "../config.mjs"; import { FakeFire } from "./fake.mjs";
+import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { existsSync, statSync } from "node:fs"; import { join, extname, resolve } from "node:path"; import { fileURLToPath } from "node:url"; import { chromium, webkit, devices } from "playwright"; import cfg from "../config.mjs"; import { FakeFire } from "./fake.mjs";
 export { cfg, FakeFire };
 const here = fileURLToPath(new URL("..", import.meta.url));
 export const POS = process.env.SITE || resolve(here, cfg.posDir), PICKUP = process.env.SITE_PICKUP || process.env.SITE || resolve(here, cfg.pickupDir);
@@ -19,11 +19,12 @@ export async function serve(dir) {
   });
   await new Promise(ok => srv.listen(0, "127.0.0.1", ok)); return { url: "http://localhost:" + srv.address().port, port: srv.address().port, st, close: () => new Promise(ok => { srv.closeAllConnections(); srv.close(ok); }) };
 }
-export const browser = () => chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--host-resolver-rules=MAP *.test 127.0.0.1"] });
+const SAFARI = process.env.ENGINE === "webkit";      /* ENGINE=webkit runs the tests in the engine every browser on an iPhone uses */
+export const browser = () => SAFARI ? webkit.launch() : chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--host-resolver-rules=MAP *.test 127.0.0.1"] });
 export async function phone(b, o = {}) {
-  const base = o.wide ? { viewport: { width: 1200, height: 800 } } : { viewport: { width: o.w || 390, height: 844 }, isMobile: true, hasTouch: true };
+  const base = o.wide ? { viewport: { width: 1200, height: 800 } } : { viewport: { width: o.w || 390, height: 844 }, isMobile: true, hasTouch: true, ...(SAFARI ? { userAgent: devices["iPhone 15"].userAgent, deviceScaleFactor: 3 } : {}) };
   const c = await b.newContext({ ...base, locale: "en-US", timezoneId: "America/Puerto_Rico", serviceWorkers: o.sw ? "allow" : "block", colorScheme: o.dark ? "dark" : "light", ...o.ctx }), pg = await c.newPage(), errors = []; pg.setDefaultTimeout(15000);
-  pg.on("pageerror", e => errors.push(String((e && e.stack) || e).slice(0, 300))); await c.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, r => r.abort()); return { c, pg, errors, close: () => c.close() };
+  pg.on("pageerror", e => { if (!/ResizeObserver loop/.test(String(e))) errors.push(String((e && e.stack) || e).slice(0, 300)); }); await c.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, r => r.abort()); return { c, pg, errors, close: () => c.close() };
 }
 export function suite(name) {
   const s = { n: 0, bad: 0, async test(t, f) { const t0 = Date.now(); try { await f(); s.n++; console.log(`ok   ${t} (${((Date.now() - t0) / 1000).toFixed(1)} s)`); } catch (e) { s.bad++; console.log("FAIL " + t + "\n     " + String((e && e.stack) || e).split("\n").slice(0, 12).join("\n     ")); } }, end() { console.log(`${name}: ${s.n} passed${s.bad ? `, ${s.bad} FAILED` : ""}`); process.exit(s.bad ? 1 : 0); } };

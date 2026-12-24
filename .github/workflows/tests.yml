@@ -29,3 +29,23 @@ jobs:
         run: npx playwright install --with-deps --only-shell chromium
       - name: Run the tests
         run: npm test
+  iphone:      # every browser on an iPhone uses Safari's engine (WebKit)
+    name: The main ones, in the engine iPhones use
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Get the two test tools
+        run: npm ci
+      - name: Get the test browser
+        run: npx playwright install --with-deps webkit
+      - name: Run the tests
+        run: node run.mjs keep account selling inside backup      # the other browser tests need things this engine does not have on Linux (service workers without internet, made-up addresses, the real letters)
+        env:
+          ENGINE: webkit

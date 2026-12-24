@@ -3,7 +3,7 @@ const enc = v => v === undefined ? undefined : v === null || typeof v !== "objec
 const dec = v => v === null || typeof v !== "object" ? v : "__ts" in v ? new Timestamp(v.__ts) : Array.isArray(v) ? v.map(dec) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, dec(x)]));
 const call = async (op, a) => { const r = JSON.parse(await window.__fake(JSON.stringify({ op, ...a }))); if (r.code) { const e = new Error("Fake Firebase: " + r.code + " " + (r.msg || "")); e.code = r.code; throw e; } return r.v; };
 /* ---- firebase-app ---- */
-export const initializeApp = cfg => ({ cfg });
+export const initializeApp = (cfg, name = "[DEFAULT]") => ({ cfg, name }), deleteApp = async app => { auths.delete(app.name); };
 /* ---- firebase-firestore ---- */
 export class Timestamp { constructor(ms) { this.ms = ms; } toMillis() { return this.ms; } toDate() { return new Date(this.ms); } static fromMillis(m) { return new Timestamp(m); } static now() { return new Timestamp(Date.now()); } valueOf() { return this.ms; } }
 export const getFirestore = app => ({ app }), connectFirestoreEmulator = () => {}, serverTimestamp = () => ({ __st: 1 });
@@ -22,16 +22,20 @@ window.__fakePush = (id, v, code) => { const l = L.get(id); if (!l) return; if (
 export const onSnapshot = (r, a, b, c) => { const [cb, err] = typeof a === "function" ? [a, b] : [b, c], id = "l" + (++lid) + Math.random().toString(36).slice(2, 7); L.set(id, { r, cb, err }); call("listen", { id, path: r.path, k: r.k || [], t: r.t }).catch(e => err && err(e)); return () => { L.delete(id); call("unlisten", { id }).catch(() => {}); }; };
 export const disableNetwork = async () => {}, enableNetwork = async () => {};
 /* ---- firebase-auth ---- */
-const AK = "__fakeAuth", subs = new Set(), auth0 = { currentUser: null, languageCode: null, ready: false };
-const user = u => u && ({ ...u, providerData: [{ providerId: u.prov }], getIdToken: async () => "h." + btoa(JSON.stringify({ user_id: u.uid })).replace(/=+$/, "") + ".sig" + "x".repeat(100), reload: async () => { const n = await call("whoami", {}); if (n && auth0.currentUser) auth0.currentUser.emailVerified = n.emailVerified; } });
-const set = u => { auth0.currentUser = user(u); try { u ? localStorage.setItem(AK, u.uid) : localStorage.removeItem(AK); } catch (e) {} subs.forEach(f => f(auth0.currentUser)); return auth0.currentUser; };
-const boot = (async () => { let id = null; try { id = localStorage.getItem(AK); } catch (e) {} const u = id ? await call("resume", { uid: id }) : null; auth0.currentUser = user(u); auth0.ready = true; })();
-export const getAuth = () => auth0, connectAuthEmulator = () => {}, getRedirectResult = async () => { await boot; return null; }, signInWithRedirect = async () => {};
-export const onAuthStateChanged = (a, cb) => { let on = true; const f = u => on && cb(u); boot.then(() => { if (on) { subs.add(f); f(auth0.currentUser); } }); return () => { on = false; subs.delete(f); }; };
-export const signInWithEmailAndPassword = async (a, email, pw) => ({ user: set(await call("signIn", { email, pw })) }), createUserWithEmailAndPassword = async (a, email, pw) => ({ user: set(await call("signUp", { email, pw })) });
-export class GoogleAuthProvider { constructor() { this.id = "google.com"; } setCustomParameters() {} addScope() {} } export class OAuthProvider { constructor(id) { this.id = id; } setCustomParameters() {} addScope() {} }
-export const signInWithPopup = async (a, p) => ({ user: set(await call("popup", { prov: p.id })) }), reauthenticateWithPopup = async (u, p) => call("reauthPopup", { prov: p.id });
+/* Each app name keeps its own session, like the real one. The first app a page opens is the one it works with; the others only come up to be signed out. */
+const auths = new Map(), KEY = n => "__fakeAuth" + (n === "[DEFAULT]" ? "" : ":" + n);
+const user = (a, u) => u && ({ ...u, providerData: [{ providerId: u.prov }], __a: a, getIdToken: async () => "h." + btoa(JSON.stringify({ user_id: u.uid })).replace(/=+$/, "") + ".sig" + "x".repeat(100), reload: async () => { const n = await call("whoami", {}); if (n && a.currentUser) a.currentUser.emailVerified = n.emailVerified; } });
+export const getAuth = app => {
+  if (auths.has(app.name)) return auths.get(app.name); const a = { name: app.name, main: !auths.size, currentUser: null, languageCode: null, subs: new Set() }; auths.set(app.name, a);
+  a.set = u => { a.currentUser = user(a, u); try { u ? localStorage.setItem(KEY(a.name), u.uid) : localStorage.removeItem(KEY(a.name)); } catch (e) {} a.subs.forEach(f => f(a.currentUser)); return a.currentUser; };
+  a.boot = (async () => { let id = null; try { id = localStorage.getItem(KEY(a.name)); } catch (e) {} if (a.main) { const u = id ? await call("resume", { uid: id }) : null; if (id && !u) { try { localStorage.removeItem(KEY(a.name)); } catch (e) {} } a.currentUser = user(a, u); } else a.currentUser = id ? { uid: id, __a: a } : null; })(); return a;
+};
+export const connectAuthEmulator = () => {}, getRedirectResult = async a => { await a.boot; return null; }, signInWithRedirect = async () => {};
+export const onAuthStateChanged = (a, cb) => { let on = true; const f = u => on && cb(u); a.boot.then(() => { if (on) { a.subs.add(f); f(a.currentUser); } }); return () => { on = false; a.subs.delete(f); }; };
+export const signInWithEmailAndPassword = async (a, email, pw) => ({ user: a.set(await call("signIn", { email, pw })) }), createUserWithEmailAndPassword = async (a, email, pw) => ({ user: a.set(await call("signUp", { email, pw })) });
+export class GoogleAuthProvider { constructor() { this.id = "google.com"; this.q = {}; } setCustomParameters(q) { this.q = q; } addScope() {} } export class OAuthProvider { constructor(id) { this.id = id; this.q = {}; } setCustomParameters(q) { this.q = q; } addScope() {} }
+export const signInWithPopup = async (a, p) => ({ user: a.set(await call("popup", { prov: p.id, q: p.q })) }), reauthenticateWithPopup = async (u, p) => call("reauthPopup", { prov: p.id });
 export const EmailAuthProvider = { credential: (email, pw) => ({ email, pw }) }, reauthenticateWithCredential = (u, c) => call("reauth", c);
 export const updateProfile = async (u, o) => { u.displayName = o.displayName; await call("profile", o); }, sendEmailVerification = async () => call("mail", { kind: "verify" }), sendPasswordResetEmail = async (a, email) => call("mail", { kind: "reset", email });
-export const signOut = async () => { await call("signOut", {}); set(null); }, deleteUser = async () => { await call("deleteUser", {}); set(null); };
+export const signOut = async a => { await a.boot; if (a.main) await call("signOut", {}); a.set(null); }, deleteUser = async u => { await call("deleteUser", {}); u.__a.set(null); };
 export const setPersistence = async () => {}, browserLocalPersistence = {}, indexedDBLocalPersistence = {};

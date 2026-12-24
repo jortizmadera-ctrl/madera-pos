@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 7.2 (2026-12-23) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 7.3 (2026-12-23) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -23,7 +23,7 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 - **Online orders (Madera Pickup):** each business gets its own ordering link. Orders land in the POS, the customer's phone gets an alert when the order is accepted and ready, and a limit stops fake orders.
 - **Phone alerts** for the staff devices that turn them on: paid orders and new online orders.
 - **Multi-business:** many businesses on one install, kept apart by database security rules. Staff join with single-use invite codes.
-- **Sign-in:** Google or email and password, with email confirmation and password reset. People can delete their own account.
+- **Sign-in:** Google or email and password, with email confirmation and password reset. A device can keep several accounts and open each one with one tap. People can delete their own account.
 - **Four languages:** English, Spanish, French and Portuguese, at any time.
 - **Error report:** what failed on any device or on a customer's phone, inside Help.
 
@@ -62,9 +62,9 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 
 ## Tests
 
-GitHub runs them by itself: **Tests** on every change, and **Is everything up?** about every 15 minutes, which opens the live addresses and emails the owner if one stops answering.
+GitHub runs them by itself: **Tests** on every change, and **Is everything up?** about once an hour (GitHub picks the exact minute), which opens the live addresses and emails the owner if one stops answering.
 
-They open the real app in a browser with a pretend cloud and sell, refund, send to the kitchen, back up and restore, order online, work without internet, delete an account, and try every screen in four languages. To run them on your computer you need Node 22 or newer:
+They open the real app in a browser with a pretend cloud and sell, refund, send to the kitchen, back up and restore, order online, work without internet, keep and delete accounts, and try every screen in four languages. The main ones also run in the engine iPhones use. To run them on your computer you need Node 22 or newer:
 
 ```
 cd tests
