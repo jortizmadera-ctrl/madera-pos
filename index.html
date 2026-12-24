@@ -162,7 +162,7 @@ html:not(.noanim) .pkpill.hot::after { content: ""; position: absolute; inset: -
 /* Option 1 · the slides of show.js tell the story, so here the sign-in goes first and every row of the list opens its own slide */
 .ixfirst .ixhero { border-top: 1px solid var(--line); padding-top: 18px; }
 @media (min-width: 880px) { .ixfirst .ixsign { grid-area: 1 / 2; } .ixfirst .ixhero { grid-area: 1 / 1; border: 0; padding: 0; } }
-.ixfirst .ixfeat li { position: relative; cursor: pointer; } .ixsee { all: unset; cursor: pointer; font-weight: inherit; } .ixsee::after { content: ""; position: absolute; inset: -7px -6px; border-radius: 12px; } .ixsee:focus-visible::after { outline: 3px solid var(--accent); } @media (hover: hover) { .ixfirst .ixfeat li:hover b { color: var(--accent); } }
+.ixfirst .ixfeat li { position: relative; cursor: pointer; } .ixsee { all: unset; cursor: pointer; font-weight: inherit; } .ixsee::after { content: ""; position: absolute; inset: -7px -6px; border-radius: 12px; pointer-events: none; } .ixsee:focus-visible::after { outline: 3px solid var(--accent); } @media (hover: hover) { .ixfirst .ixfeat li:hover b { color: var(--accent); } }
 .ixbtn.ixwatch { margin: 0; padding: 6px 18px 6px 12px; line-height: 1.25; } .ixwatch svg { flex: none; width: 30px; height: 30px; } @media (min-width: 880px) { .ixbtn.ixwatch { grid-column: 1 / -1; width: auto; justify-self: center; } }
 .ixfirst .ixsign .ixtry { margin-top: 14px; }
 /* the page is the last slide: once it is in, its pieces arrive one after the other */
@@ -14313,7 +14313,7 @@ function gateSignIn(note, em) {
     <button type="button" class="ixlink" id="ixToAcs">‹ ${tx("Back to the accounts", "Volver a las cuentas")}</button>` : ""}
     <p class="ixnote">${tx("Madera POS only keeps what it needs on this device to run. No ads and no tracking.", "Madera POS solo guarda en este dispositivo lo que necesita para funcionar. Sin anuncios ni rastreo.")}</p></div>${first ? landHTML(true) + watchHTML() : ""}</div>`,
     () => {
-      if (note) gateMsg(note.t, note.ok); actsStart(); if (first) ixId("ixBody").querySelectorAll("[data-see]").forEach(b => { b.onclick = () => showPlay(b.dataset.see); });
+      if (note) gateMsg(note.t, note.ok); actsStart(); if (first) ixId("ixBody").querySelectorAll(".ixfeat li, .ixwatch").forEach(b => { b.onclick = () => showPlay(b.dataset.act || b.dataset.see); });
       const prov = async (p, btn) => { busy(btn, true); await gateProv(p); busy(btn, false); };
       if (kept) ixId("ixToAcs").onclick = () => gateAccounts(); if (em) { const w = ixId("ixPw"); if (w) try { w.focus(); } catch (e) {} }
       const g = ixId("ixGoogle"); if (g) g.onclick = () => { const p = new au.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); prov(p, g); };

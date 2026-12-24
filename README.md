@@ -47,6 +47,7 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | `index.html` | Madera POS, the whole application |
 | `pickup.html`, `pickup-sw.js`, `pickup.webmanifest`, `pickup-*` | Madera Pickup, the customers' ordering page (`/order/<business>`) |
 | `lang-frpt.json` | French and Portuguese, loaded only when used |
+| `show.js` | The slides that play by themselves on someone's first visit, and from the button at the bottom of the first page. Only that page loads it |
 | `config.js` | The one file you edit to run your own copy (Firebase project, who runs it, contact email) |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `404.html` | Search-engine and AI-crawler files, and a real "not found" page |
 | `sw.js` | Service worker for offline use. Bump its cache name when you change the app. |
