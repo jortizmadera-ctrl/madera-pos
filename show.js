@@ -161,6 +161,7 @@ const blink = t => [[t, "scaleY(1)"], [t + .06, "scaleY(.08)"], [t + .15, "scale
 { /* open */
   const s = "open"; T(s, ".sw", [[0, "translateY(-170u) rotate(0deg)"], [.26, null, null, "i"], [.72, "translateY(0u) rotate(0deg)", null, "o"], [.86, "translateY(-3u) rotate(5deg)", null, "io"], [1.12, "translateY(0u) rotate(-4deg)", null, "io"], [1.4, "rotate(2.4deg)", null, "io"], [1.66, "rotate(-1.2deg)", null, "io"], [1.86, "rotate(0deg)", null, "io"], [2.2, "rotate(-3deg)", null, "io"], [2.5, "rotate(2deg)", null, "io"], [2.78, "rotate(-1deg)", null, "io"], [3, "rotate(0deg)"]]);
   T(s, ".fl", [[1.62, "rotateX(0deg)", null, "io"], [2.14, "rotateX(-196deg)", null, "io"], [2.36, "rotateX(-172deg)", null, "io"], [2.54, "rotateX(-180deg)"]]);
+  T(s, ".ff", [[0, "rotateX(0deg)", 1], [1.834, null, 1], [1.835, null, 0]]); T(s, ".bb", [[0, "rotateX(180deg)", 0], [1.834, null, 0], [1.835, null, 1]]);      /* each face is seen only on its side of the turn: they change places when the board is edge-on, so no browser can show the wrong one */
   T(s, ".gl", [[0, "scale(.5)", 0], [1.9, null, 0, "o"], [2.4, "scale(1)", 1]]);
 }
 
