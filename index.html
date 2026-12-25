@@ -385,6 +385,41 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
 .totals .r { align-self: center; }
 @media (max-width: 520px) { #ticket .actions2 button { flex: 1 1 40%; } }
 @media (max-width: 600px) { .ordname:has(> #dvTips), .ordname:has(> #dvQc) { flex-wrap: wrap; } .ordname > #dvTips, .ordname > #dvQc { flex: 1 1 100% !important; } }
+/* ===== Version 8 · movement: numbers that roll, windows that grow out of what you touched, lists that rearrange themselves, Undo that brings things back, symbols that turn into one another; with a mouse, big buttons that lean toward it and a light that follows it.
+   Only position, size and transparency change, so it all stays smooth in Low Power Mode. The script that plays it is at the end, under the same title ===== */
+html.mo.mo .modal:not([hidden]), html.mo.mo .modal:not([hidden]) > .pcard, html.mo.mo .modal:not(#paidPop) > .pcard { animation: none; }      /* windows are played by the script, so they can turn around halfway */
+.moplate, .moghost, .moscrim, .mopic, .moglass, .mock, .moedge, .spot { display: none; }
+@media screen {
+  .modal[hidden].wnout { display: flex !important; pointer-events: none; }      /* a window that is leaving: for the app it is already closed */
+  .moplate { display: block; position: absolute; box-sizing: border-box; pointer-events: none; transform-origin: 0 0; will-change: transform, opacity; }
+  .modal > .moplate { z-index: -1; } .moscrim { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; will-change: opacity; }
+  .modal.modal.modal.wnfx:not(#x) { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; } .modal.wnpl > .pcard { box-shadow: none !important; border-color: transparent !important; }
+  .moplate > i { position: absolute; inset: 0; border-radius: inherit; will-change: opacity; }
+  .moghost { display: block !important; position: fixed !important; margin: 0 !important; padding: 0 !important; border: 0 !important; max-height: none !important; overflow: visible !important; pointer-events: none; z-index: 4; will-change: transform, opacity; }
+  .moedge { display: block; position: fixed; pointer-events: none; will-change: transform; }
+  .mopic.mopic { display: contents; } .vwout { pointer-events: none; margin: 0 !important; will-change: opacity; }
+  .spot { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+  .spot > i { position: absolute; left: -190px; top: -190px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 24%, transparent), transparent); will-change: transform; }
+  .tile.main > .spot > i, .primaryb > .spot > i { background: radial-gradient(closest-side, rgba(255,255,255,.3), transparent); }
+  .lit { position: relative; isolation: isolate; } .spot.on { opacity: 1; }
+  .moglass { display: block; position: absolute; border-radius: 31px; background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); box-shadow: var(--glassl); transform-origin: 0 50%; pointer-events: none; will-change: transform, opacity; } .tbar .tbcap.moopen { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mock { display: block; position: absolute; overflow: hidden; pointer-events: none; will-change: transform; } .mock > i { position: absolute; left: 0; top: 0; margin: 0; will-change: transform; }
+  html.mo:not(.noanim) .mag { transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .16s, translate .26s cubic-bezier(.2,.8,.2,1); }
+}
+/* a digit on its way: the real one is there, see-through, and a strip of digits goes by in its place (it is drawn by the style, so the text never says anything else) */
+#pay, .prow > b, .pgrid b { font-variant-numeric: tabular-nums; }
+.nr { white-space: nowrap; } .nr > b { font: inherit; display: inline-block; position: relative; padding: 0 .14em; margin: 0 -.14em; -webkit-text-fill-color: transparent; -webkit-mask-image: linear-gradient(transparent, #000 .14em, #000 calc(100% - .14em), transparent); mask-image: linear-gradient(transparent, #000 .14em, #000 calc(100% - .14em), transparent); }
+.nr > b::before { content: attr(data-n); content: attr(data-n) / ""; position: absolute; left: 0; right: 0; top: calc(var(--k) * 100%); white-space: pre; text-align: center; -webkit-text-fill-color: currentColor; will-change: transform; }
+/* the time left to undo */
+.toast.hasundo { overflow: hidden; } @media (prefers-reduced-motion: no-preference) { html:not(.noanim) .toast.hasundo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--bg) 55%, transparent); transform-origin: 0 50%; animation: moLeft 6s linear both; } }
+@keyframes moLeft { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+/* small menus grow from the button that opens them */
+@keyframes moMenu { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { html:not(.noanim) .oqpop:not([hidden]) { transform-origin: 100% 0; animation: moMenu .22s cubic-bezier(.2,.8,.2,1); } html:not(.noanim) .pmenu { animation: moMenu .2s cubic-bezier(.2,.8,.2,1); } }
+/* two pictures of one symbol, one over the other, while it changes */
+.tbic { position: relative; display: grid; place-items: center; font-weight: inherit; } .tbic > .moold { position: absolute; inset: 0; margin: auto; }
+.tbar.tbmv button .tbic { will-change: transform; }
+.mogl { display: inline-block; }
 /* the button that deletes every deleted order for good, and the question that names them */
 .ico-trash{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6'/%3E%3C/svg%3E")}
 #listBody button.purgeall { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 460px; min-height: 48px; margin: 12px 0 4px; padding: 10px 16px; border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--danger) 10%, var(--panel)); color: var(--danger); font: inherit; font-weight: 700; }
@@ -2312,7 +2347,8 @@ const DEFAULT_MENU = JSON.stringify({ food: M.Food, drinks: M.Drinks, sides: SID
 const LANGKEY = "indexpos-lang-v1";
 const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español", fr: "Français", pt: "Português" }, LOCMAP = { en: "en-US", es: "es-PR", fr: "fr-FR", pt: "pt-BR" };
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
-const LXD = Object.create(null); LXD["Version 7.9 · Someone who opens Madera POS for the first time sees what it does in half a minute: slides that play by themselves and end in the sign-in. To watch them again, the button is at the bottom of that page. On phones, the sign-in goes first now."] = ["Version 7.9 · Qui ouvre Madera POS pour la première fois voit ce qu’il fait en une demi-minute : des diapositives qui défilent toutes seules et mènent à la connexion. Pour les revoir, le bouton est tout en bas de cette page. Sur téléphone, la connexion passe maintenant en premier.", "Versão 7.9 · Quem abre o Madera POS pela primeira vez vê o que ele faz em meio minuto: slides que passam sozinhos e terminam na parte de entrar. Para ver de novo, o botão fica no fim dessa página. No celular, a parte de entrar agora vem primeiro."];
+const LXD = Object.create(null); LXD["Version 8 · Everything moves with your hand now. Amounts roll to their new number. A window grows out of what you tapped and goes back into it. Lists glide to their new order, and Undo brings the item back from where it went. Tap again halfway and it turns around, so nothing makes you wait. With a mouse, the big buttons lean toward it and a soft light follows it. To turn it off: Display > Smooth animations."] = ["Version 8 · Tout bouge maintenant avec votre main. Les montants défilent jusqu’à leur nouveau chiffre. Une fenêtre grandit à partir de ce que vous avez touché et y retourne. Les listes glissent vers leur nouvel ordre, et Annuler ramène l’article de là où il est parti. Touchez encore à mi-chemin et tout fait demi-tour : rien ne vous fait attendre. Avec une souris, les grands boutons se penchent vers elle et une lumière douce la suit. Pour l’arrêter : Affichage > Des animations fluides.", "Versão 8 · Agora tudo se move com a sua mão. Os valores rolam até o número novo. Uma janela cresce a partir do que você tocou e volta para lá. As listas deslizam para a nova ordem, e Desfazer traz o item de onde ele saiu. Toque de novo no meio do caminho e ele dá meia-volta: nada faz você esperar. Com um mouse, os botões grandes se inclinam para ele e uma luz suave o segue. Para desligar: Exibição > Animações suaves."];
+LXD["Version 7.9 · Someone who opens Madera POS for the first time sees what it does in half a minute: slides that play by themselves and end in the sign-in. To watch them again, the button is at the bottom of that page. On phones, the sign-in goes first now."] = ["Version 7.9 · Qui ouvre Madera POS pour la première fois voit ce qu’il fait en une demi-minute : des diapositives qui défilent toutes seules et mènent à la connexion. Pour les revoir, le bouton est tout en bas de cette page. Sur téléphone, la connexion passe maintenant en premier.", "Versão 7.9 · Quem abre o Madera POS pela primeira vez vê o que ele faz em meio minuto: slides que passam sozinhos e terminam na parte de entrar. Para ver de novo, o botão fica no fim dessa página. No celular, a parte de entrar agora vem primeiro."];
 LXD["Version 7.8 · On phones, the buttons at the top of the Main Menu are one small row with icons, so Register Order comes first. On the first page, each symbol shows what its feature does. The animations stay smooth on an iPhone in Low Power Mode."] = ["Version 7.8 · Sur téléphone, les boutons en haut du menu principal tiennent sur une petite rangée avec des icônes, pour que l’enregistrement des commandes passe en premier. Sur la première page, chaque symbole montre ce que fait sa fonction. Les animations restent fluides sur un iPhone en mode économie d’énergie.", "Versão 7.8 · No celular, os botões do alto do menu principal ficam em uma única fileira pequena com ícones, para que Registrar pedido venha primeiro. Na primeira página, cada símbolo mostra o que a sua função faz. As animações continuam suaves em um iPhone no modo de pouca energia."];
 LXD["Version 7.6 · Opening a new business takes three answers now: your name, the business's name and its kind. The address, the phone and the rest are in Customizations > Your business. The browser tab says Madera POS instead of “Who is working?”, and the Main Menu fills the screen better on short phones."] = ["Version 7.6 · Ouvrir un nouveau commerce ne demande plus que trois réponses : votre prénom, le nom du commerce et son type. L’adresse, le téléphone et le reste se trouvent dans Personnalisations > Votre entreprise. L’onglet du navigateur affiche Madera POS au lieu de « Qui travaille ? », et le menu principal remplit mieux l’écran des petits téléphones.", "Versão 7.6 · Abrir um novo negócio agora pede só três respostas: o seu nome, o nome do negócio e o tipo. O endereço, o telefone e o resto ficam em Personalizações > Sua empresa. A aba do navegador mostra Madera POS em vez de “Quem está trabalhando?”, e o menu principal aproveita melhor a tela em celulares mais curtos."];
 LXD["Version 7.5 · On a phone, the Total bar no longer covers the Charge button, and the reports use the whole screen instead of hiding their amounts off the edge. Ready and Served are easy to see again on the kitchen screen, and a new owner goes straight in after making the PIN."] = ["Version 7.5 · Sur un téléphone, la barre du total ne cache plus le bouton Encaisser, et les rapports utilisent tout l’écran au lieu de cacher leurs montants hors du bord. Prêt et Servi sont de nouveau bien visibles sur l’écran de cuisine, et un nouveau propriétaire entre directement après avoir créé son code PIN.", "Versão 7.5 · No celular, a barra do total não cobre mais o botão Cobrar, e os relatórios usam a tela toda em vez de esconder os valores fora da borda. Pronto e Servido voltaram a ficar bem visíveis na tela da cozinha, e um novo dono entra direto depois de criar o PIN."];
@@ -2686,7 +2722,7 @@ function findItem(catName, n, s) {
 }
 
 function renderOrder() {
-  const t = calc();
+  moKeep("lines"); const t = calc();
   const hpv = editingId && opens.find(x => x.id === editingId), hfq = {}; tixOf(hpv).forEach(x => x.items.forEach(i => { hfq[i.key] = (hfq[i.key] || 0) + i.qty; }));
   const canHold = l => stationOf(lkey(l)) !== "none" && l.qty - Math.max(0, hfq[lkey(l)] || 0) > 0;
   const wo = waiterOn(), wl = wmList(), showP = !wl || wtrCfg().prices;
@@ -2707,7 +2743,7 @@ function renderOrder() {
     const fi = order.findIndex(l => l.key === flashKey), el = fi >= 0 ? $("lines").querySelector('.line[data-li="' + fi + '"]') : null; flashKey = null;
     if (el && fx.anim) { el.classList.add("flash"); requestAnimationFrame(() => { try { const box = $("lines"), r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.bottom > b.bottom) box.scrollBy({ top: r.bottom - b.bottom, behavior: "smooth" }); else if (r.top < b.top) box.scrollBy({ top: r.top - b.top, behavior: "smooth" }); } catch (e) {} }); }
   }
-  { const tt = money(t.grand); if (lastTot !== null && tt !== lastTot) { bumpEl($("tot")); bumpEl($("barTot")); } lastTot = tt; }
+  { const tt = money(t.grand); if (lastTot !== null && tt !== lastTot && !moOn()) { bumpEl($("tot")); bumpEl($("barTot")); } lastTot = tt; }
   $("sub").textContent = money(t.sub);
   $("tax").textContent = money(t.tax);
   $("tipAmt").textContent = money(t.tip);
@@ -3613,6 +3649,7 @@ function doPrintKitchen(id) {
   clearTimeout(printClearT); $("printArea").innerHTML = kitchenTicketHTML(f.t, f.o); posPrint();
 }
 function renderKds() {
+  moKeep("kds");
   const C = lateCfg(), TH = t => (t.st === "bar" && C.bar) ? C.bar : C, all0 = tixAll(), notes = all0.filter(r => r.t.cx), allTix = all0.filter(r => !r.t.cx);
   const noteNew = notes.filter(r => r.t.s !== "served"), noteOld = notes.filter(r => r.t.s === "served");
   const activeTix = allTix.filter(r => r.t.s !== "served");
@@ -3722,15 +3759,16 @@ const reduceMotion = () => { try { if (dvc.er) return true; } catch (e) {} try {
 const paidCfg = p => { p = p || (look && look.paid) || {}; let n = p.sec == null || p.sec === "" ? 15 : Math.round(+p.sec); n = n > 0 ? Math.max(3, Math.min(120, n)) : 0; return { sec: n, smooth: p.anim !== "instant" && fx.anim && !reduceMotion() }; };
 const PP_C = 100.53;   /* the ring's length: 2 x pi x 16 */
 const ppFromSale = s => ({ id: s.id, no: s.no, label: lblOf(s) || "", cash: s.method === "Cash", total: s.total, tendered: s.tendered, change: s.change || 0, pay: payLabel(s), gift: s.gift ? Math.max(0, giftBal(s.gift) || 0) : null });
+let ppWipe = 0;
 function ppHide() {
   if (rcStopFn) { rcStopFn(); rcStopFn = null; } clearTimeout(ppTimer); ppDone = null; ppBusy = false;
-  const el = $("paidPop"); if (!el) return; el.hidden = true; const c = $("ppCard"); if (c) { c.className = "pcard ppcard"; c.innerHTML = ""; }
+  const el = $("paidPop"); if (!el) return; const go = !el.hidden && moOn(); el.hidden = true; const c = $("ppCard"), wipe = () => { if (c && el.hidden) { c.className = "pcard ppcard"; c.innerHTML = ""; } }; if (go || ppWipe) { if (!ppWipe) ppWipe = setTimeout(() => { ppWipe = 0; wipe(); }, 420); } else wipe();
 }
 function ppClose() {
   const el = $("paidPop"); if (!el || el.hidden || ppBusy) return; ppBusy = true;
   if (rcStopFn) { rcStopFn(); rcStopFn = null; }
   const fn = ppDone; ppDone = null; const fin = () => { ppHide(); if (fn) { try { fn(); } catch (e) {} } };
-  if (ppSmooth) { const c = $("ppCard"); c.classList.remove("pp-in"); c.classList.add("pp-out"); ppTimer = setTimeout(fin, 210); } else fin();
+  if (ppSmooth && !moOn()) { const c = $("ppCard"); c.classList.remove("pp-in"); c.classList.add("pp-out"); ppTimer = setTimeout(fin, 210); } else fin();
 }
 function ppShow(d, cfg, onClose) {
   const el = $("paidPop"), card = $("ppCard"); if (!el || !card) return; ppHide();
@@ -4253,14 +4291,14 @@ function ordDetailHTML(it) {
     <div class="odfoot"><div class="oact">${actHTML(it)}</div></div>`;
 }
 function paintOrd(keepScroll) {
-  const box = $("ordDetail"); if (!box) return;
+  const box = $("ordDetail"); if (!box) return; moKeep("odl");
   const it = ordFind(selOrd), top = keepScroll ? box.scrollTop : 0;
   box.innerHTML = ordDetailHTML(it); box.scrollTop = top;
   document.querySelectorAll("#listBody .orow.cmp").forEach(r => { const on = !!it && r.dataset.pick === it.kind + ":" + it.id; r.classList.toggle("sel", on); r.setAttribute("aria-pressed", String(on)); });
   const sp = document.querySelector("#listBody .ordsplit"); if (sp) sp.classList.toggle("page", ordPage);
 }
-function openOrdPage() { ordPage = true; document.documentElement.classList.add("ordpg"); }
-function closeOrdPage() { if (!ordPage) return; ordPage = false; selOrd = null; askLn = mvLn = noteLn = null; document.documentElement.classList.remove("ordpg"); paintOrd(); }
+function openOrdPage() { ordPage = true; document.documentElement.classList.add("ordpg"); moOrd(true); }
+function closeOrdPage() { if (!ordPage) return; ordPage = false; if (selOrd) moOrd(false, selOrd.kind + ":" + selOrd.id); selOrd = null; askLn = mvLn = noteLn = null; document.documentElement.classList.remove("ordpg"); paintOrd(); }
 function pickOrd(s) {
   const p = String(s).split(":"); selOrd = { kind: p[0], id: +p[1] }; askLn = mvLn = noteLn = null;
   if (!ordWide()) openOrdPage();
@@ -4387,7 +4425,7 @@ function delOne(kind, id, note) {
   });
 }
 function renderList() {
-  RM = refMap();
+  moKeep("list"); moKeep("odl"); RM = refMap();
   if (view === "open" && dsp.ord === "none") view = "all";
   const dv = view === "deleted", tx = view === "paid", all = view === "all";
   $("listTitle").textContent = dv ? L2("Deleted Orders", "Órdenes Eliminadas") : tx ? L2("Transactions", "Transacciones") : all ? L2("Orders", "Órdenes") : L2("Open Orders", "Órdenes Abiertas");
@@ -4870,7 +4908,7 @@ function openDetail(kind, id) {
     `<div class="sendbox"><h4>Receipt</h4><div class="chips pf" translate="no" aria-label="Receipt language"><button type="button" data-rcl="en" aria-pressed="${!rcEs()}">English</button><button type="button" data-rcl="es" aria-pressed="${rcEs()}">Español</button></div><button type="button" id="dtPrint">Print</button>${shareControls}</div>`;
   $("detailModal").hidden = false;
 }
-function closeDetail() { $("detailModal").hidden = true; dtTarget = null; $("dtBody").innerHTML = ""; }
+function closeDetail() { $("detailModal").hidden = true; dtTarget = null; const wipe = () => { if ($("detailModal").hidden) $("dtBody").innerHTML = ""; }; if (moOn()) setTimeout(wipe, 600); else wipe(); }
 function openLink(href) { window.__lastLink = href; const a = document.createElement("a"); a.href = href; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
 async function copyTextSafe(txt) {
   try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); return true; } } catch (e) {}
@@ -5859,6 +5897,7 @@ function tabBlurb() {
   return `<p class="pinnote">${esc(x.p)} <button type="button" class="ghost" data-ctab="help">${esc(L2("What does each button do?", "¿Qué hace cada botón?"))}</button></p>`;
 }
 function renderCustom() {
+  moKeep("rl");
   const adm = isAdmin(user), L = look || {};
   const tabs = [["look", "Appearance"], ["layout", "Layout"], ["rcpt", "Receipts"], ["lang", "Language"], ["bar", "Tips, checks and the bar"], ["rules", "Category rules"], ["d4", "Speed and safety"], ["team", L2("Team and goals", "Equipo y metas")], ["modes", L2("Saved modes and backups", "Modos guardados y respaldos")], ["device", L2("This device", "Este dispositivo")], ["footer", "Footer & Branding"], ["shop", L2("Shop check", "Revisión del negocio")], ["help", L2("What does it do?", "¿Qué hace cada cosa?")]];
   let h = custNavHTML();
@@ -6098,6 +6137,7 @@ function laySideMove(id, d) {
   const a = lay.o.indexOf(id), b = lay.o.indexOf(sid[j]); [lay.o[a], lay.o[b]] = [lay.o[b], lay.o[a]]; applyHome();
 }
 function applyHome() {
+  if (lay) moKeep("tiles");
   const L = lay || homeLayout(); drawCards(L.c); drawSide(L.c, L.o);
   const tiles = homeTiles(), ids = tiles.map(tileId);
   const order = withSum(L.o.filter(i => ids.includes(i)).concat(ids.filter(i => !L.o.includes(i))), L.o);
@@ -6643,6 +6683,7 @@ function go(v, fromBack) {
     if (v === "home") navHistory = [];
     else navHistory.push(view);
   }
+  const moGo = moLeave(v, fromBack), moNew = view !== v;
   view = v; setTimeout(() => { try { tbarPaint(); } catch (e) {} }, 0); staffAsk = null; selOrd = null; askLn = mvLn = noteLn = null; if (ordPage) { ordPage = false; document.documentElement.classList.remove("ordpg"); }
   if (lay && v !== "home") { lay = null; layDrag = null; }
   if (v !== "custom") { regDraft = null; regDrag = null; }
@@ -6686,7 +6727,8 @@ function go(v, fromBack) {
   renderTabs();
   tick();
   devHooks();
-  window.scrollTo({ top: 0 });
+  if (v === "home") try { homePages(); } catch (e) {}      /* the notices on top are in by now: the buttons get their height once, and keep it */
+  window.scrollTo({ top: 0 }); if (moNew) moFresh(); if (moGo) moGo();
 }
 
 document.addEventListener("click", e => {
@@ -6963,7 +7005,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 7.9", APP_BUILD = "2026-12-24", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 8", APP_BUILD = "2026-12-25", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
   const ios = /iPhone|iPad|iPod/.test(u), ipad = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
@@ -10080,7 +10122,7 @@ function syncNowRun() {
   syncNowT = setTimeout(() => {
     bs.forEach(b => { b.disabled = false; }); paintStatus();
     const n = waitN, why = curWhy ? (lang === "es" ? curWhy[1] : curWhy[0]) : "";
-    if (!n && curSt === "live") toast(before ? L2("Done. All " + before + " changes were sent and this device is up to date.", "Listo. Se enviaron los " + before + " cambios y este equipo está al día.") : L2("Done. This device is up to date.", "Listo. Este equipo está al día."));
+    if (!n && curSt === "live") moSynced(); if (!n && curSt === "live") toast(before ? L2("Done. All " + before + " changes were sent and this device is up to date.", "Listo. Se enviaron los " + before + " cambios y este equipo está al día.") : L2("Done. This device is up to date.", "Listo. Este equipo está al día."));
     else toast((n ? L2(n + (n === 1 ? " change is" : " changes are") + " still waiting. ", (n === 1 ? "Todavía queda " : "Todavía quedan ") + n + (n === 1 ? " cambio pendiente. " : " cambios pendientes. ")) : "") + (why || L2("Firebase hasn't answered yet. Check the internet and try again.", "Firebase todavía no contesta. Revisa el internet e intenta de nuevo.")) + " " + L2("Details: Customizations > Device check.", "Detalles: Personalización > Revisión del dispositivo."));
     if (typeof view !== "undefined" && view === "custom") { try { renderCustom(); } catch (e) {} }
   }, 9000);
@@ -11269,7 +11311,7 @@ applyDevice();
 /* ---- Swipe left or right to move to the next page (touch screens). On the register's item grid it changes the category; on other screens it changes the screen. ---- */
 let swp = null;
 const hScroller = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if (/(auto|scroll)/.test(cs.overflowX) && n.scrollWidth > n.clientWidth + 2) return true; } return false; };
-const swSlide = (el, dir) => { if (!el || !fx.anim) return; el.classList.remove("swl", "swr"); void el.offsetWidth; el.classList.add(dir > 0 ? "swl" : "swr"); setTimeout(() => el.classList.remove("swl", "swr"), 260); };
+const swSlide = (el, dir) => { if (!el || !fx.anim) return; if (moOn()) { moSwipe(el, dir > 0 ? 1 : -1); return; } el.classList.remove("swl", "swr"); void el.offsetWidth; el.classList.add(dir > 0 ? "swl" : "swr"); setTimeout(() => el.classList.remove("swl", "swr"), 260); };
 function swipePage(dir, grid) {
   if (ordPage) { if (dir < 0) closeOrdPage(); return; }   /* an order page is open: swipe right goes back, swipe left does nothing */
   if (view === "pos") {
@@ -12738,7 +12780,7 @@ function okInPlace(msg) {
   const tag = lastTag, find = () => { const v = b => b && b.isConnected && b.offsetParent !== null; return v(lastBtn) ? lastBtn : [...document.querySelectorAll("button")].find(b => v(b) && b.cloneNode(false).outerHTML === tag); };
   setTimeout(() => {
     const b = find(); if (!b) { toastRaw(m); return; }
-    if (b.dataset.okfx == null) { const h = b.innerHTML; b.dataset.okfx = "1"; b.innerHTML = '<i class=ico-check aria-hidden=true></i> ' + esc(L4("Saved", "Guardado", "Enregistré", "Salvo")); b.classList.add("okfx"); setTimeout(() => { b.innerHTML = h; delete b.dataset.okfx; b.classList.remove("okfx"); }, 1400); }
+    if (b.dataset.okfx == null) { const h = b.innerHTML; b.dataset.okfx = "1"; b.innerHTML = '<i class=ico-check aria-hidden=true></i> ' + esc(L4("Saved", "Guardado", "Enregistré", "Salvo")); b.classList.add("okfx"); moCheck(b.firstElementChild); setTimeout(() => { b.innerHTML = h; delete b.dataset.okfx; b.classList.remove("okfx"); }, 1400); }
     try { announce(m); } catch (e) {} haptic();
   }, 40);
   return true;
@@ -12747,7 +12789,7 @@ function okInPlace(msg) {
 function undoToast(msg, fn) {
   const t = document.getElementById("toast"); t.textContent = ""; const s = document.createElement("span"), b = document.createElement("button");
   s.textContent = msg; b.type = "button"; b.className = "undob"; b.textContent = L4("Undo", "Deshacer", "Annuler", "Desfazer"); t.append(s, b); t.classList.add("hasundo"); t.removeAttribute("aria-hidden"); t.hidden = false;
-  b.onclick = () => { clearTimeout(toast.h); undoOff(); t.hidden = true; try { fn(); } catch (e) { console.warn("Undo", e); } };
+  b.onclick = () => { clearTimeout(toast.h); undoOff(); t.hidden = true; MO.back = true; try { fn(); } catch (e) { console.warn("Undo", e); } queueMicrotask(() => { MO.back = false; }); };
   try { announce(msg); } catch (e) {} clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; undoOff(); }, 6000);
 }
 function undoOff() { const t = document.getElementById("toast"); if (t.classList.contains("hasundo")) { t.classList.remove("hasundo"); t.textContent = ""; t.setAttribute("aria-hidden", "true"); } }
@@ -12772,7 +12814,7 @@ function removeWithUndo(id, k) {
   const PH = window.matchMedia ? matchMedia("(max-width: 700px)") : null, SKIP = ["authModal", "pinModal", "paidPop", "askModal"];
   const CL = /^(cancel|cancelar|close|cerrar|annuler|fermer|fechar)$/i, txt = b => (b.textContent || "").trim();
   function build(m) {
-    const card = m.querySelector(":scope > .pcard"); if (!card) return;
+    const card = m.querySelector(":scope > .pcard"); if (!card || m.classList.contains("wnout")) return;      /* it keeps its bar until it has left */
     let bar = card.querySelector(":scope > .shbar");
     const off = () => { if (bar) bar.remove(); card.querySelectorAll(".shmoved").forEach(x => x.classList.remove("shmoved")); m.__shsig = ""; if (m.hidden) card.classList.remove("shfull", "noin"); };
     if (!PH || !PH.matches || m.hidden || SKIP.includes(m.id)) return off();
@@ -12793,7 +12835,7 @@ function removeWithUndo(id, k) {
     if (ok) { bo.textContent = txt(ok); bo.onclick = () => ok.click(); } else bo.style.visibility = "hidden";
     bt.textContent = title;
   }
-  const mo = window.MutationObserver ? new MutationObserver(recs => { const seen = new Set(); recs.forEach(r => { if (r.target.closest && r.target.closest(".shbar")) return; const m = r.target.closest && r.target.closest(".modal"); if (m && !seen.has(m)) { seen.add(m); setTimeout(() => build(m), 0); } }); }) : null;
+  const mo = window.MutationObserver ? new MutationObserver(recs => { const seen = new Set(); recs.forEach(r => { if (r.target.closest && r.target.closest(".shbar")) return; const m = r.target.closest && r.target.closest(".modal"); if (m && !seen.has(m)) { seen.add(m); if (r.type === "attributes" && !m.hidden) try { build(m); } catch (e) {} setTimeout(() => build(m), 0); } }); }) : null;
   function watch() { if (!mo) return; document.querySelectorAll(".modal").forEach(m => { if (!m.__shw) { m.__shw = 1; mo.observe(m, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true }); } }); }
   onReady(() => { watch(); setInterval(watch, 4000); });
   if (PH && PH.addEventListener) PH.addEventListener("change", () => document.querySelectorAll(".modal").forEach(build));
@@ -12810,7 +12852,280 @@ addEventListener("scroll", () => document.documentElement.classList.toggle("scro
 /* the keyboard shows the right key: Search in search boxes, Done in the rest; no capital letter in email boxes */
 document.addEventListener("focusin", e => { const i = e.target; if (!(i instanceof HTMLInputElement)) return; if (!i.hasAttribute("enterkeyhint")) i.setAttribute("enterkeyhint", i.type === "search" ? "search" : "done"); if (["email", "url", "password"].includes(i.type) && !i.hasAttribute("autocapitalize")) { i.setAttribute("autocapitalize", "none"); i.setAttribute("autocorrect", "off"); } });
 /* a new line on the order lights up for a moment where it lands */
-onReady(() => { const L = document.getElementById("lines"); if (!L || !window.MutationObserver) return; let n0 = L.children.length; new MutationObserver(() => { const n = L.children.length; if (n > n0 && n0 >= 0) { const el = L.lastElementChild; if (el) { el.classList.add("justadded"); setTimeout(() => el.classList.remove("justadded"), 800); } } n0 = n; }).observe(L, { childList: true }); });
+onReady(() => { const L = document.getElementById("lines"); if (!L || !window.MutationObserver) return; let n0 = L.children.length; new MutationObserver(() => { const n = L.children.length; if (n > n0 && n0 >= 0 && !moOn()) { const el = L.lastElementChild; if (el) { el.classList.add("justadded"); setTimeout(() => el.classList.remove("justadded"), 800); } } n0 = n; }).observe(L, { childList: true }); });
+
+/* ===== Version 8 · movement =====
+   Numbers roll to their new amount. A window grows out of what you touched and goes back into it. Lists glide to their new order. Undo brings a line back from where it went. A symbol turns into the next one.
+   With a mouse, the big buttons lean toward it and a soft light follows it over the cards.
+   Nothing waits for a movement: the real text and the real buttons are in place before it starts, and it can turn around halfway: a new tap goes on from where things are at that moment.
+   Only position, size and transparency change, so it stays smooth in Low Power Mode. Smooth animations (in Display) and Reduce Motion (in the device) turn all of it off ===== */
+var MO_OK = typeof Element.prototype.animate === "function" && "inert" in HTMLElement.prototype && !!window.MutationObserver, MO_E = "cubic-bezier(.2,.8,.2,1)", MO_G = "cubic-bezier(.3,.3,.05,1)";      /* MO_G starts a little slower, so the eye catches where a window comes from */
+var MO = { rm: window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null, mouse: window.matchMedia ? matchMedia("(hover: hover) and (pointer: fine)") : null, src: null, back: false, k: {}, ctx: {}, out: new Map(), num: {} };
+if (MO_OK) document.documentElement.classList.add("mo");
+function moOn() { return !!MO_OK && !document.hidden && !document.documentElement.classList.contains("noanim") && !(MO.rm && MO.rm.matches); }
+/* plays on an element and leaves nothing behind: at the end the element is exactly as it was */
+function moPlay(el, kf, ms, o, end) {
+  const a = el.animate(kf, Object.assign({ duration: ms, easing: MO_E, fill: "both" }, o)), fin = () => { if (a.mo) return; a.mo = 1; clearTimeout(t); a.cancel(); if (end) end(); }, t = setTimeout(fin, ms + ((o && o.delay) || 0) + 500);
+  a.onfinish = fin; a.stop = () => { a.mo = 1; clearTimeout(t); a.onfinish = null; a.cancel(); }; return a;
+}
+const moBox = r => ({ x: r.left, y: r.top, w: Math.max(1, r.width), h: Math.max(1, r.height) }), moAll = () => ({ x: 0, y: 0, w: innerWidth, h: innerHeight });
+const moFit = (a, b) => `translate(${(a.x - b.x).toFixed(1)}px, ${(a.y - b.y).toFixed(1)}px) scale(${(a.w / b.w).toFixed(4)}, ${(a.h / b.h).toFixed(4)})`;      /* how b has to be moved and sized to lie on a */
+const moIn = b => b.w > 5 && b.h > 5 && b.x + b.w > 0 && b.x < innerWidth && b.y + b.h > 0 && b.y < innerHeight;
+const moSee = el => { const r = el && el.getClientRects().length ? el.getBoundingClientRect() : null; return !!r && moIn(moBox(r)); };
+const moInk = el => { const c = getComputedStyle(el).backgroundColor; return /, 0\)$|transparent/.test(c) ? "" : c; };
+
+/* ---- numbers: each digit that changed rolls to the new one, up when the amount grows and down when it drops ---- */
+const nrTok = s => [...String(s).matchAll(/\d[\d.,]*/g)].map(m => ({ i: m.index, t: m[0].replace(/[.,]+$/, "") })), nrVal = t => parseFloat(t.replace(/,/g, "")) || 0, nrDot = t => { const i = t.lastIndexOf("."); return i < 0 ? t.length : i; };
+const nrMod = n => ((n % 10) + 10) % 10, nrAt = c => { const p = c.an.effect.getComputedTiming().progress; return p == null ? c.to : c.from + (c.to - c.from) * p; };
+/* was: what it said before. st: the digits of the element it replaces, if they were still rolling (they go on from where they are) */
+function nrGo(el, was, st, ms) {
+  if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) return null;
+  const now = el.textContent, A = nrTok(was), B = nrTok(now), node = el.firstChild, w = document.createElement("span"), S = { w, node, cols: {} }; let at = 0, last = null; ms = ms || 460;
+  if (!B.length || A.length !== B.length) return null; w.className = "nr"; w.setAttribute("translate", "no");
+  B.forEach((b, n) => {
+    const a = A[n].t, da = nrDot(a), db = nrDot(b.t), up = nrVal(b.t) >= nrVal(a); w.append(now.slice(at, b.i)); at = b.i + b.t.length;
+    [...b.t].forEach((ch, j) => {
+      const id = n + ":" + (j - db), o = a[da + j - db], c = st && st.cols[id], old = o >= "0" && o <= "9"; if (!(ch >= "0" && ch <= "9")) { w.append(ch); return; }
+      let from = c ? nrAt(c) : old ? +o : null, to = +ch; if (from !== null && Math.abs(from - Math.round(from)) < .01 && nrMod(Math.round(from)) === to) { w.append(ch); return; }
+      const d = document.createElement("b"); d.textContent = ch;
+      if (from === null) { from = to = +ch; from -= up ? .7 : -.7; } else if (up) { to = Math.ceil(from - .01); while (nrMod(to) !== +ch) to++; } else { to = Math.floor(from + .01); while (nrMod(to) !== +ch) to--; }
+      const lo = old || c ? Math.floor(Math.min(from, to)) : to, hi = old || c ? Math.ceil(Math.max(from, to)) : to; d.dataset.n = Array.from({ length: hi - lo + 1 }, (_, k) => nrMod(lo + k)).join("\n"); d.style.setProperty("--k", lo - to);      /* the digits it goes by, one under the other */
+      w.append(d); S.cols[id] = { from, to, d, len: hi - lo + 1, fresh: !(old || c) };
+    });
+  });
+  w.append(now.slice(at)); if (!Object.keys(S.cols).length) return null; w.normalize(); el.replaceChildren(w); el.__nr = S;
+  Object.values(S.cols).forEach(c => { c.an = last = moPlay(c.d, [{ transform: `translateY(${((c.to - c.from) * 100 / c.len).toFixed(2)}%)`, opacity: c.fresh ? 0 : 1 }, { transform: "translateY(0%)", opacity: 1 }], ms, { pseudoElement: "::before", easing: "cubic-bezier(.16,1,.3,1)" }); });
+  const end = last.onfinish; last.onfinish = () => { end(); if (el.__nr !== S) return; el.__nr = null; if (w.parentNode === el) el.replaceChildren(node); }; return S;
+}
+/* the amounts that stay in place: the total, the bar on phones, Charge. (Nothing is measured here, so a tap costs nothing more: the browser keeps el.__see up to date) */
+function nrSee(el) {
+  const t = el.textContent, was = el.__nrT, S = el.__nr; el.__nrT = t; if (t === was && !(S && S.w.parentNode !== el)) return;
+  el.__nr = null; if (was == null || el.__see === false || !moOn()) return; if (!moGlyph(el, was)) nrGo(el, was, S);
+}
+/* the amounts inside something that is drawn again each time: the one with the same name before it gives the old amount */
+const nrKey = e => { const p = e.previousElementSibling, r = e.closest(".prow, .pgrid > div") || e, h = (() => { let n = r; while ((n = n.previousElementSibling)) if (/^H\d$/.test(n.tagName)) return n.textContent; return ""; })(); return h + "|" + (p ? p.textContent : ""); };
+function nrSlots(box, sel, id) {
+  const M = MO.num[id] || (MO.num[id] = new Map()), n = new Map(); if (!box.getClientRects().length) return;
+  box.querySelectorAll(sel).forEach(e => { let k = nrKey(e); const c = (n.get(k) || 0) + 1; n.set(k, c); if (c > 1) k += "#" + c; const o = M.get(k), t = e.textContent; M.set(k, { t, e }); if (o && (o.t !== t || (o.e.__nr && o.e !== e)) && moOn() && moSee(e) && !moGlyph(e, o.t)) nrGo(e, o.t, o.e.__nr); });
+}
+/* ---- symbols written as a letter: the arrow of "More options" turns over, the page of "Bigger receipt" changes side ---- */
+const MO_GL = { "▾▴": "rotate(180deg)", "▴▾": "rotate(-180deg)", "▼▲": "rotate(180deg)", "▲▼": "rotate(-180deg)", "◨◧": "scaleX(-1)", "◧◨": "scaleX(-1)" };
+function moGlyph(el, was) {
+  const now = el.textContent, a = /[▾▴▼▲◨◧]/.exec(was), b = /[▾▴▼▲◨◧]/.exec(now), kf = a && b && MO_GL[a[0] + b[0]]; if (!kf || el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) return false;
+  const node = el.firstChild, w = document.createElement("span"), g = document.createElement("span"); w.setAttribute("translate", "no"); g.className = "mogl"; g.textContent = b[0]; w.append(now.slice(0, b.index), g, now.slice(b.index + 1)); el.replaceChildren(w);
+  moPlay(g, [{ transform: kf }, { transform: "none" }], 300, null, () => { if (w.parentNode === el) el.replaceChildren(node); }); return true;
+}
+
+/* ---- windows: what you touched grows until it is the window, with the window inside, and closing takes it back. A plate of the same color makes the change of shape and the content only changes size, so no text is ever stretched ---- */
+document.addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest("button, a, summary, [role=button], .orow, .tile, .hwidget"); if (!MO_OK || (hapEl && hapEl.contains(e.target))) return;      /* the small vibration of iPhones presses a hidden switch: that isn't what was touched */
+  MO.src = el ? { el, at: performance.now(), b: moBox(el.getBoundingClientRect()), ink: moInk(el) } : null;
+}, true);
+const moSrc = () => { const s = MO.src; return s && performance.now() - s.at < 900 && moIn(s.b) ? s : null; };
+/* the same thing on the screen now: it may have been drawn again since */
+const moFind = s => {
+  if (!s) return null; let e = s.el; if (!e.isConnected) { const d = Object.entries(e.dataset); if (e.id) e = document.getElementById(e.id); else if (d.length) try { e = document.querySelector(e.tagName + d.map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${CSS.escape(v)}"]`).join("")); } catch (x) { e = null; } else e = null; }
+  return e && moSee(e) ? e : null;
+};
+/* the plate lies where b is, looking like the card c, with the color of what was touched on top */
+function moPlate(b, g, ink, o) { const p = document.createElement("i"), i = document.createElement("i"); o = o || { x: 0, y: 0 }; p.className = "moplate"; p.setAttribute("aria-hidden", "true"); p.style.cssText = `left:${b.x - o.x}px;top:${b.y - o.y}px;width:${b.w}px;height:${b.h}px;border-radius:${g.borderRadius};background:${g.backgroundColor};box-shadow:${g.boxShadow}`; i.style.background = ink || "none"; p.append(i); p.b = b; return p; }
+/* how b has to be moved and made smaller, without changing its shape, to fit inside a */
+const moTiny = (a, b) => `translate(${(a.x + a.w / 2 - b.x - b.w / 2).toFixed(1)}px, ${(a.y + a.h / 2 - b.y - b.h / 2).toFixed(1)}px) scale(${Math.min(a.w / b.w, a.h / b.h).toFixed(4)})`;
+const wnCard = m => m.querySelector(":scope > .pcard"), wnPhone = window.matchMedia ? matchMedia("(max-width: 700px)") : { matches: false }, wnSheet = m => wnPhone.matches && m.id !== "paidPop";
+/* while it moves, the dark behind the window is a piece apart: it fades, the window doesn't */
+function wnParts(m, S, from, ink) {
+  if (!S.f) { const g = getComputedStyle(m), f = S.f = document.createElement("i"), b = g.backdropFilter || g.webkitBackdropFilter; f.className = "moscrim"; f.setAttribute("aria-hidden", "true"); f.style.backgroundColor = g.backgroundColor; if (b && b !== "none") { f.style.backdropFilter = b; f.style.webkitBackdropFilter = b; } m.prepend(f); m.classList.add("wnfx"); }
+  if (from && !S.p) { S.p = moPlate(moBox(S.c.getBoundingClientRect()), getComputedStyle(S.c), ink, moBox(m.getBoundingClientRect())); S.f.after(S.p); m.classList.add("wnpl"); }
+}
+/* how everything in it looks at this moment */
+const wnNow = S => { const v = e => getComputedStyle(e), c = v(S.c), p = S.p && v(S.p); return { s: S.f ? +v(S.f).opacity : 1, o: +c.opacity, t: c.transform, pt: p ? p.transform : "none", po: p ? +p.opacity : 1, k: p ? +v(S.p.firstChild).opacity : 0 }; };
+function wnPlay(m, S, n, on) {
+  const lin = { easing: "linear" }, sheet = wnSheet(m), A = [], G = { easing: MO_G }, ms = S.p ? (on ? 340 : 260) : sheet ? (on ? 300 : 230) : on ? 240 : 150, add = (e, kf, o, f) => A.push(moPlay(e, kf, ms, o, f)), end = () => wnRest(m, S, on);
+  S.an.forEach(a => a.stop()); S.an = A; add(S.f, on ? [{ opacity: n.s }, { opacity: 1, offset: .6 }, { opacity: 1 }] : [{ opacity: n.s }, { opacity: 0 }], lin, end);
+  if (S.p) {
+    add(S.p, [{ transform: n.pt }, { transform: on ? "none" : moFit(S.to, S.p.b) }], G); add(S.p, on ? [{ opacity: n.po }, { opacity: 1, offset: .1 }, { opacity: 1 }] : [{ opacity: n.po }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], lin);
+    add(S.p.firstChild, on ? [{ opacity: n.k }, { opacity: 0, offset: .5 }, { opacity: 0 }] : [{ opacity: n.k }, { opacity: 1, offset: .7 }, { opacity: 1 }], lin);
+    add(S.c, [{ transform: n.t }, { transform: on ? "none" : moTiny(S.to, S.p.b) }], G); add(S.c, on ? [{ opacity: n.o }, { opacity: Math.max(n.o, .15), offset: .12 }, { opacity: 1, offset: .5 }, { opacity: 1 }] : [{ opacity: n.o }, { opacity: 0, offset: .55 }, { opacity: 0 }], lin);
+  } else {
+    add(S.c, [{ transform: n.t }, { transform: on ? "none" : sheet ? "translateY(104%)" : "translateY(8px) scale(.965)" }], { easing: on ? (sheet ? MO_E : "cubic-bezier(.2,.9,.3,1.15)") : sheet ? "cubic-bezier(.4,.1,.7,.6)" : "ease-in" });
+    if (!sheet) add(S.c, on ? [{ opacity: n.o }, { opacity: 1, offset: .5 }, { opacity: 1 }] : [{ opacity: n.o }, { opacity: 0 }], lin);
+  }
+}
+function wnRest(m, S, on) { S.an.forEach(a => a.stop()); S.an = []; if (S.f) S.f.remove(); if (S.p) S.p.remove(); S.f = S.p = null; m.classList.remove("wnfx", "wnpl"); if (on) return; m.classList.remove("wnout"); m.inert = false; MO.out.delete(m); if (m.__wn === S) m.__wn = null; }
+function wnShut(m) {
+  const c = wnCard(m); if (!c) return; const S = m.__wn || (m.__wn = { c, an: [], src: null }); m.classList.add("wnout"); m.inert = true; MO.out.set(m, S);
+  const n = wnNow(S), e = c.style.transform ? null : moFind(S.src); S.an.forEach(a => a.stop()); S.an = [];      /* pulled down with the finger: it goes on down */
+  if (!e && S.p) { S.p.remove(); S.p = null; m.classList.remove("wnpl"); } const first = !S.p; wnParts(m, S, e, e && moInk(e)); if (e) { S.to = moBox(e.getBoundingClientRect()); if (first) Object.assign(n, { pt: "none", po: 1, k: 0 }); }
+  wnPlay(m, S, n, false);
+}
+function wnOpen(m) {
+  const c = wnCard(m); if (!c) return; let S = MO.out.get(m); if (S) { const n = wnNow(S); m.classList.remove("wnout"); m.inert = false; MO.out.delete(m); wnPlay(m, S, n, true); return; }      /* it was leaving: it turns around */
+  const other = [...MO.out].pop(), s = moSrc(); let from = null, ink = "", s0 = 0; S = m.__wn = { c, an: [], src: null };
+  if (other) { const [om, O] = other; from = moBox((O.p || O.c).getBoundingClientRect()); s0 = wnNow(O).s; S.src = O.src; wnRest(om, O, false); }      /* one window takes the place of another: the same card changes shape */
+  else if (s && !m.contains(s.el)) { from = s.b; ink = s.ink; S.src = s; }
+  if (from && !moIn(from)) from = null; wnParts(m, S, from, ink); const n = { s: s0, o: 0, t: wnSheet(m) ? "translateY(100%)" : "translateY(10px) scale(.96)", po: 1, k: 1 }; if (from) { n.pt = moFit(from, S.p.b); n.t = moTiny(from, S.p.b); }
+  wnPlay(m, S, n, true); if (m.id === "paidPop") { const a = c.querySelector(".ppamt"); if (a) nrGo(a, a.textContent.replace(/\d/g, "0"), null, 640); }
+}
+/* a finger takes hold of a window that is still arriving: it stays where it is */
+function moGrab(m) { const S = m.__wn; if (!S || !S.an.length || m.hidden) return 0; const y = S.p ? 0 : new DOMMatrix(getComputedStyle(S.c).transform).m42; wnRest(m, S, true); return y; }
+
+/* ---- the Main Menu: a button grows into its screen, and Back takes the screen to its button. On phones an order does the same with its page ---- */
+/* el fills the whole screen (under the row of tabs, on a computer); b is the button or row it comes from (on) or goes to; z is the layer of the plate, right under el */
+function moScreen(el, b, bg, ink, z, on) {
+  const all = moAll(), T = z < 59 && $("tabs"); if (T && T.getClientRects().length && getComputedStyle(T).position !== "fixed") { all.y = Math.max(0, T.getBoundingClientRect().bottom); all.h -= all.y; }
+  const p = moPlate(all, { borderRadius: `${(14 * Math.min(2, all.w / b.w)).toFixed(1)}px / ${(14 * Math.min(2, all.h / b.h)).toFixed(1)}px`, backgroundColor: bg, boxShadow: "0 10px 40px rgba(0,0,0,.18)" }, ink), ms = on ? 360 : 280, lin = { easing: "linear" }, G = { easing: MO_G }, q = el && el.style, r = el && el.getBoundingClientRect(), css = el && el.getAttribute("style"); p.style.position = "fixed"; p.style.zIndex = z; document.body.append(p);
+  moPlay(p, on ? [{ transform: moFit(b, all) }, { transform: "none" }] : [{ transform: "none" }, { transform: moFit(b, all) }], ms, G, () => p.remove()); if (!on) moPlay(p, [{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], ms, lin);
+  moPlay(p.firstChild, on ? [{ opacity: 1 }, { opacity: 0, offset: .5 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1, offset: .75 }, { opacity: 1 }], ms, lin); if (!el) return;
+  q.transformOrigin = `${all.x + all.w / 2 - r.left}px ${all.y + all.h / 2 - r.top}px`; q.clipPath = `inset(${Math.max(0, -r.top)}px 0 ${Math.max(0, r.bottom - innerHeight).toFixed(1)}px 0)`; q.pointerEvents = on ? "" : "none";
+  const back = () => { if (css == null) el.removeAttribute("style"); else el.setAttribute("style", css); if (!on) el.dispatchEvent(new Event("mogone")); };
+  moPlay(el, on ? [{ transform: moTiny(b, all) }, { transform: "none" }] : [{ transform: "none" }, { transform: moTiny(b, all) }], ms, G, back); moPlay(el, on ? [{ opacity: 0 }, { opacity: .15, offset: .12 }, { opacity: 1, offset: .5 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0, offset: .5 }, { opacity: 0 }], ms, lin);
+}
+function moLeave(v, back) {
+  if (!moOn() || !user || view === v || !view || v === "users" || view === "users") return null;
+  const now = () => document.querySelector('[id$="View"]:not([hidden])'), old = now(), was = view, seek = v === "search" || was === "search", out = v === "search" || (was === "home" && !seek), s = out ? moSrc() : null; if (!old || !(seek || was === "home" || v === "home") || (out ? !(s && s.el.matches(seek ? ".tbs" : ".tile")) : !back)) return null;
+  /* the screen that is left stays a moment, only as a picture, and fades */
+  const r = old.getBoundingClientRect(), d = getComputedStyle(old).display, bg = getComputedStyle(document.body).backgroundColor, css = old.getAttribute("style"), q = old.style, off = () => { old.classList.remove("vwout"); if (css == null) old.removeAttribute("style"); else old.setAttribute("style", css); old.inert = false; };
+  old.classList.add("vwout"); q.setProperty("display", d, "important"); q.position = "fixed"; q.left = r.left + "px"; q.top = r.top + "px"; q.width = r.width + "px"; q.zIndex = 37; old.inert = true; moPlay(old, [{ opacity: 1 }, { opacity: 0 }], s ? 140 : 110, { easing: "linear" }, off);
+  return () => {
+    let b = s && s.b, ink = s && s.ink; if (!s) { const t = document.querySelector(seek ? "#tbar .tbs" : `#homeView .tile[data-go="${was}"]`); if (!moSee(t)) return; b = moBox(t.getBoundingClientRect()); ink = moInk(t); }
+    moScreen(s ? now() : null, b, bg, ink, s ? -1 : 36, !!s); const bar = s && v === "pos" && $("bar"); if (bar && bar.getClientRects().length) moPlay(bar, [{ opacity: 0 }, { opacity: 0, offset: .72 }, { opacity: 1 }], 480, { easing: "linear" });
+  };
+}
+function moOrd(on, key) {
+  if (!moOn()) return; const s = on ? moSrc() : null, d = $("ordDetail"); if (!d || (on && !(s && s.el.matches(".orow")))) return; let g = null;
+  if (!on) { g = document.createElement("div"); g.className = "ordsplit page mopic"; g.inert = true; g.setAttribute("aria-hidden", "true"); const c = d.cloneNode(true); [c, ...c.querySelectorAll("[id], [name]")].forEach(x => { x.removeAttribute("id"); x.removeAttribute("name"); }); g.append(c); }      /* a picture of the page, because the page is emptied at once */
+  queueMicrotask(() => {
+    const r = on ? null : [...document.querySelectorAll("#listBody .orow")].find(x => x.dataset.pick === key), b = on ? s.b : r && moSee(r) ? moBox(r.getBoundingClientRect()) : null; if (!b) return;
+    const P = getComputedStyle(on ? $("ordDetail") : r).backgroundColor; if (on) { moScreen($("ordDetail"), b, P, "", 59, true); return; }
+    document.body.append(g); const c = g.firstChild; c.addEventListener("mogone", () => g.remove()); moScreen(c, b, P, "", 59, false);
+  });
+}
+
+/* ---- lists: each row glides from where it was to its new place, the ones that leave slide out and the ones that Undo brings back slide in ---- */
+const MO_L = {
+  lines: { box: "#lines", it: ".line", key: e => { const l = order[+e.dataset.li]; return l ? l.key || l.name : ""; }, kept: true, out: "translateX(-34%)", num: ".step b, .amt", tail: "#sentInfo, #ticket .tkr > *", edge: true },
+  odl: { box: "#ordDetail", it: ".odl", key: e => e.dataset.k, ctx: () => selOrd ? selOrd.kind + selOrd.id : "", out: "translateX(-34%)", num: ".step b, .odp", sum: ".odhead .oamt, .odtot b", tail: "#ordDetail .odfire, #ordDetail .odadd, #ordDetail .odtot, #ordDetail .osent" },
+  list: { box: "#listBody", it: ".orow.cmp, .dayh, .hourh", key: e => e.dataset.pick || "h:" + (e.firstChild ? e.firstChild.nodeValue || e.textContent : ""), ctx: () => view, out: "translateX(-24px)", long: true },
+  kds: { box: "#kdsBody", it: ".tk", key: e => { const b = e.querySelector("[data-id]"); return b ? b.dataset.id : ""; }, ctx: () => kdsSt, out: "scale(.9)" },
+  rl: { box: "#simpleBody", it: ".rlrow", key: e => [e.dataset.rk, e.dataset.rn, e.dataset.ri].join(), out: "" },
+  tiles: { box: "#homeView .tiles", it: ".tile, .hwidget", key: e => tileId(e), ctx: () => !!lay, out: "", min: 5 }
+};
+function moKeep(n) {
+  if (!MO_OK || MO.k[n]) return; const L = MO_L[n], box = document.querySelector(L.box), K = MO.k[n] = { old: null }; queueMicrotask(() => { delete MO.k[n]; try { moSettle(n, L, K); } catch (e) { console.warn("movement", e); } });
+  if (!box || !moOn() || !box.getClientRects().length) return; const v = box.getBoundingClientRect(), end = Math.min(innerHeight, v.bottom) + 60; if (v.top > innerHeight + 60 || v.bottom < -60) return; K.old = new Map(); K.v = v; K.edge = box.__room ? box.__room.line.getBoundingClientRect().bottom : v.bottom; let under = false;
+  box.querySelectorAll(L.it).forEach(e => { const k = L.kept ? e.__mk : moKeyOf(L, e, K); if (!k || K.old.has(k)) return; const r = under ? null : e.getBoundingClientRect(); if (r && L.long && r.top > end) under = true; K.old.set(k, { e, r, t: L.num ? [...e.querySelectorAll(L.num)] : null }); });      /* in a long list, the ones under the screen are only counted */
+  if (L.tail) K.tail = [...document.querySelectorAll(L.tail)].map(e => [e.id || e.className, e.getBoundingClientRect()]);
+}
+/* another screen: its lists come in with it, with everything in its place, and don't rearrange what they had the last time */
+function moFresh() { if (MO_OK) for (const n in MO.k) MO.k[n].old = null; }
+const moKeyOf = (L, e, K) => { const k = L.key(e), m = K.seen || (K.seen = new Map()), c = (m.get(k) || 0) + 1; m.set(k, c); return k ? (c > 1 ? k + "#" + c : k) : ""; };
+function moSettle(n, L, K) {
+  const box = document.querySelector(L.box), ctx = L.ctx ? L.ctx() : "", same = MO.ctx[n] === ctx, back = MO.back; MO.ctx[n] = ctx; if (!box) return; K.seen = null; if (box.__room) box.__room();
+  if (L.sum) nrSlots(box, L.sum, n + ctx); const now = [...box.querySelectorAll(L.it)]; now.forEach(e => { e.__mk = moKeyOf(L, e, K); }); if (!K.old || !same || !moOn() || !box.getClientRects().length) return;
+  const tail = L.tail ? [...document.querySelectorAll(L.tail)] : []; now.concat(tail).forEach(e => { if (e.__mv) { e.__mv.stop(); e.__mv = null; } });      /* what is still gliding from before: its place was noted, now its real one */
+  const B = box.getBoundingClientRect(), top = Math.max(0, B.top) - 60, bot = Math.min(innerHeight, B.bottom) + 60, near = r => r.bottom > top && r.top < bot && r.right > -20 && r.left < innerWidth + 20, gone = new Map(K.old), far = innerHeight * .7; let i = 0;
+  let under = false; const go = []; now.forEach(e => { const o = K.old.get(e.__mk); gone.delete(e.__mk); if (under) return; const r = e.getBoundingClientRect(); if (L.long && r.top > bot) under = true; go.push({ e, r, o }); });
+  if (n === "lines") { const nw = go.filter(x => !x.o); if (nw.length === 1 && now.length > K.old.size) { const c = nw[0].e.classList; c.add("justadded"); setTimeout(() => c.remove("justadded"), 800); } }      /* the soft green is for the item that came in, also when Undo puts it back in the middle */
+  const swap = gone.size > 1 && go.length > 1 && go.every(x => !x.o), wait = gone.size && !swap && L.out ? { delay: 45 + 20 * Math.min(gone.size, 5) } : null;      /* a different list altogether: nothing to follow */
+  if (L.edge && !swap && Math.abs(K.edge - B.bottom) + Math.abs(K.v.bottom - B.bottom) > 1 && B.bottom > 0 && B.bottom < innerHeight + 60) moRoom(box, K.v.bottom - B.bottom, K.edge - B.bottom, wait);
+  go.forEach(({ e, r, o }) => {
+    if (o) {
+      if (L.num) [...e.querySelectorAll(L.num)].forEach((x, j) => { const y = o.t[j]; if (y && (y.textContent !== x.textContent || (y.__nr && y !== x)) && near(r)) nrGo(x, y.textContent, y.__nr, 380); });
+      const dx = o.r ? o.r.left - r.left : 0, dy = o.r ? o.r.top - r.top : far * 2; if (Math.abs(dx) + Math.abs(dy) < (L.min || 1) || !(near(r) || (o.r && near(o.r))) || e.classList.contains("ldrag")) return;
+      const f = Math.abs(dy) > far; e.__mv = moPlay(e, [{ transform: `translate(${dx.toFixed(1)}px, ${(f ? Math.sign(dy) * 90 : dy).toFixed(1)}px)`, opacity: f ? 0 : 1 }, { transform: "none", opacity: 1 }], 300, wait);
+    } else if (!swap && near(r) && L.out && !e.classList.contains("newtk")) moPlay(e, [{ transform: back ? L.out : "translateY(-8px)", opacity: 0 }, { transform: "none", opacity: 1 }], back ? 340 : 240, { delay: back ? Math.min(i++, 9) * 28 : 0 });
+  });
+  if (!swap) tail.forEach(e => { const o = K.tail.find(x => x[0] === (e.id || e.className)); if (!o || !o[1].height) return; const r = e.getBoundingClientRect(), dy = o[1].top - r.top; if (r.height && Math.abs(dy) > 1 && Math.abs(dy) < far && r.top < innerHeight + 60) e.__mv = moPlay(e, [{ transform: `translateY(${dy.toFixed(1)}px)` }, { transform: "none" }], 300, wait); });      /* what comes after the list goes with it */
+  if (!swap && L.out) { i = 0; gone.forEach(o => { if (!o.r || o.r.bottom <= Math.max(0, K.v.top) + 6 || o.r.top >= Math.min(innerHeight, K.v.bottom) - 6 || /^H\d$/.test(o.e.tagName)) return; moGhost(o, box, L.out, Math.min(i++, 9) * 24, K.v); }); }
+}
+/* the list has its new size at once, but its rows and what comes next are still on their way: its lower edge goes with them, and until they arrive a shorter list stays as big as it was, so no row is cut */
+function moRoom(box, room, from, o) {
+  const c = getComputedStyle(box), r = box.getBoundingClientRect(), w = parseFloat(c.borderBottomWidth), line = document.createElement("i"), css = { borderBottomColor: "transparent" }, was = {};
+  if (room > 1) Object.assign(css, { flex: "none", boxSizing: "border-box", height: r.height + room + "px", minHeight: "0", maxHeight: "none", marginBottom: parseFloat(c.marginBottom) - room + "px" });
+  line.className = "moedge"; line.setAttribute("aria-hidden", "true"); line.style.cssText = `left:${r.left}px;top:${r.bottom - w}px;width:${r.width}px;height:${w}px;background:${c.borderBottomColor}`; for (const k in css) { was[k] = box.style[k]; box.style[k] = css[k]; } box.after(line);
+  const off = () => { if (!box.__room) return; box.__room = null; a.stop(); line.remove(); Object.assign(box.style, was); if (!box.getAttribute("style")) box.removeAttribute("style"); }, a = moPlay(line, [{ transform: `translateY(${from.toFixed(1)}px)` }, { transform: "none" }], 300, o, off); off.line = line; box.__room = off;
+}
+/* a row that left the list plays its way out by itself, over the list */
+function moGhost(o, box, out, delay, v) {
+  const w = box.cloneNode(false), e = o.e.isConnected ? o.e.cloneNode(true) : o.e; [w, e, ...e.querySelectorAll("*")].forEach(x => { x.removeAttribute("id"); x.removeAttribute("name"); if (x !== w) Object.keys(x.dataset || {}).forEach(k => delete x.dataset[k]); });
+  w.classList.add("moghost"); w.style.cssText = `left:${o.r.left}px;top:${o.r.top}px;width:${o.r.width}px;height:${o.r.height}px`; w.style.clipPath = `inset(${Math.max(0, v.top - o.r.top).toFixed(1)}px -50vw ${Math.max(0, o.r.bottom - v.bottom).toFixed(1)}px -50vw)`; w.setAttribute("aria-hidden", "true"); w.inert = true; e.style.margin = "0"; w.replaceChildren(e); box.parentNode.insertBefore(w, box.nextSibling);
+  moPlay(w, [{ transform: "none", opacity: 1, easing: "cubic-bezier(.3,0,.7,.5)" }, { transform: out, opacity: 0 }], 140, { delay, easing: "linear" }, () => w.remove());
+}
+
+/* a swipe to the next category or page: a second one before it ends goes on from where the first one is */
+function moSwipe(el, dir) { const c = getComputedStyle(el), on = el.__sw && !el.__sw.mo, x = on ? new DOMMatrix(c.transform).m41 : 0, o = on ? Math.max(.3, +c.opacity) : 0; if (el.__sw) el.__sw.stop(); el.__sw = moPlay(el, [{ transform: `translateX(${(dir * 28 + x).toFixed(1)}px)`, opacity: o }, { transform: "none", opacity: 1 }], 220); }
+
+/* ---- symbols ---- */
+/* on the bar of phones, the symbol of the button you go to fills with ink, and the one you leave empties */
+function moBar(nb) {
+  if (!moOn()) return null; const q = '[aria-current="page"]', key = () => { const b = nb.querySelector(q); return b ? b.dataset.tb : ""; }, k0 = key(), ink = {}; nb.querySelectorAll("[data-tb] i").forEach(i => { ink[i.closest("[data-tb]").dataset.tb] = getComputedStyle(i).getPropertyValue("--m"); });
+  return () => {
+    const k1 = key(); if (!k0 || !k1 || k0 === k1) return;
+    [[k1, true], [k0, false]].forEach(([k, fill]) => {
+      const i = nb.querySelector(`[data-tb="${k}"] i`); if (!i || !ink[k]) return; const g = i.cloneNode(false); g.classList.add("moold"); g.style.setProperty("--m", ink[k]); i.after(g); const full = fill ? i : g, line = fill ? g : i, sm = { transform: "scale(.15)", opacity: 0 }, big = { transform: "none", opacity: 1 };
+      moPlay(full, fill ? [sm, { opacity: 1, offset: .3 }, big] : [big, { opacity: 1, offset: .5 }, sm], 320, { easing: fill ? "cubic-bezier(.3,1.5,.5,1)" : "ease-in" }, () => g.remove()); moPlay(line, fill ? [{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }], 320, { easing: "linear" });
+    });
+  };
+}
+/* on phones, the bar at the bottom folds into one button while you read and opens again: the glass stretches and the symbols come out from behind the one that stays. While it moves it is laid out open, and its glass is a piece apart (a long one and a round one that take turns), so nothing gets squeezed */
+function moCap(on) {
+  const root = document.documentElement, nb = $("tbar"), cap = nb && nb.querySelector(".tbcap"), K = cap && cap.querySelector(".tbkeep"), l = $("tbLens"), C = MO.cap, p0 = C ? C.at() : on ? 1 : 0; if (C) C.stop(); MO.cap = null;
+  const set = () => { root.classList.toggle("barmin", on); try { tbGlass(true); } catch (e) {} }; if (!moOn() || !K || !nb.getClientRects().length || TBG.drag) { set(); return; }
+  root.classList.remove("barmin"); try { tbGlass(true); } catch (e) {} const N = cap.getBoundingClientRect(), T = nb.getBoundingClientRect(), left = N.left - T.left, to = on ? 0 : 1, n = 18, ms = 300, A = [], lim = v => Math.max(0, Math.min(1, v)), at = (c, p) => 32 + (c - 32) * p;
+  const P = Array.from({ length: n + 1 }, (_, i) => p0 + (to - p0) * (1 - Math.pow(1 - i / n, 3))), B = [...cap.children], L = B.map(b => { const q = b.getBoundingClientRect(); return q.left + q.width / 2 - N.left; }), Kc = L[B.indexOf(K)], i = K.querySelector("i"), r = i && i.getBoundingClientRect(), dy = r ? N.top + N.height / 2 - r.top - r.height / 2 : 0;
+  const glass = w => { const g = document.createElement("i"); g.className = "moglass"; g.style.cssText = `left:${left}px;top:${N.top - T.top}px;width:${w}px;height:${N.height}px`; cap.before(g); return g; }, long = glass(N.width), round = glass(64), run = (e, f, end) => { if (e) A.push(moPlay(e, P.map(f), ms, { easing: "linear" }, end)); };
+  const clean = () => { long.remove(); round.remove(); cap.classList.remove("moopen"); }; cap.classList.add("moopen");
+  run(long, p => ({ transform: `scaleX(${((64 + (N.width - 64) * p) / N.width).toFixed(4)})`, opacity: lim(p / .3) }), () => { MO.cap = null; A.forEach(a => a.stop()); clean(); set(); }); run(round, p => ({ opacity: lim(1.15 - p / .3) }));
+  B.forEach((b, j) => run(b, p => ({ transform: `translateX(${(at(L[j], p) - L[j]).toFixed(2)}px)`, opacity: b === K ? 1 : lim((p - .25) / .5) })));
+  run(i, p => ({ transform: `translateY(${(dy * (1 - p)).toFixed(2)}px)` })); run(K.querySelector("span"), p => ({ opacity: lim((p - .35) / .5) }));
+  if (l && l.classList.contains("on") && K.getAttribute("aria-current")) { const s = tbSlot(K); run(l, p => ({ transform: `translate3d(${(left + at(Kc, p) - s.w / 2).toFixed(2)}px,${s.y}px,0) scale(${((52 + (s.w - 52) * p) / s.w).toFixed(4)},1)` })); }
+  MO.cap = { on, at: () => { const q = A[0].effect.getComputedTiming().progress; if (q == null) return to; const j = q * n, a = Math.min(n - 1, Math.floor(j)); return P[a] + (P[a + 1] - P[a]) * (j - a); }, stop: () => { A.forEach(a => a.stop()); clean(); } };
+}
+/* Sync now, on phones: when everything arrived, its two arrows turn into a check for a moment */
+function moSynced() {
+  if (!moOn()) return; const ic = document.createElement("i"); ic.className = "ico-check"; document.body.append(ic); const ck = getComputedStyle(ic).getPropertyValue("--m"); ic.remove();
+  document.querySelectorAll(".syncNow").forEach(b => {
+    if (!moSee(b) || !/url/.test(getComputedStyle(b, "::before").webkitMaskImage || getComputedStyle(b, "::before").maskImage || "")) return; const o = { pseudoElement: "::before", easing: "ease-in" }, small = a => ({ transform: `rotate(${a}deg) scale(.2)`, opacity: 0 }), full = { transform: "none", opacity: 1 };
+    const swap = (m, then) => moPlay(b, [full, small(120)], 130, o, () => { if (m) b.style.setProperty("--m", m); else b.style.removeProperty("--m"); moPlay(b, [small(-60), full], 260, { pseudoElement: "::before", easing: "cubic-bezier(.3,1.5,.5,1)" }, then); });
+    swap(ck, () => setTimeout(() => swap(""), 1300));
+  });
+}
+/* the check of "Saved" draws itself, from its short line to the end of the long one: a window slides over a copy of it that stays in its place */
+function moCheck(i) {
+  if (!i || !moOn()) return; const r = i.getBoundingClientRect(); if (!r.width) return; const w = document.createElement("span"), c = i.cloneNode(false), o = { easing: "cubic-bezier(.5,0,.3,1)", delay: 30 }; w.className = "mock"; w.setAttribute("aria-hidden", "true"); w.style.cssText = `width:${r.width}px;height:${r.height}px`; w.append(c); i.before(w);
+  const q = w.getBoundingClientRect(); w.style.marginLeft = r.left - q.left + "px"; w.style.marginTop = r.top - q.top + "px"; moPlay(w, [{ transform: "translateX(-84%)" }, { transform: "none" }], 300, o); moPlay(c, [{ transform: "translateX(84%)" }, { transform: "none" }], 300, o); moPlay(i, [{ opacity: 0 }, { opacity: 0 }], 330, null, () => w.remove());
+}
+
+/* ---- with a mouse: the big buttons lean toward it, and a soft light follows it over the cards ---- */
+const MO_MAG = "#pay, #sendK, #saveOpen, #clear, .savebtn, .primaryb, #tabHelp, #homeHelp, .ixbtn, .undob", MO_SPOT = ".tile, .hwidget, .item, .catile, .orow, .tbl, .tk, #userBtns button";
+function moMouse() {
+  let x = 0, y = 0, over = null, q = 0, mg = null, mb = null, card = null, light = null; const lim = v => Math.max(-1, Math.min(1, v));
+  const free = () => { if (!mg) return; const o = mg; mg = null; o.style.translate = ""; setTimeout(() => { if (o !== mg) o.classList.remove("mag"); }, 300); };
+  const dark = () => { if (!light) return; const l = light, c = card; light = card = null; l.classList.remove("on"); setTimeout(() => { l.remove(); if (c !== card) c.classList.remove("lit"); }, 280); };
+  const step = () => {
+    q = 0; if (!over || !over.isConnected || !MO.mouse.matches || !moOn()) { free(); dark(); return; }
+    const T = over.closest(".tile"), b = T ? T.querySelector(":scope > svg") : over.closest(MO_MAG), c = over.closest(MO_SPOT), ok = b && !b.disabled && !b.closest(".lediting, .moghost"); if (mg !== (ok ? b : null)) { free(); if (ok) { mg = b; b.style.translate = ""; mb = moBox((T || b).getBoundingClientRect()); b.classList.add("mag"); } }      /* on the Main Menu it is the symbol that leans, because the buttons fill their place */
+    if (mg) mg.style.translate = `${(lim((x - mb.x - mb.w / 2) / (mb.w / 2)) * Math.min(6, 2 + mb.w * .03)).toFixed(1)}px ${(lim((y - mb.y - mb.h / 2) / (mb.h / 2)) * Math.min(5, 2 + mb.h * .04)).toFixed(1)}px`;
+    if (c !== card || (light && !light.isConnected)) { dark(); if (c && !c.closest(".lediting, .moghost")) { card = c; c.classList.add("lit"); light = document.createElement("i"); light.className = "spot"; light.setAttribute("aria-hidden", "true"); light.append(document.createElement("i")); c.append(light); const l = light; requestAnimationFrame(() => l.classList.add("on")); } }
+    if (light) { const r = light.getBoundingClientRect(); light.firstChild.style.transform = `translate(${(x - r.left).toFixed(1)}px, ${(y - r.top).toFixed(1)}px)`; }
+  };
+  const ask = () => { if (!q) q = requestAnimationFrame(step); };
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; x = e.clientX; y = e.clientY; over = e.target.closest ? e.target : null; ask(); }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { over = null; ask(); }); addEventListener("scroll", e => { const t = e.target; if ((mg || light) && t.contains && (t.contains(mg) || t.contains(card))) { over = null; ask(); } }, { passive: true, capture: true });
+}
+/* ---- what it watches ---- */
+onReady(() => {
+  if (!MO_OK) return;
+  const io = window.IntersectionObserver ? new IntersectionObserver(L => L.forEach(e => { e.target.__see = e.isIntersecting; })) : null;
+  ["tot", "barTot", "pay", "smOpts", "splitBtn"].forEach(id => { const e = $(id); if (!e) return; e.__nrT = e.textContent; if (io) io.observe(e); new MutationObserver(() => nrSee(e)).observe(e, { childList: true, characterData: true, subtree: true }); });
+  [["homePanel", ".prow > b, .pgrid b"], ["cashBody", "#cashTotals b"], ["chg", "span + span"], ["tablesBody", "[data-rv=toggle]"]].forEach(([id, sel]) => { const e = $(id); if (e) new MutationObserver(() => nrSlots(e, sel, id)).observe(e, { childList: true, subtree: id === "cashBody" }); });
+  const ob = new MutationObserver(rs => { const L = [...new Set(rs.map(r => r.target))].filter(m => m.__open === m.hidden); L.forEach(m => { m.__open = !m.hidden; }); if (!moOn()) { L.forEach(m => { if (m.__wn) wnRest(m, m.__wn, !m.hidden); }); return; } L.filter(m => m.hidden).forEach(wnShut); L.filter(m => !m.hidden).forEach(wnOpen); });
+  document.querySelectorAll(".modal").forEach(m => {
+    m.__open = !m.hidden; ob.observe(m, { attributes: true, attributeFilter: ["hidden"] });
+    Object.defineProperty(m, "hidden", { configurable: true, get() { return m.hasAttribute("hidden"); }, set(v) { if (!v && m.inert) m.inert = false; m.toggleAttribute("hidden", !!v); } });      /* it can take the cursor again the moment it opens, even if it was leaving */
+  });
+  if (MO.mouse) moMouse();
+});
 
 
 /* ===== Version 7 · the last 12 checks ===== */
@@ -12840,7 +13155,7 @@ function errInline(msg) {
 }
 document.addEventListener("input", () => { if (document.querySelector(".ferr")) ferrOff(); }); document.addEventListener("click", e => { if (e.target.closest && e.target.closest("button")) ferrOff(); }, true);
 /* the bar gets smaller while you scroll down, and comes back when you scroll up or tap it */
-let barY = 0; function barMin(on) { const r = document.documentElement; on = !!on; if (r.classList.contains("barmin") === on) return; r.classList.toggle("barmin", on); try { tbGlass(true); } catch (e) {} }
+let barY = 0; function barMin(on) { on = !!on; if ((MO_OK && MO.cap ? MO.cap.on : document.documentElement.classList.contains("barmin")) !== on) moCap(on); }
 addEventListener("scroll", () => { const y = scrollY, d = y - barY; if (Math.abs(d) < 10) return; barY = y; barMin(d > 0 && y > 90 && innerHeight + y < document.documentElement.scrollHeight - 4); }, { passive: true });
 /* hold the back button (or the Main Menu tab) to pick from the last screens you were on */
 let seenV = [], heldAt = 0;
@@ -12938,7 +13253,7 @@ function ask(msg, opt) {
     const c = e.target.closest && e.target.closest(".modal > .pcard"); if (!c) return;
     const m = c.parentElement; if (m.id === "paidPop" || m.hidden || e.target.closest("input, textarea, select, button, a")) return;
     const y = e.touches[0].clientY, pin = m.id === "pinModal"; if (y - c.getBoundingClientRect().top > (pin ? 120 : 52)) return;
-    hook(m); st = { c, m, b: closer(m), pin, y0: y, raw: 0, h0: c.offsetHeight, max: m.clientHeight - 20 }; c.style.transition = "none"; c.style.animation = "none"; c.style.boxSizing = "border-box";
+    const held = moGrab(m); if (held) c.style.transform = "translateY(" + held + "px)"; hook(m); st = { c, m, b: closer(m), pin, y0: y - held, raw: held, h0: c.offsetHeight, max: m.clientHeight - 20 }; c.style.transition = "none"; c.style.animation = "none"; c.style.boxSizing = "border-box";
   }, { passive: true });
   function move(e) {
     if (!st) return; if (e.cancelable) e.preventDefault(); const { c } = st, raw = st.raw = e.touches[0].clientY - st.y0;
@@ -12946,9 +13261,10 @@ function ask(msg, opt) {
     else { c.style.height = ""; c.style.transform = "translateY(" + (st.b ? raw : soft(raw, 90)) + "px)"; }
   }
   function end() {
-    if (!st) return; const { c, b, pin, raw, h0, max } = st; st = null; const go = "transform .34s " + EASE + ", height .34s " + EASE;
+    if (!st) return; const { c, m, b, pin, raw, h0, max } = st; st = null; const go = "transform .34s " + EASE + ", height .34s " + EASE;
     if (raw < -40 && !pin && max > h0) { c.style.transition = "height .3s cubic-bezier(.2,.8,.2,1)"; c.style.height = max + "px"; setTimeout(() => { c.classList.add("shfull"); clean(c); }, 310); return; }
     if (raw > 90 && c.classList.contains("shfull")) { c.classList.remove("shfull"); c.style.height = ""; const h = c.offsetHeight; c.style.height = max + "px"; void c.offsetHeight; c.style.transition = go; c.style.transform = "translateY(0)"; c.style.height = h + "px"; setTimeout(() => clean(c), 360); return; }
+    if (raw > 90 && b && moOn()) { b.click(); if (m.hidden) setTimeout(() => clean(c), 400); else { c.style.transition = go; c.style.transform = "translateY(0)"; setTimeout(() => clean(c), 360); } return; }
     if (raw > 90 && b) { c.style.transition = "transform .2s ease-in"; c.style.transform = "translateY(105%)"; setTimeout(() => { b.click(); setTimeout(() => clean(c), 30); }, 190); return; }
     c.style.transition = go; c.style.transform = "translateY(0)"; if (c.style.height) c.style.height = h0 + "px"; setTimeout(() => clean(c), 360);
   }
@@ -13048,9 +13364,9 @@ function tbarPaint() {
   const keys = tbarKeys().filter(k => (k !== "online" || pkOn) && (k !== "reports" || adm) && (k === "home" || smShows(k))).slice(0, 4);
   const cur = keys.includes(view) ? view : (["all", "paid", "deleted"].includes(view) && keys.includes("open")) ? "open" : view;
   document.documentElement.classList.toggle("ontab", keys.includes(cur) || cur === "search");
-  const h = '<div class="tbcap">' + keys.map((k, n) => { const o = TB_OPTS.find(x => x[0] === k); return `<button type="button" data-tb="${k}"${cur === k || (!keys.includes(cur) && !n) ? " class=tbkeep" : ""}${cur === k ? ' aria-current="page"' : ""}><i class=ico-${o[1]} aria-hidden=true></i><span>${esc(L4(o[2], o[3], o[4], o[5]))}</span>${k === "online" && nw ? `<b class="tbdot">${nw}</b>` : ""}</button>`; }).join("") + `</div><button type="button" class="tbs" data-tb="search"${cur === "search" ? ' aria-current="page"' : ""}><i class=ico-search aria-hidden=true></i><span>${esc(viewName("search"))}</span></button>`;
+  const h = '<div class="tbcap">' + keys.map((k, n) => { const o = TB_OPTS.find(x => x[0] === k); return `<button type="button" data-tb="${k}"${cur === k || (!keys.includes(cur) && !n) ? " class=tbkeep" : ""}${cur === k ? ' aria-current="page"' : ""}><b class=tbic aria-hidden=true><i class=ico-${o[1]} aria-hidden=true></i></b><span>${esc(L4(o[2], o[3], o[4], o[5]))}</span>${k === "online" && nw ? `<b class="tbdot">${nw}</b>` : ""}</button>`; }).join("") + `</div><button type="button" class="tbs" data-tb="search"${cur === "search" ? ' aria-current="page"' : ""}><b class=tbic aria-hidden=true><i class=ico-search aria-hidden=true></i></b><span>${esc(viewName("search"))}</span></button>`;
   if (TBG.drag) { TBG.again = true; return; }      /* a finger is on the bar: draw it when it lets go */
-  if (TBG.html !== h) { TBG.html = h; TBG.hot = null; nb.firstChild.innerHTML = h; } tbGlass();
+  if (TBG.html !== h) { const ink = moBar(nb); TBG.html = h; TBG.hot = null; nb.firstChild.innerHTML = h; if (ink) ink(); } tbGlass();
 }
 function tbarClick(e) { const b = e.target.closest("[data-tb]"); if (!b || Date.now() < TBG.skip) return; const k = b.dataset.tb; if (document.documentElement.classList.contains("barmin") && k !== "search") { barMin(false); return; } tbGoKey(k); }
 if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tbarPaint(); } catch (e) {} });
@@ -13058,6 +13374,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 8 · Everything moves with your hand now. Amounts roll to their new number. A window grows out of what you tapped and goes back into it. Lists glide to their new order, and Undo brings the item back from where it went. Tap again halfway and it turns around, so nothing makes you wait. With a mouse, the big buttons lean toward it and a soft light follows it. To turn it off: Display > Smooth animations.", "Versión 8 · Ahora todo se mueve con tu mano. Las cantidades ruedan hasta su número nuevo. Una ventana crece desde lo que tocaste y vuelve allí. Las listas se deslizan a su nuevo orden, y Deshacer trae el artículo de donde se fue. Toca otra vez a mitad de camino y da la vuelta, así que nada te hace esperar. Con un mouse, los botones grandes se inclinan hacia él y una luz suave lo sigue. Para apagarlo: Pantalla > Animaciones suaves."),
     L2("Version 7.9 · Someone who opens Madera POS for the first time sees what it does in half a minute: slides that play by themselves and end in the sign-in. To watch them again, the button is at the bottom of that page. On phones, the sign-in goes first now.", "Versión 7.9 · Quien abre Madera POS por primera vez ve lo que hace en medio minuto: unas láminas que corren solas y terminan en la parte de entrar. Para verlas otra vez, el botón está al final de esa página. En los teléfonos, la parte de entrar ahora va primero."),
     L2("Version 7.8 · On phones, the buttons at the top of the Main Menu are one small row with icons, so Register Order comes first. On the first page, each symbol shows what its feature does. The animations stay smooth on an iPhone in Low Power Mode.", "Versión 7.8 · En los teléfonos, los botones de arriba del Menú principal son una sola fila pequeña con iconos, para que Registrar orden quede primero. En la primera página, cada símbolo muestra lo que hace su función. Las animaciones se ven fluidas en un iPhone con el modo de bajo consumo."),
     L2("Version 7.6 · Opening a new business takes three answers now: your name, the business's name and its kind. The address, the phone and the rest are in Customizations > Your business. The browser tab says Madera POS instead of “Who is working?”, and the Main Menu fills the screen better on short phones.", "Versión 7.6 · Abrir un negocio nuevo ahora toma tres respuestas: tu nombre, el nombre del negocio y su tipo. La dirección, el teléfono y lo demás están en Personalización > Tu negocio. La pestaña del navegador dice Madera POS en vez de “¿Quién está trabajando?”, y el Menú principal aprovecha mejor la pantalla en teléfonos cortos."),

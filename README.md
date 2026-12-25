@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 7.9 (2026-12-24) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8 (2026-12-25) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -67,7 +67,7 @@ GitHub runs them by itself: **Tests** on every change, and **Is everything up?**
 
 The Worker in `alerts/` looks more often: every 5 minutes it opens every page and asks both databases. If something fails twice in a row, it sends an alert to the devices that turned on **If something stops working**, and another one when it is back. The hourly job also checks that the Worker itself keeps looking.
 
-They open the real app in a browser with a pretend cloud and sell, refund, send to the kitchen, back up and restore, order online, work without internet, keep and delete accounts, turn alerts on and off, and try every screen in four languages. The main ones also run in the engine iPhones use. To run them on your computer you need Node 22 or newer:
+They open the real app in a browser with a pretend cloud and sell, refund, send to the kitchen, back up and restore, order online, work without internet, keep and delete accounts, turn alerts on and off, follow every movement from its first moment to its last, and try every screen in four languages. The main ones also run in the engine iPhones use. To run them on your computer you need Node 22 or newer:
 
 ```
 cd tests
