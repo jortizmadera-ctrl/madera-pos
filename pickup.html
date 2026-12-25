@@ -51,6 +51,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mark{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc);color:var(--acc-fg);display:grid;place-items:center;font-weight:800;letter-spacing:-.5px;font-size:15px}
 .brand b{display:block;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+.brand>div{min-width:0}.brand small span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* a long business name ends in … instead of running under the buttons */
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mut);flex:none}
 .dot.on{background:var(--ok);position:relative}.dot.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(3);opacity:0}100%{transform:scale(3);opacity:0}}
@@ -59,6 +60,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lang button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:var(--shadow)}
 .langsel{position:relative;align-items:center}
 .langsel select{appearance:none;-webkit-appearance:none;border:0;background:var(--card);color:var(--fg);box-shadow:var(--shadow);border-radius:999px;min-height:36px;padding:0 28px 0 12px;font-weight:700;font-size:14px;cursor:pointer;max-width:132px}
+@media (max-width:480px){.top{gap:8px}.brand b{font-size:clamp(14px,4.1vw,17px)}.brand{gap:8px}.brand small{font-size:clamp(11.5px,3.05vw,13px);gap:5px}
+  .langsel{min-height:40px;overflow:hidden;padding:0 27px 0 13px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);font-weight:700;font-size:14px}.langsel::before{content:attr(data-l)}.langsel select{position:absolute;inset:0;width:100%;min-width:0;height:100%;max-width:100%;padding:0;opacity:0}.langsel:focus-within{outline:3px solid var(--acc);outline-offset:2px}}   /* phones: ES, EN, FR or PT, so the name and the wait time fit; the list still says the whole names */
+@media (max-width:380px){.top{gap:6px}.brand{gap:7px}.mark{width:36px;height:36px;border-radius:11px}.langsel{padding:0 24px 0 11px}.langsel::after{right:11px!important}}
 .langsel::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .a2hs{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:60;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;display:grid;gap:8px;max-width:520px;margin:0 auto}
 .a2hs b{font-size:16px}.a2hs p{margin:0;color:var(--mut);font-size:14px}.a2hs .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
@@ -131,6 +135,16 @@ main{max-width:760px;margin:0 auto;padding:0 16px calc(120px + var(--safe-b))}
 .item .inCart{flex:none;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--acc);color:var(--acc-fg);font-size:13px;font-weight:800;display:grid;place-items:center}
 .item[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
 .item[aria-disabled="true"]:active{transform:none}
+/* The text under an item, and the page opened inside the POS by an Admin: a pencil on everything that can be changed. Customers never see the pencils: they only come out when the POS itself holds this page */
+.item small.ds{line-height:1.35}.itdsc{margin:2px 0 12px;font-size:15.5px;line-height:1.45}
+.add,.pen{display:none}
+.adm .pen{display:inline-block;flex:none;width:17px;height:17px;background:currentColor;-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat;--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z'/%3E%3C/svg%3E")}
+.adm .item .pen{color:var(--acc)}.adm .cat h3 .pen,.adm .note .pen,.adm .info .pen{width:14px;height:14px;margin-left:6px;opacity:.75;border-radius:0;vertical-align:-1px}
+.adm [data-ed]{cursor:pointer}.adm .item[aria-disabled="true"]{opacity:1;cursor:pointer}.adm .item.hid{opacity:.5}.adm .item.hid b,.adm .cat.hid h3{text-decoration:line-through}
+.adm .add{display:block;width:100%;margin:10px 0 2px;padding:12px;border:1.5px dashed var(--acc);border-radius:14px;background:none;color:var(--acc);font-weight:600}
+.adm .me,.adm .cartbar,.adm .a2hs,.adm .plus,.adm .inCart,.adm #privBtn{display:none!important}.adm .hero p:empty{display:none}
+.adm .flash{position:relative}.adm .flash::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--acc);opacity:0;pointer-events:none;animation:edfl 1.6s ease-out}@keyframes edfl{0%,40%{opacity:.26}100%{opacity:0}}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 45%,#14210f) 0%,color-mix(in srgb,var(--acc) 32%,#14210f) 100%)}}   /* on a phone in dark mode the white letters need a deeper green */
 .tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg2);color:var(--mut)}
 footer{margin:30px 0 0;color:var(--mut);font-size:14px;text-align:center}
 footer button{border:0;background:none;color:var(--mut);text-decoration:underline;padding:8px}
@@ -363,7 +377,7 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
       if (!m || n >= 3 || seen[m] || /ResizeObserver|^Script error|extension|offline|unavailable|network|failed to fetch|load failed|importing|dynamically imported|abort|timeout|timed out|permission-denied|quota|NotAllowed/i.test(m)) return;
       if (/[?&]demo/.test(location.search) || /^(localhost|127\.|192\.|10\.)/.test(location.hostname)) return;
       seen[m] = 1; n++;
-      var b = JSON.stringify({ p: "m", b: who(), m: m, v: "Madera Pickup 7.8", u: phone() });
+      var b = JSON.stringify({ p: "m", b: who(), m: m, v: "Madera Pickup 8.1", u: phone() });
       if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, b))) fetch(URL_, { method: "POST", mode: "no-cors", keepalive: true, headers: { "content-type": "text/plain" }, body: b }).catch(function () {});
     } catch (x) {}
   }
@@ -522,7 +536,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 7.8";
+const APP_VER = "Madera Pickup · Version 8.1";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -568,6 +582,12 @@ let prof = null;                         /* their saved details: { name, phone, 
 let authReady = false, acMode = "in", acMsg = null, pendingName = null, acBusy = false;
 if (!Array.isArray(cart)) cart = [];
 
+/* ---------- what only the websites say: it comes with the menu (menu.web) ---------- */
+const isO = o => !!o && typeof o === "object" && !Array.isArray(o), web = () => menu && isO(menu.web) ? menu.web : {}, wmap = (k, n) => { const m = web()[k]; return isO(m) ? m[n] : undefined; }, wn = (l, n) => { const v = wmap(l, n); return typeof v === "string" ? v : ""; };
+const descOf = (c, n) => { const o = wmap("d", c + "|" + n); return isO(o) ? String(o[lang] || o.es || o.en || "") : ""; };
+const isSize = s => /^[\d½¼]|\b(oz|pz|pcs?|piezas?|rack|shot|lbs?)\b/i.test(s || "");
+const wlist = k => Array.isArray(web()[k]) ? web()[k] : [], hid = (c, n, s) => wlist("hp").includes(c + "|*") || (n !== undefined && wlist("hp").includes(c + "|" + n + "|" + (s || "")));
+const shutOn = ms => wlist("off").includes(new Date(ms + PR_OFF).toISOString().slice(0, 10));      /* a day the restaurant closes: Puerto Rico's date */
 /* ---------- names in the chosen language (orders always keep the original menu names) ---------- */
 const tr = () => (menu && menu.tr) || {};
 const dn = n => lang === "en" ? ((tr().n || {})[n] || n) : n;
@@ -606,12 +626,13 @@ function windows(now) {
 function openState(now) {
   now = now || Date.now();
   const pk = (menu && menu.pk) || {};
+  if (shutOn(now)) return { open: false, why: "day" };
   if (!pk.on) return { open: false, why: "off" };
   const W = windows(now);
   if (!W) return { open: true, until: null };
   const cur = W.find(w => now >= w[0] && now < w[1]);
   if (cur) return { open: true, until: cur[1] };
-  const next = W.find(w => w[0] > now);
+  const next = W.find(w => w[0] > now && !shutOn(w[0]));
   return { open: false, why: "hours", next: next ? next[0] : null };
 }
 const prep = () => { const p = menu && menu.pk && +menu.pk.prep; return p >= 5 && p <= 120 ? p : 20; };
@@ -696,9 +717,10 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- language switch ---------- */
+function demoTxt() { if (DEMO) $("demoBar").textContent = T("Demo: nada se envía al restaurante. Todo se queda en este teléfono.", "Demo: nothing is sent to the restaurant. Everything stays on this phone.", "Démo : rien n’est envoyé au restaurant. Tout reste sur ce téléphone.", "Demonstração: nada é enviado ao restaurante. Tudo fica neste celular."); }
 function setLang(l) {
-  lang = l; LS.set("mdp-lang", l); document.documentElement.lang = l;
-  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l))); { const s = $("langSel"); if (s && s.value !== l) s.value = l; }
+  lang = l; LS.set("mdp-lang", l); document.documentElement.lang = l; demoTxt();
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l))); { const s = $("langSel"); if (s) { if (s.value !== l) s.value = l; s.parentElement.dataset.l = l.toUpperCase(); } }
   document.title = T("Ordena para recoger · ", "Order for pickup · ") + ((menu && menu.shop && menu.shop.name) || "Madera Pickup");
   renderAll();
   if (openSheet === "itemSheet") drawItem(); else if (openSheet === "cartSheet") drawCart(); else if (openSheet === "infoSheet") drawInfo(); else if (openSheet === "acSheet") drawAccount(); else if (openSheet === "catSheet") drawCats(); else if (openSheet === "idSheet") drawId();
@@ -706,7 +728,7 @@ function setLang(l) {
 
 
 /* Version 6.2 · language list, and "add to home screen" after an order is sent */
-{ const s = $("langSel"); if (s) { s.value = lang; s.addEventListener("change", () => setLang(s.value)); } document.documentElement.lang = lang; }
+{ const s = $("langSel"); if (s) { s.value = lang; s.parentElement.dataset.l = lang.toUpperCase(); s.addEventListener("change", () => setLang(s.value)); } document.documentElement.lang = lang; }
 let a2hsEvt = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); a2hsEvt = e; });
 function a2hsShow() {
@@ -717,6 +739,27 @@ function a2hsShow() {
   document.body.appendChild(d);
   d.addEventListener("click", async e => { const b = e.target.closest("[data-a2]"); if (!b) return; if (b.dataset.a2 === "go" && a2hsEvt) { try { a2hsEvt.prompt(); await a2hsEvt.userChoice; } catch (x) {} a2hsEvt = null; } else LS.set("mdp-a2hs-off", true); d.remove(); });
 }
+
+/* ---------- opened inside the POS by an Admin: a tap on anything tells the POS, and the POS opens its own window to change it. Nothing can be changed from here, and nothing is ever sent as an order ---------- */
+let boss = "";
+const posOK = o => o === location.origin || (location.hostname === "localhost" && /^http:\/\/localhost(:\d+)?$/.test(o)), ped = v => boss ? ` data-ed="${esc(v)}"` : "", PEN = '<i class="pen" aria-hidden="true"></i>';
+const adName = () => ({ es: "Añadir un artículo", en: "Add an item", fr: "Ajouter un article", pt: "Adicionar um item" })[lang], adCat = () => ({ es: "Añadir una categoría", en: "Add a category", fr: "Ajouter une catégorie", pt: "Adicionar uma categoria" })[lang];
+if (window.parent !== window) {
+  addEventListener("message", e => {
+    if (e.source !== window.parent || !posOK(e.origin) || !isO(e.data) || e.data.tbt !== "web") return; const m = e.data;
+    if (m.t === "admin" && typeof m.json === "string") {
+      if (!boss) { boss = e.origin; cart = []; active = null; live = null; if (unsub) { try { unsub(); } catch (x) {} unsub = null; } LS.set = LS.del = () => {}; document.documentElement.classList.add("adm"); if (openSheet) hideSheet(true); if ([...document.querySelectorAll("[data-lang], #langSel option")].some(x => (x.dataset.lang || x.value) === m.lang)) lang = m.lang; }
+      const y = scrollY; adminMenu(m.json); setLang(lang); if (scrollY !== y) scrollTo({ top: y, behavior: "instant" });
+    } else if (m.t === "show" && boss) { const el = [...document.querySelectorAll("[data-ed]")].find(x => x.dataset.ed === m.k); if (el) { el.scrollIntoView({ block: "center", behavior: "instant" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }
+  });
+  const say = m => { try { window.parent.postMessage({ tbt: "web", site: "pickup", ...m }, boss || "*"); } catch (e) {} }; say({ t: "hi" });
+  document.addEventListener("click", e => {
+    if (!boss) return; const t = e.target.closest("[data-ed]"), b = e.target.closest("button"), ok = b && (b.dataset.lang || b.dataset.jump || b.dataset.allcats || b.dataset.catnext || b.dataset.jumptop || b.id === "toTop" || b.id === "cgX");
+    if (t) { e.preventDefault(); e.stopPropagation(); say({ t: "edit", k: t.dataset.ed }); } else if (!ok && (b || e.target.closest("a"))) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener("keydown", e => { if (boss && (e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.ed && e.target.tagName !== "BUTTON") { e.preventDefault(); e.target.click(); } });
+}
+function adminMenu(json) { try { const m = JSON.parse(json); if (m && Array.isArray(m.food) && Array.isArray(m.drinks)) { menu = m; menuErr = false; } } catch (e) {} }
 
 /* ---------- the menu screen ---------- */
 function shopInfo() { return (menu && menu.shop) || { name: "Madera Pickup", addr: "", tel: "" }; }
@@ -735,25 +778,25 @@ function renderMenu() {
   if (!menu) return;
   const s = shopInfo(), st = openState(), pk = menu.pk || {};
   let closedTxt = "";
-  if (!st.open) closedTxt = st.why === "hours" && st.next ? T("Ahora no estamos tomando órdenes para recoger. Abrimos el " + dayName(st.next) + " a las " + clock(st.next) + ". Puedes ver el menú.", "We're not taking pickup orders right now. We open " + dayName(st.next) + " at " + clock(st.next) + ". You can still browse the menu.", "Nous ne prenons pas de commandes à retirer pour le moment. Nous ouvrons " + dayName(st.next) + " à " + clock(st.next) + ". Vous pouvez consulter le menu.", "No momento não estamos aceitando pedidos para retirada. Abrimos " + dayName(st.next) + " às " + clock(st.next) + ". Você ainda pode ver o cardápio.") : T("Ahora no estamos tomando órdenes para recoger. Puedes ver el menú y llamarnos.", "We're not taking pickup orders right now. You can still browse the menu or call us.");
+  if (!st.open) closedTxt = st.why === "day" ? T("Hoy estamos cerrados. Puedes ver el menú y ordenar otro día.", "We're closed today. You can still see the menu and order another day.", "Nous sommes fermés aujourd’hui. Vous pouvez voir le menu et commander un autre jour.", "Hoje estamos fechados. Você pode ver o cardápio e pedir em outro dia.") : st.why === "hours" && st.next ? T("Ahora no estamos tomando órdenes para recoger. Abrimos el " + dayName(st.next) + " a las " + clock(st.next) + ". Puedes ver el menú.", "We're not taking pickup orders right now. We open " + dayName(st.next) + " at " + clock(st.next) + ". You can still browse the menu.", "Nous ne prenons pas de commandes à retirer pour le moment. Nous ouvrons " + dayName(st.next) + " à " + clock(st.next) + ". Vous pouvez consulter le menu.", "No momento não estamos aceitando pedidos para retirada. Abrimos " + dayName(st.next) + " às " + clock(st.next) + ". Você ainda pode ver o cardápio.") : T("Ahora no estamos tomando órdenes para recoger. Puedes ver el menú y llamarnos.", "We're not taking pickup orders right now. You can still browse the menu or call us.");
   $("heroT").textContent = T("Ordena y recoge", "Order ahead, pick up");
   $("heroP").textContent = T("Escoge del menú, envía tu orden y paga cuando la recojas.", "Pick from the menu, send your order and pay when you pick it up.");
   $("heroInfo").hidden = !s.addr && !s.tel; $("heroInfo").innerHTML = (s.addr ? `<span><i class=ico-mappin aria-hidden=true></i> ${esc(s.addr)}</span>` : "") + (s.tel ? `<a href="${esc(telHref(s.tel))}"><i class=ico-phone aria-hidden=true></i> ${esc(s.tel)}</a>` : "");      /* Version 7.6 · a business that has not added them yet */
-  $("closedNote").hidden = st.open; $("closedNote").textContent = closedTxt;
+  $("closedNote").hidden = st.open; $("closedNote").textContent = closedTxt; if (boss) { const n = $("closedNote"); n.dataset.ed = "s|hrs"; n.insertAdjacentHTML("beforeend", PEN); }
   const msg = typeof pk.msg === "string" ? pk.msg.trim() : "";
-  $("shopMsg").hidden = !msg; $("shopMsg").textContent = msg;
+  $("shopMsg").hidden = !msg && !boss; $("shopMsg").textContent = msg; if (boss) { const n = $("shopMsg"); if (!msg) n.textContent = T("Mensaje arriba de la página (opcional)", "Message at the top of the page (optional)", "Message en haut de la page (facultatif)", "Mensagem no topo da página (opcional)"); n.style.opacity = msg ? "" : ".75"; n.dataset.ed = "s|msg"; n.insertAdjacentHTML("beforeend", PEN); $("heroInfo").hidden = false; $("heroInfo").dataset.ed = "s|shop"; $("heroInfo").insertAdjacentHTML("beforeend", "<span>" + PEN + "</span>"); }
   const inCart = {}; cart.forEach(l => { const k = l.c + "|" + l.n + "|" + (l.s || ""); inCart[k] = (inCart[k] || 0) + l.q; });
   const secs = mains().map(([k, cats]) => {
-    const vis = cats.filter(c => catShown(k, c) && (c[2] || []).length);
+    const vis = cats.filter(c => catShown(k, c) && ((c[2] || []).length || boss));
     if (!vis.length) return "";
     return `<section class="sec"><h2>${esc(k === "food" ? T("Comida", "Food") : T("Bebidas", "Drinks"))}</h2>${vis.map((c, ci) => `
-      <div class="cat${blocked(c[0]) ? " alc" : ""}" id="cat-${k}-${ci}" data-cat="${esc(c[0])}"><h3><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}</h3>${blocked(c[0]) ? `<p class="alcNote"><i class=ico-id aria-hidden=true></i> ${T("Las bebidas con alcohol se piden en el restaurante, con tu ID.", "Alcoholic drinks are ordered at the restaurant, with your ID.")}</p>` : ""}
+      <div class="cat${blocked(c[0]) ? " alc" : ""}${boss && hid(c[0]) ? " hid" : ""}" id="cat-${k}-${ci}" data-cat="${esc(c[0])}"><h3${ped("c|" + c[0])}${boss ? ' role="button" tabindex="0"' : ""}><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}${boss ? PEN : ""}</h3>${blocked(c[0]) ? `<p class="alcNote"><i class=ico-id aria-hidden=true></i> ${T("Las bebidas con alcohol se piden en el restaurante, con tu ID.", "Alcoholic drinks are ordered at the restaurant, with your ID.")}</p>` : ""}
       <div class="items">${(c[2] || []).map(it => {
-        const al = blocked(c[0]), so = al || sold(c[0], it[0], it[1]), n = inCart[c[0] + "|" + it[0] + "|" + (it[1] || "")];
-        return `<button type="button" class="item" data-add="${esc(JSON.stringify([c[0], it[0], it[1] || ""]))}"${so ? ' aria-disabled="true"' : ""} aria-label="${esc([dn(it[0]), it[1] ? ds(it[1]) : "", al ? T("Solo en el restaurante", "At the restaurant only") : so ? T("Agotado hoy", "Sold out today") : it[3] ? T("IVU incluido", "IVU included") : "", money(cents(it[2]))].filter(Boolean).join(", "))}">
-          <span class="tx"><b>${esc(dn(it[0]))}</b>${it[1] ? ` <small>${esc(ds(it[1]))}</small>` : ""}${al ? ` <span class="tag soon">${T("Solo en el restaurante", "At the restaurant only")}</span>` : so ? ` <span class="tag">${T("Agotado hoy", "Sold out today")}</span>` : it[3] ? ` <small>${T("IVU incluido", "IVU included")}</small>` : ""}</span>
-          <span class="pr">${money(cents(it[2]))}</span>${n ? `<span class="inCart" aria-hidden="true">${n}</span>` : so ? "" : `<span class="plus" aria-hidden="true">+</span>`}</button>`;
-      }).join("")}</div></div>`).join("")}</section>`;
+        const al = blocked(c[0]), so = al || sold(c[0], it[0], it[1]), dsc = descOf(c[0], it[0]), sz = it[1] && !(dsc && !isSize(it[1])), hd = boss && hid(c[0], it[0], it[1]), n = inCart[c[0] + "|" + it[0] + "|" + (it[1] || "")];
+        return `<button type="button" class="item${hd ? " hid" : ""}"${ped("i|" + c[0] + "|" + it[0] + "|" + (it[1] || ""))} data-add="${esc(JSON.stringify([c[0], it[0], it[1] || ""]))}"${so ? ' aria-disabled="true"' : ""} aria-label="${esc([dn(it[0]), sz ? ds(it[1]) : "", dsc, hd ? T("Oculto", "Hidden", "Masqué", "Oculto") : "", al ? T("Solo en el restaurante", "At the restaurant only") : so ? T("Agotado hoy", "Sold out today") : it[3] ? T("IVU incluido", "IVU included") : "", money(cents(it[2]))].filter(Boolean).join(", "))}">
+          <span class="tx"><b>${esc(dn(it[0]))}</b>${sz ? ` <small>${esc(ds(it[1]))}</small>` : ""}${dsc ? ` <small class="ds">${esc(dsc)}</small>` : ""}${hd ? ` <span class="tag">${T("Oculto", "Hidden", "Masqué", "Oculto")}</span>` : ""}${al ? ` <span class="tag soon">${T("Solo en el restaurante", "At the restaurant only")}</span>` : so ? ` <span class="tag">${T("Agotado hoy", "Sold out today")}</span>` : it[3] ? ` <small>${T("IVU incluido", "IVU included")}</small>` : ""}</span>
+          <span class="pr">${money(cents(it[2]))}</span>${n ? `<span class="inCart" aria-hidden="true">${n}</span>` : so ? "" : `<span class="plus" aria-hidden="true">+</span>`}${boss ? PEN : ""}</button>`;
+      }).join("")}</div>${boss ? `<button type="button" class="add"${ped("+|" + c[0])}>+ ${adName()}</button>` : ""}</div>`).join("")}${boss ? `<button type="button" class="add"${ped("n|" + (k === "food" ? "Food" : "Drinks"))}>+ ${adCat()}</button>` : ""}</section>`;
   }).join("");
   $("list").innerHTML = secs;
   $("cats").innerHTML = `<button type="button" class="catall" data-allcats="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>${T("Menú", "Menu")}</button>`
@@ -971,8 +1014,8 @@ function drawItem() {
   if (!pick) return;
   const p = pick, it = p.it, mg = mgFor(p.c, it[0]), sg = sidesFor(p.c), ms = modsFor(p.c), ex = EXTRA();
   $("itT").textContent = dn(it[0]);
-  $("itP").textContent = [dc(p.c), ds(it[1])].filter(Boolean).join(" · ");
-  let h = "";
+  const dsc = descOf(p.c, it[0]); $("itP").textContent = [dc(p.c), dsc && !isSize(it[1]) ? "" : ds(it[1])].filter(Boolean).join(" · ");
+  let h = dsc ? `<p class="itdsc">${esc(dsc)}</p>` : "";
   if (p.c === "Mofongo") h += `<div class="grp">${T("Estilo", "Style")}<small class="req">${T("escoge uno", "pick one")}</small></div><div class="chips" role="group">${Object.keys(ex).map(k => `<button type="button" data-sty="${esc(k)}" aria-pressed="${p.st === k}">${esc(T(STY[k] ? STY[k][0] : k, STY[k] ? STY[k][1] : k))}${+ex[k] ? " +" + money(cents(ex[k])) : ""}</button>`).join("")}</div>`;
   h += mg.map((g, gi) => { const a = g.min || 0, b = g.max || 1; const hint = b === 1 ? (a ? T("obligatorio · escoge uno", "required · pick one") : T("opcional · escoge uno", "optional · pick one")) : a ? T("obligatorio · escoge " + (a === b ? a : a + " a " + b), "required · pick " + (a === b ? a : a + " to " + b), "obligatoire · choisissez " + (a === b ? a : a + " à " + b), "obrigatório · escolha " + (a === b ? a : a + " a " + b)) : T("opcional · hasta " + b, "optional · up to " + b, "facultatif · jusqu'à " + b, "opcional · até " + b);
     return `<div class="grp">${esc(g.t)}<small class="${a ? "req" : ""}">${hint}</small></div><div class="chips" role="group" aria-label="${esc(g.t)}" id="mg${gi}">${g.o.map((o, oi) => `<button type="button" data-mg="${gi}|${oi}" aria-pressed="${(p.mg[gi] || []).includes(oi)}">${esc(o.n)}${+o.p ? " +" + money(cents(o.p)) : ""}</button>`).join("")}</div>`; }).join("");
@@ -1604,10 +1647,11 @@ let menuErr = false;   /* Version 7.2 · the menu couldn't load: say so, with a 
 const noMenuHTML = () => `<div class="load" role="status"><b class="ldT">${T("No se pudo cargar el menú", "The menu couldn't load", "Le menu n’a pas pu se charger", "O cardápio não carregou")}</b><p>${T("Revisa tu internet y trata otra vez.", "Check your internet and try again.", "Vérifiez votre connexion et réessayez.", "Verifique sua internet e tente de novo.")}</p><button type="button" class="go" id="menuRetry">${T("Tratar otra vez", "Try again")}</button></div>`;
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#menuRetry")) location.reload(); });
 function useMenu(doc) {
+  if (boss) return;      /* inside the POS, the menu is the one the POS has right now */
   menuErr = doc === undefined && !menu;
   if (doc === undefined) { if (!menu) { $("list").innerHTML = noMenuHTML(); renderTop(); } return; }
   if (!doc || typeof doc.json !== "string") { if (!menu) $("list").innerHTML = `<div class="load">${T("El menú todavía no está publicado. Llámanos para ordenar.", "The menu isn't published yet. Call us to order.")}</div>`; return; }
-  try { const m = JSON.parse(doc.json); if (!m || !Array.isArray(m.food) || !Array.isArray(m.drinks)) return; menu = m; LS.set(K("menu"), doc.json); } catch (e) { return; }
+  try { const m = JSON.parse(doc.json); if (!m || !Array.isArray(m.food) || !Array.isArray(m.drinks) || boss) return; menu = m; for (const k of ["food", "drinks"]) m[k] = m[k].filter(c => Array.isArray(c) && !hid(c[0])).map(c => { const d = c.slice(); d[2] = (c[2] || []).filter(i => !hid(c[0], i[0], i[1])); return d; }); LS.set(K("menu"), doc.json); } catch (e) { return; }
   cart.forEach(l => { const it = findItem(l.c, l.n, l.s); if (it) l.inc = !!it[3]; });
   renderAll();
   if (openSheet === "cartSheet") drawCart();
@@ -1616,8 +1660,7 @@ function start() {
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.documentElement.lang = lang;
   document.title = T("Ordena para recoger · ", "Order for pickup · ") + ((menu && menu.shop && menu.shop.name) || "Madera Pickup");
-  $("demoBar").hidden = !DEMO;
-  if (DEMO) $("demoBar").textContent = T("Demo: nada se envía al restaurante. Todo se queda en este teléfono.", "Demo: nothing is sent to the restaurant. Everything stays on this phone.");
+  $("demoBar").hidden = !DEMO; demoTxt();
   const cached = LS.get(K("menu"), null); if (cached) useMenu({ json: cached });
   renderAll();
   ensureApi().then(a => { a.menu(useMenu); a.onUser(onUser); if (active) follow(); }).catch(e => { console.warn("Firebase", e); useMenu(undefined); renderStatus(); setTimeout(() => { apiP = null; start2(); }, 15000); });

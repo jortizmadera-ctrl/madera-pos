@@ -226,6 +226,7 @@ export const UP = [
   { id: "madera-pickup", n: "Madera Pickup", u: "https://maderapos.pages.dev/order/" },
   { id: "taburete-pos", n: "Taburete POS", u: "https://eltaburete-maderapos.jortizmadera.workers.dev/" },
   { id: "taburete-pickup", n: "Taburete Pickup", u: "https://eltaburete-pickup.jortizmadera.workers.dev/" },
+  { id: "taburete-menu", n: { en: "Taburete's website", es: "La web de Taburete", fr: "Le site de Taburete", pt: "O site do Taburete" }, u: "https://taburete-menu.jortizmadera.workers.dev/" },
   { id: "madera-data", db: "m", n: { en: "Madera's database", es: "La base de datos de Madera", fr: "La base de données de Madera", pt: "O banco de dados do Madera" } },
   { id: "taburete-data", db: "t", n: { en: "Taburete's database", es: "La base de datos de Taburete", fr: "La base de données de Taburete", pt: "O banco de dados do Taburete" } }
 ];
@@ -238,7 +239,7 @@ async function upLook(x) {      /* "" when it answers well, or why not */
   } catch (e) { return e && e.name === "AbortError" ? "took more than 15 seconds" : "didn't answer"; } finally { clearTimeout(t); }
 }
 export function upWords(l, list, back, now) {
-  l = LOC[l] ? l : "es"; const nm = x => typeof x.n === "string" ? x.n : x.n[l], one = list.length === 1 ? nm(list[0]) : "", all = list.map(nm).join(", "), t = clock(Math.min(...list.map(x => x.since)), l), min = Math.max(5, Math.round((now - Math.min(...list.map(x => x.since))) / MIN));
+  l = LOC[l] ? l : "es"; const nm = x => typeof x.n === "string" ? x.n : x.n[l], one = list.length === 1 ? nm(list[0]) : "", all = list.length > 5 ? list.slice(0, 4).map(nm).join(", ") + { en: " and ", es: " y ", fr: " et ", pt: " e " }[l] + (list.length - 4) + { en: " more", es: " más", fr: " de plus", pt: " mais" }[l] : list.map(nm).join(", "), t = clock(Math.min(...list.map(x => x.since)), l), min = Math.max(5, Math.round((now - Math.min(...list.map(x => x.since))) / MIN));
   const long = min < 100 ? { en: min + " minutes", es: min + " minutos", fr: min + " minutes", pt: min + " minutos" }[l] : { en: Math.round(min / 60) + " hours", es: Math.round(min / 60) + " horas", fr: Math.round(min / 60) + " heures", pt: Math.round(min / 60) + " horas" }[l], db = list.some(x => x.db);
   if (back) return { title: one ? { en: `${one} is working again`, es: `${one} ya funciona otra vez`, fr: `${one} fonctionne à nouveau`, pt: `${one} voltou a funcionar` }[l] : { en: "Working again", es: "Ya funcionan otra vez", fr: "De nouveau en marche", pt: "Voltaram a funcionar" }[l],
     body: one ? { en: `It didn't answer for about ${long}.`, es: `Estuvo sin responder cerca de ${long}.`, fr: `Sans réponse pendant environ ${long}.`, pt: `Ficou sem responder por cerca de ${long}.` }[l]

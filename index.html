@@ -420,6 +420,34 @@ html.mo.mo .modal:not([hidden]), html.mo.mo .modal:not([hidden]) > .pcard, html.
 .tbic { position: relative; display: grid; place-items: center; font-weight: inherit; } .tbic > .moold { position: absolute; inset: 0; margin: auto; }
 .tbar.tbmv button .tbic { will-change: transform; }
 .mogl { display: inline-block; }
+/* ===== Version 8.1 · Websites: the pages customers see, inside the POS ===== */
+.ico-globe{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'/%3E%3C/svg%3E")}
+.ico-book{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20'/%3E%3C/svg%3E")}
+.ico-share{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3.5M7.5 7.5L12 3l4.5 4.5M7 11H5v10h14V11h-2'/%3E%3C/svg%3E")}
+.ico-openout{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'/%3E%3C/svg%3E")}
+.ico-shut{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v8M6.5 6.5a8 8 0 1 0 11 0'/%3E%3C/svg%3E")}
+.tile.ahide { display: none !important; }
+#webBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.wbbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } .wbbar .wbacts:only-child { grid-column: 1 / -1; justify-self: start; } @media (max-width: 700px) { .wbbar .wbacts:only-child { justify-self: stretch; } } @media (min-width: 701px) { .wbbar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+.wbtabs { display: flex; padding: 3px; gap: 3px; border-radius: 13px; background: color-mix(in srgb, var(--fg) 8%, var(--bg)); max-width: 560px; }
+.wbtabs button { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: var(--fg); font-weight: 600; font-size: calc(14.5px * var(--fz, 1)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wbtabs button[aria-pressed="true"] { background: var(--panel); box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
+.wbacts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--line); }
+.wbacts > * { min-width: 0; min-height: 54px; padding: 7px 4px 6px; border: 0; border-radius: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--panel); color: var(--fg); font: 600 calc(12px * var(--fz, 1))/1.1 var(--font-body); text-decoration: none; text-align: center; }
+.wbacts > *:active { background: color-mix(in srgb, var(--fg) 9%, var(--panel)); } .wbacts > *:focus-visible { outline: 3px solid var(--fg); outline-offset: -3px; } .wbacts i { font-size: 21px; } .wbacts .wbshut { color: var(--danger); }
+@media (min-width: 701px) { .wbacts { grid-auto-columns: auto; } .wbacts > * { flex-direction: row; min-height: 46px; padding: 6px 16px; font-size: calc(14px * var(--fz, 1)); } .wbacts i { font-size: 18px; } }
+.wbhint { margin: 0; font-size: calc(13px * var(--fz, 1)); color: var(--muted); } .wbhint i { margin-right: 3px; }
+.wbnote { margin: 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--danger) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line)); font-size: calc(14px * var(--fz, 1)); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .wbnote button { min-height: 38px; padding: 6px 14px; }
+.wbfr { position: relative; min-height: 340px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); isolation: isolate; } .wbfr iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; color-scheme: normal; }
+.wbload { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 20px; text-align: center; background: var(--panel); color: var(--muted); } .wbfr.ok .wbload { display: none; } .wbload button { display: none; } .wbfr.slow .wbload button { display: inline-block; } .wbfr.slow .wbspin { display: none; }
+.wbspin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: hrspin 1s linear infinite; } @media (prefers-reduced-motion: reduce) { .wbspin { animation: none; } }
+.wbcard { max-width: 560px; } .wbcard h4 { margin: 18px 0 4px; font: 700 calc(15px * var(--fz, 1)) var(--font-body); } .wbcard .pinnote { margin: 4px 0; }
+.wbf { display: grid; gap: 5px; margin: 10px 0; font-size: calc(13px * var(--fz, 1)); font-weight: 600; color: var(--muted); text-align: left; align-content: start; } .wbf input:not([type="color"]), .wbf select, .wbf textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: 400 calc(16px * var(--fz, 1))/1.35 var(--font-body); } .wbf textarea { min-height: 88px; resize: vertical; field-sizing: content; } .wbf ::placeholder { color: var(--muted); opacity: .75; } .wbf input:disabled { opacity: .6; } .wbf input[type="color"] { width: 64px; height: 44px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.wb2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; align-items: start; } .wb2 > .ordname { align-self: end; margin: 10px 0; min-height: 44px; } @media (max-width: 430px) { .wb2.wide { grid-template-columns: minmax(0, 1fr); } }
+.wbcard .ordname.pkchk { min-height: 40px; } .wbcard .pkday { grid-template-columns: minmax(104px, 1fr) minmax(0, 122px) auto minmax(0, 122px); } .wbcard .pkday label { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 40px; } .wbcard .pkday label input { flex: none; } .wbcard .pkday input[type="time"] { width: 100%; min-width: 0; box-sizing: border-box; min-height: 40px; } @media (max-width: 480px) { .wbcard .pkday { gap: 5px; } .wbcard .pkday input[type="time"] { padding: 6px 5px; text-align: center; } .wbcard .pkday input[type="time"]::-webkit-calendar-picker-indicator { display: none; } } .wbcard .wbdel { margin-top: 16px; color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--line)); } .wbcard #pkMsg { flex: 1 1 220px; width: 100%; min-width: 0; box-sizing: border-box; } .wbcard .ordname:has(#pkMsg) { flex-wrap: wrap; } .wbcard .skpanel { margin: 0 !important; padding: 0; border: 0; background: none; box-shadow: none; }
+.wbdays { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; } .wbdayc { display: inline-flex; align-items: center; gap: 2px; padding: 0 2px 0 12px; border: 1px solid var(--line); border-radius: 999px; font-size: calc(14px * var(--fz, 1)); background: var(--bg); } .wbdayc button { min-width: 40px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--muted); }
+.wbadd { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .wbadd input { flex: 1 1 150px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; } .wbcard .wbadd .ghost { width: auto; margin: 0; }
+.wbqr { display: grid; justify-items: center; gap: 12px; text-align: center; } .wbqr a { word-break: break-all; font-weight: 600; color: var(--accent); } .wbqr svg { width: 190px; height: 190px; background: #fff; padding: 8px; border-radius: 12px; }
 /* the button that deletes every deleted order for good, and the question that names them */
 .ico-trash{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6'/%3E%3C/svg%3E")}
 #listBody button.purgeall { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 460px; min-height: 48px; margin: 12px 0 4px; padding: 10px 16px; border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--danger) 10%, var(--panel)); color: var(--danger); font: inherit; font-weight: 700; }
@@ -1999,6 +2027,7 @@ window.addEventListener("load", function () {
       <button type="button" class="tile" data-go="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8zM4 8l8 4 8-4M12 12v8"/></svg>Stock<small id="homeStock"></small></button>
       <button type="button" class="tile" data-go="clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Time Clock<small id="homeClock"></small></button>
       <button type="button" class="tile" data-go="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Reports<small id="homeReports"></small></button>
+      <button type="button" class="tile ahide" data-go="wpickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8zM9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 16.2l.5-1.9 3.7-3.7a1 1 0 0 1 1.4 1.4l-3.7 3.7z"/></svg>Madera Pickup<small id="homeWpk"></small></button>
       <aside class="hpanel hwidget" id="homePanel" data-w="sum" aria-label="Shop summary"></aside>
     </div>
     <div class="pgnav" id="pgNav" hidden><button type="button" class="ghost pgarrow" id="pgPrev" aria-label="Previous page">‹</button><span class="pgdots" id="pgDots" role="group" aria-label="Main Menu pages"></span><button type="button" class="ghost pgarrow" id="pgNext" aria-label="Next page">›</button></div>
@@ -2105,6 +2134,7 @@ window.addEventListener("load", function () {
 </div>
 
 <section id="searchView" hidden><div class="top"><div class="brand" id="gsT">Search</div><button class="ghost" type="button" data-back>← Back</button></div><input id="gsQ" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" maxlength="60"><div id="gsRes" aria-live="polite"></div></section>
+<section id="webView" role="main" hidden><div class="top"><div class="brand" id="webT" translate="no">Websites</div><button class="ghost" type="button" data-back>← Back</button></div><div id="webBody" translate="no"></div></section>
 <section id="onlineView" hidden><div class="top"><div class="brand" id="onlT">Online orders</div><button class="ghost" type="button" data-back>← Back</button></div><div id="onlBody"></div></section>
 <section id="listView" hidden>
   <div class="top">
@@ -2288,6 +2318,9 @@ window.addEventListener("load", function () {
 <div class="modal" id="vdModal" role="dialog" aria-modal="true" aria-labelledby="vdT" hidden>
   <div class="pcard rcard"><h3 id="vdT">Delete order</h3><div id="vdBody"></div><div class="rsbtns"><button type="button" class="yes" id="vdYes">Delete with PIN</button><button type="button" id="vdNo">Cancel</button></div></div>
 </div>
+<div class="modal" id="webModal" role="dialog" aria-modal="true" aria-labelledby="webMT" translate="no" hidden>
+  <div class="pcard rcard wbcard"><h3 id="webMT"></h3><div id="webMB"></div><div class="rsbtns" id="webMF"></div></div>
+</div>
 <div class="modal" id="hedModal" role="dialog" aria-modal="true" aria-labelledby="hedT" translate="no" hidden>
   <div class="pcard rcard hedcard"><h3 id="hedT">Edit</h3><div id="hedBody"></div><div class="rsbtns"><button type="button" class="yes" id="hedOk">Done</button></div></div>
 </div>
@@ -2347,7 +2380,8 @@ const DEFAULT_MENU = JSON.stringify({ food: M.Food, drinks: M.Drinks, sides: SID
 const LANGKEY = "indexpos-lang-v1";
 const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español", fr: "Français", pt: "Português" }, LOCMAP = { en: "en-US", es: "es-PR", fr: "fr-FR", pt: "pt-BR" };
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
-const LXD = Object.create(null); LXD["Version 8 · Everything moves with your hand now. Amounts roll to their new number. A window grows out of what you tapped and goes back into it. Lists glide to their new order, and Undo brings the item back from where it went. Tap again halfway and it turns around, so nothing makes you wait. With a mouse, the big buttons lean toward it and a soft light follows it. To turn it off: Display > Smooth animations."] = ["Version 8 · Tout bouge maintenant avec votre main. Les montants défilent jusqu’à leur nouveau chiffre. Une fenêtre grandit à partir de ce que vous avez touché et y retourne. Les listes glissent vers leur nouvel ordre, et Annuler ramène l’article de là où il est parti. Touchez encore à mi-chemin et tout fait demi-tour : rien ne vous fait attendre. Avec une souris, les grands boutons se penchent vers elle et une lumière douce la suit. Pour l’arrêter : Affichage > Des animations fluides.", "Versão 8 · Agora tudo se move com a sua mão. Os valores rolam até o número novo. Uma janela cresce a partir do que você tocou e volta para lá. As listas deslizam para a nova ordem, e Desfazer traz o item de onde ele saiu. Toque de novo no meio do caminho e ele dá meia-volta: nada faz você esperar. Com um mouse, os botões grandes se inclinam para ele e uma luz suave o segue. Para desligar: Exibição > Animações suaves."];
+const LXD = Object.create(null); LXD["Version 8.1 · Your ordering page is inside the POS. The Main Menu has a new button for Admins, Madera Pickup: it opens your page with a pencil on everything. Tap an item, a price, a category or the message, change it, and customers see it right away. An item can say what it has, or stay hidden on the page. Close today stops online orders for one day, and you can write down the days you'll be closed."] = ["Version 8.1 · Votre page de commande est dans le POS. Le menu principal a un nouveau bouton pour les Admins, Madera Pickup : il ouvre votre page avec un crayon partout. Touchez un article, un prix, une catégorie ou le message, modifiez-le, et les clients le voient tout de suite. Un article peut indiquer ce qu’il contient, ou rester masqué sur la page. Fermer aujourd’hui arrête les commandes en ligne pour un jour, et vous pouvez noter vos jours de fermeture.", "Versão 8.1 · Sua página de pedidos está dentro do POS. O menu principal tem um botão novo para Admins, Madera Pickup: ele abre sua página com um lápis em tudo. Toque em um item, um preço, uma categoria ou a mensagem, mude, e os clientes veem na hora. Um item pode dizer o que vem nele, ou ficar oculto na página. Fechar hoje para os pedidos online por um dia, e você pode anotar os dias em que vai fechar."]; Object.assign(LXD, {"Websites": ["Sites web", "Sites"], "On the Main Menu, Madera Pickup opens your page with a pencil on everything you can change: items, prices, what each one has, categories, the message and the days you'll be closed.": ["Dans le menu principal, Madera Pickup ouvre votre page avec un crayon sur tout ce que vous pouvez modifier : articles, prix, contenu, catégories, message et jours de fermeture.", "No menu principal, Madera Pickup abre sua página com um lápis em tudo o que você pode mudar: itens, preços, o que vem em cada um, categorias, mensagem e os dias em que vai fechar."], "Madera Pickup page": ["Page Madera Pickup", "Página do Madera Pickup"]});
+LXD["Version 8 · Everything moves with your hand now. Amounts roll to their new number. A window grows out of what you tapped and goes back into it. Lists glide to their new order, and Undo brings the item back from where it went. Tap again halfway and it turns around, so nothing makes you wait. With a mouse, the big buttons lean toward it and a soft light follows it. To turn it off: Display > Smooth animations."] = ["Version 8 · Tout bouge maintenant avec votre main. Les montants défilent jusqu’à leur nouveau chiffre. Une fenêtre grandit à partir de ce que vous avez touché et y retourne. Les listes glissent vers leur nouvel ordre, et Annuler ramène l’article de là où il est parti. Touchez encore à mi-chemin et tout fait demi-tour : rien ne vous fait attendre. Avec une souris, les grands boutons se penchent vers elle et une lumière douce la suit. Pour l’arrêter : Affichage > Des animations fluides.", "Versão 8 · Agora tudo se move com a sua mão. Os valores rolam até o número novo. Uma janela cresce a partir do que você tocou e volta para lá. As listas deslizam para a nova ordem, e Desfazer traz o item de onde ele saiu. Toque de novo no meio do caminho e ele dá meia-volta: nada faz você esperar. Com um mouse, os botões grandes se inclinam para ele e uma luz suave o segue. Para desligar: Exibição > Animações suaves."];
 LXD["Version 7.9 · Someone who opens Madera POS for the first time sees what it does in half a minute: slides that play by themselves and end in the sign-in. To watch them again, the button is at the bottom of that page. On phones, the sign-in goes first now."] = ["Version 7.9 · Qui ouvre Madera POS pour la première fois voit ce qu’il fait en une demi-minute : des diapositives qui défilent toutes seules et mènent à la connexion. Pour les revoir, le bouton est tout en bas de cette page. Sur téléphone, la connexion passe maintenant en premier.", "Versão 7.9 · Quem abre o Madera POS pela primeira vez vê o que ele faz em meio minuto: slides que passam sozinhos e terminam na parte de entrar. Para ver de novo, o botão fica no fim dessa página. No celular, a parte de entrar agora vem primeiro."];
 LXD["Version 7.8 · On phones, the buttons at the top of the Main Menu are one small row with icons, so Register Order comes first. On the first page, each symbol shows what its feature does. The animations stay smooth on an iPhone in Low Power Mode."] = ["Version 7.8 · Sur téléphone, les boutons en haut du menu principal tiennent sur une petite rangée avec des icônes, pour que l’enregistrement des commandes passe en premier. Sur la première page, chaque symbole montre ce que fait sa fonction. Les animations restent fluides sur un iPhone en mode économie d’énergie.", "Versão 7.8 · No celular, os botões do alto do menu principal ficam em uma única fileira pequena com ícones, para que Registrar pedido venha primeiro. Na primeira página, cada símbolo mostra o que a sua função faz. As animações continuam suaves em um iPhone no modo de pouca energia."];
 LXD["Version 7.6 · Opening a new business takes three answers now: your name, the business's name and its kind. The address, the phone and the rest are in Customizations > Your business. The browser tab says Madera POS instead of “Who is working?”, and the Main Menu fills the screen better on short phones."] = ["Version 7.6 · Ouvrir un nouveau commerce ne demande plus que trois réponses : votre prénom, le nom du commerce et son type. L’adresse, le téléphone et le reste se trouvent dans Personnalisations > Votre entreprise. L’onglet du navigateur affiche Madera POS au lieu de « Qui travaille ? », et le menu principal remplit mieux l’écran des petits téléphones.", "Versão 7.6 · Abrir um novo negócio agora pede só três respostas: o seu nome, o nome do negócio e o tipo. O endereço, o telefone e o resto ficam em Personalizações > Sua empresa. A aba do navegador mostra Madera POS em vez de “Quem está trabalhando?”, e o menu principal aproveita melhor a tela em celulares mais curtos."];
@@ -4071,7 +4105,7 @@ function renderHome() {
   $("homeTabs").textContent = (() => { const n = lo.filter(o => !o.table).length; return n ? n + (n === 1 ? " tab open" : " tabs open") : "No open tabs"; })();
   homeCust();
   { const G = [...giftCards().values()], owed = G.reduce((a, c) => a + Math.max(0, c.bal), 0); $("homeGift").textContent = isAdmin(user) && G.length ? G.filter(c => c.bal > 0).length + L2(" with money · ", " con dinero · ") + money(owed) : L2("Sell or check a card", "Vende o consulta una tarjeta"); }
-  try { pkHome(); } catch (e) {}
+  try { pkHome(); } catch (e) {} try { webHome(); } catch (e) {}
   $("homeCash").textContent = drawerSession() ? "Drawer open" : countsOnly().some(c => c.day === today()) ? "Counted today" : "Not counted today";
   $("homeDel").textContent = nDel ? nDel + (nDel === 1 ? " order" : " orders") : "None deleted";
   { const np = all.filter(x => !x.refundOf).length; $("homePaid").textContent = np ? np + " paid today" : "None paid today"; }
@@ -5836,7 +5870,7 @@ function guideData() { return [
   { k: "device", p: L2("Options that only change this phone, tablet or computer.", "Opciones que solo cambian este teléfono, tableta o computadora."), it: [[L2("Text size", "Tamaño del texto"), L2("Makes the letters bigger or smaller on this device only.", "Hace las letras más grandes o más pequeñas solo en este dispositivo.")],[L2("Tap size", "Tamaño al tocar"), L2("Makes buttons and fields bigger, easier to tap.", "Hace los botones y campos más grandes, más fáciles de tocar.")],[L2("Contrast", "Contraste"), L2("Raises the contrast so text is easier to read.", "Sube el contraste para leer mejor.")],[L2("Accent color", "Color de acento"), L2("Changes the highlight color (green, blue, purple, red or gold).", "Cambia el color de resalte (verde, azul, morado, rojo o dorado).")],[L2("PIN key feedback", "Respuesta de las teclas del PIN"), L2("Vibration or sound when you press keys on the PIN pad.", "Vibración o sonido al tocar las teclas del PIN.")],[L2("Keep the screen on", "Mantener la pantalla encendida"), L2("Stops this device from going to sleep while the POS is open.", "Evita que este dispositivo se duerma mientras el POS está abierto.")],[L2("Easy read", "Lectura fácil"), L2("Extra spacing between letters and lines to make reading easier.", "Más espacio entre letras y líneas para leer con más facilidad.")],[L2("Kitchen alert sound and flash", "Alerta de cocina: sonido y destello"), L2("A chime and a screen flash when a new ticket arrives in the Kitchen.", "Un sonido y un destello de pantalla cuando llega un ticket nuevo a la Cocina.")],[L2("Device check", "Revisión del dispositivo"), L2("Shows version, browser and recent errors. Useful when you ask for help.", "Muestra la versión, el navegador y los errores recientes. Sirve cuando pides ayuda.")],[L2("Install the POS as an app", "Instalar el POS como app"), L2("Adds the POS to the home screen so it opens like an app.", "Agrega el POS a la pantalla de inicio para que abra como una app.")],[L2("Tip buttons", "Botones de propina"), L2("The tip percentages shown at payment on this device.", "Los porcentajes de propina que se ven al cobrar en este dispositivo.")],[L2("Quick-cash buttons", "Botones de efectivo rápido"), L2("The dollar buttons for quick cash payments.", "Los botones de dólares para cobrar rápido en efectivo.")],[L2("Start screen after sign-in", "Pantalla de inicio al entrar"), L2("Which screen opens first after someone signs in on this device.", "Qué pantalla abre primero cuando alguien entra en este dispositivo.")],[L2("How new orders start", "Cómo empiezan las órdenes nuevas"), L2("The order type (dine-in, bar, to-go) chosen by default for new orders.", "El tipo de orden (comer aquí, bar, para llevar) que se escoge por defecto en las órdenes nuevas.")],[L2("How payment starts", "Cómo empieza el pago"), L2("The payment method chosen first, such as cash or card.", "El método de pago que sale primero, como efectivo o tarjeta.")],[L2("Waiter mode on this device", "Modo mesero en este dispositivo"), L2("Turns Waiter mode on for this device only.", "Activa el modo Mesero solo en este dispositivo.")],[L2("Simple mode on this device", "Modo simple en este dispositivo"), L2("Turns Simple mode on for this device only.", "Activa el modo Simple solo en este dispositivo.")],[L2("Short tours on this device", "Recorridos cortos en este dispositivo"), L2("Turns the short tours on or off for this device.", "Enciende o apaga los recorridos cortos en este dispositivo.")],[L2("Hide tiles and tabs on this device", "Ocultar mosaicos y pestañas"), L2("Hides Main Menu tiles and tabs you don't use here.", "Oculta los mosaicos y pestañas del Menú principal que no usas aquí.")],[L2("Print on its own", "Imprimir solo"), L2("Prints receipts or kitchen tickets automatically, without tapping Print. Useful for a kiosk or a kitchen printer.", "Imprime recibos o tickets de cocina automáticamente, sin tocar Imprimir. Sirve para un kiosco o una impresora de cocina.")]], bt: [[L2("Print a test receipt", "Imprimir un recibo de prueba"), L2("Prints a sample to check the printer.", "Imprime un ejemplo para probar la impresora.")],[L2("Back to standard comfort", "Volver a la comodidad estándar"), L2("Returns text size, tap size and contrast to normal.", "Devuelve el tamaño de texto, de toque y el contraste a lo normal.")],[L2("Save this device's options", "Guardar las opciones de este dispositivo"), L2("Keeps the choices on this device.", "Guarda las opciones en este dispositivo.")],[L2("Back to standard", "Volver a lo estándar"), L2("Resets this tab to the original choices (tap twice).", "Restablece esta pestaña a lo original (tocar dos veces).")]] },
   { k: "footer", p: L2("The text at the bottom of the app. Only Admins can change it.", "El texto al pie de la app. Solo los Admin pueden cambiarlo."), it: [[L2("Footer text", "Texto del pie de página"), L2("Two short lines shown at the bottom of the app for every device.", "Dos líneas cortas que se ven al pie de la app en todos los dispositivos.")]], bt: [[L2("Save footer", "Guardar pie de página"), L2("Keeps the two lines.", "Guarda las dos líneas.")]] },
   { k: "shop", p: L2("A checklist to see if the business is ready to open. Only Admins can use it.", "Una lista para ver si el negocio está listo para abrir. Solo los Admin pueden usarla."), it: [[L2("Shop check", "Revisión del negocio"), L2("Checks your setup (menu, staff, receipts and more) and lists what still needs attention.", "Revisa tu configuración (menú, personal, recibos y más) y lista lo que todavía necesita atención.")]], bt: [[L2("Fix", "Arreglar"), L2("Takes you straight to the place where that item can be fixed.", "Te lleva directo al lugar donde se arregla ese punto.")],[L2("Check again", "Revisar otra vez"), L2("Runs the check again after you fix things.", "Vuelve a revisar después de que arregles cosas.")]] },
-  { k: "@", p: L2("Settings and actions that live on other screens of the app.", "Ajustes y acciones que están en otras pantallas de la app."), it: [[L2("Employees, PINs and roles", "Empleados, PIN y roles"), L2("On the Employees screen you add people, set or reset a PIN, choose a role and remove someone.", "En la pantalla Empleados añades personas, pones o reinicias un PIN, eliges un rol y quitas a alguien.")],[L2("Back up now", "Respaldar ahora"), L2("Saves a safe copy of your data that you can bring back later if something goes wrong.", "Guarda una copia segura de tus datos que puedes recuperar después si algo sale mal.")],[L2("Tables and automatic tip", "Mesas y propina automática"), L2("On the Tables screen you set up tables and sections, and an automatic tip for big parties.", "En la pantalla Mesas configuras las mesas y secciones, y una propina automática para grupos grandes.")],[L2("Stock and supplies", "Existencias y suministros"), L2("On the Stock screen you count ingredients, record what arrived or was wasted, and see what to order.", "En la pantalla Existencias cuentas ingredientes, anotas lo que llegó o se desperdició, y ves qué pedir.")],[L2("Time Clock and hours", "Reloj de horas"), L2("Clock in and out, see the hours worked and correct a shift.", "Marca entrada y salida, ve las horas trabajadas y corrige un turno.")],[L2("Cash drawer count", "Conteo de caja"), L2("Open and close the drawer: the starting cash and the count at the end.", "Abre y cierra la caja: el efectivo inicial y el conteo al final.")],[L2("Menu prices and items", "Precios y artículos del menú"), L2("On the Inventory screen you change prices and add or remove menu items.", "En la pantalla Inventario cambias precios y añades o quitas artículos del menú.")],[L2("Reports", "Reportes"), L2("Sales, profit, payroll, tax (IVU) and the nightly close.", "Ventas, ganancias, nómina, impuesto (IVU) y el cierre de la noche.")],[L2("Accountant package", "Paquete del contador"), L2("Files you can download and hand to your accountant, by month, quarter or year.", "Archivos que puedes descargar y entregar a tu contador, por mes, trimestre o año.")],[L2("Owner view", "Vista del dueño"), L2("A phone-friendly summary of today, yesterday and last week, who is working and low stock.", "Un resumen para el teléfono de hoy, ayer y la semana pasada, quién trabaja y el inventario bajo.")]], bt: [] }
+  { k: "@", p: L2("Settings and actions that live on other screens of the app.", "Ajustes y acciones que están en otras pantallas de la app."), it: [[L2("Your ordering page", "Tu página para ordenar"), L2("On the Main Menu, Madera Pickup opens your page with a pencil on everything you can change: items, prices, what each one has, categories, the message and the days you'll be closed.", "En el Menú principal, Madera Pickup abre tu página con un lápiz en todo lo que puedes cambiar: artículos, precios, qué trae cada uno, categorías, el mensaje y los días que vas a cerrar.")], [L2("Employees, PINs and roles", "Empleados, PIN y roles"), L2("On the Employees screen you add people, set or reset a PIN, choose a role and remove someone.", "En la pantalla Empleados añades personas, pones o reinicias un PIN, eliges un rol y quitas a alguien.")],[L2("Back up now", "Respaldar ahora"), L2("Saves a safe copy of your data that you can bring back later if something goes wrong.", "Guarda una copia segura de tus datos que puedes recuperar después si algo sale mal.")],[L2("Tables and automatic tip", "Mesas y propina automática"), L2("On the Tables screen you set up tables and sections, and an automatic tip for big parties.", "En la pantalla Mesas configuras las mesas y secciones, y una propina automática para grupos grandes.")],[L2("Stock and supplies", "Existencias y suministros"), L2("On the Stock screen you count ingredients, record what arrived or was wasted, and see what to order.", "En la pantalla Existencias cuentas ingredientes, anotas lo que llegó o se desperdició, y ves qué pedir.")],[L2("Time Clock and hours", "Reloj de horas"), L2("Clock in and out, see the hours worked and correct a shift.", "Marca entrada y salida, ve las horas trabajadas y corrige un turno.")],[L2("Cash drawer count", "Conteo de caja"), L2("Open and close the drawer: the starting cash and the count at the end.", "Abre y cierra la caja: el efectivo inicial y el conteo al final.")],[L2("Menu prices and items", "Precios y artículos del menú"), L2("On the Inventory screen you change prices and add or remove menu items.", "En la pantalla Inventario cambias precios y añades o quitas artículos del menú.")],[L2("Reports", "Reportes"), L2("Sales, profit, payroll, tax (IVU) and the nightly close.", "Ventas, ganancias, nómina, impuesto (IVU) y el cierre de la noche.")],[L2("Accountant package", "Paquete del contador"), L2("Files you can download and hand to your accountant, by month, quarter or year.", "Archivos que puedes descargar y entregar a tu contador, por mes, trimestre o año.")],[L2("Owner view", "Vista del dueño"), L2("A phone-friendly summary of today, yesterday and last week, who is working and low stock.", "Un resumen para el teléfono de hoy, ayer y la semana pasada, quién trabaja y el inventario bajo.")]], bt: [] }
 ]; }
 function helpHTML() {
   const G = guideData(), one = s => esc(s);
@@ -6146,6 +6180,7 @@ function applyHome() {
     t.classList.toggle("lhide", L.h.includes(id) && !HOME_LOCKED.includes(id));
     t.classList.toggle("dhide", dvc.hide.includes(id) && !HOME_LOCKED.includes(id));
     t.classList.toggle("shide", !lay && !t.dataset.card && !t.dataset.w && !smShows(id));
+    t.classList.toggle("ahide", isWeb(id) && !(user && isAdmin(user)));
     t.classList.toggle("lwide", L.w.includes(id)); });
   const box = document.querySelector("#homeView .tiles"); if (box) box.classList.toggle("lediting", !!lay);
   const adm = !!user && isAdmin(user);
@@ -6609,6 +6644,7 @@ function renameRefs(fc, fi, tc, ti) {
   if (!look || (fc === tc && fi === ti)) return;
   let lk = false, sk = false;
   const splitKey = k => { const j = k.indexOf("|"); return [j < 0 ? k : k.slice(0, j), j < 0 ? "" : k.slice(j + 1)]; };
+  try { const w = JSON.stringify(look.web); webRename(fc, fi, tc, ti); if (JSON.stringify(look.web) !== w) lk = true; } catch (e) { console.warn("Websites", e); }
   if (fi == null) {
     if (look.hh && Array.isArray(look.hh.cats) && look.hh.cats.includes(fc)) { look.hh.cats = look.hh.cats.map(x => x === fc ? tc : x); lk = true; }
     if (Array.isArray(look.promos)) look.promos.forEach(q => {
@@ -6674,8 +6710,9 @@ function go(v, fromBack) {
   try { tourEnd(); } catch (e) {}
   if (!user) v = "users";
   if (v !== "pos" && ($("receipt").dataset.w || !$("paidPop").hidden)) hideReceipt();
-  if (v === "custom" && view !== "custom") { if (cpPass) cpPass = false; else if (cpNeeded()) { cpGate(); return; } }   /* Drop 7 · the Customizations lock */
-  if (TRAIN && ["staff", "inv", "custom", "reports", "stock", "clock"].includes(v)) { toast(L2("That screen is closed in training mode", "Esa pantalla está cerrada en el modo de práctica")); return; }
+  if (isWeb(v) && !isAdmin(user)) { toast(L4("Only Admins can change the websites", "Solo los Admin pueden cambiar las páginas web", "Seuls les Admins peuvent modifier les sites web", "Só Admins podem mudar os sites")); return; }
+  if ((v === "custom" && view !== "custom") || (isWeb(v) && !isWeb(view))) { if (cpPass) cpPass = false; else if (cpNeeded()) { cpGate(v); return; } }   /* Drop 7 · the Customizations lock */
+  if (TRAIN && (isWeb(v) || ["staff", "inv", "custom", "reports", "stock", "clock"].includes(v))) { toast(L2("That screen is closed in training mode", "Esa pantalla está cerrada en el modo de práctica")); return; }
   { const ixg = window.__ixGate && window.__ixGate(v, editingId); if (ixg) { ixg(); return; } }   /* Madera POS · plans */
   if (v === "open" && dsp.ord === "none") v = "all";
   if (!isListView(v)) listQ = "";
@@ -6708,6 +6745,7 @@ function go(v, fromBack) {
   $("stockView").hidden = v !== "stock";
   $("clockView").hidden = v !== "clock";
   $("reportsView").hidden = v !== "reports";
+  $("webView").hidden = !isWeb(v); if (!isWeb(v) && $("webBody").firstChild) setTimeout(() => { if (!isWeb(view)) $("webBody").textContent = ""; }, 700);
   document.querySelectorAll(".whoName").forEach(e => { e.textContent = user || ""; e.dataset.role = user ? roleOf(user) : ""; });
   if (v === "users") renderUsers();
   else if (v === "home") renderHome();
@@ -6723,6 +6761,7 @@ function go(v, fromBack) {
   else if (v === "stock") renderStock();
   else if (v === "clock") renderClock();
   else if (v === "reports") renderReports();
+  else if (isWeb(v)) renderWeb();
   else { renderItems(); renderOrder(); applySplit(); }
   renderTabs();
   tick();
@@ -6829,7 +6868,7 @@ const saveLook = () => { try { logCfg(); } catch (e) {} writeJSON(LOOKKEY, look)
 const DVCKEY = "indexpos-dvc-v1";
 const DVC_DEF = { tips: [10, 15, 18, 20], qc: [5, 10, 20, 50, 100], qcN: 4, start: "home", hide: [], ot: "", pm: "", fz: 0, tp: 0, hc: false, ac: "green", wm: "auto", pk: "off", wl: "auto", er: false, sv: "off", sm: "auto", tr: "auto", ap: "off", ps: "off", pw: 72, hs: 6 };
 const DVC_START = ["home", "pos", "open", "tables", "tabs", "kds"], DVC_PM = ["Cash", "Card", "ATH Móvil"], DVC_AC = ["green", "blue", "teal", "gold", "red", "purple"];
-const DVC_TILES = ["open", "paid", "staff", "inv", "deleted", "cash", "tables", "tabs", "cust", "gift", "kds", "stock", "clock", "reports"];
+const DVC_TILES = ["open", "paid", "staff", "inv", "deleted", "cash", "tables", "tabs", "cust", "gift", "kds", "stock", "clock", "reports", "wpickup"];
 function dvcSan(s) {                                              /* anything odd falls back to the standard value */
   s = s && typeof s === "object" && !Array.isArray(s) ? s : {}; const o = { ...DVC_DEF, tips: DVC_DEF.tips.slice(), qc: DVC_DEF.qc.slice(), hide: [] };
   const nums = (a, lo, hi, max) => { if (!Array.isArray(a)) return null; const u = [...new Set(a.filter(n => Number.isInteger(n) && n >= lo && n <= hi))]; return u.length && u.length <= max ? u.sort((x, y) => x - y) : null; };
@@ -7005,7 +7044,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 8", APP_BUILD = "2026-12-25", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 8.1", APP_BUILD = "2026-12-25", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
   const ios = /iPhone|iPad|iPod/.test(u), ipad = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
@@ -7192,7 +7231,7 @@ document.addEventListener("keydown", e => {
 /* each screen: a title for the browser tab and for a screen reader, and a heading the cursor can land on */
 document.querySelectorAll("#posView, #staffView, #listView, #simpleView, #cashView, #tablesView, #giftView, #custView, #tabsView, #kdsView, #stockView, #clockView, #reportsView").forEach(e => e.setAttribute("role", "main"));
 document.querySelectorAll(".top .brand").forEach(b => { b.setAttribute("role", "heading"); b.setAttribute("aria-level", "1"); });
-const VIEW_SECS = ["userView", "homeView", "posView", "staffView", "listView", "simpleView", "cashView", "tablesView", "giftView", "custView", "tabsView", "kdsView", "stockView", "clockView", "reportsView"];
+const VIEW_SECS = ["userView", "homeView", "posView", "staffView", "listView", "simpleView", "cashView", "tablesView", "giftView", "custView", "tabsView", "kdsView", "stockView", "clockView", "reportsView", "webView"];
 let a11yKey = "";
 function screenName() {
   if (view === "users") return L2("Who is working?", "¿Quién está trabajando?");
@@ -10472,11 +10511,11 @@ function cpNeeded() {
   return !(c.mins > 0 && custOk && Date.now() - custOk < c.mins * 6e4);
 }
 let cpBusy = false;
-async function cpGate() {
+async function cpGate(to) {
   if (cpBusy) return; cpBusy = true;
   try {
-    const st = findStaff(user), ok = await verifyLoop(st && isAdminRole(st.role) && pinMap[st.id] ? st : null, L2("Customizations", "Personalización"), L2("Enter your PIN to open Customizations", "Escribe tu PIN para abrir Personalización"));
-    if (ok) { custOk = Date.now(); cpPass = true; try { go("custom"); } finally { cpPass = false; } }
+    const st = findStaff(user), ok = await verifyLoop(st && isAdminRole(st.role) && pinMap[st.id] ? st : null, isWeb(to) ? L4("Websites", "Páginas web", "Sites web", "Sites") : L2("Customizations", "Personalización"), isWeb(to) ? L4("Enter your PIN to open the websites", "Escribe tu PIN para abrir las páginas web", "Saisissez votre PIN pour ouvrir les sites web", "Digite seu PIN para abrir os sites") : L2("Enter your PIN to open Customizations", "Escribe tu PIN para abrir Personalización"));
+    if (ok) { custOk = Date.now(); cpPass = true; try { go(to || "custom"); } finally { cpPass = false; } }
   } finally { cpBusy = false; }
 }
 
@@ -12351,14 +12390,15 @@ const FS_IDX = [          /* [where, title, título, more words (both languages,
   ["bar", "Required choices", "Opciones obligatorias", "pick a side required must choose how done cooked temperature size option modifier group escoger acompanante obligatorio termino tamano opcion", "Required choices", "Opciones obligatorias"],
   ["d4", "Table QR menu", "Menú por QR en la mesa", "qr code menu table scan print card link web page codigo mesa escanear imprimir tarjeta enlace pagina", "Table QR menu", "Menú por QR en la mesa"],
   ["d4", "Owner alerts", "Alertas del dueño", "alert warning big void refund late open drawer short over owner admin alerta aviso anulacion reembolso tarde abrir caja faltante sobrante dueno", "Owner alerts", "Alertas del dueño"],
+  ["@wpickup", "Madera Pickup page", "Página de Madera Pickup", "website web page pickup online order edit pencil link qr share closed today holiday hidden description sitio pagina editar lapiz enlace compartir cerrado hoy feriado oculto descripcion", "", ""],
   ["@own", "Owner view", "Vista del dueño", "owner phone today yesterday last week who is working low stock alerts dueno telefono hoy ayer semana pasada quien trabaja inventario", "", ""],
   ["device", "Print on its own", "Imprimir solo", "auto print automatic receipt kitchen ticket kiosk imprimir automatico recibo cocina ticket", "Print on its own (this device)", "Imprimir solo (este dispositivo)"]
 ];
 const fsFold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const FS_TABS = { biz: ["Your business", "Tu negocio"], look: ["Colors and sounds", "Colores y sonidos"], layout: ["Buttons and their order", "Botones y su orden"], rcpt: ["Receipts", "Recibos"], lang: ["Language", "Idioma"], bar: ["Tips, checks and the bar", "Propinas, cuentas y la barra"], rules: ["Rules for each category", "Reglas para cada categoría"], d4: ["Speed and safety", "Velocidad y seguridad"], team: ["Team and goals", "Equipo y metas"], modes: ["Saved modes and backups", "Modos guardados y respaldos"], device: ["This device only", "Solo este dispositivo"], footer: ["Name and logo", "Nombre y logo"], shop: ["Check my setup", "Revisar mi negocio"], help: ["What each button does", "Qué hace cada botón"] };
 const fsTabName = k => FS_TABS[k] ? L2(FS_TABS[k][0], FS_TABS[k][1]) : "";
-const FS_SCREEN = { "@staff": "staff", "@tables": "tables", "@stock": "stock", "@clock": "clock", "@cash": "cash", "@inv": "inv", "@reports": "reports", "@acct": "reports", "@own": "reports" };
-const FS_VIEWNAME = { "@staff": ["Employees", "Empleados"], "@tables": ["Tables", "Mesas"], "@stock": ["Stock", "Existencias"], "@clock": ["Time Clock", "Reloj de horas"], "@cash": ["Cash Count", "Conteo de Caja"], "@inv": ["Inventory", "Inventario"], "@reports": ["Reports", "Reportes"], "@acct": ["Reports · Accountant", "Reportes · Contador"], "@own": ["Reports · Owner", "Reportes · Dueño"] };
+const FS_SCREEN = { "@staff": "staff", "@tables": "tables", "@stock": "stock", "@clock": "clock", "@cash": "cash", "@inv": "inv", "@reports": "reports", "@acct": "reports", "@own": "reports", "@wpickup": "wpickup" };
+const FS_VIEWNAME = { "@staff": ["Employees", "Empleados"], "@tables": ["Tables", "Mesas"], "@stock": ["Stock", "Existencias"], "@clock": ["Time Clock", "Reloj de horas"], "@cash": ["Cash Count", "Conteo de Caja"], "@inv": ["Inventory", "Inventario"], "@reports": ["Reports", "Reportes"], "@acct": ["Reports · Accountant", "Reportes · Contador"], "@own": ["Reports · Owner", "Reportes · Dueño"], "@wpickup": ["Websites", "Páginas web"] };
 const FS_SEL = "#simpleBody .skpanel > b, #simpleBody .skpanel > h3, #simpleBody > h3.dayh, #simpleBody .sidegrp, #simpleBody label:not(.sr)";
 let fsQ = "";
 function fsFind(q) {                                                       /* every word typed must start a word in the title or in the extra words; a title match comes first */
@@ -13179,7 +13219,7 @@ function gsPaint() {
   const box = document.getElementById("gsRes"), q = document.getElementById("gsQ"); if (!box || !q) return; const t = document.getElementById("gsT"); t.textContent = viewName("search"); q.placeholder = L4("Items, orders, screens, settings", "Artículos, órdenes, pantallas, ajustes", "Articles, commandes, écrans, réglages", "Itens, pedidos, telas, ajustes"); q.setAttribute("aria-label", t.textContent);
   const tk = fsFold(gsV).split(/[^a-z0-9]+/).filter(Boolean), hit = h => { h = " " + fsFold(h); return tk.every(x => h.includes(x)); }, adm = isAdmin(user);
   const grp = (h, r) => r.length ? `<h3 class="gsh">${esc(h)}</h3><div class="gsg">${r.join("")}</div>` : "", row = (a, main, sub, end) => `<button type="button" data-gs="${esc(a)}"><span>${esc(main)}${sub ? `<small>${esc(sub)}</small>` : ""}</span>${end ? `<b>${esc(end)}</b>` : ""}</button>`;
-  const scr = TB_OPTS.map(o => o[0]).concat(["custom", "inv"]).filter(v => (v === "home" || smShows(v)) && (adm || !["reports", "staff", "stock", "cust", "custom", "inv"].includes(v)) && (v !== "online" || pkCfg().on));
+  const scr = TB_OPTS.map(o => o[0]).concat(["custom", "inv"]).filter(v => (v === "home" || smShows(v)) && (adm || !(isWeb(v) || ["reports", "staff", "stock", "cust", "custom", "inv"].includes(v))) && (v !== "online" || pkCfg().on));
   if (!tk.length) { box.innerHTML = grp(L4("Recent", "Recientes", "Récents", "Recentes"), seenV.filter(v => v !== "search" && viewName(v)).slice(0, 6).map(v => row("v:" + v, viewName(v)))); return; }
   const it = []; for (const k of ["Food", "Drinks"]) for (const c of M[k]) for (const i of c[2]) if (it.length < 14 && hit([i[0], dn(i[0]), i[1], c[0], dc(c[0])].join(" "))) it.push(row("i:" + dn(i[0]), dn(i[0]), [i[1] ? ds(i[1]) : "", dc(c[0])].filter(Boolean).join(" · "), typeof i[2] === "number" ? money(Math.round(i[2] * 100)) : ""));
   const od = liveOpens().filter(o => hit("#" + o.no + " " + (o.label || "") + " " + (o.user || ""))).slice(0, 8).map(o => row("o:" + o.no, "#" + o.no + (o.label ? " · " + o.label : ""), o.user || ""));
@@ -13200,7 +13240,7 @@ function pkPage(on) {
   if (on) { if (body.parentNode !== ob) ob.appendChild(body); const tt = document.getElementById("onlT"); if (tt) tt.textContent = L4("Online orders", "Órdenes en línea", "Commandes en ligne", "Pedidos online"); pkDraw(); }
   else if (body.parentNode === ob) pkPh.parentNode.insertBefore(body, pkPh.nextSibling);
 }
-const TB_OPTS = [["home", "grid", "Main Menu", "Menú", "Menu", "Menu"], ["pos", "cart", "Register", "Caja", "Caisse", "Caixa"], ["open", "receipt", "Orders", "Órdenes", "Commandes", "Pedidos"], ["paid", "list", "Transactions", "Transacciones", "Transactions", "Transações"], ["online", "bag", "Online", "En línea", "En ligne", "Online"], ["reports", "chart", "Reports", "Informes", "Rapports", "Relatórios"], ["tables", "table", "Tables", "Mesas", "Tables", "Mesas"], ["kds", "flame", "Kitchen", "Cocina", "Cuisine", "Cozinha"], ["cust", "person", "Customers", "Clientes", "Clients", "Clientes"], ["gift", "gift", "Gift cards", "Tarjetas de regalo", "Cartes cadeaux", "Vale-presentes"], ["clock", "clock", "Time Clock", "Reloj", "Pointage", "Ponto"], ["stock", "box", "Stock", "Existencias", "Stock", "Estoque"], ["staff", "people", "Employees", "Empleados", "Employés", "Funcionários"]];
+const TB_OPTS = [["home", "grid", "Main Menu", "Menú", "Menu", "Menu"], ["pos", "cart", "Register", "Caja", "Caisse", "Caixa"], ["open", "receipt", "Orders", "Órdenes", "Commandes", "Pedidos"], ["paid", "list", "Transactions", "Transacciones", "Transactions", "Transações"], ["online", "bag", "Online", "En línea", "En ligne", "Online"], ["reports", "chart", "Reports", "Informes", "Rapports", "Relatórios"], ["tables", "table", "Tables", "Mesas", "Tables", "Mesas"], ["kds", "flame", "Kitchen", "Cocina", "Cuisine", "Cozinha"], ["cust", "person", "Customers", "Clientes", "Clients", "Clientes"], ["gift", "gift", "Gift cards", "Tarjetas de regalo", "Cartes cadeaux", "Vale-presentes"], ["clock", "clock", "Time Clock", "Reloj", "Pointage", "Ponto"], ["stock", "box", "Stock", "Existencias", "Stock", "Estoque"], ["staff", "people", "Employees", "Empleados", "Employés", "Funcionários"], ["wpickup", "globe", "Pickup", "Pickup", "Pickup", "Pickup"]];
 const TB_DEF = ["home", "pos", "open", "online", "reports"];
 function tbarKeys() { const v = look && Array.isArray(look.tabs) ? look.tabs.filter(k => TB_OPTS.some(o => o[0] === k)).slice(0, 4) : []; return v.length >= 3 ? v : TB_DEF; }
 function tbarSetHTML() {
@@ -13361,7 +13401,7 @@ function tbarPaint() {
   try { pkOn = !!pkCfg().on && !(window.__ix && window.__ix.demo); } catch (e) {}
   try { adm = isAdmin(user); } catch (e) {}
   try { nw = pkOn ? pkNew().length : 0; } catch (e) {}
-  const keys = tbarKeys().filter(k => (k !== "online" || pkOn) && (k !== "reports" || adm) && (k === "home" || smShows(k))).slice(0, 4);
+  const keys = tbarKeys().filter(k => (k !== "online" || pkOn) && ((k !== "reports" && !isWeb(k)) || adm) && (k === "home" || smShows(k))).slice(0, 4);
   const cur = keys.includes(view) ? view : (["all", "paid", "deleted"].includes(view) && keys.includes("open")) ? "open" : view;
   document.documentElement.classList.toggle("ontab", keys.includes(cur) || cur === "search");
   const h = '<div class="tbcap">' + keys.map((k, n) => { const o = TB_OPTS.find(x => x[0] === k); return `<button type="button" data-tb="${k}"${cur === k || (!keys.includes(cur) && !n) ? " class=tbkeep" : ""}${cur === k ? ' aria-current="page"' : ""}><b class=tbic aria-hidden=true><i class=ico-${o[1]} aria-hidden=true></i></b><span>${esc(L4(o[2], o[3], o[4], o[5]))}</span>${k === "online" && nw ? `<b class="tbdot">${nw}</b>` : ""}</button>`; }).join("") + `</div><button type="button" class="tbs" data-tb="search"${cur === "search" ? ' aria-current="page"' : ""}><b class=tbic aria-hidden=true><i class=ico-search aria-hidden=true></i></b><span>${esc(viewName("search"))}</span></button>`;
@@ -13374,6 +13414,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 8.1 · Your ordering page is inside the POS. The Main Menu has a new button for Admins, Madera Pickup: it opens your page with a pencil on everything. Tap an item, a price, a category or the message, change it, and customers see it right away. An item can say what it has, or stay hidden on the page. Close today stops online orders for one day, and you can write down the days you'll be closed.", "Versión 8.1 · Tu página para ordenar está dentro del POS. El Menú principal tiene un botón nuevo para los Admin, Madera Pickup: abre tu página con un lápiz en todo. Toca un artículo, un precio, una categoría o el mensaje, cámbialo, y los clientes lo ven enseguida. Un artículo puede decir qué trae, o quedarse oculto en la página. Cerrar hoy para las órdenes en línea por un día, y puedes anotar los días que vas a cerrar."),
     L2("Version 8 · Everything moves with your hand now. Amounts roll to their new number. A window grows out of what you tapped and goes back into it. Lists glide to their new order, and Undo brings the item back from where it went. Tap again halfway and it turns around, so nothing makes you wait. With a mouse, the big buttons lean toward it and a soft light follows it. To turn it off: Display > Smooth animations.", "Versión 8 · Ahora todo se mueve con tu mano. Las cantidades ruedan hasta su número nuevo. Una ventana crece desde lo que tocaste y vuelve allí. Las listas se deslizan a su nuevo orden, y Deshacer trae el artículo de donde se fue. Toca otra vez a mitad de camino y da la vuelta, así que nada te hace esperar. Con un mouse, los botones grandes se inclinan hacia él y una luz suave lo sigue. Para apagarlo: Pantalla > Animaciones suaves."),
     L2("Version 7.9 · Someone who opens Madera POS for the first time sees what it does in half a minute: slides that play by themselves and end in the sign-in. To watch them again, the button is at the bottom of that page. On phones, the sign-in goes first now.", "Versión 7.9 · Quien abre Madera POS por primera vez ve lo que hace en medio minuto: unas láminas que corren solas y terminan en la parte de entrar. Para verlas otra vez, el botón está al final de esa página. En los teléfonos, la parte de entrar ahora va primero."),
     L2("Version 7.8 · On phones, the buttons at the top of the Main Menu are one small row with icons, so Register Order comes first. On the first page, each symbol shows what its feature does. The animations stay smooth on an iPhone in Low Power Mode.", "Versión 7.8 · En los teléfonos, los botones de arriba del Menú principal son una sola fila pequeña con iconos, para que Registrar orden quede primero. En la primera página, cada símbolo muestra lo que hace su función. Las animaciones se ven fluidas en un iPhone con el modo de bajo consumo."),
@@ -13449,8 +13490,8 @@ function pkPayload() {
   return {
     shop: { name: r.name, addr: r.addr, tel: r.tel }, tax: Math.round(rate() * 10000) / 10000,
     food: M.Food, drinks: M.Drinks, sides: SIDES, extra: EXTRA, mg: mgAll(), mods: (look && Array.isArray(look.mods) ? look.mods : []).filter(m => isObj(m) && typeof m.n === "string").map(m => ({ c: typeof m.c === "string" ? m.c : "*", n: m.n, p: typeof m.p === "number" && isFinite(m.p) ? m.p : 0 })),
-    so: s86().slice(0, 400), tr: { n: FNE, d: FDE, ds: FDS, c: CATE, sd: SIDE_E, sg: SG_E },
-    pk: { on: c.on, prep: c.prep, alc: c.alc, msg: c.msg, hours: c.hours }
+    so: s86().slice(0, 400), tr: { n: FNE, d: FDE, ds: FDS, c: CATE, sd: SIDE_E, sg: SG_E }, ...webPub(),
+    pk: { on: c.on && !webShut(), prep: c.prep, alc: c.alc, msg: c.msg, hours: c.hours }
   };
 }
 let pkState = null;                                       /* Drop 23.1 · the last try to send the menu to the app, shown in Speed and safety */
@@ -13488,7 +13529,7 @@ async function pkPub(force, loud) {
   pkLastPub = h; pkPubAt = Date.now();
   if (force) pkMark(true, L2("Sending the menu…", "Enviando el menú…"), false);
   try {
-    await Promise.race([P.pub({ v: 1, h, json, on: c.on }), new Promise((_, no) => setTimeout(() => no({ code: "timeout" }), 20000))]);
+    await Promise.race([P.pub({ v: 1, h, json, on: c.on && !webShut() }), new Promise((_, no) => setTimeout(() => no({ code: "timeout" }), 20000))]);
     P.pubH = h; pkMark(true, c.on ? L2("Menu sent. The app is open for orders.", "Menú enviado. La app está abierta para órdenes.") : L2("Menu sent. The app shows online orders as closed.", "Menú enviado. La app muestra las órdenes en línea como cerradas."), force && loud);
   } catch (e) {
     pkLastPub = ""; const code = (e && e.code) || (e && e.message) || String(e);
@@ -13551,7 +13592,7 @@ function pkIn(list) {
 function pkHome() {
   const el = $("homeOnline"); if (!el) return;
   const act = pkActive().length, nw = pkNew().length;
-  el.textContent = nw ? L2(nw + " new", nw + (nw === 1 ? " nueva" : " nuevas")) : act ? L2(act + " in progress", act + " en proceso") : !pkCfg().on ? L2("Turned off", "Apagadas") : L2("None waiting", "Ninguna esperando");
+  el.textContent = nw ? L2(nw + " new", nw + (nw === 1 ? " nueva" : " nuevas")) : act ? L2(act + " in progress", act + " en proceso") : !pkCfg().on ? L2("Turned off", "Apagadas") : webShut() ? L4("Closed today", "Cerrado hoy", "Fermé aujourd’hui", "Fechado hoje") : L2("None waiting", "Ninguna esperando");
   el.classList.toggle("hotsm", nw > 0);
 }
 function pkPaint() {
@@ -13693,6 +13734,209 @@ window.__remote.pkPub = () => pkPub();
     setTimeout(() => pkPub(true, true), 400);
   } });
 document.addEventListener("change", e => { if (e.target && e.target.id === "pkHrsOn") { const h = $("pkHrs"); if (h) h.hidden = !e.target.checked; } });
+
+/* ===== Version 8.1 · Websites: the pages customers see, opened inside the POS by an Admin =====
+   Each website is shown in a frame. It says hi, the POS answers with the menu it has right now, and the page puts a pencil on everything that can be changed.
+   A tap there only says what was tapped: the window to change it is the POS's own, so nothing can be changed from the page itself, and customers never see a pencil.
+   Every save goes through the same steps as Inventory (renames keep their links, prices go in the audit log) and is sent to the websites at once.
+   look.web = { d: what an item has, by "category|item" { es, en } · hp: hidden in the pickup page ("category|item|size", or "category|*") · off: closed days (YYYY-MM-DD)
+     } */
+function isWeb(v) { return /^w(pickup|menu|madera)$/.test(v || ""); }
+const WEB0 = { es: {}, en: {}, d: {}, nt: {} };
+const webRaw = () => isObj(look && look.web) ? look.web : {}, webSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const webMap = k => { const o = { ...WEB0[k] }, m = webRaw()[k]; if (isObj(m)) Object.keys(m).forEach(x => { if (k === "es" || k === "en" ? typeof m[x] === "string" : isObj(m[x])) o[x] = m[x]; }); return o; };
+const webPair = v => { const f = s => typeof s === "string" ? s.replace("$B", () => "$" + (+EXTRA.Bifongo || 0).toFixed(2)).slice(0, 240) : ""; return isObj(v) ? { es: f(v.es), en: f(v.en) } : { es: "", en: "" }; };
+const webTx = (k, id) => webPair(webMap(k)[id]), webList = k => Array.isArray(webRaw()[k]) ? webRaw()[k].filter(x => typeof x === "string").slice(0, 600) : [];
+const prDay = ms => new Date((ms || Date.now()) - 4 * 36e5).toISOString().slice(0, 10);      /* the date in Puerto Rico, the one the websites go by */
+const webOff = () => [...new Set(webList("off").filter(d => /^\d{4}-\d\d-\d\d$/.test(d) && d >= prDay()))].sort().slice(0, 60), webShut = () => webOff().includes(prDay());
+/* what goes to the websites with the menu (see pkPayload) */
+function webPub() {
+  const o = {}, put = (k, v) => { if (Array.isArray(v) ? v.length : Object.keys(v).length) o[k] = v; };
+  ["es", "en"].forEach(l => { const m = webMap(l), r = {}; Object.keys(m).forEach(n => { if (m[n]) r[n] = m[n].slice(0, 60); }); put(l, r); });
+  ["d", "nt"].forEach(k => { const r = {}; Object.keys(webMap(k)).forEach(id => { const v = webTx(k, id); if (v.es || v.en || WEB0[k][id]) r[id] = v; }); put(k, r); });
+  put("hp", webList("hp")); put("off", webOff());
+  return Object.keys(o).length ? { web: o } : {};
+}
+const webEdit0 = () => look.web = isObj(look.web) ? look.web : {};
+function webPut(k, id, v, own) { const w = webEdit0(), m = isObj(w[k]) ? w[k] : (w[k] = {}); if (webSame(v, own)) delete m[id]; else m[id] = v; if (!Object.keys(m).length) delete w[k]; if (!Object.keys(w).length) delete look.web; }
+function webHide(k, id, on) { const w = webEdit0(), l = webList(k).filter(x => x !== id); if (on) l.push(id); if (l.length) w[k] = l; else delete w[k]; if (!Object.keys(w).length) delete look.web; }
+/* an item or a category was renamed or moved (here, in Inventory or with the menu editor): its description, its note and what is hidden go with it */
+function webRename(fc, fi, tc, ti) {
+  const w = { ...webRaw() }, was = JSON.stringify(w), cp = (k, a, b) => { const v = webMap(k)[a]; if (v === undefined || webMap(k)[b] !== undefined) return; w[k] = { ...(isObj(w[k]) ? w[k] : {}), [b]: v }; }, li = f => ["hw", "hp"].forEach(k => { if (Array.isArray(w[k])) w[k] = w[k].map(f); });
+  if (fi == null) { Object.keys(webMap("d")).filter(x => x.startsWith(fc + "|")).forEach(x => cp("d", x, tc + x.slice(fc.length))); cp("nt", fc, tc); li(x => x.startsWith(fc + "|") ? tc + x.slice(fc.length) : x); }
+  else { const nm = k => k.slice(0, k.indexOf("|")); cp("d", fc + "|" + nm(fi), tc + "|" + nm(ti)); li(x => x === fc + "|" + fi ? tc + "|" + ti : x); }
+  if (JSON.stringify(w) !== was) look.web = w;
+}
+
+/* every screen opens at its top. The browser put back the old place a moment later, and a closing screen then landed beside its button */
+try { history.scrollRestoration = "manual"; } catch (e) {}
+
+/* ---- the screen ---- */
+const WBS = { sent: "", note: "" };
+const webSites = () => [["wpickup", "Madera Pickup"]];      /* id, name, short name for its tab */
+const webUrl = v => pkLink();
+function webSrc(v) {      /* the address inside the frame: without the opening, and ready for the Admin */
+  const u = pkLink(); return u ? u + "?nosplash&pos" : new URL("pickup?demo&nosplash&pos", location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "")).href;      /* the practice business sees how its page would look */
+}
+function renderWeb() {
+  const v = view, S = webSites(), me = S.find(x => x[0] === v) || S[0], fresh = !$("webBody").firstChild, ic = (i, t) => `<i class=ico-${i} aria-hidden=true></i><span>${esc(t)}</span>`;
+  $("webT").textContent = S.length > 1 ? L4("Websites", "Páginas web", "Sites web", "Sites") : me[1];
+  let h = `<div class="wbbar">${S.length > 1 ? `<div class="wbtabs" role="group" aria-label="${esc($("webT").textContent)}">${S.map(x => `<button type="button" data-go="${x[0]}" aria-pressed="${x[0] === v}">${esc(x[2])}</button>`).join("")}</div>` : ""}`;
+  const u = webUrl(v);
+  h += `<div class="wbacts"><button type="button" data-wb="set">${ic("gear", L4("Settings", "Ajustes", "Réglages", "Ajustes"))}</button>${u ? `<button type="button" data-wb="share">${ic("share", L4("Share", "Compartir", "Partager", "Compartilhar"))}</button><a href="${esc(u)}" target="_blank" rel="noopener">${ic("openout", L4("View page", "Ver página", "Voir la page", "Ver página"))}</a>` : ""}<button type="button" data-wb="shut" class="${webShut() ? "" : "wbshut"}">${webShut() ? ic("check", L4("Reopen today", "Reabrir hoy", "Rouvrir auj.", "Reabrir hoje")) : ic("shut", L4("Close today", "Cerrar hoy", "Fermer auj.", "Fechar hoje"))}</button></div></div>`;
+  h += `<div id="wbNotes">${webNotes()}</div><p class="wbhint"><i class=ico-edit aria-hidden=true></i> ${L4("Tap anything with a pencil to change it.", "Toca lo que tenga un lápiz para cambiarlo.", "Touchez ce qui a un crayon pour le modifier.", "Toque no que tiver um lápis para mudar.")}</p>`;
+  $("webBody").innerHTML = h + `<div class="wbfr" id="wbFr"><div class="wbload" role="status"><span class="wbspin" aria-hidden="true"></span><span>${L4("Opening ", "Abriendo ", "Ouverture de ", "Abrindo ")}${esc(me[1])}…</span><button type="button" class="ghost" data-wb="again">${L4("Try again", "Tratar otra vez", "Réessayer", "Tentar de novo")}</button></div></div>`;
+  if (fresh && moOn()) setTimeout(() => { if (view === v && !document.querySelector("#wbFr iframe")) webFrame(v); }, 420); else webFrame(v);      /* the page starts to open when the screen has arrived, so the movement stays smooth */
+  webFit(); requestAnimationFrame(webFit); setTimeout(webFit, 500);
+}
+function webFrame(v) {
+  const box = $("wbFr"); if (!box) return; box.querySelectorAll("iframe").forEach(x => x.remove()); box.classList.remove("ok", "slow"); clearTimeout(WBS.t); WBS.sent = "";
+  if (navigator.onLine === false) { box.classList.add("slow"); box.querySelector(".wbload span:not(.wbspin)").textContent = L4("There is no internet right now.", "No hay internet ahora mismo.", "Pas d’internet pour le moment.", "Sem internet no momento."); return; }
+  const f = document.createElement("iframe"); f.title = (webSites().find(x => x[0] === v) || ["", ""])[1]; f.src = webSrc(v); f.referrerPolicy = "strict-origin"; box.appendChild(f);
+  WBS.t = setTimeout(() => { if (!box.classList.contains("ok")) { box.classList.add("slow"); box.querySelector(".wbload span:not(.wbspin)").textContent = L4("It didn’t open. Check the internet.", "No abrió. Revisa el internet.", "Il ne s’est pas ouvert. Vérifiez internet.", "Não abriu. Verifique a internet."); } }, 15000);
+}
+const webNotes = () => (!pkCfg().on && view === "wpickup" ? `<p class="wbnote"><span>${L4("Online orders are turned off, so customers can only look at the menu.", "Las órdenes en línea están apagadas, así que los clientes solo pueden ver el menú.", "Les commandes en ligne sont désactivées : les clients peuvent seulement voir le menu.", "Os pedidos online estão desligados: os clientes só podem ver o cardápio.")}</span><button type="button" class="ghost" data-wb="set">${L4("Turn on", "Encender", "Activer", "Ligar")}</button></p>` : "")
+  + (webShut() ? `<p class="wbnote"><span>${L4("Closed today: your page takes no orders. Tomorrow it goes back by itself.", "Cerrado hoy: tu página no toma órdenes. Mañana vuelve sola.", "Fermé aujourd’hui : votre page ne prend pas de commandes. Demain, tout revient tout seul.", "Fechado hoje: sua página não recebe pedidos. Amanhã volta sozinha.")}</span></p>` : "") + (WBS.note ? `<p class="wbnote" role="status">${esc(WBS.note)}</p>` : "");
+function webPaintBar() { if (!isWeb(view)) return; const f = document.querySelector("#wbFr iframe"), n = $("wbNotes"), b = document.querySelector('.wbacts [data-wb="shut"]'); if (n) n.innerHTML = webNotes(); if (b) { const on = webShut(); b.className = on ? "" : "wbshut"; b.innerHTML = on ? `<i class=ico-check aria-hidden=true></i><span>${L4("Reopen today", "Reabrir hoy", "Rouvrir auj.", "Reabrir hoje")}</span>` : `<i class=ico-shut aria-hidden=true></i><span>${L4("Close today", "Cerrar hoy", "Fermer auj.", "Fechar hoje")}</span>`; } if (f) webFit(); }
+function webFit() {      /* the page gets all the room that is left, and it is the one that scrolls */
+  const box = $("wbFr"); if (!box || !box.offsetParent) return; const nb = document.getElementById("tbar"), low = nb && nb.getClientRects().length ? innerHeight - nb.getBoundingClientRect().top + 8 : 14;
+  let y = 0; for (let e = box; e; e = e.offsetParent) y += e.offsetTop;      /* its place on the page, also while the screen is still growing out of its button */
+  const h = Math.max(340, Math.floor(innerHeight - y - low)) + "px"; if (box.style.height !== h) box.style.height = h;
+}
+addEventListener("resize", () => { if (isWeb(view)) webFit(); }); addEventListener("online", () => { if (isWeb(view) && !document.querySelector("#wbFr.ok")) webFrame(view); });
+function webHome() {
+  const s = (id, t) => { const e = $(id); if (e && e.textContent !== t) e.textContent = t; }, shut = webShut() ? L4("Closed today", "Cerrado hoy", "Fermé aujourd’hui", "Fechado hoje") : "";
+  s("homeWpk", shut || (pkCfg().on ? L4("See it and edit it", "Míralo y edítalo", "Voir et modifier", "Ver e editar") : L4("Turned off", "Apagado", "Désactivé", "Desligado")));
+}
+
+/* ---- the POS and the page inside the frame ---- */
+function webSend(k) {
+  const f = document.querySelector("#wbFr iframe"); if (!f || !f.__org) return; let json; try { json = JSON.stringify(pkPayload()); } catch (e) { return; }
+  const say = m => { try { f.contentWindow.postMessage({ tbt: "web", ...m }, f.__org); } catch (e) {} }; WBS.sent = json; say({ t: "admin", lang, json, on: pkCfg().on && !webShut() }); if (k) say({ t: "show", k });
+}
+addEventListener("message", e => {
+  const m = e.data, f = document.querySelector("#wbFr iframe"); if (!isObj(m) || m.tbt !== "web" || !f || e.source !== f.contentWindow || e.origin !== new URL(f.src).origin) return;
+  if (m.t === "hi") { f.__org = e.origin; clearTimeout(WBS.t); f.parentNode.classList.add("ok"); webSend(); }
+  else if (m.t === "edit" && f.__org && typeof m.k === "string" && m.k.length < 300 && user && isAdmin(user) && isWeb(view) && $("webModal").hidden) webTap(m.k);
+});
+setInterval(() => { if (!isWeb(view) || document.hidden || !document.querySelector("#wbFr.ok")) return; try { if (JSON.stringify(pkPayload()) !== WBS.sent) { webSend(); webPaintBar(); } } catch (e) {} }, 4000);      /* something changed on another device */
+function webTap(k) {
+  const i = k.indexOf("|"), t = k.slice(0, i), r = k.slice(i + 1), a = r.split("|"), has = c => M.Food.concat(M.Drinks).some(x => x[0] === c);
+  if (t === "i") { const s = a.slice(2).join("|"); if (findItem(a[0], a[1], s)) webItem(a[0], a[1], s); else { toastRaw(L4("That item isn't on the menu anymore", "Ese artículo ya no está en el menú", "Cet article n’est plus au menu", "Esse item não está mais no cardápio")); webSend(); } }
+  else if (t === "+" && has(r)) webItem(r); else if (t === "c" && has(r)) webCat(r); else if (t === "n") webCat("", r === "Drinks" ? "Drinks" : "Food");
+  else if (t === "s") { if (r === "shop") webShop(); else webSet(r); }
+}
+/* every save: the same steps as Inventory, the page at once, and Undo */
+const webSnap = () => ({ m: menuDoc(), w: JSON.stringify(look.web || null), s: JSON.stringify(look.s86 || null), ren: [], au: null });
+function webDone(msg, S, k) { try { saveLook(); commitMenu(); } catch (e) { console.warn("Websites", e); } webSend(k); webPaintBar(); webTell(); if (S) undoToast(msg, () => webUndo(S)); else toastRaw(msg); }
+function webUndo(S) {
+  S.ren.slice().reverse().forEach(x => { try { if (x.t === "cat") { regRenameCat(x.to, x.from); if (cat === x.to) cat = x.from; } else regRenameItem(x.tc, x.ti, x.fc, x.fi); } catch (e) {} });
+  if (!loadMenuDoc(S.m)) return; const w = JSON.parse(S.w), s = JSON.parse(S.s); if (w) look.web = w; else delete look.web; if (s) look.s86 = s; else delete look.s86; if (S.au) audit("price", S.au);
+  webDone(L4("It's back as it was", "Está como antes", "C’est comme avant", "Voltou como estava"));
+}
+async function webTell() {
+  if (window.__ix && window.__ix.demo) return;
+  await pkPub(true); const bad = !!(pkState && !pkState.ok), t = bad ? L4("Saved in this POS. Customers will see it when this device has internet.", "Se guardó en este POS. Los clientes lo verán cuando este dispositivo tenga internet.", "Enregistré dans ce POS. Les clients le verront quand cet appareil aura internet.", "Salvo neste POS. Os clientes verão quando este dispositivo tiver internet.") : "";
+  if (t !== WBS.note) { WBS.note = t; webPaintBar(); }
+}
+async function webShutDay() {
+  const d = prDay(), on = webShut();
+  if (!on && !(await ask(L4("Close today? Your page stops taking orders. Tomorrow it goes back by itself.", "¿Cerrar hoy? Tu página deja de tomar órdenes. Mañana vuelve sola.", "Fermer aujourd’hui ? Votre page ne prend plus de commandes. Demain, tout revient tout seul.", "Fechar hoje? Sua página para de receber pedidos. Amanhã volta sozinha."), { ok: L4("Close today", "Cerrar hoy", "Fermer auj.", "Fechar hoje") }))) return;
+  const S = webSnap(), l = webOff().filter(x => x !== d), w = webEdit0(); if (!on) l.push(d); if (l.length) w.off = l; else delete w.off; if (!Object.keys(w).length) delete look.web;
+  webDone(on ? L4("Open again", "Abierto otra vez", "Rouvert", "Aberto de novo") : L4("Closed today", "Cerrado hoy", "Fermé aujourd’hui", "Fechado hoje"), S);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-wb]"); if (!b || !isWeb(view)) return; const a = b.dataset.wb;
+  if (a === "shut") webShutDay(); else if (a === "set") webSet(""); else if (a === "share") webShare(view); else if (a === "again") renderWeb();
+});
+
+/* ---- the windows ---- */
+let WBW = null;
+const webErr = (id, msg) => { ferrOff(); const f = $(id), p = document.createElement("p"); p.className = "ferr"; p.setAttribute("role", "alert"); p.innerHTML = "<i class=ico-warn aria-hidden=true></i><span></span>"; p.lastChild.textContent = msg; if (f) { f.setAttribute("aria-invalid", "true"); f.dataset.ferr = "1"; (f.closest("label") || f).insertAdjacentElement("afterend", p); try { f.focus(); } catch (e) {} } else $("webMB").prepend(p); return false; };
+function webWin(o) {
+  WBW = o; $("webMT").textContent = o.t; $("webMB").innerHTML = o.h; $("webMF").innerHTML = (o.go ? `<button type="button" class="yes" data-wbm="ok">${esc(L4("Save", "Guardar", "Enregistrer", "Salvar"))}</button>` : "") + `<button type="button" data-wbm="no">${esc(o.go ? L4("Cancel", "Cancelar", "Annuler", "Cancelar") : L4("Close", "Cerrar", "Fermer", "Fechar"))}</button>`;
+  $("webModal").hidden = false; const c = $("webModal").querySelector(".pcard"); c.scrollTop = 0; if (o.f) setTimeout(() => { const f = $(o.f); if (f) { f.scrollIntoView({ block: "center" }); try { f.focus({ preventScroll: true }); } catch (e) {} } }, 90);
+}
+const webWinOff = () => { $("webModal").hidden = true; WBW = null; setTimeout(() => { if ($("webModal").hidden) $("webMB").textContent = ""; }, 450); };      /* emptied once it has left: the settings of online orders also live in Customizations */
+$("webModal").addEventListener("click", e => {
+  if (e.target.closest("[data-ix-biz], [data-ctab]")) { const t = e.target.closest("[data-ctab]"); webWinOff(); if (t) { custTab = t.dataset.ctab; go("custom"); } return; }      /* the note about a missing address or phone */
+  const b = e.target.closest("[data-wbm]"); if (!b || !WBW) return; const a = b.dataset.wbm;
+  if (a === "no") webWinOff(); else if (a === "ok") { const go = WBW.go; if (go() !== false) webWinOff(); } else if (a === "del") WBW.del();
+  else if (a === "offadd") { const d = ($("wbOffD") || {}).value || ""; if (!/^\d{4}-\d\d-\d\d$/.test(d) || d < prDay()) { webErr("wbOffD", L4("Pick a day from today on", "Escoge un día de hoy en adelante", "Choisissez un jour à partir d’aujourd’hui", "Escolha um dia a partir de hoje")); return; } WBW.off = [...new Set(WBW.off.concat(d))].sort(); $("wbOffL").innerHTML = webOffHTML(WBW.off); $("wbOffD").value = ""; }
+  else if (a === "offx") { WBW.off = WBW.off.filter(x => x !== b.dataset.d); $("wbOffL").innerHTML = webOffHTML(WBW.off); }
+  else if (a === "copy" || a === "print" || a === "sys") webShareDo(a, WBW.u, WBW.sign);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("webModal").hidden && !($("askModal") && !$("askModal").hidden)) webWinOff(); });
+const webCats = sel => ["Food", "Drinks"].map(k => `<optgroup label="${k === "Food" ? L4("Food", "Comida", "Plats", "Comidas") : L4("Drinks", "Bebidas", "Boissons", "Bebidas")}">${M[k].map(x => `<option value="${esc(x[0])}"${x[0] === sel ? " selected" : ""}>${esc(dc(x[0]))}</option>`).join("")}</optgroup>`).join("");
+const webF = (id, t, v, x) => `<label class="wbf">${esc(t)}<input id="${id}" autocomplete="off" value="${esc(v)}"${x || ' maxlength="60"'}></label>`, webA = (id, t, v) => `<label class="wbf">${esc(t)}<textarea id="${id}" maxlength="200" rows="3">${esc(v)}</textarea></label>`, webK = (id, t, on) => `<label class="ordname pkchk"><input type="checkbox" id="${id}"${on ? " checked" : ""}> ${esc(t)}</label>`;
+const webVal = (id, n) => impClean($(id).value, n || 60), webLong = id => $(id).value.replace(/\s+/g, " ").trim().slice(0, 200);
+const webDefN = (l, n) => WEB0[l][n] || (l === "en" ? FNE[n] || CATE[n.replace(/^#/, "")] || "" : ""), webEffN = (l, n) => { const m = webRaw()[l]; return isObj(m) && typeof m[n] === "string" ? m[n] : webDefN(l, n); };
+/* an item: its name, price and what the websites say about it. Without n, a new one */
+function webItem(c, n, s) {
+  const it = n === undefined ? null : findItem(c, n, s), id = c + "|" + n + "|" + s, D = it ? webTx("d", c + "|" + n) : { es: "", en: "" }, price = it ? it[2].toFixed(2) : "";
+  let h = webF("wbN", L4("Name", "Nombre", "Nom", "Nome"), it ? n : "")
+    + `<div class="wb2">${webF("wbP", L4("Price $", "Precio $", "Prix $", "Preço $"), price, ' type="text" inputmode="decimal" min="0" step="0.01" maxlength="9"')}${webK("wbI", L4("IVU tax included", "IVU incluido", "Taxe IVU incluse", "Imposto IVU incluído"), it && it[3])}</div>`
+    + (it ? webK("wbS", L4("Sold out today", "Agotado hoy", "Épuisé aujourd’hui", "Esgotado hoje"), is86(c, n, s)) : "")
+    + `<div class="wb2">${webF("wbD", L4("Size or pieces", "Tamaño o piezas", "Taille ou pièces", "Tamanho ou peças"), it ? s : "")}<label class="wbf">${L4("Category", "Categoría", "Catégorie", "Categoria")}<select id="wbC">${webCats(c)}</select></label></div>`;
+  h += webA("wbDs", L4("What it has (customers see it on your page)", "Qué trae (los clientes lo ven en tu página)", "Ce qu’il contient (les clients le voient sur votre page)", "O que vem (os clientes veem na sua página)"), D.es) + webK("wbHp", L4("Show it on your page", "Mostrarlo en tu página", "L’afficher sur votre page", "Mostrar na sua página"), !it || !webList("hp").includes(id));
+  if (it) h += `<button type="button" class="ghost wbdel" data-wbm="del">${L4("Delete this item", "Borrar este artículo", "Supprimer cet article", "Excluir este item")}</button>`;
+  webWin({ t: it ? L4("Change item", "Cambiar artículo", "Modifier l’article", "Mudar item") : L4("New item", "Artículo nuevo", "Nouvel article", "Novo item"), h, f: it ? "" : "wbN",
+    go: () => {
+      const nn = webVal("wbN"), sz = webVal("wbD"), pr = $("wbP").value.trim(), tc = $("wbC").value, inc = $("wbI").checked, sold = !!it && $("wbS").checked;
+      if (!nn) return webErr("wbN", L4("Type the name", "Escribe el nombre", "Saisissez le nom", "Digite o nome")); if (!/^(\d{1,5}(\.\d{0,2})?|\.\d{1,2})$/.test(pr)) return webErr("wbP", L4("Type the price, like 9.50", "Escribe el precio, como 9.50", "Saisissez le prix, comme 9.50", "Digite o preço, como 9.50"));
+      const p = money2(+pr), S = webSnap(), R = impRun([it ? { t: "item~", c, n, s, to: { n: nn, s: sz, p, inc, c: tc } } : { t: "item+", c: tc, n: nn, s: sz, p, inc }], M, true), r = R.res[0];
+      if (!r.ok) return webErr("wbN", r.why[0].toUpperCase() + r.why.slice(1)); S.ren = R.renames; if (it && cents(p) !== cents(+price)) S.au = { item: n, size: s || "", from: cents(p), to: cents(+price) };
+      const k = tc + "|" + nn + "|" + sz; if (it && sold !== is86(tc, nn, sz)) { const ks = s86().filter(x => x !== k); if (sold) ks.push(k); look.s86 = { day: bizDay(), keys: ks }; try { renderQty(); } catch (e) {} }
+      webPut("d", tc + "|" + nn, { es: webLong("wbDs"), en: "" }, { es: "", en: "" });
+      webHide("hp", k, !$("wbHp").checked); webDone(it ? L4("Saved: ", "Guardado: ", "Enregistré : ", "Salvo: ") + nn : L4("Added: ", "Añadido: ", "Ajouté : ", "Adicionado: ") + nn, S, "i|" + k);
+    },
+    del: async () => {
+      if (!(await ask(L4("Delete " + n + " from the menu? It also leaves the Register.", "¿Borrar " + n + " del menú? También sale de la caja.", "Supprimer " + n + " du menu ? Il disparaît aussi de la caisse.", "Excluir " + n + " do cardápio? Também sai do caixa."), { ok: L4("Yes, delete", "Sí, borrar", "Oui, supprimer", "Sim, excluir"), danger: true }))) return;
+      const S = webSnap(); impRun([{ t: "item-", c, n, s }], M, true); webWinOff(); webDone(L4("Deleted: ", "Borrado: ", "Supprimé : ", "Excluído: ") + n, S, "c|" + c);
+    } });
+}
+/* a category. Without c, a new one of Food or Drinks */
+function webCat(c, kind) {
+  const all = M.Food.concat(M.Drinks), x = c ? all.find(y => y[0] === c) : null, dr = x ? M.Drinks.includes(x) : kind === "Drinks", prot = !!x && PROTECT.includes(c);
+  let h = webF("wbN", L4("Name", "Nombre", "Nom", "Nome"), c || "", ' maxlength="30"' + (prot ? " disabled" : "")) + (prot ? `<p class="pinnote">${L4("Its side choices are tied to this name, so it can't change.", "Sus acompañantes van con este nombre, así que no se puede cambiar.", "Ses accompagnements sont liés à ce nom, il ne peut donc pas changer.", "Os acompanhamentos dependem deste nome, por isso não pode mudar.")}</p>` : "")
+    + `<div class="wb2"><label class="wbf">${L4("Color", "Color", "Couleur", "Cor")}<input type="color" id="wbCol" value="${/^#[0-9a-f]{6}$/i.test(x ? x[1] : "") ? x[1] : "#6d7366"}"></label>${dr ? `<label class="wbf">${L4("Group", "Grupo", "Groupe", "Grupo")}<select id="wbG"><option value="Alcoholic"${x && x[3] !== "Alcoholic" ? "" : " selected"}>${L4("Alcoholic", "Con alcohol", "Alcoolisées", "Com álcool")}</option><option value="Non-alcoholic"${x && x[3] !== "Alcoholic" ? " selected" : ""}>${L4("Non-alcoholic", "Sin alcohol", "Sans alcool", "Sem álcool")}</option></select></label>` : ""}</div>`;
+  h += webK("wbHp", L4("Show it on your page", "Mostrarla en tu página", "L’afficher sur votre page", "Mostrar na sua página"), !x || !webList("hp").includes(c + "|*"));
+  if (x && !prot) h += `<button type="button" class="ghost wbdel" data-wbm="del">${L4("Delete this category", "Borrar esta categoría", "Supprimer cette catégorie", "Excluir esta categoria")}</button>`;
+  webWin({ t: x ? L4("Change category", "Cambiar categoría", "Modifier la catégorie", "Mudar categoria") : L4("New category", "Categoría nueva", "Nouvelle catégorie", "Nova categoria"), h, f: x ? "" : "wbN",
+    go: () => {
+      const nn = prot ? c : webVal("wbN", 30), color = $("wbCol").value, grp = dr ? $("wbG").value : undefined; if (!nn) return webErr("wbN", L4("Type the name", "Escribe el nombre", "Saisissez le nom", "Digite o nome"));
+      const S = webSnap(), R = impRun([x ? { t: "cat~", name: c, to: nn, color, grp } : { t: "cat+", name: nn, m: kind, color, grp }], M, true), r = R.res[0]; if (!r.ok) return webErr("wbN", r.why[0].toUpperCase() + r.why.slice(1)); S.ren = R.renames;
+      webHide("hp", nn + "|*", !$("wbHp").checked); webDone(x ? L4("Saved: ", "Guardado: ", "Enregistré : ", "Salvo: ") + nn : L4("Added: ", "Añadido: ", "Ajouté : ", "Adicionado: ") + nn, S, "c|" + nn);
+    },
+    del: async () => {
+      const q = x[2].length; if (!(await ask(L4("Delete " + c + " and its " + q + (q === 1 ? " item" : " items") + "? They also leave the Register.", "¿Borrar " + c + " y sus " + q + (q === 1 ? " artículo" : " artículos") + "? También salen de la caja.", "Supprimer " + c + " et ses " + q + " article(s) ? Ils disparaissent aussi de la caisse.", "Excluir " + c + " e seus " + q + " item(ns)? Também saem do caixa."), { ok: L4("Yes, delete", "Sí, borrar", "Oui, supprimer", "Sim, excluir"), danger: true }))) return;
+      const S = webSnap(), r = impRun([{ t: "cat-", name: c }], M, true).res[0]; if (!r.ok) { webErr("wbN", r.why[0].toUpperCase() + r.why.slice(1)); return; } webWinOff(); webDone(L4("Deleted: ", "Borrado: ", "Supprimé : ", "Excluído: ") + c, S);
+    } });
+}
+/* closed days, shared by every website */
+const webOffHTML = l => l.length ? l.map(d => `<span class="wbdayc">${esc(new Date(d + "T12:00:00").toLocaleDateString(LOCMAP[lang], { weekday: "short", month: "short", day: "numeric" }))}<button type="button" data-wbm="offx" data-d="${d}" aria-label="${L4("Remove", "Quitar", "Retirer", "Remover")}"><i class=ico-x aria-hidden=true></i></button></span>`).join("") : `<span class="pinnote">${L4("None", "Ninguno", "Aucun", "Nenhum")}</span>`;
+const webOffBox = l => `<h4>${L4("Days you'll be closed", "Días que vas a cerrar", "Jours de fermeture", "Dias em que vai fechar")}</h4><p class="pinnote">${L4("Holidays or a day off. That day online orders are closed, and after it passes it goes away by itself.", "Feriados o un día libre. Ese día las órdenes en línea están cerradas, y cuando pasa se quita solo.", "Jours fériés ou un jour de repos. Ce jour-là, les commandes en ligne sont fermées, puis il disparaît tout seul.", "Feriados ou um dia de folga. Nesse dia os pedidos online ficam fechados e, quando passa, some sozinho.")}</p><div class="wbdays" id="wbOffL">${webOffHTML(l)}</div><div class="wbadd"><input type="date" id="wbOffD" min="${prDay()}" aria-label="${L4("Day", "Día", "Jour", "Dia")}"><button type="button" class="ghost" data-wbm="offadd">${L4("Add the day", "Añadir el día", "Ajouter le jour", "Adicionar o dia")}</button></div>`;
+const webOffSave = l => { const w = webEdit0(), a = l.filter(d => d >= prDay()); if (a.length) w.off = a; else delete w.off; if (!Object.keys(w).length) delete look.web; };
+/* the settings of a website. at: what was tapped (msg, hrs, order) */
+function webSet(at) {
+  const P = D4P.find(p => p.id === "pk"), off = webOff(); if ($("simpleBody").querySelector("#pkOn")) $("simpleBody").innerHTML = "";      /* the same settings as in Speed & control: only one copy of them on the page */
+  webWin({ t: "Madera Pickup", h: P.html() + webOffBox(off), off, f: at === "msg" ? "pkMsg" : "", go: () => { if (P.save() === false) return false; webOffSave(WBW.off); saveLook(); webSend(); webPaintBar(); try { pkHome(); } catch (e) {} } });
+  if (at === "hrs") setTimeout(() => { const e = $("pkHrsOn"); if (e) e.scrollIntoView({ block: "center" }); }, 120);
+}
+async function webShop() {
+  if (bizOwner()) { const b = document.createElement("button"); b.dataset.ixBiz = "edit"; document.body.appendChild(b); b.click(); b.remove(); return; }      /* the business details, where they are typed */
+  if (await ask(L4("The name, the address and the phone come from your receipts. Open Receipts to change them?", "El nombre, la dirección y el teléfono salen de tus recibos. ¿Abrir Recibos para cambiarlos?", "Le nom, l’adresse et le téléphone viennent de vos reçus. Ouvrir Reçus pour les modifier ?", "O nome, o endereço e o telefone vêm dos seus recibos. Abrir Recibos para mudá-los?"), { ok: L4("Open Receipts", "Abrir Recibos", "Ouvrir Reçus", "Abrir Recibos") })) { custTab = "rcpt"; go("custom"); }
+}
+/* share a website: the link, its QR code and a sign to print */
+function webShare(v) {
+  const u = webUrl(v), nm = webSites().find(x => x[0] === v)[1];
+  webWin({ t: nm, u, sign: ["Escanea para ordenar y recoger", "Scan to order for pickup"], h: `<div class="wbqr">${qrSvg(u, 190, L4("QR code", "Código QR", "Code QR", "Código QR"))}<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div><div class="rsbtns">${navigator.share ? `<button type="button" data-wbm="sys">${L4("Share…", "Compartir…", "Partager…", "Compartilhar…")}</button>` : ""}<button type="button" data-wbm="copy">${L4("Copy the link", "Copiar el enlace", "Copier le lien", "Copiar o link")}</button><button type="button" data-wbm="print">${L4("Print a sign", "Imprimir un letrero", "Imprimer une affiche", "Imprimir um cartaz")}</button></div>` });
+}
+async function webShareDo(a, u, sign) {
+  if (a === "sys") { try { await navigator.share({ title: rcptCfg().name, url: u }); } catch (e) {} return; }
+  if (a === "copy") { try { await navigator.clipboard.writeText(u); toastRaw(L4("Link copied", "Enlace copiado", "Lien copié", "Link copiado")); } catch (e) { ask(L4("Copy this link:", "Copia este enlace:", "Copiez ce lien :", "Copie este link:"), { info: true, link: u }); } return; }
+  clearTimeout(printClearT); $("printArea").innerHTML = `<div class="qrsheet"><section class="qrcard"><h2>${esc(rcptCfg().name)}</h2>${qrSvg(u, 240, "QR")}<p class="qrh">${sign[0]}</p><p class="qrh2">${sign[1]}</p></section></div>`; posPrint(true);
+}
 
 </script>
 <script type="module">
