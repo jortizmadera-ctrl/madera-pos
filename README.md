@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.1 (2026-12-25) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.2 (2026-12-26) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -17,6 +17,8 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 - **Staff:** per-person PINs and roles, clock in and out, schedules, and hourly pay reports.
 - **Reports:** daily sales, receipts you can print or view, and an accounting export in a QuickBooks Online journal layout.
 - **Inventory and stock counts.**
+- **Photos of the items:** added from a phone or computer, shown while selling and on the ordering page.
+- **Your own look:** 15 color themes for light and dark (black and white and high contrast among them), your own color with matching ones suggested, always checked so the words can be read, and 12 fonts.
 - **Offline first:** orders are saved on the device and sync when the connection returns.
 - **Backups:** automatic cloud copies about every 3 hours, one-tap **Test restore** (changes nothing), and a restore that only adds missing orders.
 - **Device check:** a screen that shows connection, backup age and recent errors, with a copy button for support.
@@ -35,7 +37,7 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 | Data | Firebase Authentication and Cloud Firestore |
 | Hosting | Cloudflare Pages (any static host works) |
 | Offline | Service worker (`sw.js`) plus a local cache and sync queue |
-| Alerts, order limit, error reports, a check every 5 minutes | A small Cloudflare Worker with a D1 database (`alerts/`) |
+| Alerts, photos of the items, order limit, error reports, a check every 5 minutes | A small Cloudflare Worker with a KV store and a D1 database (`alerts/`) |
 | Install | Web app manifest, so it can be added to a home screen |
 
 The Firebase settings in `config.js` are **not secrets**. They identify a project; they don't unlock it. What keeps each business's data private is the set of **Firestore security rules** in your Firebase project.
@@ -53,7 +55,7 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | `sw.js` | Service worker for offline use. Bump its cache name when you change the app. |
 | `_redirects` | Sends `/order/…` to the ordering page (Cloudflare Pages) |
 | `manifest.json`, `icon-*.png`, `pos-icon-*.png` | Install-to-home-screen settings and icons |
-| `alerts/` | The Worker behind phone alerts, the order limit, error reports and the 5-minute check, and its database tables |
+| `alerts/` | The Worker behind phone alerts, the photos of the items, the order limit, error reports and the 5-minute check, and its database tables |
 | `tests/`, `.github/workflows/` | The tests, and the two jobs GitHub runs by itself |
 | `privacy.html`, `terms.html`, `refunds.html`, `cookies.html`, `accessibility.html`, `operator.html` | Legal and information pages, filled in from `config.js` |
 | `SETUP.md` | Step-by-step guide to run your own copy |

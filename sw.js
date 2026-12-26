@@ -1,8 +1,9 @@
 /* INDEXPOS service worker: keeps the POS working offline, with a short wait for a slow connection ("Lie-Fi"). */
-const V = "indexpos-v44";   /* Version 6.2 · front page, French and Portuguese load only when used, Madera Pickup in 4 languages and on the home screen */   /* change this name when you publish a new index.html, so every device picks it up */
+const V = "indexpos-v45";   /* Version 8.2 · Version 6.2 · front page, French and Portuguese load only when used, Madera Pickup in 4 languages and on the home screen */   /* change this name when you publish a new index.html, so every device picks it up */
 const SHELL = ["./", "index.html", "config.js", "manifest.json", "pos-icon-512.png", "pos-icon-192.png", "pos-icon-180.png", "lang-frpt.json"];
 const PAGES = ["privacy.html", "terms.html", "refunds.html", "cookies.html", "accessibility.html", "logo-wood.webp", "show.js"];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
+const PICS = "pos-pics", PIC = /^https:\/\/madera-alerts\.jortizmadera\.workers\.dev\/pic\//;      /* Version 8.2 · the photos of the items have their own drawer, and a new version doesn't empty it */
 const NET_TIMEOUT_MS = 3500;
 
 function fetchWithTimeout(req, ms) {
@@ -27,7 +28,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k !== V && k !== PICS).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -44,9 +45,18 @@ function netFirst(e, r, keys) {
   );
 }
 
+/* Version 8.2 · a photo never changes (another photo has another address), so the saved copy goes first. The small ones are kept, up to 700 */
+function photo(e, r) {
+  e.respondWith(caches.open(PICS).then(ch => ch.match(r.url).then(m => m || fetch(r).then(res => {
+    if (res.ok && /-s$/.test(r.url)) { const c = res.clone(); e.waitUntil(ch.put(r.url, c).then(() => ch.keys()).then(k => k.length > 700 ? Promise.all(k.slice(0, 100).map(x => ch.delete(x))) : 0).catch(() => {})); }
+    return res;
+  }))).catch(() => new Response("", { status: 504, statusText: "Offline" })));
+}
+
 self.addEventListener("fetch", e => {
   const r = e.request;
   if (r.method !== "GET") return;
+  if (PIC.test(r.url)) return photo(e, r);
   const u = new URL(r.url);
   if (u.origin !== location.origin) {
     if (CDN.test(r.url)) {
