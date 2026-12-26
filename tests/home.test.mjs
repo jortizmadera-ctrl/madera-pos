@@ -67,4 +67,11 @@ await S.test("the title gets small when you scroll, and a page a little longer t
     if (r.ys.length !== 1 || Math.abs(r.len - r.len0) > 1 || !r.back || (extra > 60 && !r.small)) bad.push(v + " +" + extra + ": " + JSON.stringify(r)); } }
   assert.deepEqual(bad, []); assert.deepEqual(x.errors, []); await x.close();
 });
+await S.test("whole sentences in the language of the screen: the locked screen, whose PIN is needed, the drawer's difference and the messages of the discounts", async () => {
+  const x = await open(), { pg } = x, EN = /\b(the|enter|tap|below|again|an|is|by|over|short|even|type|code turned|not valid|removed|should|have|clocked|added|staff yet)\b/i;
+  const say = ["Discount removed.", "That code is not valid.", "Type a percent from 0.01 to 100.", "Type the dollar amount.", "Type the reason.", "Codes use 2 to 20 letters, numbers, - or _.", "Type a valid amount for the code.", "Code turned off.", "Now on this order", "An Admin PIN will be asked when you confirm.", "No sales this month.", "Only Admin-level roles can change these settings.", "To make a combo, ring up the items first, then open Combos and save it.", "Add ingredients first (Ingredients tab), then build recipes here.", "That did not work. Check the connection and try again.", "Should have", "No staff yet.", "Sent to kitchen · Order #28 · Table 12"];
+  for (const l of ["en", "es", "fr", "pt"]) { await pg.evaluate(l => setLang(l), l); await pg.waitForTimeout(500); const t = await pg.evaluate(async say => { const two = staff.length; staff.push({ id: 992, first: "Bea", last: "", role: "Admin" }); const many = [enterAdmin(), adminLabel()]; staff.length = two; const r = [enterAdmin(), diffTxt(0), diffTxt(500), diffTxt(-500), ...many]; showLock(); await new Promise(q => setTimeout(q, 120)); r.push($("lockMsg").textContent, $("lockT").textContent, $("lockGo").textContent); hideLock(); return r.concat(say.map(q => trText(q))); }, say);
+    if (l === "en") { assert.deepEqual(t.slice(9), say); assert.match(t[6], /^To activate again, tap below and enter .+ PIN$/); } else assert.deepEqual(t.filter(q => EN.test(q)), [], l); }
+  assert.deepEqual(x.errors, []); await x.close();
+});
 await b.close(); await site.close(); S.end();
