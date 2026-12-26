@@ -10249,7 +10249,7 @@ window.__remote = {
   },
   defaultStaff: () => DEFAULT_STAFF, defaultRoles: () => DEFAULT_ROLES,
   menu(o) { if (applyMenu(o)) { cacheLocal(MKEY, o); if (!typing()) { renderCats(); renderItems(); } refresh(); } },
-  look(v) { look = isObj(v) ? v : {}; cfgBase = cfgSig(); cacheLocal(LOOKKEY, look); applyLook(); refresh(); },
+  look(v) { look = isObj(v) ? lookOut(v) : {}; cfgBase = cfgSig(); cacheLocal(LOOKKEY, look); applyLook(); refresh(); },
   counts(list) { counts = objList(list); cacheLocal(CNKEY, counts); refreshSoon(); },
   stock(d) { stk = { ing: Array.isArray(d && d.ing) ? d.ing : [], rec: (d && d.rec && typeof d.rec === "object") ? d.rec : {}, vend: (d && d.vend && typeof d.vend === "object" && !Array.isArray(d.vend)) ? d.vend : {} }; stkV++; cacheLocal(SKKEY, stk); refresh(); },
   stockev(list) { stkEv = objList(list); stkV++; cacheLocal(SEKEY, stkEv); refreshSoon(); },
@@ -13465,15 +13465,26 @@ function helpNew() {
    both also happen by themselves when the kitchen marks every ticket ready and when the order is paid.
    The menu the app shows is published by this POS to pub/menu (prices, sides, choices, extras, what is sold out today, the shop details and
    the settings below). Every connected device checks it once a minute and writes only when something changed.
-   look.pk = { on, prep (minutes), msg, hours: null or 7 entries Sunday first, each ["HH:MM","HH:MM"] or null (closed) }.
+   look.pk = { on, prep (minutes), msg, hr: the hours as text, or nothing }. pkCfg().hours: null, or 7 entries Sunday first, each ["HH:MM","HH:MM"] or null (closed).
    Alcoholic categories are locked in the app unless look.pk.alc is on; then the app asks for an ID scan and sends a masked name and birth year in idc. Payment is at pickup. ===== */
 const PK_PREPS = [10, 15, 20, 25, 30, 40, 45, 60];
 const PK_DAYS = [["Sunday", "Domingo"], ["Monday", "Lunes"], ["Tuesday", "Martes"], ["Wednesday", "Miércoles"], ["Thursday", "Jueves"], ["Friday", "Viernes"], ["Saturday", "Sábado"]];
 const PK_WHY = [["busy", "We're too busy right now", "Estamos muy llenos ahora"], ["closing", "We're about to close", "Estamos por cerrar"], ["item", "Something isn't available", "Algo no está disponible"], ["other", "Other (they can call us)", "Otra razón (pueden llamarnos)"]];
 const pkTime = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v || "") ? v : null;
+/* The hours are saved as one line of text, Sunday first ("12:00-23:30,,,15:00-23:30,..."; nothing between two commas = closed): Firebase takes no list inside a list. Before December 25, 2026 they were lists, and saving them got stuck */
+const hrList = H => Array.isArray(H) && H.length === 7 ? H.map(h => Array.isArray(h) && pkTime(h[0]) && pkTime(h[1]) ? [h[0], h[1]] : null) : null;
+const hrOut = H => H.map(h => h ? h[0] + "-" + h[1] : "").join(","), hrIn = s => typeof s === "string" && s ? hrList(s.split(",").map(x => x.split("-"))) : null;
+/* settings that still have the old lists, also the ones waiting to be sent on some device: the same hours, as text */
+const lookOut = l => {
+  if (!isObj(l)) return l; const o = { ...l };
+  if (isObj(l.pk) && "hours" in l.pk) { const { hours, ...p } = l.pk, H = hrList(hours); if (H) p.hr = hrOut(H); o.pk = p; }
+  if (isObj(l.web) && "hrs" in l.web) { const { hrs, ...w } = l.web, H = hrList(hrs); if (H) w.hr = hrOut(H); o.web = w; }
+  return o;
+};
+look = lookOut(look); window.__remote.lookOut = lookOut;
 function pkCfg() {
   const p = isObj(look && look.pk) ? look.pk : {};
-  const hours = Array.isArray(p.hours) && p.hours.length === 7 ? p.hours.map(h => Array.isArray(h) && pkTime(h[0]) && pkTime(h[1]) ? [h[0], h[1]] : null) : null;
+  const hours = hrList(p.hours) || hrIn(p.hr);
   return { on: p.on === true, alc: p.alc === true, prep: PK_PREPS.includes(p.prep) ? p.prep : 20, msg: typeof p.msg === "string" ? p.msg.slice(0, 140) : "", hours };
 }
 let pkList = [], pkSeen = null, pkFirst = true, pkBusy = new Set(), pkAuto = {}, pkPubAt = 0, pkChk = 0, pkLastPub = "", pkRing = 0, pkWhyFor = null;
@@ -13730,7 +13741,7 @@ window.__remote.pkPub = () => pkPub();
       hours = PK_DAYS.map((d, i) => { const on = document.querySelector(`[data-pkd="${i}"]`).checked, f = pkTime(document.querySelector(`[data-pkf="${i}"]`).value), t = pkTime(document.querySelector(`[data-pkt="${i}"]`).value); return on && f && t && f !== t ? [f, t] : null; });
       if (!hours.some(Boolean)) { toast(L2("Pick at least one day with hours, or turn the hours off", "Escoge al menos un día con horario, o apaga el horario")); return false; }
     }
-    look.pk = { on: $("pkOn").checked, alc: !!($("pkAlcOn") && $("pkAlcOn").checked), prep: +$("pkPrep").value, msg: $("pkMsg").value.replace(/\s+/g, " ").trim().slice(0, 140), hours };
+    look.pk = { on: $("pkOn").checked, alc: !!($("pkAlcOn") && $("pkAlcOn").checked), prep: +$("pkPrep").value, msg: $("pkMsg").value.replace(/\s+/g, " ").trim().slice(0, 140), ...(hours ? { hr: hrOut(hours) } : {}) };
     setTimeout(() => pkPub(true, true), 400);
   } });
 document.addEventListener("change", e => { if (e.target && e.target.id === "pkHrsOn") { const h = $("pkHrs"); if (h) h.hidden = !e.target.checked; } });
@@ -13967,6 +13978,10 @@ const META_KEYS = ["version", "updatedAt", "updatedBy", "merged", "sids"];
 const hashS = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + "." + s.length; };
 const stable = v => Array.isArray(v) ? "[" + v.map(stable).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ":" + stable(v[k])).join(",") + "}" : JSON.stringify(v);
 const clean = o => JSON.parse(JSON.stringify(o));
+/* Firebase refuses a whole document if any list in it has a list inside. In the settings, an inner list goes out inside { "~": [...] } and is put back when it comes in, so no single setting can get the others stuck */
+const isPlain = v => !!v && typeof v === "object" && Object.getPrototypeOf(v) === Object.prototype;
+const pack = v => Array.isArray(v) ? v.map(x => Array.isArray(x) ? { "~": pack(x) } : pack(x)) : isPlain(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pack(x)])) : v;
+const unpack = v => Array.isArray(v) ? v.map(unpack) : !isPlain(v) ? v : Array.isArray(v["~"]) && Object.keys(v).length === 1 ? unpack(v["~"]) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, unpack(x)]));
 const strip = o => { const c = { ...o }; META_KEYS.forEach(k => delete c[k]); return c; };
 const unionBy = (a, b, keyOf) => { const seen = new Set(), out = []; [...(a || []), ...(b || [])].forEach(x => { const k = keyOf(x); if (!seen.has(k)) { seen.add(k); out.push(x); } }); return out; };
 /* Three-way merge of one order. base = what this device last saw on the server, mine = this device's copy, theirs = what the server has now.
@@ -14338,24 +14353,25 @@ const applyMeta = (id, d) => { if (id === "staff") R.staff(d.list); else if (id 
 const SEED = { staff: () => R.defaultStaff(), roles: () => R.defaultRoles() };
 async function metaRun(id) {
   const payload = metaQ[id]; if (!payload || !link) return;
+  const pay = id === "look" && R.lookOut ? { ...payload, look: R.lookOut(payload.look) } : payload;
   try {
     if (navigator.onLine === false) throw { code: "unavailable" };
     const r = await tmo(T.runTransaction(T.db, async tx => {
-      const ref = T.doc(T.db, "meta", id), s = await tx.get(ref), cur = s.exists() ? s.data() : null, cv = cur ? (cur.version || 0) : 0;
+      const ref = T.doc(T.db, "meta", id), s = await tx.get(ref), cur = s.exists() ? unpack(s.data()) : null, cv = cur ? (cur.version || 0) : 0;
       if (LOGS.has(id)) {                                         /* cash entries, stock entries and time-clock punches only ever get added: merge by id so nobody's entry is lost */
         const m = new Map(); ((cur && cur.list) || []).forEach(c => m.set(c.id, c)); payload.list.forEach(c => m.set(c.id, c));
         const old = id === "clock" ? Date.now() - 400 * 864e5 : 0;       /* time-clock punches older than about 13 months are dropped (they stay in the backups) */
         const rcut = Date.now() - 120 * 864e5, tcut = Date.now() - 21 * 864e5; let ls = [...m.values()].filter(c => (c.ts || c.id) >= old && !(id === "counts" && c.kind === "resv" && (c.ts || c.id) < rcut) && !(id === "counts" && c.kind === "tsv" && (c.ts || c.id) < tcut)).sort((a, b) => a.id - b.id);
         if (id === "counts") { let extra = ls.reduce((a, c) => a + (c.kind === "tsv" ? 1 : 0), 0) - 1500; if (extra > 0) ls = ls.filter(c => c.kind === "tsv" && extra > 0 ? (extra--, false) : true); }      /* table entries are short-lived: three weeks, and never more than the newest 1,500 */
         if (R.logCap) { try { ls = R.logCap(id, ls); } catch (e) {} }
-        const d = { list: ls, version: cv + 1, updatedAt: Date.now() }; tx.set(ref, d); return { doc: d };
+        const d = { list: ls, version: cv + 1, updatedAt: Date.now() }; tx.set(ref, pack(d)); return { doc: d };
       }
       if (cur && stable(cur) !== (metaStr[id] || "")) {                 /* saved by someone else since this device last saw it */
         if (id === "look" && metaStr[id]) {
           /* The shared settings are many separate settings. A setting only one device changed takes that device's value; if both changed the same one, this device's wins. */
           let base = null; try { base = JSON.parse(metaStr[id]); } catch (e) {}
-          if (base && base.look && typeof base.look === "object" && payload.look && cur.look) {
-            const bl = base.look, ml = payload.look, tl = cur.look, out = {}, clash = [];
+          if (base && base.look && typeof base.look === "object" && pay.look && cur.look) {
+            const bl = base.look, ml = pay.look, tl = cur.look, out = {}, clash = [];
             new Set([...Object.keys(bl), ...Object.keys(ml), ...Object.keys(tl)]).forEach(k => {
               const b = stable(bl[k]), m = stable(ml[k]), t = stable(tl[k]), v = m === b ? tl[k] : ml[k];
               if (m !== b && t !== b && m !== t) clash.push(k);
@@ -14363,12 +14379,12 @@ async function metaRun(id) {
             });
             const d = { ...cur, look: out, version: cv + 1, updatedAt: Date.now() }, same = x => { const c = { ...x }; delete c.version; delete c.updatedAt; delete c.updatedBy; return stable(c); };
             if (same(d) === same(cur)) return { doc: cur, merged: true, clash };
-            tx.set(ref, d); return { doc: d, merged: true, clash };
+            tx.set(ref, pack(d)); return { doc: d, merged: true, clash };
           }
         }
         return { conflict: true, doc: cur };
       }
-      const d = { ...payload, version: cv + 1, updatedAt: Date.now() }; tx.set(ref, d); return { doc: d };
+      const d = { ...pay, version: cv + 1, updatedAt: Date.now() }; tx.set(ref, pack(d)); return { doc: d };
     }));
     okSync();
     const mineStill = metaQ[id] === payload;
@@ -14387,7 +14403,7 @@ async function metaRun(id) {
 const watchMeta = id => on(T.doc(T.db, "meta", id), s => {
   if (s.metadata.fromCache && !s.metadata.hasPendingWrites) return;
   if (!s.exists()) { if (SEED[id] && !metaQ[id] && metaStr[id] === undefined) { seeding.add(id); metaSet(id, { list: clean(SEED[id]()) }); } return; }
-  const d = s.data(), str = stable(d);
+  const d = unpack(s.data()), str = stable(d);
   if (metaQ[id] || str === metaStr[id]) return;                   /* ignore the echo of our own save, and don't overwrite a change that is on its way */
   metaStr[id] = str; saveMB(); applyMeta(id, d);
 });
