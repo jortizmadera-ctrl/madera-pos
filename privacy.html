@@ -29,7 +29,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <ul>
 <li><b>Account:</b> Name, email address, and sign-in method (email and password, Google, or Apple). Passwords are handled by Google Firebase Authentication; we do not see them.</li>
 <li><b>Business profile:</b> Business name, type, town, address, ZIP code, phone number, and authorized members (name, email, role).</li>
-<li><b>POS records:</b> Orders, recorded payments (cash, card type, tips), refunds and voids, menu, staff first names and roles, time clock entries, stock counts, settings, and backups.</li>
+<li><b>POS records:</b> Orders, recorded payments (cash, card type, tips), refunds and voids, menu, photos of menu items (anyone who opens your ordering page can see them), staff first names and roles, time clock entries, stock counts, settings, and backups.</li>
 <li><b>Staff PINs:</b> Stored only as a one-way cryptographic hash, never as plain text.</li>
 <li><b>Online orders (Madera Pickup):</b> The customer's name, phone number, items, pickup time, and notes, kept by the business that receives the order. If the customer creates an account: name, phone, email, and a list of their last 10 orders, which they can delete at any time. For alcoholic drinks, the business sees only a masked line with the first name and the year of birth.</li>
 <li><b>Alerts, errors, and the order limit:</b> The notification address of phones that turn alerts on; what failed, the app version, and the kind of device when something breaks; and, to stop fake orders, a scrambled code of the connection that we keep for 1 day. The connection's address itself is not saved in that list.</li>
@@ -57,7 +57,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <ul>
 <li><b>Cuenta:</b> Nombre, correo electrónico y método de entrada (correo y contraseña, Google o Apple). Las contraseñas las maneja Google Firebase Authentication; nosotros no las vemos.</li>
 <li><b>Perfil del negocio:</b> Nombre, tipo, pueblo, dirección, código postal, teléfono y miembros autorizados (nombre, correo y puesto).</li>
-<li><b>Registros del POS:</b> Órdenes, pagos registrados (efectivo, tipo de tarjeta, propinas), reembolsos y anulaciones, menú, nombres y puestos del personal, ponches, conteos de inventario, ajustes y respaldos.</li>
+<li><b>Registros del POS:</b> Órdenes, pagos registrados (efectivo, tipo de tarjeta, propinas), reembolsos y anulaciones, menú, fotos de los artículos del menú (las ve cualquiera que abra tu página para ordenar), nombres y puestos del personal, ponches, conteos de inventario, ajustes y respaldos.</li>
 <li><b>PIN del personal:</b> Se guardan solo como un hash criptográfico de una sola vía, nunca en texto plano.</li>
 <li><b>Órdenes en línea (Madera Pickup):</b> El nombre, el teléfono, los artículos, la hora de recogido y las notas del cliente, que guarda el negocio que recibe la orden. Si el cliente crea una cuenta: nombre, teléfono, correo y la lista de sus últimas 10 órdenes, que puede borrar cuando quiera. Para bebidas con alcohol, el negocio solo ve una línea tapada con el primer nombre y el año de nacimiento.</li>
 <li><b>Alertas, errores y límite de órdenes:</b> La dirección de notificaciones de los teléfonos que activan las alertas; qué falló, la versión de la app y el tipo de equipo cuando algo se daña; y, para frenar órdenes falsas, un código revuelto de la conexión que guardamos por 1 día. La dirección de la conexión no se guarda en esa lista.</li>

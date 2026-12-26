@@ -8,7 +8,11 @@ export function d1() {
   };
   return { prepare, batch: async l => { db.exec("BEGIN"); try { const r = l.map(x => x.now()); db.exec("COMMIT"); return r; } catch (e) { db.exec("ROLLBACK"); throw e; } } };
 }
-export function kv() { const m = new Map(); return { get: async k => m.has(k) ? m.get(k) : null, put: async (k, v) => { m.set(k, String(v)); }, delete: async k => { m.delete(k); }, m }; }
+export function kv() {      /* text stays text; a picture stays bytes, with its notes (metadata) next to it */
+  const m = new Map(), notes = new Map(), as = (v, t) => t === "stream" ? new Response(v).body : t === "arrayBuffer" ? new Uint8Array(v).buffer : String(v);
+  return { get: async (k, t) => m.has(k) ? as(m.get(k), t) : null, getWithMetadata: async (k, t) => ({ value: m.has(k) ? as(m.get(k), t) : null, metadata: notes.get(k) || null }),
+    put: async (k, v, o) => { m.set(k, v instanceof ArrayBuffer ? new Uint8Array(v.slice(0)) : String(v)); if (o && o.metadata) notes.set(k, JSON.parse(JSON.stringify(o.metadata))); else notes.delete(k); }, delete: async k => { m.delete(k); notes.delete(k); }, m };
+}
 /* a pretend phone that gets notifications: it opens them the way a real one does (RFC 8291) */
 export async function phonePush(name) {
   const EC = { name: "ECDH", namedCurve: "P-256" }, sub = crypto.subtle, cat = (...a) => Buffer.concat(a.map(x => Buffer.from(x))), kp = await sub.generateKey(EC, true, ["deriveBits"]), pub = Buffer.from(await sub.exportKey("raw", kp.publicKey)), auth = Buffer.from(crypto.getRandomValues(new Uint8Array(16)));

@@ -1,4 +1,4 @@
-/* Madera alerts · Version 7.4
+/* Madera alerts · Version 8.2
    Sends a phone notification to a pickup customer when their order is accepted, ready, or declined.
    Serves Madera Pickup (every Madera POS business) and Taburete Pickup (El Taburete).
    - POST /sub     {p, b, o, sub, l, n, u}  the pickup page saves this phone for one order
@@ -16,6 +16,10 @@
    Version 7.4 · is everything up? Every 5 minutes Cloudflare wakes this up (a Cron Trigger) and it opens every page and asks both databases:
    - POST /pos-up    {p, b, t, dev, on, sub, l}  a device turns that alert on or off, and reads how the last check went; only for whoever runs Madera POS and for El Taburete
    - GET  /up                                    when the last check was, so GitHub can tell if the checks themselves stop
+   Version 8.2 · the pictures of the items on the menu (kept in SUBS, with a line for each one in the table "pics"):
+   - POST /pic       a form with p, b, t, dev, l (the picture) and s (the small one)  a device of the business adds a picture and gets its code
+   - GET  /pic/m/<business>/<code>  or  /pic/t/tbt/<code>  the picture (with -s at the end, the small one). Anyone can see it, like the menu
+   - POST /pic-wipe  {p, b, t}   the owner of a business that was deleted erases its pictures
    The message always comes from the order's real status in Firebase, so a call to /notify can't send made-up text.
    Settings it needs in Cloudflare: SUBS (a KV store), DB (a D1 database made with schema.sql), HOME_BIZ (the id of the business that belongs to
    whoever runs Madera POS), a Cron Trigger every 5 minutes, the compatibility flag global_fetch_strictly_public (without it Cloudflare doesn't let
@@ -327,6 +331,52 @@ async function posRoute(req, env, path) {
   return out(req, 404, { error: "not found" });
 }
 
+/* ---------- Version 8.2 · the pictures of the items ----------
+   The POS already made them small (about 200 KB, and 30 KB for the lists). A picture never changes: another picture gets another code, so phones can keep it.
+   Cloudflare's free plan lets this write 1,000 times a day, and each picture takes 2: so 150 a day for one business, and 350 for all together. */
+const PIC = { big: 420000, small: 90000, day: 150, all: 350, room: 1200 };
+export const picKind = u => u[0] === 0xff && u[1] === 0xd8 && u[2] === 0xff ? "image/jpeg" : u[0] === 82 && u[1] === 73 && u[2] === 70 && u[3] === 70 && u[8] === 87 && u[9] === 69 && u[10] === 66 && u[11] === 80 ? "image/webp" : "";      /* what the file really is, not what it says */
+const picKV = (p, b, id) => `pic|${p}|${b}|${id}`;
+async function picAdd(req, env) {
+  if (+(req.headers.get("content-length") || 0) > PIC.big + PIC.small + 9000) return out(req, 413, { error: "big" });
+  let f; try { f = await req.formData(); } catch (e) { return out(req, 400, { error: "form" }); }
+  const p = String(f.get("p") || ""), b = p === "t" ? "tbt" : String(f.get("b") || ""), t = f.get("t"), L = f.get("l"), S = f.get("s");
+  if (!PROJ[p] || !/^[A-Za-z0-9_-]{2,64}$/.test(b)) return out(req, 400, { error: "ids" });
+  if (!okDev(f.get("dev"))) return out(req, 400, { error: "dev" });
+  if (!L || !S || typeof L === "string" || typeof S === "string") return out(req, 400, { error: "picture" });
+  if (L.size > PIC.big || S.size > PIC.small) return out(req, 413, { error: "big" });
+  const l = await L.arrayBuffer(), s = await S.arrayBuffer(), lk = picKind(new Uint8Array(l, 0, Math.min(12, l.byteLength))), sk = picKind(new Uint8Array(s, 0, Math.min(12, s.byteLength)));
+  if (l.byteLength < 100 || s.byteLength < 100 || !lk || !sk) return out(req, 400, { error: "picture" });
+  if (!(await isMember(p, b, t))) return out(req, 403, { error: "auth" });
+  if (!env.DB) return out(req, 503, { error: "off" });
+  const now = Date.now(), biz = p + ":" + b, r = await env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(t > ?2), 0) AS d, (SELECT COUNT(*) FROM pics WHERE t > ?2) AS a FROM pics WHERE b = ?1").bind(biz, now - DAY).first();
+  if (r.d >= PIC.day || r.a >= PIC.all) return out(req, 429, { error: "many" });
+  if (r.n >= PIC.room) return out(req, 429, { error: "full" });
+  const id = [...crypto.getRandomValues(new Uint8Array(9))].map(x => x.toString(16).padStart(2, "0")).join(""), k = picKV(p, b, id);
+  await env.DB.prepare("INSERT INTO pics (id, b, n, t) VALUES (?1, ?2, ?3, ?4)").bind(id, biz, l.byteLength + s.byteLength, now).run();
+  try { await Promise.all([env.SUBS.put(k, l, { metadata: { k: lk } }), env.SUBS.put(k + "-s", s, { metadata: { k: sk } })]); }
+  catch (e) { await env.DB.prepare("DELETE FROM pics WHERE id = ?1").bind(id).run().catch(() => {}); throw e; }
+  return out(req, 200, { id });
+}
+async function picGet(req, env, path) {
+  const m = /^\/pic\/([mt])\/([A-Za-z0-9_-]{2,64})\/([a-z0-9]{12,24}(?:-s)?)$/.exec(path), no = () => new Response("", { status: 404, headers: { "access-control-allow-origin": "*", "cache-control": "no-store" } });
+  if (!m) return no(); const r = await env.SUBS.getWithMetadata(picKV(m[1], m[2], m[3]), "stream"), k = r && r.metadata && r.metadata.k;
+  if (!r || !r.value || !["image/jpeg", "image/webp"].includes(k)) return no();
+  return new Response(r.value, { headers: { "content-type": k, "cache-control": "public, max-age=31536000, immutable", "access-control-allow-origin": "*", "cross-origin-resource-policy": "cross-origin", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'" } });
+}
+/* only when the business is closed for good, and only its owner: Firebase says both */
+async function picWipe(req, env) {
+  const q = await readJson(req), b = String(q.b || ""), t = q.t;
+  if (q.p !== "m" || !/^[A-Za-z0-9_-]{2,64}$/.test(b) || typeof t !== "string" || t.length > 4096 || t.split(".").length !== 3) return out(req, 400, { error: "ids" });
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJ.m.id}/databases/(default)/documents/biz/${b}`, { headers: { Authorization: "Bearer " + t } }), f = r.status === 200 ? (await r.json()).fields || {} : {};
+  if (val(f.closed) !== true || !val(f.ownerUid) || val(f.ownerUid) !== jwtUid(t)) return out(req, 403, { error: "auth" });
+  if (!env.DB) return out(req, 503, { error: "off" });
+  const l = (await env.DB.prepare("SELECT id FROM pics WHERE b = ?1 ORDER BY t LIMIT 20").bind("m:" + b).all()).results;
+  for (const x of l) await Promise.all([env.SUBS.delete(picKV("m", b, x.id)), env.SUBS.delete(picKV("m", b, x.id) + "-s")]);
+  if (l.length) await env.DB.batch(l.map(x => env.DB.prepare("DELETE FROM pics WHERE id = ?1").bind(x.id)));
+  return out(req, 200, { gone: l.length, more: l.length === 20 });
+}
+
 /* ---------- small helpers ---------- */
 const okIds = (p, b, o) => PROJ[p] && /^[A-Za-z0-9_-]{2,64}$/.test(b) && /^[A-Za-z0-9_-]{8,40}$/.test(o);
 const okEndpoint = e => { try { const u = new URL(e); return u.protocol === "https:" && PUSH_HOSTS.some(r => r.test(u.hostname)); } catch (x) { return false; } };
@@ -381,6 +431,9 @@ export default {
         return out(req, 200, { sent });
       }
 
+      if (url.pathname.startsWith("/pic/") && (req.method === "GET" || req.method === "HEAD")) return await picGet(req, env, url.pathname);
+      if (url.pathname === "/pic" && req.method === "POST") return await picAdd(req, env);
+      if (url.pathname === "/pic-wipe" && req.method === "POST") return await picWipe(req, env);
       if (url.pathname === "/ticket" && req.method === "POST") return await ticketRoute(req, env, ctx);
       if (url.pathname === "/err" && req.method === "POST") return await errRoute(req, env, ctx);
       if (req.method === "POST" && ["/pos-sub", "/pos-test", "/pos-paid", "/pos-new", "/pos-errs", "/pos-up"].includes(url.pathname)) return await posRoute(req, env, url.pathname);
