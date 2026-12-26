@@ -2532,7 +2532,8 @@ const CATE = { "Aperitivos": "Appetizers", "Nachos al Plato": "Plated Nachos", "
 const SIDE_E = { "Papas fritas": "French fries", "Ensalada": "Salad", "Arroz y habichuelas": "Rice and beans", "Arroz mamposteao": "Mamposteao rice", "Majado de viandas": "Mashed viands", "Vegetales": "Vegetables", "Salsa blanca": "White sauce", "Criolla": "Creole sauce", "Fetuchini": "Fettuccine", "Maduro": "Sweet plantain", "Pan": "Bread" };
 const SG_E = { "Complemento": "Side", "Acompañantes": "Sides", "Salsa": "Sauce" };
 const dn = x => lang === "en" ? (FNE[x] || x) : x;
-const dd1 = p => lang === "en" ? (FDE[p] || p) : (FDS[p] || p);
+const pzN = (p, en) => en ? String(p).replace(/^(\d+) pz$/i, "$1 pc").replace(/^(\d+) piezas$/i, "$1 pieces") : String(p).replace(/^(\d+) pcs?$/i, "$1 pz").replace(/^(\d+) pieces$/i, "$1 piezas");      /* any number of pieces, not only the ones in the lists */
+const dd1 = p => lang === "en" ? (FDE[p] || pzN(p, true)) : (FDS[p] || pzN(p, false));
 const ds = x => x ? String(x).split(" · ").map(dd1).join(" · ") : x;
 const dc = x => lang === "en" ? (CATE[x] || x) : x;
 const dsd = x => lang === "en" ? (SIDE_E[x] || x) : x;
@@ -6942,7 +6943,7 @@ function go(v, fromBack) {
   $("clockView").hidden = v !== "clock";
   $("reportsView").hidden = v !== "reports";
   $("webView").hidden = !isWeb(v); if (!isWeb(v) && $("webBody").firstChild) setTimeout(() => { if (!isWeb(view)) $("webBody").textContent = ""; }, 700);
-  document.querySelectorAll(".whoName").forEach(e => { e.textContent = user || ""; e.dataset.role = user ? roleOf(user) : ""; });
+  document.querySelectorAll(".whoName").forEach(e => { e.textContent = user || ""; e.dataset.role = user ? trText(roleOf(user)) : ""; });
   if (v === "users") renderUsers();
   else if (v === "home") renderHome();
   else if (v === "staff") renderStaff();
@@ -12367,7 +12368,7 @@ document.addEventListener("click", e => {
 /* ---- a simple menu page: one file, no server, both languages. It is a snapshot of the menu as it is right now. ---- */
 function menuPageHTML() {
   const rc = rcptCfg(), pct = Math.round(rate() * 10000) / 100, hex = c => /^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#888888";
-  const sz = (x, l) => String(x || "").split(" · ").map(p => ((l === "en" ? FDE : FDS)[p] || p)).join(" · ");
+  const sz = (x, l) => String(x || "").split(" · ").map(p => ((l === "en" ? FDE : FDS)[p] || pzN(p, l === "en"))).join(" · ");
   const sec = l => [["Food", M.Food, l === "en" ? "Food" : "Comida"], ["Drinks", M.Drinks, l === "en" ? "Drinks" : "Bebidas"]].map(([, cats, t]) => `<h2>${esc(t)}</h2>` + cats.map(c => `<section><h3 style="border-color:${hex(c[1])}">${esc(l === "en" ? (CATE[c[0]] || c[0]) : c[0])}</h3><ul>${c[2].map(it => `<li><span>${esc(l === "en" ? (FNE[it[0]] || it[0]) : it[0])}${it[1] ? ` <small>${esc(sz(it[1], l))}</small>` : ""}</span><b>$${(+it[2]).toFixed(2)}</b></li>`).join("")}</ul></section>`).join("")).join("");
   const day = new Date().toLocaleDateString("en-CA");
   return `<!doctype html>
@@ -12919,9 +12920,11 @@ function paPaid(s) {
    Tapping a pinned button shows that card alone, with its real controls. Saved on this device. ===== */
 const PIN_KEY = "tbt-pins", PIN_ADMIN = ["layout", "rules", "d4", "bar", "team", "shop", "modes", "footer", "rcpt"];
 const PIN_IC = { look: "sun", layout: "home", rcpt: "note", lang: "globe", bar: "beer", rules: "tag", d4: "key", team: "people", modes: "box", device: "phone", footer: "flag", shop: "chart" };
+const PIN_IK = { "data-font-id=default": "note", "#fxAnim": "star", "#fxShine": "fire", "#bzHr": "clock", "#hhOn": "cocktail", "#prForm": "gift", "#mdTxt": "food", "data-fg=mgadd": "food", n5: "burger", "#tpPct": "cash", "#sumUrl": "note", "#swOn": "chart", n9: "box", "#pkOn": "phone", "#d4Otype": "truck", "#d4Qon": "star", "#qnText": "note", "#d4Cmp": "gift", "#d4PdS": "card", "#cashDelKeep": "cash", "#d4Ls": "bell", "#d4Sf": "truck", "#spN": "calendar", "#trainGo": "flag", "#qrUrl": "globe", "#ownOn": "bell", "#tbGlassCk": "phone", "#smTour": "star", "#wtPrices": "person", "#saClock": "bell", "#glDay": "chart", "#ckBrk": "clock", "#cpOn": "key", "#plLen": "key", "data-cf=openlog": "note", "data-dc=recheck": "wifi", "#paUp": "bell", "#dvPwCur": "key" };
 let pinFocus = null, pinEdit = false, pinPick = null;
 const pinList = () => { try { const a = JSON.parse(localStorage.getItem(PIN_KEY) || "[]"); return Array.isArray(a) ? a.filter(p => p && typeof p.k === "string" && typeof p.t === "string").slice(0, 12) : []; } catch (e) { return []; } };
 const pinKeep = a => { try { localStorage.setItem(PIN_KEY, JSON.stringify(a.slice(0, 12))); } catch (e) {} };
+try { if (!localStorage.getItem(PIN_KEY + "-ic")) { const a = pinList(); a.forEach(p => { const n = PIN_IK[p.k.slice(p.k.indexOf("|") + 1)]; if (n && p.i === PIN_IC[p.t]) p.i = n; }); if (a.length) pinKeep(a); localStorage.setItem(PIN_KEY + "-ic", "1"); } } catch (e) {}      /* once: the ones pinned before this version that never changed their symbol */
 function pinPanels() { const body = $("simpleBody"); if (!body) return []; return [...body.querySelectorAll(".skpanel")].filter(p => !p.parentElement.closest(".skpanel") && !p.closest("#fsBox") && !p.closest("#pinRow")); }
 function pinKeyOf(p, i) {
   const idEl = p.querySelector("[id]");
@@ -12932,7 +12935,7 @@ function pinKeyOf(p, i) {
 const pinTitle = p => { const t = p.querySelector("h3, h4, b, strong"); return String(t ? t.textContent : p.textContent).replace(/📌/g, "").replace(/\s+/g, " ").trim().slice(0, 40); };
 const pinSvg = ic => `<svg viewBox="0 0 24 24" aria-hidden="true">${HICONS[ic] || HICONS.star}</svg>`;
 /* Version 8.2 · the pinned settings are the first group, next to the others, and each one is a button under it, like in any group */
-const PIN_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-.8 5.5L17 12H7l2.800-3.500z"/><path d="M12 12v9"/></svg>`.replace("2.800-3.500", "2.8-3.5");
+const PIN_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-.8 5.5L17 12H7l2.8-3.5z"/><path d="M12 12v9"/></svg>`;
 const pinVis = () => { const adm = isAdmin(user); return pinList().filter(p => adm || !PIN_ADMIN.includes(p.t)); };
 function pinNavHTML(vis) {
   const nm = p => (p.nl && p.nl[lang]) || p.n; let h = `<div class="chips pf csub" id="pinRow" role="group" aria-label="${esc(L4("Pinned", "Fijados", "Épinglés", "Fixados"))}">` + vis.map(p => `<button type="button" data-pinopen="${esc(p.k)}" aria-pressed="${pinFocus === p.k}">${pinSvg(p.i)}${esc(nm(p))}</button>`).join("") + `<button type="button" data-pinedit="1" aria-pressed="${pinEdit}"><i class=ico-${pinEdit ? "check" : "edit"} aria-hidden=true></i>${pinEdit ? L4("Done", "Listo", "Terminé", "Pronto") : L4("Edit", "Editar", "Modifier", "Editar")}</button></div>`;
@@ -12966,7 +12969,7 @@ document.addEventListener("click", e => {
   if (d.pin) {
     const k = d.pin, i = list.findIndex(x => x.k === k);
     if (i >= 0) { list.splice(i, 1); if (pinFocus === k) pinFocus = null; if (!list.length) { pinEdit = false; pinPick = null; } }
-    else { if (list.length >= 12) { toast(L4("You can pin up to 12 settings.", "Puedes fijar hasta 12 ajustes.", "Vous pouvez épingler jusqu’à 12 réglages.", "Você pode fixar até 12 ajustes.")); return; } const p = b.closest(".skpanel"); const n = (p && pinTitle(p)) || k; list.push({ k, t: custTab, n, nl: { [lang]: n }, i: PIN_IC[custTab] || "star" }); toast(L4("Pinned. It’s first now, under Pinned.", "Fijado. Ahora está de primero, en Fijados.", "Épinglé. Il est maintenant en premier, dans Épinglés.", "Fixado. Agora está primeiro, em Fixados.")); }
+    else { if (list.length >= 12) { toast(L4("You can pin up to 12 settings.", "Puedes fijar hasta 12 ajustes.", "Vous pouvez épingler jusqu’à 12 réglages.", "Você pode fixar até 12 ajustes.")); return; } const p = b.closest(".skpanel"); const n = (p && pinTitle(p)) || k; list.push({ k, t: custTab, n, nl: { [lang]: n }, i: PIN_IK[k.slice(k.indexOf("|") + 1)] || PIN_IC[custTab] || "star" }); toast(L4("Pinned. It’s first now, under Pinned.", "Fijado. Ahora está de primero, en Fijados.", "Épinglé. Il est maintenant en premier, dans Épinglés.", "Fixado. Agora está primeiro, em Fixados.")); }
     pinKeep(list); renderCustom(); return;
   }
   if (d.pinopen) { const p = list.find(x => x.k === d.pinopen); if (!p) return; if (d.pingrp && pinFocus) return; pinFocus = p.k; custTab = p.t; renderCustom(); return; }
@@ -13414,7 +13417,8 @@ function fitSum(narrow) {
 try { if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { if (view === "home") fitHome(); }); } catch (e) {}
 function sumOpen() {
   if (lay || !user) return; const adm = isAdmin(user);
-  webWin({ t: sumCfg().t || sumName(), h: sumHTML(true) + (adm ? `<div class="sumbts"><button type="button" class="ghost" data-sumgo="reports"><i class=ico-chart aria-hidden=true></i> ${L2("Reports", "Informes")}</button><button type="button" class="ghost" data-sumgo="edit"><i class=ico-edit aria-hidden=true></i> ${L4("Change this card", "Cambiar esta tarjeta", "Modifier cette carte", "Mudar este cartão")}</button></div>` : "") });
+  const all = document.createElement("div"); all.innerHTML = sumHTML(true); trTree(all);      /* that window keeps its words as they are, so they are put in the language of the screen before */
+  webWin({ t: sumCfg().t || sumName(), h: all.innerHTML + (adm ? `<div class="sumbts"><button type="button" class="ghost" data-sumgo="reports"><i class=ico-chart aria-hidden=true></i> ${L2("Reports", "Informes")}</button><button type="button" class="ghost" data-sumgo="edit"><i class=ico-edit aria-hidden=true></i> ${L4("Change this card", "Cambiar esta tarjeta", "Modifier cette carte", "Mudar este cartão")}</button></div>` : "") });
 }
 document.addEventListener("click", e => {
   const t = e.target; if (!t.closest) return; const b = t.closest("[data-sumgo]"); if (b) { webWinOff(); if (b.dataset.sumgo === "reports") go("reports"); else { if (view !== "home") go("home"); layStart(); hedOpen("sum"); } return; }

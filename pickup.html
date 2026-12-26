@@ -606,7 +606,8 @@ const shutOn = ms => wlist("off").includes(new Date(ms + PR_OFF).toISOString().s
 /* ---------- names in the chosen language (orders always keep the original menu names) ---------- */
 const tr = () => (menu && menu.tr) || {};
 const dn = n => lang === "en" ? ((tr().n || {})[n] || n) : n;
-const dd1 = p => lang === "en" ? ((tr().d || {})[p] || p) : ((tr().ds || {})[p] || p);
+const pzN = (p, en) => en ? String(p).replace(/^(\d+) pz$/i, "$1 pc").replace(/^(\d+) piezas$/i, "$1 pieces") : String(p).replace(/^(\d+) pcs?$/i, "$1 pz").replace(/^(\d+) pieces$/i, "$1 piezas");      /* any number of pieces, not only the ones in the lists */
+const dd1 = p => lang === "en" ? ((tr().d || {})[p] || pzN(p, true)) : ((tr().ds || {})[p] || pzN(p, false));
 const ds = s => s ? String(s).split(" · ").map(dd1).join(" · ") : "";
 const dc = c => lang === "en" ? ((tr().c || {})[c] || c) : c;
 const dsd = x => lang === "en" ? ((tr().sd || {})[x] || x) : x;
