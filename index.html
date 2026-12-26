@@ -1876,6 +1876,7 @@ html.hastbar .ixpill { bottom: calc(80px + max(8px, env(safe-area-inset-bottom, 
 .hicons, .pinpick .hicons { gap: 8px; } .qty, .qtybar, .tipb, .methods, .cards, .quick, .gcchips, .listtools, .cats, .fgbar, .railfoot, .listbar, .oqlist, .mains, .actions, .actions2, .chips, .chips.pf, .rsbtns, .confirm { gap: 8px; }
 .item, .catile, .cat { text-wrap: pretty; } .ghost, .savebtn, .primaryb, .dangerb, .chips button, .tipb button, .methods button, .actions button, .actions2 button { text-wrap: balance; }
 .homeactions .ghost, .hseg button, .mains button, .langpair button, .chips button { text-align: center; }
+html.dev-port .mains .dispbtn, html.dev-land .mains .dispbtn { font-size: calc(15px * var(--fz, 1)); padding-inline: 14px; } .topk .tscroll .pinnote { margin: 0; align-self: center; }
 .step { gap: 4px; } .step button { width: 34px; height: 34px; } .line .lrow2, .odl2, .ordrow2, #typWrap, #qnRow, .odmv { gap: 8px; } .listtools { margin-bottom: 8px; } .chips + .chips { margin-top: 12px; }
 .listbar .ghost { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
 .topk .tscroll { gap: 8px; scrollbar-width: none; } .topk .tscroll::-webkit-scrollbar { display: none; } .topk .tgrp { gap: 10px; } td > .ghost { margin-block: 4px; } td > .ghost + .ghost { margin-left: 6px; }
@@ -1897,7 +1898,7 @@ html.hdm .top, html.hdm .top * { transition: none !important; }
 html.noanim .syncState[data-busy]::before { animation: none; } @media (prefers-reduced-motion: reduce) { .syncState[data-busy]::before { animation: none; } }
 .stlist { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; gap: 4px; text-align: left; } .stlist li { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; } .stlist li.on { background: var(--accent-soft); } .stlist .stdot { justify-self: center; } .stlist b { display: block; } .stlist span span { color: var(--muted); font-size: calc(13.5px * var(--fz, 1)); } .stlist li.on span span { color: var(--fg); }
 .askcard:has(.stlist) .askmsg:empty { display: none; } .askcard:has(.stlist) .askt, .askcard:has(.stlist) .askrow button { text-transform: none; letter-spacing: 0; } .askcard:has(.stlist) .askt { font-family: var(--font-body); font-size: calc(19px * var(--fz, 1)); line-height: 1.25; }
-.homebar .signed { display: flex; align-items: center; flex-wrap: wrap; line-height: 1.4; } .homebar .signed b { margin-inline: .28em; } .hbinfo { display: grid; gap: 4px; min-width: 0; }
+.homebar .signed { display: flex; align-items: flex-start; line-height: 1.4; } .homebar .signed .syncState { flex: none; height: 24px; min-height: 0 !important; margin-top: calc(10.5px * var(--fz, 1) - 12px); } .homebar .signed > span { min-width: 0; overflow-wrap: anywhere; } .hbinfo { display: grid; gap: 4px; min-width: 0; }
 .clkline { display: flex; align-items: center; gap: 4px; }
 
 /* ---- the Main Menu ---- */
@@ -1906,7 +1907,7 @@ html.noanim .syncState[data-busy]::before { animation: none; } @media (prefers-r
 .tiles.paged > .tile { padding: 10px; gap: 7px; justify-content: center; } .tiles.paged > .tile > * { max-width: 100%; } .tiles.paged > .tile, .tiles.paged > .tile small { text-wrap: balance; }
 .tiles.paged > .tile small { font-size: calc(clamp(12px, calc(var(--rowh, 150px) * .088), 14px) * var(--fz, 1)); line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; } .tiles.paged > .tile small:empty, .tiles.paged > .tile small.subno { display: none; }
 .tiles.paged.lowrows > .tile { padding: 6px 8px; gap: 4px; } .tiles.paged.lowrows > .tile small:not(:empty, .subno) { display: block; }
-.tiles.paged.p9 > .tile { padding-inline: 7px; } .tiles.paged.p9 > .tile small { font-size: calc(12.5px * var(--fz, 1)); } .tiles.paged.p9 > .tile svg { max-width: 40px; max-height: 40px; } .tiles.paged.p9 > .tile.main svg { max-width: 44px; max-height: 44px; }
+.tiles.paged.p9 > .tile { padding-inline: 6px; } .tiles.paged.p9 > .tile small { font-size: calc(12.5px * var(--fz, 1)); } .tiles.paged.p9 > .tile svg { max-width: 40px; max-height: 40px; } .tiles.paged.p9 > .tile.main svg { max-width: 44px; max-height: 44px; }
 .tiles.paged.p9 > .tile.lbig svg { max-width: 64px; max-height: 64px; }
 /* its corner stretches it (Edit layout) */
 .lsize { position: absolute; z-index: 4; right: -1px; bottom: -1px; width: 40px; height: 40px; touch-action: none; cursor: nwse-resize; border-radius: 0 0 14px 0; } .lsize.lf { right: auto; left: -1px; cursor: nesw-resize; border-radius: 0 0 0 14px; }
@@ -1988,9 +1989,14 @@ html.dev-land .regmain .items .item.haspic { padding: 10px 9px; } html.dev-land 
   .stcard { overflow: visible; } .stcard :is(table, tbody) { display: block; width: 100%; } .stcard thead { display: none; } .stcard tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; margin-bottom: 8px; padding: 12px; border-radius: 14px; background: var(--panel); } .stcard td { display: block; min-width: 0; padding: 0; border: 0; } .stcard td .sin { width: 100%; min-width: 0; min-height: 46px; } .stcard.st1 td:nth-child(4)::before { content: "PIN: "; color: var(--muted); } .stcard.st1 td:nth-child(5) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .stcard.st1 td:nth-child(5) button { flex: 1 1 auto; } .stcard.st2 td:nth-child(4) { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; } .stcard.st3 tr { grid-template-columns: auto 1fr; gap: 6px 14px; } .stcard.st3 td:first-child { font-weight: 700; } .stcard.st3 td:nth-child(2) { text-align: right; color: var(--muted); } .stcard.st3 td:nth-child(4) { text-align: right; } .stcard.st3 td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); } .stcard.st3 td:nth-child(5), .stcard td[colspan] { grid-column: 1 / -1; } .stcard.st3 td:nth-child(5) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; } .stcard.st3 td:nth-child(5) button { flex: 1 1 auto; } .addstaff { gap: 8px; } .stcard td { vertical-align: middle; }
   .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .fontgrid { grid-template-columns: 1fr 1fr; gap: 8px; }
 }
+@media (max-width: 760px) { .regmain .items:not(.cattiles), .sgrid { grid-template-columns: repeat(auto-fill, minmax(calc(104px * var(--fz, 1)), 1fr)); } }      /* bigger letters, wider buttons: no name is cut in two */
+#actMsg { min-width: 0; overflow-wrap: anywhere; } #actBtn { flex: none; white-space: nowrap; }
 @media (max-width: 640px) {
+  /* the same rhythm in every form: a word close to its box, and the next pair not far away */
+  .top > .ghost:not([data-back]) { margin-top: 6px; } .skpanel > .fld { margin-block: 4px; } .skpanel > .confirm { margin-top: 6px; } .skpanel > .empty { padding: 4px 0; } .skpanel > .osum { margin: 10px 0 0; } .skrow.hd:has(+ .empty) { display: none; }
+  label.ordname:has(> #pkMsg) { flex-wrap: wrap; } label.ordname > #pkMsg { flex: 1 1 100%; }
   /* the small row on top: a symbol and one word, both in the middle of their place */
-  #homeView .hb62 .homeactions { --hrf: calc(clamp(10px, 3vw, 12px) * var(--fz, 1)); } #homeView .hb62 .homeactions > button, #homeView .hb62 .homeactions .syncNow { justify-content: center; gap: 5px; padding: 8px 5px; min-height: 58px; } #homeView .hb62 .homeactions > button[data-s] { font-size: 0; gap: 0; } #homeView .hb62 .homeactions > button[data-s]::after { content: attr(data-s); content: attr(data-s) / ""; margin-top: 5px; font-size: var(--hrf); line-height: 1.15; white-space: nowrap; }
+  #homeView .hb62 .homeactions { --hrf: calc(clamp(10px, 3vw, 12px) * var(--fz, 1)); } #homeView .hb62 .homeactions > button, #homeView .hb62 .homeactions .syncNow { flex: 1 1 auto; justify-content: center; gap: 5px; padding: 8px 4px; min-height: 58px; } #homeView .hb62 .homeactions > button[data-s] { font-size: 0; gap: 0; } #homeView .hb62 .homeactions > button[data-s]::after { content: attr(data-s); content: attr(data-s) / ""; margin-top: 5px; font-size: var(--hrf); line-height: 1.15; white-space: nowrap; }
 }
 @media (max-width: 700px) { .pgrow #layEdit { padding: 8px 14px; } .pgrow:has(.pgdot:nth-child(5)) #layEdit { width: 44px; padding: 0; } .pgrow:has(.pgdot:nth-child(5)) #layEdit span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 700px) { .tipb button { font-size: calc(13px * var(--fz, 1)); padding-inline: 3px; } }
@@ -2121,7 +2127,7 @@ window.addEventListener("load", function () {
 <main class="home" id="homeView" hidden>
   <h1 class="sr" id="homeH" tabindex="-1"></h1>
   <div class="homebar hb62">
-    <div class="hbinfo"><div class="clock"></div><div class="signed"><button type="button" class="syncState" data-s="wait" translate="no" aria-label="Connecting…"></button>Signed in as <b class="whoName"></b></div></div>
+    <div class="hbinfo"><div class="clock"></div><div class="signed"><button type="button" class="syncState" data-s="wait" translate="no" aria-label="Connecting…"></button><span>Signed in as <b class="whoName"></b></span></div></div>
     <button type="button" class="hbhelp" id="homeHelp" data-help="1" aria-haspopup="dialog" aria-label="Help and tours" title="Help and tours" translate="no">?</button>
     <div class="homeactions">
       <button type="button" class="ghost syncNow" translate="no">Sync now</button>
@@ -2616,7 +2622,7 @@ const fullDate = ts => new Date(ts).toLocaleString(LOCMAP[rcCtx || lang] || "en-
 let evenN = 0;
 const tipLbl = (s, es) => s.autoTip ? (es ? "Propina automática " : "Auto gratuity ") + s.autoTip + "%" + (s.guests ? " · " + s.guests + (es ? " personas" : " guests") : "") : (es ? "Propina" : "Tip");
 const payLabel = s => (s.method === "Gift card" && (rcCtx || lang) === "es" ? "Tarjeta de regalo" : s.method) + (s.card ? " · " + s.card : "") + (s.gift ? " · " + gcMask(s.gift) : "") + (s.shares > 1 ? " · ÷" + s.shares : "");
-function tick() { const t = fullDate(Date.now()); document.querySelectorAll(".clock").forEach(e => { e.textContent = t; }); }
+function tick() { const t = fullDate(Date.now()).replace(/\s([ap])\.\s?m\./, "\u00a0$1.\u00a0m."); document.querySelectorAll(".clock").forEach(e => { e.textContent = t; }); }
 setInterval(tick, 5000);
 const KEY = "indexpos-sales-v1";
 
@@ -3239,7 +3245,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("oqPop") && !$("oqPop").hidden) { oqToggle(false); $("oqBtn").focus(); } });
 function actToast(msg, label, fn) {
   const t = $("actToast"); if (!t) { toast(msg); return; }
-  $("actMsg").textContent = msg; $("actBtn").textContent = label; actToast.fn = fn; t.hidden = false; announce(msg + ". " + label);
+  $("actMsg").textContent = trText(msg).split(" · ").map(p => p.length < 23 ? p.replace(/ /g, "\u00a0") : p).join("\u00a0· "); $("actBtn").textContent = label; actToast.fn = fn; t.hidden = false; announce(msg + ". " + label);
   clearTimeout(actToast.h); actToast.h = setTimeout(() => { t.hidden = true; actToast.fn = null; }, 6000);
 }
 
@@ -3251,7 +3257,7 @@ function sendKitchen() {
   const o = saveOpen(); if (!o) return;
   o.tix = tixOf(o).concat(neutralFor(o, items, o.lines), makeTickets(o, items)); writeJSON(OKEY, opens);
   const hh = unsentOf(o.lines, o.tix, "held").reduce((a, i) => a + i.qty, 0);
-  sfx("send"); { const oid = o.id; actToast(hh ? L2("Sent to kitchen · Order #" + o.no + (o.table ? " · Table " + o.table : "") + " · " + hh + " on hold", "Enviado a cocina · Orden #" + o.no + (o.table ? " · Mesa " + o.table : "") + " · " + hh + " en espera") : "Sent to kitchen · Order #" + o.no + (o.table ? " · Table " + o.table : ""), L2("Open again", "Abrir otra vez") + " · #" + o.no, () => { const x = liveOpens().find(y => y.id === oid); if (x) resumeOpen(x); }); }
+  sfx("send"); { const oid = o.id; actToast(hh ? L2("Sent to kitchen · Order #" + o.no + (o.table ? " · Table " + o.table : "") + " · " + hh + " on hold", "Enviado a cocina · Orden #" + o.no + (o.table ? " · Mesa " + o.table : "") + " · " + hh + " en espera") : "Sent to kitchen · Order #" + o.no + (o.table ? " · Table " + o.table : ""), L4("Open again", "Abrir otra vez", "Rouvrir", "Abrir de novo"), () => { const x = liveOpens().find(y => y.id === oid); if (x) resumeOpen(x); }); }
   try { if (apMode() !== "off") setTimeout(() => apAfterSend(o, t0), 150); } catch (e) {}
   if (waiterOn()) { waiterDone(o, "sent"); return; }
   go(tables().length ? "tables" : "pos");
@@ -4508,7 +4514,7 @@ function txInfoHTML(it) {
 }
 function paintListBar() {
   const q = $("listQ"); if (!q) return;
-  q.placeholder = view === "paid" ? L2("Search order # or transaction ID", "Buscar # de orden o ID") : L2("Search order #, name, employee", "Buscar # de orden, nombre, empleado");
+  q.placeholder = view === "paid" ? L4("Search order # or transaction ID", "Buscar # de orden o ID", "Rechercher nº de commande ou ID", "Pesquisar nº do pedido ou ID") : L4("Search order #, name, employee", "Buscar # de orden, nombre, empleado", "Rechercher nº, nom, employé", "Pesquisar nº, nome, funcionário");
   q.setAttribute("aria-label", L2("Search orders", "Buscar órdenes"));
   if (q.value !== listQ) q.value = listQ;
   $("ordDispBtn").textContent = L2("Order display", "Pantalla de órdenes");
@@ -5292,7 +5298,7 @@ function renderGift() {
   h += `</div><div class="skpanel"><b>${L2("Sell a gift card", "Vender una tarjeta de regalo")}</b>
     <div class="fld"><label>${L2("Amount $", "Monto $")}</label><div class="gcchips">${[10, 25, 50, 100].map(a => `<button type="button" data-gc="amtq" data-v="${a}" aria-pressed="${+v.sell.amt === a}">$${a}</button>`).join("")}</div><input class="cashin" data-gcf="s.amt" aria-label="${L2("Amount $", "Monto $")}" type="text" autocomplete="off" min="1" max="1000" step="0.01" inputmode="decimal" value="${esc(v.sell.amt)}" placeholder="0.00"></div>
     <label class="tiplabel">${L2("Paid with", "Pagado con")}</label>${chips(v.sell.m, "selm")}
-    <div class="fld"><input class="cashin" data-gcf="s.name" maxlength="40" aria-label="${L2("Name on the card (optional)", "Nombre en la tarjeta (opcional)")}" placeholder="${L2("Name on the card (optional)", "Nombre en la tarjeta (opcional)")}" value="${esc(v.sell.name)}" autocomplete="off"><input class="cashin" data-gcf="s.code" maxlength="20" aria-label="${L2("Your own code, for printed cards (optional)", "Tu propio código, para tarjetas impresas (opcional)")}" placeholder="${L2("Your own code, for printed cards (optional)", "Tu propio código, para tarjetas impresas (opcional)")}" value="${esc(v.sell.code)}" autocomplete="off" style="text-transform:uppercase"></div>
+    <div class="fld"><input class="cashin" data-gcf="s.name" maxlength="40" aria-label="${L2("Name on the card (optional)", "Nombre en la tarjeta (opcional)")}" placeholder="${L2("Name on the card (optional)", "Nombre en la tarjeta (opcional)")}" value="${esc(v.sell.name)}" autocomplete="off"><input class="cashin" data-gcf="s.code" maxlength="20" aria-label="${L2("Your own code, for printed cards (optional)", "Tu propio código, para tarjetas impresas (opcional)")}" placeholder="${L4("Your own code (optional)", "Tu propio código (opcional)", "Votre propre code (facultatif)", "Seu próprio código (opcional)")}" value="${esc(v.sell.code)}" autocomplete="off" style="text-transform:uppercase"></div>
     <div class="confirm"><button type="button" class="savebtn" data-gc="sell">${L2("Sell gift card", "Vender tarjeta de regalo")}</button></div>
     <p class="pinnote">${L2("Sold today: ", "Vendidas hoy: ")}${sold.length} · ${money(soldT)}. ${L2("Selling a card is not a sale: it is money you owe the customer until they use it. It shows in the nightly close under Gift cards.", "Vender una tarjeta no es una venta: es dinero que le debes al cliente hasta que la use. Sale en el cierre de la noche en Tarjetas de regalo.")}</p></div>`;
   if (adm) {
@@ -6541,7 +6547,7 @@ var fitHT = 0;
 function fitHome() { const f = () => { try { fitNotes(); fitSubs(); fitSum(); } catch (e) {} }; requestAnimationFrame(f); clearTimeout(fitHT); fitHT = setTimeout(f, 450); }
 /* Version 8.2 · the small text under a button is whole or it isn't there: never cut */
 function fitSubs() {
-  document.querySelectorAll("#homeView .tiles.paged > .tile > small").forEach(s => { s.classList.remove("subno"); if (!s.firstChild || !s.offsetParent) return; const t = s.parentElement; const k = [...t.children].filter(x => x.offsetHeight && !/lctl|lsize/.test(x.className)), hi = k.length ? Math.max(...k.map(x => x.offsetTop + x.offsetHeight)) - Math.min(...k.map(x => x.offsetTop)) : 0; if (s.scrollWidth > s.clientWidth + 1 || s.scrollHeight > s.clientHeight + 4 || hi > t.clientHeight - 8) s.classList.add("subno"); });
+  document.querySelectorAll("#homeView .tiles.paged > .tile > small").forEach(s => { s.classList.remove("subno"); if (!s.firstChild || !s.offsetParent) return; const t = s.parentElement; const k = [...t.children].filter(x => x.offsetHeight && !/lctl|lsize/.test(x.className)), hi = k.length ? Math.max(...k.map(x => x.offsetTop + x.offsetHeight)) - Math.min(...k.map(x => x.offsetTop)) : 0; const R = document.createRange(); R.selectNodeContents(s); if (s.scrollWidth > s.clientWidth + 1 || R.getBoundingClientRect().width > s.getBoundingClientRect().width + .3 || s.scrollHeight > s.clientHeight + 4 || hi > t.clientHeight - 8) s.classList.add("subno"); });
 }
 /* Version 6.1 · a note's text grows or shrinks to fill its card */
 function fitNotes() {
@@ -7177,7 +7183,7 @@ function goalPanelHTML() {
   return `<div class="skpanel"><b>${L2("Sales goal", "Meta de ventas")}</b>
     <p class="pinnote">${L2("A progress bar at the top of the Main Menu: today's sales against your goal. Type a goal for every day, and a different one for the days that are not like the rest (for example Friday and Saturday). Empty or 0 means no goal.", "Una barra de progreso arriba en el Menú principal: las ventas de hoy frente a tu meta. Escribe una meta para todos los días, y otra distinta para los días que no son como los demás (por ejemplo viernes y sábado). Vacío o 0 significa sin meta.")}</p>
     <div class="rfline"><div>${L2("Goal for a day ($)", "Meta por día ($)")}</div><input type="number" class="rnum" id="glDay" min="0" max="1000000" step="1" inputmode="numeric" value="${g.day || ""}" placeholder="0" aria-label="${L2("Daily goal", "Meta diaria")}"></div>
-    ${[1, 2, 3, 4, 5, 6, 0].map(d => `<div class="rfline"><div>${dn[d]}</div><input type="number" class="glW rnum" data-wd="${d}" min="0" max="1000000" step="1" inputmode="numeric" value="${g.wk[d] || ""}" placeholder="${L2("same as day", "igual al día")}" aria-label="${dn[d]}"></div>`).join("")}
+    ${[1, 2, 3, 4, 5, 6, 0].map(d => `<div class="rfline"><div>${dn[d]}</div><input type="number" class="glW rnum" data-wd="${d}" min="0" max="1000000" step="1" inputmode="numeric" value="${g.wk[d] || ""}" placeholder="${L4("same", "igual", "idem", "igual")}" aria-label="${dn[d]}"></div>`).join("")}
     <div class="fld"><label for="glBasis">${L2("Count sales", "Contar las ventas")}</label><select id="glBasis"><option value="with"${g.basis === "with" ? " selected" : ""}>${L2("With IVU, without tips", "Con IVU, sin propinas")}</option><option value="net"${g.basis === "net" ? " selected" : ""}>${L2("Before IVU (net sales)", "Antes del IVU (ventas netas)")}</option></select><p class="pinnote">${L2("“With IVU, without tips” is the same number as Total Sales on the Main Menu. “Before IVU” is the Net sales line of the nightly close.", "«Con IVU, sin propinas» es el mismo número que Ventas Totales en el Menú principal. «Antes del IVU» es la línea de Ventas netas del cierre de la noche.")}</p></div>
     <div class="fld"><label for="glWho">${L2("Who sees the bar", "Quién ve la barra")}</label><select id="glWho"><option value="admin"${g.who === "admin" ? " selected" : ""}>${L2("Admin-level roles only", "Solo los roles de Admin")}</option><option value="all"${g.who === "all" ? " selected" : ""}>${L2("Everyone", "Todos")}</option></select></div>
     <div class="confirm"><button type="button" class="savebtn" data-gl="save">${L2("Save sales goal", "Guardar la meta de ventas")}</button></div></div>`;
@@ -9723,7 +9729,7 @@ function renderStaff() {
   }).join("") + '</tbody></table></div>';
   if (!adm) return void ($("staffBody").innerHTML = html + '<p class="pinnote">You can change your own name and PIN. An Admin-level person can add people, change roles and reset PINs.</p>');
   const lvOpt = lv => `<option value="employee"${lv === "employee" ? " selected" : ""}>Employee level</option><option value="admin"${lv === "admin" ? " selected" : ""}>Admin level</option>`;
-  html += `<div class="addstaff"><input class="sin" id="nsF" placeholder="First name" maxlength="24" aria-label="New employee first name"><input class="sin" id="nsL" placeholder="Last name (optional)" maxlength="24" aria-label="New employee last name"><select class="sin" id="nsR" aria-label="New employee role">${opt("")}</select><button type="button" class="primaryb" data-sact="add">Add employee</button></div>`;
+  html += `<div class="addstaff"><input class="sin" id="nsF" placeholder="First name" maxlength="24" aria-label="New employee first name"><input class="sin" id="nsL" placeholder="${L4("Last name", "Apellido", "Nom de famille", "Sobrenome")}" maxlength="24" aria-label="New employee last name"><select class="sin" id="nsR" aria-label="New employee role">${opt("")}</select><button type="button" class="primaryb" data-sact="add">Add employee</button></div>`;
   html += `<h3 class="dayh">Roles</h3><p class="pinnote">Rename a role, add your own, and choose its access level. Admin level can use Inventory, Employees, Shut Down and see everyone's totals. Employee level uses the register and orders. Roles show in the POS and not on receipts.</p>
     <div class="logwrap stcard st2"><table><thead><tr><th>Role name</th><th>Access level</th><th>People</th><th></th></tr></thead><tbody>` + roles.map(r => {
     const n = staff.filter(x => x.role === r.name).length, ask = staffAsk && staffAsk.t === "rdel" && staffAsk.name === r.name;
@@ -9731,7 +9737,7 @@ function renderStaff() {
       <td><select class="sin" data-rf="level" data-rn="${esc(r.name)}" aria-label="Access level">${lvOpt(r.level)}</select></td>
       <td>${n} ${n === 1 ? "person" : "people"}</td>
       <td>${ask ? `<span>Delete ${esc(r.name)}?</span> <button type="button" class="dangerb" data-ract="delyes" data-rn="${esc(r.name)}">Yes, delete</button> <button type="button" class="ghost" data-ract="no">Keep</button>` : `<button type="button" class="ghost" data-ract="del" data-rn="${esc(r.name)}">Delete</button>`}</td></tr>`;
-  }).join("") + `</tbody></table></div><div class="addstaff"><input class="sin" id="nrN" placeholder="New role name" maxlength="20" aria-label="New role name"><select class="sin" id="nrL" aria-label="New role access level">${lvOpt("employee")}</select><button type="button" class="primaryb" data-ract="add">Add role</button></div>`;
+  }).join("") + `</tbody></table></div><div class="addstaff"><input class="sin" id="nrN" placeholder="${L4("New role", "Puesto nuevo", "Nouveau rôle", "Nova função")}" maxlength="20" aria-label="New role name"><select class="sin" id="nrL" aria-label="New role access level">${lvOpt("employee")}</select><button type="button" class="primaryb" data-ract="add">Add role</button></div>`;
   html += bkHtml();
   $("staffBody").innerHTML = html;
 }
@@ -9986,7 +9992,7 @@ Object.assign(UIX, {
 UIR.push(...[
   [/^Mostrando All cards /, "Mostrando Todas las tarjetas "], [/^Mostrando All /, "Mostrando Todas "], [/^Mostrando Cash /, "Mostrando Efectivo "], [/^Mostrando Card /, "Mostrando Tarjeta "],
   [/^Order #(\d+) moved to Deleted Orders with its refund or void$/, "Orden #$1 movida a Órdenes Eliminadas con su reembolso o anulación"],
-  [/^Sent to kitchen · (?:Order|Orden) #(\d+)$/, "Enviado a cocina · Orden #$1"],
+  [/^Sent to kitchen · (?:Order|Orden) #(\d+)(.*)$/, "Enviado a cocina · Orden #$1$2"],
   [/^(\d+) open orders? \((.+)\)$/, "$1 órdenes abiertas ($2)"], [/^Still clocked in: (.+)$/, "Siguen con entrada marcada: $1"], [/^Drawer counted · (.+)$/, "Caja contada · $1"],
   [/^Order in progress · (\d+) (?:item|items)$/, (m, n) => "Orden en progreso · " + n + (n === "1" ? " artículo" : " artículos")],
   [/^(\d+) tabs? open$/, (m, n) => n + (n === "1" ? " cuenta abierta" : " cuentas abiertas")],
@@ -11059,7 +11065,7 @@ function btPrint(id, st) {
 }
 function renderBarTabs() {
   const list = liveOpens().filter(o => !o.table).sort((a, b) => (a.ts || a.id) - (b.ts || b.id)), tot = list.reduce((a, o) => a + calcLines(o.lines, o.disc).total, 0);
-  const head = `<div class="skpanel"><b>Open a new tab</b><div class="fld"><input id="btName" class="cashin" maxlength="40" placeholder="Name on the tab (for example: Juan, bar seat 3)" aria-label="${L2("Name on the tab", "Nombre de la cuenta")}" autocomplete="off"><button type="button" class="savebtn" data-bt="new">Start tab</button></div></div>`;
+  const head = `<div class="skpanel"><b>Open a new tab</b><div class="fld"><input id="btName" class="cashin" maxlength="40" placeholder="${esc(L4("Name (e.g. Juan, seat 3)", "Nombre (ej.: Juan, asiento 3)", "Nom (ex. : Juan, place 3)", "Nome (ex.: Juan, banco 3)"))}" aria-label="${L2("Name on the tab", "Nombre de la cuenta")}" autocomplete="off"><button type="button" class="savebtn" data-bt="new">Start tab</button></div></div>`;
   const sum = `<div class="sum"><div><small>Open tabs</small><b>${list.length}</b></div><div><small>Not paid yet</small><b>${money(tot)}</b></div></div>`;
   const rows = list.length ? list.map(o => {
     const c = calcLines(o.lines, o.disc), n = o.lines.reduce((a, l) => a + l.qty, 0), mins = Math.max(0, Math.floor((Date.now() - (o.ts || o.id)) / 60000));
@@ -11694,7 +11700,7 @@ function renderCust() {
   cuS.sel = ""; cuS.edit = false;
   const toks = fold(cuS.q).split(/\s+/).filter(Boolean), dg = cuS.q.replace(/\D/g, "");
   const all = custList(), list = all.filter(x => !cuS.q.trim() ? true : (dg.length >= 3 && phoneKey(x.phone).includes(dg)) || (toks.length && toks.every(t => fold(x.name).includes(t)))).sort((a, b) => cuS.sort === "spent" ? b.spent - a.spent : cuS.sort === "visits" ? b.visits - a.visits : cuS.sort === "name" ? a.name.localeCompare(b.name) : b.last - a.last);
-  el.innerHTML = `<div class="cuw"><input class="cashin" id="cuSq" type="text" maxlength="40" autocomplete="off" aria-label="${L2("Search customers", "Buscar clientes")}" placeholder="${L2("Search by name or phone", "Buscar por nombre o teléfono")}" value="${esc(cuS.q)}">
+  el.innerHTML = `<div class="cuw"><input class="cashin" id="cuSq" type="text" maxlength="40" autocomplete="off" aria-label="${L2("Search customers", "Buscar clientes")}" placeholder="${L4("Search by name or phone", "Buscar por nombre o teléfono", "Nom ou téléphone", "Buscar por nome ou telefone")}" value="${esc(cuS.q)}">
     <div class="chips pf">${[["last", L2("Last visit", "Última visita")], ["spent", L2("Most spent", "Más gastado")], ["visits", L2("Most visits", "Más visitas")], ["name", L2("Name", "Nombre")]].map(([k, l]) => `<button type="button" data-cu2="sort" data-v="${k}" aria-pressed="${cuS.sort === k}">${l}</button>`).join("")}<button type="button" data-cu2="addf" aria-pressed="${cuS.add}">+ ${L2("Add a customer", "Añadir un cliente")}</button></div>
     ${cuS.add ? `<div class="cubox"><label class="ordname">${L2("Name", "Nombre")} <input class="cashin" id="cuAN" maxlength="40"></label><label class="ordname">${L2("Phone (optional)", "Teléfono (opcional)")} <input class="cashin" id="cuAP" type="tel" maxlength="20" inputmode="tel"></label><div class="confirm"><button type="button" class="savebtn" data-cu2="asave">${L2("Save", "Guardar")}</button></div></div>` : ""}
     <p class="pinnote">${cusTxt(all.length)}${cuS.q.trim() ? " · " + list.length + " " + L2("match", "coinciden") : ""}. ${L2("A customer appears here when you add one to an order at the register.", "Un cliente aparece aquí cuando lo añades a una orden en el registro.")}</p>
@@ -13409,9 +13415,10 @@ function fitSum(narrow) {
   const p = $("homePanel"); if (!p || !p.clientHeight || !p.firstChild) return; const w = p.clientWidth, h = p.clientHeight; p.scrollTop = 0;
   p.classList.toggle("mini", w < 200); p.classList.toggle("flat", w >= 200 && h < 200); p.classList.toggle("two", !narrow && w >= 330 && h >= 200 && !!p.querySelector(".sumcols > :nth-child(2)"));
   p.querySelectorAll(".sumhid").forEach(e => e.classList.remove("sumhid")); const L = [...p.querySelectorAll(".sumx")], over = () => p.scrollHeight > p.clientHeight + 1;
+  const low = () => { let m = 0; p.querySelectorAll(".sumx, .sumst").forEach(e => { if (!e.offsetHeight) return; let y = e.offsetHeight; for (let q = e; q && q !== p; q = q.offsetParent) y += q.offsetTop; m = Math.max(m, y); }); return m; }, tight = () => over() || low() > p.clientHeight - 9;      /* the last line keeps some room under it */
   const heads = () => p.querySelectorAll(".sumsec").forEach(s => { const r = [...s.querySelectorAll(":scope > .sumx")], hd = s.querySelector(":scope > h4"); const none = r.length && r.every(x => x.classList.contains("sumhid")); if (hd) hd.classList.toggle("sumhid", !!none); s.classList.toggle("sumhid", !!none || (s.classList.contains("sumx") && s.classList.contains("sumhid"))); });
   p.classList.remove("one"); if (p.matches(".flat")) { const s = p.querySelector(".sumst"), k = [...s.children]; [k[1], k[2]].forEach(d => { if (s.scrollWidth > s.clientWidth + 1) d.classList.add("sumhid"); }); if (over()) p.classList.add("one"); }
-  if (!p.matches(".mini, .flat")) { const rest = L.filter(x => !x.classList.contains("pgrid")), order = rest.reverse().concat(L.filter(x => x.classList.contains("pgrid"))); for (let i = 0; i < order.length && over(); i++) { order[i].classList.add("sumhid"); heads(); } }
+  if (!p.matches(".mini, .flat")) { const rest = L.filter(x => !x.classList.contains("pgrid")), order = rest.reverse().concat(L.filter(x => x.classList.contains("pgrid"))); for (let i = 0; i < order.length && tight(); i++) { order[i].classList.add("sumhid"); heads(); } }
   if (p.matches(".two") && [...p.querySelectorAll(".sumcols > *")].filter(e => !e.classList.contains("sumhid")).length < 2) fitSum(true);      /* only one of the two columns is left: it takes the whole width */
 }
 try { if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { if (view === "home") fitHome(); }); } catch (e) {}
