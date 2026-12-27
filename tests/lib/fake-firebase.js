@@ -28,7 +28,7 @@ export const disableNetwork = async () => {}, enableNetwork = async () => {};
 /* ---- firebase-auth ---- */
 /* Each app name keeps its own session, like the real one. The first app a page opens is the one it works with; the others only come up to be signed out. */
 const auths = new Map(), KEY = n => "__fakeAuth" + (n === "[DEFAULT]" ? "" : ":" + n);
-const user = (a, u) => u && ({ ...u, providerData: [{ providerId: u.prov }], __a: a, getIdToken: async () => "h." + btoa(JSON.stringify({ user_id: u.uid })).replace(/=+$/, "") + ".sig" + "x".repeat(100), reload: async () => { const n = await call("whoami", {}); if (n && a.currentUser) a.currentUser.emailVerified = n.emailVerified; } });
+const user = (a, u) => u && ({ ...u, providerData: [{ providerId: u.prov }], metadata: { creationTime: "Thu, 10 Dec 2026 15:00:00 GMT", lastSignInTime: "Sat, 26 Dec 2026 22:30:00 GMT" }, __a: a, getIdToken: async () => "h." + btoa(JSON.stringify({ user_id: u.uid })).replace(/=+$/, "") + ".sig" + "x".repeat(100), reload: async () => { const n = await call("whoami", {}); if (n && a.currentUser) a.currentUser.emailVerified = n.emailVerified; } });
 export const getAuth = app => {
   if (auths.has(app.name)) return auths.get(app.name); const a = { name: app.name, main: !auths.size, currentUser: null, languageCode: null, subs: new Set() }; auths.set(app.name, a);
   a.set = u => { a.currentUser = user(a, u); try { u ? localStorage.setItem(KEY(a.name), u.uid) : localStorage.removeItem(KEY(a.name)); } catch (e) {} a.subs.forEach(f => f(a.currentUser)); return a.currentUser; };

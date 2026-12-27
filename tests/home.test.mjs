@@ -69,7 +69,7 @@ await S.test("the card has a window: its name, its size on a drawing, and what i
   assert.deepEqual(x.errors, []); await x.close();
 });
 await S.test("whatever its size, the card never shows half a line and always has the day's sales", async () => {
-  const x = await open(), { pg } = x; await x.sale("Cash", 0); await x.sale("Cash", 1); await x.go("home"); const bad = [];
+  const x = await open(), { pg } = x; await x.sale("Cash", 0); await x.sale("Cash", 1); await x.go("home"); await pg.waitForTimeout(1200); const bad = [];
   for (const hs of [4, 6, 9]) for (const z of ["1x1", "2x1", "1x2", "2x2", "3x1", "2x3", "3x3"]) { await pg.evaluate(([hs, z]) => { dvc.hs = hs; look.home = { ...(look.home || {}), z: { sum: z } }; go("home"); pgGo(PG.at.sum, true); }, [hs, z]); await pg.waitForTimeout(260);
     const r = await pg.evaluate(() => { const p = $("homePanel"), a = p.getBoundingClientRect(), v = [...p.querySelectorAll("h3, h4, small, b, span")].filter(e => e.offsetParent && !e.closest(".sumopen") && e.getClientRects().length), out = v.filter(e => { const r = e.getBoundingClientRect(); return r.bottom > a.bottom + 1 || r.right > a.right + 1 || r.left < a.left - 1; }); const s = money(liveAll().reduce((t, x) => t + x.total - (x.tip || 0), 0)); return { cut: out.map(e => e.textContent.slice(0, 20)), has: v.some(e => e.textContent.includes(s)) || p.innerText.includes(s) }; }); if (r.cut.length || !r.has) bad.push(hs + " " + z + ": " + JSON.stringify(r)); }
   assert.deepEqual(bad, []); await x.close();
