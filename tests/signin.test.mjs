@@ -21,4 +21,7 @@ await S.test("its settings: only /__/ wakes it up, and every other page opens th
   assert.deepEqual(JSON.parse(read("_routes.json")), { version: 1, include: ["/__/*"], exclude: [] }); assert.equal(read("_redirects"), `/robots.txt /robots.txt 200\n/* ${cfg.doorApp} 302\n`); assert.match(read("robots.txt"), /Disallow: \//);
   assert.ok(cfg.live.includes(at + "/__/auth/handler") && cfg.liveText[at + "/__/auth/handler"], "the hourly check looks at it too");
 });
+await S.test("the app signs in with it, and with the same project as always", async () => {
+  const s = readFileSync(new URL(cfg.app === "madera" ? "../config.js" : "../tbt-pickup/index.html", import.meta.url), "utf8"); assert.equal(s.match(/authDomain: "([^"]+)"/)[1], cfg.door); assert.equal(s.match(/projectId: "([^"]+)"/)[1] + ".firebaseapp.com", cfg.doorHome);
+});
 S.end();

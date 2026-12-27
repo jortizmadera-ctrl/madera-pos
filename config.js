@@ -5,7 +5,7 @@
 window.INDEXPOS_CONFIG = {
   firebase: {
     apiKey: "AIzaSyA0ehm7wRtrZsn9F6EFQ7pMy4BfjJo-ukg",
-    authDomain: "actually-1nd3xp05.firebaseapp.com",
+    authDomain: "madera-pos.pages.dev",      /* the address that Google's sign-in page shows: a small site of ours that answers for actually-1nd3xp05.firebaseapp.com (signin/). It is on the lists of Google Cloud (redirect address) and Firebase (authorized domain) */
     projectId: "actually-1nd3xp05",
     storageBucket: "actually-1nd3xp05.firebasestorage.app",
     messagingSenderId: "194863412636",
