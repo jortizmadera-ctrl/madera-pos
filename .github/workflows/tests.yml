@@ -14,7 +14,7 @@ jobs:
   tests:
     name: All the tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 70
     defaults:
       run:
         working-directory: tests
@@ -32,7 +32,7 @@ jobs:
   iphone:      # every browser on an iPhone uses Safari's engine (WebKit)
     name: The main ones, in the engine iPhones use
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 70
     defaults:
       run:
         working-directory: tests
@@ -46,6 +46,6 @@ jobs:
       - name: Get the test browser
         run: npx playwright install --with-deps webkit
       - name: Run the tests
-        run: node run.mjs keep account newbiz selling orders inside backup phone motion moves symbols show web home look pics v84 v86      # the others need things this engine does not have on Linux (service workers without internet, the real letters)
+        run: node run.mjs keep account newbiz selling orders inside backup phone motion moves symbols show web home look pics v84 v86 v87      # the others need things this engine does not have on Linux (service workers without internet, the real letters)
         env:
           ENGINE: webkit

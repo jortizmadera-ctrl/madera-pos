@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.6.1 (2026-12-27) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.7 (2026-12-27) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -13,11 +13,11 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 - **Orders and tables:** open checks, add items and sizes, notes, discounts, tips and the IVU tax, with a rate you set.
 - **Checks:** split a check, combine two checks into one, void, refund, and restore deleted orders.
 - **Kitchen screen:** send items to the kitchen and mark them done.
-- **Cash drawer:** open and close the drawer with a count, tied to the day's sales.
+- **Cash drawer:** open and close the drawer with a count, tied to the day's sales. Only an Admin can delete a saved count, with a reason that stays in the activity log.
 - **Staff:** per-person PINs and roles, clock in and out, schedules, and hourly pay reports.
 - **Reports:** daily sales, receipts you can print or view, and an accounting export in a QuickBooks Online journal layout.
 - **Inventory and stock counts.**
-- **Photos of the items:** added from a phone or computer, shown while selling and on the ordering page.
+- **Photos of the items:** added from a phone or computer, shown while selling and on the ordering page. Each button takes the main color of its photo, or one you pick.
 - **Your own look:** 15 color themes for light and dark (black and white and high contrast among them), your own color with matching ones suggested, always checked so the words can be read, and 12 fonts.
 - **Offline first:** orders are saved on the device and sync when the connection returns.
 - **Backups:** automatic cloud copies about every 3 hours, one-tap **Test restore** (changes nothing), and a restore that only adds missing orders.

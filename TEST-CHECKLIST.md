@@ -37,7 +37,15 @@ Plain steps. Do these once before opening to real customers, and again after big
 - [ ] In **Settings**, write "color changing" in the box at the top. It asks **Did you mean: Change the background color**. Tap it.
 - [ ] Tap the circle of the background, move the color and tap **Cancel**: nothing changed. Try again with **Done**: it is saved.
 - [ ] At the bottom of the Main Menu, tap **Account** and type the password of the account. It shows its data. Nobody else can open it without that password.
-- [ ] The version, like **v8.6.1**, is at the bottom of the Main Menu. Tap it to see what is new.
+- [ ] The version, like **v8.7**, is at the bottom of the Main Menu. Tap it to see what is new.
+
+## F. Version 8.7 (3 minutes)
+- [ ] In the Register, the items with a photo have its main color: a gold label, a gold button. **Display** (top right) has **Color of each item** to go back to the one of the category.
+- [ ] Your name, your role and the time are under the name of the place.
+- [ ] Take an item off an order. Slide the white bar to a side: it leaves, and the item stays off.
+- [ ] In the Main Menu, find the clock (the last page, if nobody moved it). Tap it: the calendar opens. In **Edit layout**, pull its corner.
+- [ ] In **Cash Count**, tap **Delete** on a past count, pick the reason, tap **Next** and then **No, keep it**: nothing changed.
+- [ ] Leave the app for a few seconds and come back: the startup sound plays by itself.
 
 ## If anything fails
 Write down what you tapped and what you saw, take a photo of the screen, and send it to Claude. Do not guess or retry in the middle of a rush.

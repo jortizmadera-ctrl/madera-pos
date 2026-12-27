@@ -1511,7 +1511,7 @@ html.simple .tiles.lediting .smrow { display: none; }
 .smopts { display: none; margin: 6px 0 2px; }
 html.simple .smopts { display: block; }
 #smOpts { width: 100%; }
-html.simple:not(.smopen) #splitBtn, html.simple:not(.smopen) #custWrap, html.simple:not(.smopen) .discrow, html.simple:not(.smopen) #splitChk, html.simple:not(.smopen) #splitEven, html.simple:not(.smopen) #sameK, html.simple:not(.smopen) #paste, html.simple:not(.smopen) #mains .dispbtn { display: none !important; }
+html.simple:not(.smopen) #splitBtn, html.simple:not(.smopen) #custWrap, html.simple:not(.smopen) .discrow, html.simple:not(.smopen) #splitChk, html.simple:not(.smopen) #splitEven, html.simple:not(.smopen) #sameK, html.simple:not(.smopen) #paste, html.simple:not(.smopen) #regDisp { display: none !important; }
 html.simple:not(.smopen) #rate { background: transparent; border-color: transparent; pointer-events: none; }
 /* Drop 12 · short tours and the Help sheet */
 .troffer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; padding: 10px 14px; border: 2px solid var(--accent); border-radius: 12px; background: var(--accent-soft); color: var(--fg); }
@@ -2103,6 +2103,51 @@ html.noanim .stlist li.on .stdot::after { display: none; } @media (prefers-reduc
 html.ixwait #app { visibility: hidden; }
 /* on a computer these windows have their two buttons at the bottom: the main one in color */
 .colcard > h3, .accard > h3 { margin-bottom: 14px; } .colcard .rsbtns button, .accard .rsbtns button { margin: 0; min-height: 48px; } .colcard .rsbtns .savebtn, .accard .rsbtns .savebtn { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+/* ===== Version 8.7 ===== */
+/* the Register's header: the place and, under it, who is selling and the time. Display is at the top right, and Food and Drinks take their whole row.
+   It is one line if everything fits, or two (fitTop puts .two); phones held upright always have two */
+#posView > .top { flex-wrap: nowrap; gap: 8px 14px; margin-bottom: 10px; }
+#posView > .top::before { content: none; order: -3; flex: 0 0 100%; height: 0; }      /* it ends the first line, where there are two */
+#posView > .top > * { flex: none; }
+#posView > .top > .idb { order: -6; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; max-width: 36%; }
+#posView > .top > .idb > .brand { flex: none !important; margin: 0 !important; min-height: 0 !important; max-width: 100%; overflow-wrap: anywhere; font-size: calc(26px * var(--fz, 1)); } #posView > .top > .idb > .brand { display: flex; flex-wrap: wrap; align-items: center; column-gap: 9px; } #posView > .top > .idb > .brand small { order: 3; flex: 0 0 100%; margin-top: 2px; } #posView > .top > .idb > .brand .ixdemo { order: 2; margin: 0; }
+#posView > .top > .idb > .who { flex-flow: row wrap; align-items: baseline !important; gap: 0 9px; margin: 0 !important; line-height: 1.3; text-align: left !important; }
+#posView > .top > .search { order: -5; flex: 1 1 0; min-width: 170px; max-width: 460px; margin: 0 auto 0 0; } #q { text-overflow: ellipsis; } #q::placeholder { text-overflow: ellipsis; opacity: 1; }
+#posView > .top > #homeBtn { order: -2; }
+#regDisp { order: 90; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; white-space: nowrap; }
+#posView #mains { display: grid; grid-template-columns: 1fr 1fr; }
+#posView > .top.two { flex-wrap: wrap; row-gap: 6px; } #posView > .top.two > .idb { max-width: 48%; } #posView > .top.two::before { content: ""; } #posView > .top.two > #regDisp { order: -4; } #posView > .top.two > .search { max-width: none; margin: 0; } #posView > .top.two > .langpair { margin-left: auto; }
+html.hastbar #posView > .top > #regDisp { margin: -2px 52px 0 0; }      /* the ? of phones goes after it */
+html.dev-port #posView > .top { flex-wrap: wrap; gap: 5px 10px; align-items: flex-start; } html.dev-port #posView > .top::before { content: ""; }
+html.dev-port #posView > .top > .idb { flex: 1 1 0; max-width: none; } html.dev-port #posView > .top > .idb > .brand { font-size: calc(22px * var(--fz, 1)); }
+html.dev-port #posView > .top > .idb > .who { display: block; font-size: calc(12px * var(--fz, 1)); line-height: 1.32; } html.dev-port #posView > .top > .idb > .who > * { display: block; } html.dev-port #posView > .top > .idb > .who b { font-size: calc(14px * var(--fz, 1)); }
+html.dev-port #posView > .top > #regDisp { order: -4; } html.hastbar.dev-port #posView > .top > #regDisp { min-height: 44px; padding: 8px 13px; border-radius: 22px; font-size: calc(14px * var(--fz, 1)); }
+html.dev-port #posView > .top > .search { order: -2 !important; flex: 1 1 0; min-width: 118px; max-width: none; margin: 0; } html.dev-port #posView > .top > .langpair { order: 1 !important; margin: 0; }
+html.dev-port #posView > .top > #homeBtn, html.dev-port #posView > .top > #logBtn { flex: 1 1 auto; margin-top: 5px; }
+@media (max-width: 365px) { html.dev-port #regDisp > span { display: none; } html.dev-port #regDisp { min-width: 44px; } }
+@media (max-width: 335px) { html.dev-port #posView > .top > .langpair { flex: 1 1 auto; } html.dev-port #posView > .top > .langpair button { flex: 1 1 auto; } }
+html.dev-land #posView > .top { gap: 6px 9px; margin-bottom: 8px; } html.dev-land #posView > .top > .idb { gap: 1px; max-width: 42%; } html.dev-land #posView > .top > .idb > .brand { font-size: calc(20px * var(--fz, 1)); } html.dev-land #posView > .top > .idb > .who { flex-wrap: nowrap; white-space: nowrap; font-size: calc(12px * var(--fz, 1)); } html.dev-land #posView > .top > .idb > .who b { font-size: calc(13px * var(--fz, 1)); } html.dev-land #posView > .top > .search { min-width: 96px; order: -5; }
+html.dev-land #posView > .top > .langpair button { min-width: 38px; padding-inline: 6px; font-size: 0; } html.dev-land #posView > .top > .langpair button::after { content: attr(data-lang); content: attr(data-lang) / ""; text-transform: uppercase; font-size: calc(13px * var(--fz, 1)); }
+/* each item with the color of its photo: its line, its edge and a touch of it on the button */
+.item[data-tint] { border-color: color-mix(in srgb, var(--c) 42%, var(--line)); border-top-color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--panel)); }
+.picol { display: flex; align-items: center; gap: 12px; margin: 12px 0 16px; } .picol > span:not([class]) { display: grid; gap: 1px; min-width: 0; flex: 1 1 auto; } .picol small { color: var(--muted); } .picol .ghost { flex: none; max-width: 46%; }
+/* the white bar goes with the finger to a side */
+.toast { touch-action: pan-y; } .toast.tsl { transition: none !important; animation: none !important; cursor: grabbing; user-select: none; -webkit-user-select: none; } .toast.tsl::after { animation-play-state: paused !important; } .toast.tsb { animation: none !important; transition: transform .22s cubic-bezier(.2,.8,.2,1), opacity .2s ease !important; }
+/* the clock and the day, a card of the Main Menu */
+.hwidget.shide { display: none !important; }
+.tiles.paged > .hwidget#homeClk { position: relative; overflow: hidden; padding: 0; gap: 0; cursor: pointer; } .tiles.lediting > #homeClk { cursor: grab; } .tiles.lediting .ckopen { display: none; }
+#homeClk .ck { position: relative; box-sizing: border-box; width: 100%; height: 100%; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; } #homeClk .ck:is(.wide, .side) { padding: 14px 16px; } #homeClk .ck.side { flex-direction: row; justify-content: center; gap: clamp(20px, 9%, 110px); }
+.ckopen { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; } .ckopen:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+.cktop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; max-width: 100%; text-align: center; } .ck.wide .cktop { flex-direction: row; gap: 14px; text-align: left; }
+.ckf { flex: none; width: var(--cf, 80px); height: var(--cf, 80px); } .ckf svg { display: block; width: 100%; height: 100%; } .ckf path { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; } .ckf .q { stroke: var(--fg); stroke-width: 3.2; } .ckf .ckd { fill: var(--bg); stroke: var(--line); stroke-width: 2.5; } .ckf .ckh { stroke: var(--fg); stroke-width: 5.4; } .ckf .ckm { stroke: var(--fg); stroke-width: 3.8; } .ckf .cks { stroke: var(--accent); stroke-width: 1.8; transform-origin: 50px 50px; transition: transform .16s cubic-bezier(.3,1.9,.6,1); } .ckf .ckc { fill: var(--accent); }
+.ckx { display: grid; justify-items: center; min-width: 0; } .ck.wide .ckx { justify-items: start; } .ckx > * { white-space: nowrap; } .ckw { color: var(--accent); font-weight: 700; font-size: var(--ct, 15px); line-height: 1.25; } .ckdd { color: var(--muted); font-size: calc(var(--ct, 15px) * .92); line-height: 1.3; } .ckw:empty, .ckdd:empty { display: none; }
+.ckn { font-family: var(--font-display); font-weight: 700; font-size: var(--cn, 40px); line-height: 1.02; font-variant-numeric: tabular-nums; } .ckn b { font-weight: 700; } .ckn small { margin-left: .16em; font: 600 max(11px, .36em)/1 var(--font-body); color: var(--muted); } .ckn small:empty { display: none; }
+.ckmo { flex: none; } .ckmo em { display: block; padding-bottom: 4px; font: 700 calc(14px * var(--fz, 1))/1.25 var(--font-body); text-align: center; } .ckcal { display: grid; grid-template-columns: repeat(7, var(--cc, 30px)); grid-auto-rows: var(--cc, 30px); place-items: center; font-size: clamp(10.5px, calc(var(--cc, 30px) * .47), 17px); font-variant-numeric: tabular-nums; text-align: center; } .ckmo .ckcal { grid-template-rows: calc(var(--cc, 30px) * .85); }
+.ckcal i { font-style: normal; font-weight: 700; font-size: .86em; color: var(--muted); } .ckcal b { display: grid; place-items: center; width: calc(var(--cc, 30px) * .94); height: calc(var(--cc, 30px) * .94); border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-weight: 800; }
+.ckwin { --cc: min(46px, calc((100vw - 74px) / 7)); text-align: center; } .ckwin .cknow { margin: 0 0 14px; display: grid; gap: 2px; } .cknow b { font-size: 1.08em; text-wrap: balance; } .cknow span { color: var(--muted); } .ckwin .ckcal { justify-content: center; } .cknav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; } #webModal .cknav button { flex: none; width: 48px; min-height: 46px; margin: 0; padding: 0; font-size: 24px; line-height: 1; } .cknav b { flex: 1 1 auto; font-size: 1.08em; } .ckbts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .ckbts[hidden] { display: none; } .ckbts button { flex: 1 1 150px; min-height: 46px; margin: 0; }
+#hedModal .chips { justify-content: flex-start; }
+/* why a cash count is deleted */
+.cdsum { padding: 10px 0; border-block: 1px solid var(--line); } .cdwhy { display: grid; gap: 2px; margin-bottom: 10px; } .cdwhy label { display: flex; align-items: center; gap: 11px; min-height: 44px; } .cdwhy input { flex: none; width: 21px; height: 21px; margin: 0; accent-color: var(--accent); } #cdNote { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; } #cdModal .rsbtns button { min-height: 48px; margin: 0; } #cdModal .rsbtns button:disabled { opacity: .5; } .modal > .pcard > .shbar .shok:disabled { opacity: .4; } .delask .cdwhyt { margin: 10px 0 0; } .orow .ghost.dangerline .ico-trash { vertical-align: -3px; }
 </style>
 
 <script>
@@ -2302,6 +2347,7 @@ window.ixTune = function (c, vol, to) {
       <button type="button" class="tile" data-go="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Reports<small id="homeReports"></small></button>
       <button type="button" class="tile ahide" data-go="wpickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8zM9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 16.2l.5-1.9 3.7-3.7a1 1 0 0 1 1.4 1.4l-3.7 3.7z"/></svg>Madera Pickup<small id="homeWpk"></small></button>
       <aside class="hpanel hwidget" id="homePanel" data-w="sum" aria-label="Shop summary"></aside>
+      <aside class="hpanel hwidget" id="homeClk" data-w="clk" translate="no"></aside>
     </div>
     <div class="pgrow" id="pgRow"><button type="button" class="verl" id="verHome" data-ver="1" translate="no"></button><div class="pgnav" id="pgNav" hidden><button type="button" class="ghost pgarrow" id="pgPrev" aria-label="Previous page">‹</button><span class="pgdots" id="pgDots" role="group" aria-label="Main Menu pages"></span><button type="button" class="ghost pgarrow" id="pgNext" aria-label="Next page">›</button></div><button type="button" class="ghost" id="layEdit" translate="no" hidden><i class=ico-edit aria-hidden=true></i><span>Edit layout</span></button></div>
     <div class="smrow" id="smRow"><button type="button" class="ghost" id="smAllBtn" aria-pressed="false"></button></div>
@@ -2317,12 +2363,12 @@ window.ixTune = function (c, vol, to) {
 
 <div id="posView" hidden>
 <div class="top">
-  <div class="brand" id="ixBrand">Madera POS<small></small></div>
-  <div class="search"><input id="q" type="search" enterkeyhint="search" placeholder="Search any item" aria-label="Search items"></div>
-  <div class="who"><b class="whoName"></b><span class="clock"></span></div>
+  <div class="idb"><div class="brand" id="ixBrand"><span class="bn">Madera POS</span><small></small></div><div class="who"><b class="whoName"></b><span class="clock"></span></div></div>
+  <div class="search"><input id="q" translate="no" type="search" enterkeyhint="search" placeholder="Search any item" aria-label="Search items"></div>
   <button class="ghost" id="homeBtn" type="button">← Back</button>
   <button class="ghost" id="logBtn" type="button">Daily sales</button>
   <div class="langpair" translate="no" role="group"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" aria-pressed="false">Español</button><button type="button" data-lang="fr" aria-pressed="false">Français</button><button type="button" data-lang="pt" aria-pressed="false">Português</button></div>
+  <button type="button" class="ghost" id="regDisp" data-disp="reg" aria-haspopup="dialog" translate="no"></button>
 </div>
 
 <div class="shell">
@@ -2604,6 +2650,9 @@ window.ixTune = function (c, vol, to) {
 <div class="modal" id="vdModal" role="dialog" aria-modal="true" aria-labelledby="vdT" hidden>
   <div class="pcard rcard"><h3 id="vdT">Delete order</h3><div id="vdBody"></div><div class="rsbtns"><button type="button" class="yes" id="vdYes">Delete with PIN</button><button type="button" id="vdNo">Cancel</button></div></div>
 </div>
+<div class="modal" id="cdModal" role="dialog" aria-modal="true" aria-labelledby="cdT" translate="no" hidden>
+  <div class="pcard rcard"><h3 id="cdT"></h3><div id="cdBody"></div><div class="rsbtns"><button type="button" id="cdNo"></button><button type="button" class="yes" id="cdYes"></button></div></div>
+</div>
 <div class="modal" id="webModal" role="dialog" aria-modal="true" aria-labelledby="webMT" translate="no" hidden>
   <div class="pcard rcard wbcard"><h3 id="webMT"></h3><div id="webMB"></div><div class="rsbtns" id="webMF"></div></div>
 </div>
@@ -2617,7 +2666,7 @@ window.ixTune = function (c, vol, to) {
 <div class="modal" id="comboModal" role="dialog" aria-modal="true" aria-labelledby="cbT" hidden>
   <div class="pcard rcard"><h3 id="cbT">Combos</h3><div id="cbBody"></div><div class="rsbtns"><button type="button" id="cbClose">Close</button></div></div>
 </div>
-<div class="toast" id="toast" aria-hidden="true" hidden></div>
+<div class="toast" id="toast" data-noswipe="1" aria-hidden="true" hidden></div>
 <div class="toast acttoast" id="actToast" role="status" hidden><span id="actMsg"></span><button type="button" id="actBtn"></button></div>
 <div id="srLive" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="ixgate" id="ixGate" role="dialog" aria-modal="true" aria-labelledby="ixT" translate="no" hidden>
@@ -2669,6 +2718,7 @@ const LANGKEY = "indexpos-lang-v1";
 const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español", fr: "Français", pt: "Português" }, LOCMAP = { en: "en-US", es: "es-PR", fr: "fr-FR", pt: "pt-BR" };
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
 const LXD = Object.create(null); LXD["Version 8.3 · A new screen, Settings, with everything that is not about looks: how the Main Menu and the bar are arranged, receipts, team, safety, this device, language and backups. It is a list: tap a line to open it. Personalization is now only for how the app looks and sounds: colors, letters, sounds and your text. The pages of the Main Menu arrange themselves like the ones of a phone: with 4, 6 or 9 buttons every page stays full, and what is under your sales card stays under it, whatever its size. To move a button, hold it a moment and drag it; a quick swipe turns the page. The colored circle opens its window with movement."] = ["Version 8.3 · Un nouvel écran, Réglages, avec tout ce qui ne concerne pas l’apparence : l’ordre du menu principal et de la barre, les reçus, l’équipe, la sécurité, cet appareil, la langue et les sauvegardes. C’est une liste : touchez une ligne pour l’ouvrir. Personnalisation sert maintenant seulement à l’apparence et aux sons de l’app : couleurs, police, sons et votre texte. Les pages du menu principal s’organisent toutes seules, comme celles d’un téléphone : avec 4, 6 ou 9 boutons, chaque page reste pleine, et ce qui est sous votre carte de ventes y reste, quelle que soit sa taille. Pour déplacer un bouton, maintenez-le un instant puis glissez-le ; un balayage rapide change de page. Le cercle de couleur ouvre sa fenêtre en mouvement.", "Versão 8.3 · Uma tela nova, Ajustes, com tudo o que não é aparência: a ordem do Menu Principal e da barra, recibos, equipe, segurança, este dispositivo, idioma e backups. É uma lista: toque em uma linha para abrir. Personalização agora é só para como o app aparece e soa: cores, letra, sons e seu texto. As páginas do Menu Principal se organizam sozinhas, como as de um celular: com 4, 6 ou 9 botões, cada página fica cheia, e o que está abaixo do seu cartão de vendas continua abaixo, seja qual for o tamanho. Para mover um botão, segure-o um momento e arraste; um deslize rápido troca de página. O círculo colorido abre sua janela com movimento."]; Object.assign(LXD, {"Text at the bottom": ["Texte du bas", "Texto de baixo"], "Two short lines shown at the bottom of the app for every device.": ["Deux lignes courtes au bas de l’app, sur tous les appareils.", "Duas linhas curtas no fim do app, em todos os dispositivos."], "Main Menu layout": ["Disposition du menu principal", "Layout do Menu Principal"], "Buttons on each page": ["Boutons sur chaque page", "Botões em cada página"], "Buttons on each page (this device)": ["Boutons sur chaque page (cet appareil)", "Botões em cada página (este dispositivo)"], "Bottom bar on phones": ["Barre du bas sur les téléphones", "Barra de baixo nos celulares"], "Movement and sounds (this device)": ["Mouvement et sons (cet appareil)", "Movimento e sons (este dispositivo)"], "Tap a name below to read what its settings and buttons do. Reading this changes nothing. The Open this page button takes you there.": ["Touchez un nom ci-dessous pour lire ce que font ses réglages et ses boutons. Lire ne change rien. Le bouton Ouvrir cette page vous y amène.", "Toque em um nome abaixo para ler o que fazem seus ajustes e botões. Ler não muda nada. O botão Abrir esta página leva você até lá."]});
+LXD["Version 8.7 · On the Register, each item has the main color of its photo, instead of one color for the whole category. To pick another one, open the item in Inventory. To go back to the color of the category: Display > Color of each item. Display is now at the top right, and your name, your role and the time are under the name of the place. The white bar that comes up at the bottom leaves when you slide it to a side. The Main Menu has a new card with the clock and the day: tap it to see the calendar, stretch it or change its face in Edit layout. In Cash Count, an Admin can delete a saved count: pick the reason, tap Next and confirm. It can't be restored, and the Activity log keeps who did it and why. The startup sound also plays by itself when you come back to the app."] = ["Version 8.7 · À la Caisse, chaque article a la couleur principale de sa photo, au lieu d’une seule couleur pour toute la catégorie. Pour en choisir une autre, ouvrez l’article dans l’Inventaire. Pour revenir à la couleur de la catégorie : Affichage > Couleur de chaque article. Affichage est maintenant en haut à droite, et votre nom, votre rôle et l’heure sont sous le nom du commerce. La barre blanche qui apparaît en bas s’en va quand vous la glissez sur le côté. Le menu principal a une nouvelle carte avec l’horloge et la date : touchez-la pour voir le calendrier, étirez-la ou changez son cadran dans Modifier la disposition. Dans le Comptage de caisse, un Admin peut supprimer un comptage enregistré : choisissez la raison, touchez Suivant et confirmez. Il ne peut pas être restauré, et le Journal d’activité garde qui l’a fait et pourquoi. Le son du démarrage joue aussi tout seul quand vous revenez dans l’app.", "Versão 8.7 · No Caixa, cada item tem a cor principal da sua foto, em vez de uma só cor para toda a categoria. Para escolher outra, abra o item no Inventário. Para voltar à cor da categoria: Exibição > Cor de cada item. Exibição agora fica no alto à direita, e o seu nome, a sua função e a hora ficam embaixo do nome do negócio. A barra branca que aparece embaixo vai embora quando você a desliza para um lado. O Menu Principal tem um cartão novo com o relógio e a data: toque nele para ver o calendário, estique-o ou mude o mostrador em Editar layout. Na Contagem de caixa, um Admin pode excluir uma contagem salva: escolha o motivo, toque em Próximo e confirme. Ela não pode ser restaurada, e o Registro de atividades guarda quem fez e por quê. O som da abertura também toca sozinho quando você volta ao app."];
 LXD["Version 8.6.1 · The opening no longer has the “Tap for sound” button, and the startup sound comes every time. On an iPhone it comes with your first touch, because Apple keeps an app like this quiet until then. On other devices it plays by itself if they allow it."] = ["Version 8.6.1 · L’ouverture n’a plus le bouton « Touchez pour le son », et le son du démarrage vient à chaque fois. Sur un iPhone, il vient avec votre premier toucher, car Apple garde une app comme celle-ci muette jusque-là. Sur les autres appareils, il joue tout seul s’ils le permettent.", "Versão 8.6.1 · A abertura não tem mais o botão “Toque para ouvir”, e o som dela vem todas as vezes. No iPhone ele vem com o seu primeiro toque, porque a Apple deixa um app como este mudo até esse momento. Nos outros aparelhos ele toca sozinho, se eles permitirem."];
 LXD["Version 8.6 · The opening has sound. In Personalization > Sounds you change its volume or turn it off. The search in Settings understands what you describe: write “color changing” and it asks if you mean Change the background color. It also finds what is on other screens, and the dishes of the menu. Colors have their own window: Done saves, Cancel leaves it as it was. 164 more icons for the buttons, by groups and with a search. The version shows at the bottom of the Main Menu: tap it to see what is new. Tap your account, at the bottom of the Main Menu, to see its data. It asks for the password of the account every time, so only you can open it; everyone else sees a few letters of it. Hold + or − on a line of the order to keep adding or taking off. In the cash count, No sales saves a day when nothing was sold in cash, and cash taken out of the drawer, like for buying beer, is written down with its reason so the count doesn’t come out short. A new device shows the front page at once."] = ["Version 8.6 · L’ouverture a du son. Dans Personnalisation > Sons, vous changez son volume ou vous le coupez. La recherche des Réglages comprend ce que vous décrivez : écrivez « changer couleurs » et elle demande si vous vouliez dire Changer la couleur du fond. Elle trouve aussi ce qui est sur d’autres écrans, et les plats du menu. Les couleurs ont leur propre fenêtre : Terminé enregistre, Annuler laisse tout comme avant. 164 icônes de plus pour les boutons, par groupes et avec une recherche. La version s’affiche en bas du menu principal : touchez-la pour voir les nouveautés. Touchez votre compte, en bas du menu principal, pour voir ses données. Il demande le mot de passe du compte à chaque fois, donc vous seul pouvez l’ouvrir ; les autres n’en voient que quelques lettres. Maintenez + ou − sur une ligne de la commande pour continuer d’ajouter ou de retirer. Dans le comptage de caisse, Aucune vente enregistre un jour sans vente en espèces, et l’argent sorti de la caisse, comme pour acheter de la bière, est noté avec sa raison pour que le compte ne soit pas faux. Un nouvel appareil affiche la page d’accueil tout de suite.", "Versão 8.6 · A abertura tem som. Em Personalização > Sons você muda o volume ou desliga. A busca dos Ajustes entende o que você descreve: escreva “mudar cores” e ela pergunta se você quis dizer Mudar a cor do fundo. Também encontra o que está em outras telas e os pratos do cardápio. As cores têm sua própria janela: Concluído salva e Cancelar deixa como estava. Mais 164 ícones para os botões, por grupos e com busca. A versão aparece embaixo no Menu Principal: toque nela para ver o que há de novo. Toque na sua conta, embaixo no Menu Principal, para ver os dados dela. Ela pede a senha da conta toda vez, então só você pode abrir; os outros veem só algumas letras. Segure + ou − em uma linha do pedido para continuar adicionando ou tirando. Na contagem de caixa, Sem vendas salva um dia em que nada foi vendido em dinheiro, e o dinheiro tirado do caixa, como para comprar cerveja, é anotado com o motivo para a contagem não ficar errada. Um dispositivo novo mostra a página inicial na hora."];
 LXD["Opening sound (this device)"] = ["Son de l’ouverture (cet appareil)", "Som da abertura (este dispositivo)"];
@@ -2918,8 +2968,8 @@ const regTiles = () => dsp.reg === "cats" && !regDrill && !qToks().length;
 function applyRegView() { const b = $("regBody"); if (!b) return; b.classList.toggle("rv-cats", dsp.reg === "cats"); b.classList.toggle("rv-items", dsp.reg === "items"); }
 function renderMains() {
   const on = !qToks().length;
-  $("mains").innerHTML = ["Food", "Drinks"].map(k => `<button type="button" data-m="${k}" aria-pressed="${on && k === main}">${k === "Food" ? "Food" : "Drinks"}</button>`).join("") +
-    `<button type="button" class="dispbtn" data-disp="reg" aria-haspopup="dialog"><i class=ico-gear aria-hidden=true></i> ${L2("Display", "Pantalla")}</button>`;
+  $("mains").innerHTML = ["Food", "Drinks"].map(k => `<button type="button" data-m="${k}" aria-pressed="${on && k === main}">${k === "Food" ? "Food" : "Drinks"}</button>`).join("");
+  { const b = $("regDisp"), h = `<i class=ico-gear aria-hidden=true></i><span>${esc(L2("Display", "Pantalla"))}</span>`; if (b && b.__h !== h) { b.__h = h; b.innerHTML = h; b.setAttribute("aria-label", L2("Display settings", "Ajustes de pantalla")); } if (on) fitQ(); }      /* Version 8.7 · at the top right */
 }
 function catTilesHTML() {
   let html = "", last = "";
@@ -2978,8 +3028,8 @@ function renderCats() {
 function itemHTML(it, c, catName, toks) {
   let [n, s, p, inc] = it;
   if (catName === "Mofongo") p += EXTRA[style];
-  const hp = hhPrice(catName, p, n, s), out = is86(catName, n, s); let pic = ""; try { pic = picsOn() ? picImg(picId(catName, n), "ipic") : ""; } catch (e) {}
-  return `<button type="button" class="item${out ? " out" : ""}${pic ? " haspic" : ""}" style="--c:${c}" data-cat="${esc(catName)}" data-n="${esc(n)}" data-s="${esc(s)}">${pic}
+  const hp = hhPrice(catName, p, n, s), out = is86(catName, n, s), col = itemCol(catName, n, c); let pic = ""; try { pic = picsOn() ? picImg(picId(catName, n), "ipic") : ""; } catch (e) {}
+  return `<button type="button" class="item${out ? " out" : ""}${pic ? " haspic" : ""}" style="--c:${col.c}"${col.at} data-cat="${esc(catName)}" data-n="${esc(n)}" data-s="${esc(s)}">${pic}
     <span><span class="n">${hl(dn(n), toks)}</span>${s ? `<br><span class="s">${hl(ds(s), toks)}</span>` : ""}</span>
     <span class="p">${hp !== p ? "<s>$" + p.toFixed(2) + "</s>" : ""}$${hp.toFixed(2)}${inc ? "<em>tax incl.</em>" : ""}</span></button>`;
 }
@@ -3020,8 +3070,15 @@ function renderItems() {
   requestAnimationFrame(fitItems);
 }
 /* the register fills the screen: item buttons share the height, the quantity numbers sit at the bottom */
+/* Version 8.7 · the header in one line if everything fits, or in two */
+function fitTop() { const t = document.querySelector("#posView > .top"); if (!t || !t.offsetParent) return; t.classList.remove("two"); if (t.scrollWidth > t.clientWidth + 1) t.classList.add("two"); fitQ(); }
+/* what the search box says fits in it: "Search any item" or, where it is narrow, "Search" */
+function fitQ() {
+  const q = $("q"); if (!q || !q.clientWidth) return; const s = getComputedStyle(q), c = fitQ.c || (fitQ.c = document.createElement("canvas").getContext("2d")), all = L2("Search any item", "Buscar un artículo"); c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+  const w = c.measureText(all).width * 1.05 + (parseFloat(s.letterSpacing) || 0) * all.length, t = w > q.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) ? L2("Search", "Buscar") : all, l = L2("Search items", "Buscar artículos"); if (q.placeholder !== t) q.placeholder = t; if (q.getAttribute("aria-label") !== l) q.setAttribute("aria-label", l);
+}
 function fitReg() {
-  applyDevice();
+  applyDevice(); fitTop();
   const r = $("regBody"); if (!r || $("posView").hidden) return;
   const land = document.documentElement.classList.contains("dev-land"), narrow = window.matchMedia("(max-width: 900px)").matches, top = r.getBoundingClientRect().top + window.scrollY;
   r.style.height = Math.max(land ? 170 : narrow ? 380 : 440, window.innerHeight - top - (land ? 8 : narrow ? 84 : 14)) + "px";
@@ -3036,7 +3093,7 @@ function fitItems() {
 }
 addEventListener("resize", fitReg);
 try { if (document.fonts) { document.fonts.ready.then(() => fitReg()); document.fonts.addEventListener("loadingdone", () => fitReg()); } } catch (e) {}
-if (window.ResizeObserver) { let lw = -1; new ResizeObserver(() => { const w = $("regBody").clientWidth; if (w !== lw) { lw = w; fitReg(); } }).observe($("regBody")); }
+if (window.ResizeObserver) { let lw = -1; new ResizeObserver(() => { const w = $("regBody").clientWidth; if (w !== lw) { lw = w; fitReg(); } }).observe($("regBody")); const hd = new ResizeObserver(() => { if (!$("posView").hidden) fitReg(); }); document.querySelectorAll("#posView > .top > :not(.search)").forEach(e => hd.observe(e)); }
 function keyClick(ch) { if (!fx.sfx || !fx.key) return; sfx("key", ch ? 900 + (String(ch).toLowerCase().charCodeAt(0) % 9) * 55 : 620); }
 function onSearch(e) {
   const q = $("q"), v = q.value, grew = v.length > qLen; qLen = v.length;
@@ -4313,8 +4370,8 @@ function calcLines(lines, d) {
 }
 /* ---- Smooth feel: animations and sound effects. Per device, never synced. Sounds are made with the browser's audio (no files), so they work offline. ---- */
 const FXKEY = "indexpos-fx-v1";
-const fx = { anim: true, sfx: true, vol: 2, shine: true, shineLvl: 2, shineC: "gold", key: true, swipe: true, op: true, opv: 60 };      /* Version 8.6 · op, opv: the sound of the opening and its volume */
-try { const s = JSON.parse(localStorage.getItem(FXKEY) || "{}"); if (typeof s.op === "boolean") fx.op = s.op; if (Number.isInteger(s.opv) && s.opv >= 0 && s.opv <= 100) fx.opv = s.opv; if (typeof s.anim === "boolean") fx.anim = s.anim; if (typeof s.sfx === "boolean") fx.sfx = s.sfx; if ([1, 2, 3].includes(s.vol)) fx.vol = s.vol; if (typeof s.shine === "boolean") fx.shine = s.shine; if ([1, 2, 3].includes(s.shineLvl)) fx.shineLvl = s.shineLvl; if (["gold", "green", "blue"].includes(s.shineC)) fx.shineC = s.shineC; if (typeof s.key === "boolean") fx.key = s.key; if (typeof s.swipe === "boolean") fx.swipe = s.swipe; } catch (e) {}
+const fx = { anim: true, sfx: true, vol: 2, shine: true, shineLvl: 2, shineC: "gold", key: true, swipe: true, op: true, opv: 60, opb: true };      /* Version 8.6 · op, opv: the sound of the opening and its volume · Version 8.7 · opb: also when coming back to the app */
+try { const s = JSON.parse(localStorage.getItem(FXKEY) || "{}"); if (typeof s.op === "boolean") fx.op = s.op; if (typeof s.opb === "boolean") fx.opb = s.opb; if (Number.isInteger(s.opv) && s.opv >= 0 && s.opv <= 100) fx.opv = s.opv; if (typeof s.anim === "boolean") fx.anim = s.anim; if (typeof s.sfx === "boolean") fx.sfx = s.sfx; if ([1, 2, 3].includes(s.vol)) fx.vol = s.vol; if (typeof s.shine === "boolean") fx.shine = s.shine; if ([1, 2, 3].includes(s.shineLvl)) fx.shineLvl = s.shineLvl; if (["gold", "green", "blue"].includes(s.shineC)) fx.shineC = s.shineC; if (typeof s.key === "boolean") fx.key = s.key; if (typeof s.swipe === "boolean") fx.swipe = s.swipe; } catch (e) {}
 const SHC = { gold: "255, 205, 80", green: "120, 200, 100", blue: "100, 175, 255" }, SHA = [0, .4, .65, .95], SHG = [0, 6, 10, 16];
 function applyFx() {
   const r = document.documentElement; r.classList.toggle("noanim", !fx.anim);
@@ -4348,7 +4405,7 @@ function sfx(name, hz) {
 function bumpEl(el) { if (!el || !fx.anim) return; const a = el.classList.contains("bump"); el.classList.remove("bump", "bump2"); el.classList.add(a ? "bump2" : "bump"); }   /* two names for the same motion, so it restarts without a forced re-measure */
 let flashKey = null, lastTot = null, qnLast = "";
 function toast(msg) { if (!okInPlace(msg) && !errInline(msg)) toastRaw(msg); }
-function toastRaw(msg) { undoOff();
+function toastRaw(msg) { undoOff(); tslReset(2600);
   const t = $("toast"); t.textContent = msg; t.hidden = false; announce(msg);
   clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 2600);
 }
@@ -5408,7 +5465,7 @@ async function rfConfirm() {
 const evUsed = new Set();
 const evId = () => { let i; do { i = Date.now() + Math.floor(Math.random() * 1000); } while (evUsed.has(i)); evUsed.add(i); if (evUsed.size > 500) evUsed.delete(evUsed.values().next().value); return i; };   /* never the same id twice on this device */
 const tsOf = c => c.ts || c.id;        /* true time of an entry: the id can be up to a second ahead of it */
-const countsOnly = () => counts.filter(c => !c.kind || c.kind === "close");
+const countsOnly = () => counts.filter(c => (!c.kind || c.kind === "close") && !c.gone);
 /* ---- Drop 3 · gift cards and store credit ----
    A card's balance = money put on it (entries kind "gift" in the shared list: sold, money added, adjusted) minus the paid orders that used it (method "Gift card", field gift).
    Refunds that go back onto a card are negative orders with the same code, so they add the money back by themselves. Nothing is ever edited, so two devices can't overwrite each other. */
@@ -5667,9 +5724,9 @@ function renderCash() {
    <label class="ordname" style="margin-top:10px">Note <input class="cashin" id="cashNote" type="text" maxlength="80" placeholder="Optional" value="${esc(cashDraft.note)}"></label>
    <div class="confirm">${op ? '<button type="button" class="savebtn" id="cashClose">Close drawer</button>' : '<button type="button" class="savebtn" id="cashSave">Save count</button>'}<button type="button" class="ghost" id="cashNoSales">${L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas")}</button><button type="button" class="ghost" data-cp="now">${L2("Print count", "Imprimir conteo")}</button></div>
    <p class="pinnote">${L4("No sales: nothing was sold in cash, so the drawer has what it should (the starting cash, less what was taken out). It saves the count as even without counting the coins.", "Sin ventas: no se vendió nada en efectivo, así que la caja tiene lo que debe (el fondo, menos lo que se sacó). Guarda el conteo cuadrado sin contar las monedas.", "Aucune vente : rien n’a été vendu en espèces, donc la caisse a ce qu’elle doit (le fond, moins ce qui a été sorti). Le comptage est enregistré juste sans compter les pièces.", "Sem vendas: nada foi vendido em dinheiro, então o caixa tem o que deve (o fundo, menos o que foi retirado). Salva a contagem certa sem contar as moedas.")}</p>
-   <h3 class="dayh">Past counts</h3>` + (all.length ? all.slice(0, 30).map(c => `<div class="orow"><div class="ohead"><b>${esc(fullDate(tsOf(c)))}</b>${c.kind === "close" ? '<span class="badge">Drawer closed</span>' : ""}${c.noSales ? '<span class="badge">' + L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas") + '</span>' : ""}<span class="pm">${esc(c.by)}</span><b class="oamt">${money(c.counted)}</b></div>${c.kind === "close" && counts.find(x => x.kind === "open" && x.id === c.openId) ? `<div class="osum">${L2("Opened", "Abierto")} ${esc(fullDate(tsOf(counts.find(x => x.kind === "open" && x.id === c.openId))))} · ${L2("closed", "cerrado")} ${esc(fullDate(tsOf(c)))}</div>` : ""}<div class="osum">${L2("Starting cash", "Fondo")} ${money(c.float)} · ${L2("cash sales", "ventas en efectivo")} ${money(c.sales)}${c.paid ? " · " + L2("paid in/out", "entradas/salidas") + " " + money(c.paid) : ""} · ${L2("should be", "debía haber")} ${money(c.expected)} · <b>${diffTxt(c.diff)}</b>${c.note ? " · " + esc(c.note) : ""}</div>` +
+   <h3 class="dayh" id="cashPast">Past counts</h3>` + (all.length ? all.slice(0, 30).map(c => `<div class="orow"><div class="ohead"><b>${esc(fullDate(tsOf(c)))}</b>${c.kind === "close" ? '<span class="badge">Drawer closed</span>' : ""}${c.noSales ? '<span class="badge">' + L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas") + '</span>' : ""}<span class="pm">${esc(c.by)}</span><b class="oamt">${money(c.counted)}</b></div>${c.kind === "close" && counts.find(x => x.kind === "open" && x.id === c.openId) ? `<div class="osum">${L2("Opened", "Abierto")} ${esc(fullDate(tsOf(counts.find(x => x.kind === "open" && x.id === c.openId))))} · ${L2("closed", "cerrado")} ${esc(fullDate(tsOf(c)))}</div>` : ""}<div class="osum">${L2("Starting cash", "Fondo")} ${money(c.float)} · ${L2("cash sales", "ventas en efectivo")} ${money(c.sales)}${c.paid ? " · " + L2("paid in/out", "entradas/salidas") + " " + money(c.paid) : ""} · ${L2("should be", "debía haber")} ${money(c.expected)} · <b>${diffTxt(c.diff)}</b>${c.note ? " · " + esc(c.note) : ""}</div>` +
      (cashDetOpen.has(c.id) ? `<div class="cashbox cashdet">${cashPastHTML(c)}</div>` : "") +
-     `<div class="confirm" style="margin-top:6px"><button type="button" class="ghost" data-cp="det" data-cid="${c.id}" aria-expanded="${cashDetOpen.has(c.id)}">${cashDetOpen.has(c.id) ? L2("Hide details", "Ocultar detalles") : L2("Details", "Detalles")}</button><button type="button" class="ghost" data-cp="print" data-cid="${c.id}">${L2("Print", "Imprimir")}</button></div></div>`).join("") : '<div class="empty">No counts saved yet.</div>');
+     `<div class="confirm" style="margin-top:6px"><button type="button" class="ghost" data-cp="det" data-cid="${c.id}" aria-expanded="${cashDetOpen.has(c.id)}">${cashDetOpen.has(c.id) ? L2("Hide details", "Ocultar detalles") : L2("Details", "Detalles")}</button><button type="button" class="ghost" data-cp="print" data-cid="${c.id}">${L2("Print", "Imprimir")}</button>${isAdmin(user) ? `<button type="button" class="ghost dangerline" data-cp="del" data-cid="${c.id}" aria-haspopup="dialog"><i class=ico-trash aria-hidden=true></i> ${L4("Delete", "Eliminar", "Supprimer", "Excluir")}</button>` : ""}</div></div>`).join("") : '<div class="empty">No counts saved yet.</div>') + cdGone();
 }
 $("cashView").addEventListener("input", e => {
   const t = e.target;
@@ -5682,6 +5739,38 @@ $("cashView").addEventListener("input", e => {
   else return;
   $("cashTotals").innerHTML = cashTotalsHTML(cashNums());
 });
+/* ===== Version 8.7 · an Admin can delete a saved cash count: first the reason, then a second question. The count goes for good on every device, and Activity (Reports) keeps who deleted it, when, why and how much it said.
+   Its entry is { kind: "audit", ev: "cdel", ref: the count, at: when it was counted, amt, diff, cby, why, note }. A count that closed the drawer leaves only that it was closed, without its amounts, so the drawer doesn't look open again and the nights in Reports stay as they were */
+function cntDrop(ls) {
+  if (!Array.isArray(ls)) return ls; const del = new Set(); ls.forEach(c => { if (c && c.kind === "audit" && c.ev === "cdel" && c.ref != null) del.add(String(c.ref)); }); if (!del.size) return ls;
+  return ls.filter(c => c && (c.kind || !del.has(String(c.id)))).map(c => c.kind === "close" && !c.gone && del.has(String(c.id)) ? { id: c.id, ...(c.ts ? { ts: c.ts } : {}), kind: "close", day: c.day, by: c.by || "", openId: c.openId, float: 0, counted: 0, sales: 0, expected: 0, diff: 0, gone: 1 } : c);
+}
+const CD_WHY = () => [["test", L4("It was a test", "Era una prueba", "C’était un essai", "Era um teste")], ["wrong", L4("It was counted wrong", "Se contó mal", "Il a été mal compté", "Foi contada errado")], ["dup", L4("It is repeated", "Está repetido", "Il est en double", "Está repetida")], ["other", L4("Another reason", "Otra razón", "Une autre raison", "Outro motivo")]];
+const cdWhyTxt = w => { const x = CD_WHY().find(q => q[0] === w); return x ? x[1] : w || ""; }, cdOk = () => !!cdT && !!cdT.why && (cdT.why !== "other" || cdT.note.trim().length > 2);
+let cdT = null;
+const cdSum = c => `<div class="rcpt cdsum"><div>${esc(fullDate(tsOf(c)))}</div><div class="r">${esc(c.by || "")}</div><div>${L4("Counted", "Contado", "Compté", "Contado")}</div><div class="r">${money(c.counted || 0)}</div><div>${L4("Should be", "Debía haber", "Attendu", "Devia haver")}</div><div class="r">${money(c.expected || 0)}</div><div>${L4("Difference", "Diferencia", "Différence", "Diferença")}</div><div class="r">${diffTxt(c.diff || 0)}</div></div>`;
+function cdOpen(id) {
+  if (!isAdmin(user)) { toast(L2("Admin only", "Solo Admin")); return; } const c = countsOnly().find(x => String(x.id) === String(id)); if (!c) return; cdT = { id: c.id, why: "", note: "" };
+  $("cdT").textContent = L4("Delete this count", "Eliminar este conteo", "Supprimer ce comptage", "Excluir esta contagem");
+  $("cdBody").innerHTML = cdSum(c) + `<span class="hedl" id="cdWhyL">${L4("Why are you deleting it?", "¿Por qué lo eliminas?", "Pourquoi le supprimer ?", "Por que você quer excluir?")}</span><div class="cdwhy" role="radiogroup" aria-labelledby="cdWhyL">${CD_WHY().map(([k, t]) => `<label><input type="radio" name="cdWhy" value="${k}"><span>${esc(t)}</span></label>`).join("")}</div><input id="cdNote" type="text" maxlength="80" autocomplete="off" aria-label="${L4("Note", "Nota", "Note", "Nota")}">`;
+  $("cdNo").textContent = L4("Cancel", "Cancelar", "Annuler", "Cancelar"); $("cdYes").textContent = L4("Next", "Siguiente", "Suivant", "Próximo"); cdPaint(); $("cdModal").hidden = false; $("cdModal").querySelector(".pcard").scrollTop = 0;
+}
+function cdPaint() { const n = $("cdNote"), o = cdT && cdT.why === "other"; if (n) n.placeholder = o ? L4("Write the reason", "Escribe la razón", "Écrivez la raison", "Escreva o motivo") : L4("Note (optional)", "Nota (opcional)", "Note (facultatif)", "Nota (opcional)"); $("cdYes").disabled = !cdOk(); }
+const cdClose = () => { $("cdModal").hidden = true; cdT = null; };
+async function cdNext() {
+  if (!cdOk() || !isAdmin(user)) return; const t = cdT, c = countsOnly().find(x => x.id === t.id); if (!c) { cdClose(); renderCash(); return; } $("cdModal").hidden = true;
+  const yes = await ask("", { danger: true, yesFirst: true, title: L4("Are you sure you want to delete this count?", "¿Seguro que quieres eliminar este conteo?", "Voulez-vous vraiment supprimer ce comptage ?", "Tem certeza de que quer excluir esta contagem?"),
+    html: cdSum(c) + `<p class="cdwhyt"><b>${L4("Reason", "Razón", "Raison", "Motivo")}:</b> ${esc([t.why === "other" ? "" : cdWhyTxt(t.why), t.note.trim()].filter(Boolean).join(" · "))}</p><p class="dnote"><b>${L4("It can't be restored.", "No se puede restaurar.", "Il ne pourra pas être restauré.", "Não pode ser restaurada.")}</b> ${L4("Only who deleted it, when, why and how much it said stays, in Reports > Activity log.", "Solo queda quién lo eliminó, cuándo, por qué y cuánto decía, en Reportes > Registro de actividad.", "Il reste seulement qui l’a supprimé, quand, pourquoi et le montant, dans Rapports > Journal d’activité.", "Fica só quem excluiu, quando, por que e o valor, em Relatórios > Registro de atividades.")}</p>`,
+    ok: L4("Yes, delete", "Sí, eliminar", "Oui, supprimer", "Sim, excluir"), cancel: L4("No, keep it", "No, dejarlo", "Non, le garder", "Não, manter") });
+  if (cdT !== t) return; if (!yes) { cdPaint(); $("cdModal").hidden = false; return; }      /* No: back to the reason, as it was */
+  cdT = null; const x = countsOnly().find(q => q.id === t.id); if (!x) { renderCash(); return; }
+  audit("cdel", { ref: x.id, at: tsOf(x), amt: x.counted || 0, diff: x.diff || 0, cby: x.by || "", why: t.why, note: t.note.trim(), ...(x.kind === "close" ? { cl: 1 } : {}) }); cashDetOpen.delete(x.id); renderCash(); renderTabs(); sfx("tap");
+  toast(L4("Count deleted", "Conteo eliminado", "Comptage supprimé", "Contagem excluída"));
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#cdModal button"); if (!b) return; if (b.id === "cdNo") cdClose(); else if (b.id === "cdYes") cdNext(); });
+document.addEventListener("change", e => { if (cdT && e.target.name === "cdWhy") { cdT.why = e.target.value; cdPaint(); if (cdT.why === "other" && !cdT.note) { const n = $("cdNote"); try { n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); } catch (x) {} } } });
+document.addEventListener("input", e => { if (cdT && e.target.id === "cdNote") { cdT.note = e.target.value; cdPaint(); } });
+const cdGone = () => { const n = isAdmin(user) ? counts.filter(c => c.kind === "audit" && c.ev === "cdel").length : 0; return n ? `<p class="pinnote">${n === 1 ? L4("1 count deleted. Who, when and why is in Reports > Activity log.", "1 conteo eliminado. Quién, cuándo y por qué está en Reportes > Registro de actividad.", "1 comptage supprimé. Qui, quand et pourquoi : Rapports > Journal d’activité.", "1 contagem excluída. Quem, quando e por que está em Relatórios > Registro de atividades.") : n + L4(" counts deleted. Who, when and why is in Reports > Activity log.", " conteos eliminados. Quién, cuándo y por qué está en Reportes > Registro de actividad.", " comptages supprimés. Qui, quand et pourquoi : Rapports > Journal d’activité.", " contagens excluídas. Quem, quando e por que está em Relatórios > Registro de atividades.")}</p>` : ""; };
 /* Version 4.5 · print the cash count on the receipt printer */
 function cashRec(c) {      /* a saved count, or null for the count on screen now */
   if (!c) { const n = cashNums(), op = drawerSession(); return { live: true, ts: Date.now(), by: user, open: op, float: n.f, q: { ...cashDraft.q }, counted: n.counted, sales: n.sales, gift: n.gift, pin: n.pin, pout: n.pout, paid: n.paid, expected: n.expected, diff: n.diff, note: (cashDraft.note || "").trim(), det: n.det, moves: op ? drawerMoves(op).slice().reverse() : looseMoves(today(), Date.now() + 1e4) }; }
@@ -6607,13 +6696,24 @@ function opSndHTML() {
   return `<div class="skpanel" id="opSnd"><h3 class="dayh" style="margin-top:0">${opSndT()}</h3>
       <label class="ordname"><input type="checkbox" id="fxOp" ${fx.op ? "checked" : ""}> ${L4("Sound while the logo is made, when the app opens", "Sonido mientras se hace el logo, al abrir la app", "Son pendant que le logo se fait, à l’ouverture", "Som enquanto o logo se faz, ao abrir o app")}</label>
       <div class="volrow${fx.op ? "" : " off"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/></svg><input type="range" id="fxOpv" min="0" max="100" step="5" value="${fx.opv}"${fx.op ? "" : " disabled"} aria-label="${esc(L4("Volume of the opening", "Volumen del inicio", "Volume de l’ouverture", "Volume da abertura"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.2a4 4 0 0 1 0 5.6M18 6.7a7.5 7.5 0 0 1 0 10.6"/></svg><output for="fxOpv" id="fxOpN">${opSndN()}</output></div>
+      ${touchDev() ? `<label class="ordname"><input type="checkbox" id="fxOpb" ${fx.opb ? "checked" : ""}${fx.op ? "" : " disabled"}> ${L4("Also when I come back to the app", "También cuando vuelvo a la app", "Aussi quand je reviens dans l’app", "Também quando volto ao app")}</label>` : ""}
       <div class="confirm"><button type="button" class="ghost" data-fxop="1">${L4("Play the opening", "Ver y oír el inicio", "Rejouer l’ouverture", "Ver e ouvir a abertura")}</button></div>
-      <p class="pinnote">${isIOS ? L4("On an iPhone or iPad, Apple keeps an app like this quiet until your first touch, so the sound comes with that touch. In silent mode it stays quiet.", "En un iPhone o iPad, Apple deja callada una app como esta hasta tu primer toque, así que el sonido sale con ese toque. En modo silencio no suena.", "Sur un iPhone ou un iPad, Apple garde une app comme celle-ci muette jusqu’à votre premier toucher : le son vient avec lui. En mode silencieux, elle reste muette.", "No iPhone ou iPad, a Apple deixa um app como este mudo até o seu primeiro toque, então o som vem com esse toque. No modo silencioso, não toca.") : L4("It plays by itself if this device lets it. If not, it comes with your first touch or key.", "Suena por sí solo si este dispositivo lo permite. Si no, sale con tu primer toque o tecla.", "Il joue tout seul si cet appareil le permet. Sinon, il vient quand vous touchez l’écran ou une touche du clavier.", "Toca sozinho se este dispositivo deixar. Se não, vem com o seu primeiro toque ou tecla.")}</p></div>`;
+      <p class="pinnote">${isIOS ? L4("When you come back to the app, it plays by itself. When the iPhone had closed it, Apple keeps an app like this quiet until your first touch, and the sound comes with that touch. In silent mode it stays quiet.", "Cuando vuelves a la app, suena por sí solo. Si el iPhone la había cerrado, Apple deja callada una app como esta hasta tu primer toque, y el sonido sale con ese toque. En modo silencio no suena.", "Quand vous revenez dans l’app, il joue tout seul. Si l’iPhone l’avait fermée, Apple garde une app comme celle-ci muette jusqu’à votre premier toucher, et le son vient avec lui. En mode silencieux, elle reste muette.", "Quando você volta ao app, ele toca sozinho. Se o iPhone tinha fechado o app, a Apple o deixa mudo até o seu primeiro toque, e o som vem com esse toque. No modo silencioso, não toca.") : L4("It plays by itself if this device lets it. If not, it comes with your first touch or key.", "Suena por sí solo si este dispositivo lo permite. Si no, sale con tu primer toque o tecla.", "Il joue tout seul si cet appareil le permet. Sinon, il vient quand vous touchez l’écran ou une touche du clavier.", "Toca sozinho se este dispositivo deixar. Se não, vem com o seu primeiro toque ou tecla.")}</p></div>`;
 }
+/* Version 8.7 · coming back to the app while the phone still had it open also has its startup sound, and nobody has to touch the screen: a phone lets an app that was already touched play by itself.
+   (When the phone had closed it, the app starts from the beginning, with its opening.) Only in the app of the Home Screen of a phone or a tablet, after a moment away. fx.opb turns it off */
+const touchDev = () => navigator.maxTouchPoints > 0, homeApp = () => { try { return navigator.standalone === true || matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches; } catch (e) { return false; } };
+let awayAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { awayAt = Date.now(); return; }
+  const gone = awayAt ? Date.now() - awayAt : 0; awayAt = 0; if (gone < 3000 || !(fx.op && fx.opb && fx.opv > 0) || !touchDev() || !homeApp() || document.getElementById("splash")) return;
+  const c = audioCtx(); if (!c) return; let on = true; const go = () => { if (!on || c.state !== "running" || document.visibilityState !== "visible") return; off(); opSndTry(); }, off = () => { on = false; try { c.removeEventListener("statechange", go); } catch (e) {} };
+  setTimeout(() => { if (!on) return; try { c.addEventListener("statechange", go); const p = c.resume(); if (p && p.then) p.then(go, () => {}); } catch (e) {} go(); }, 220); setTimeout(off, 5000);      /* the phone takes a moment to give the sound back */
+});
 /* a taste of the volume: the wood, and P-O-S */
 function opSndTry() { try { const c = fx.op && fx.opv > 0 && audioCtx(); if (!c) return; clearTimeout(opSndTry.h); if (opSndTry.t) opSndTry.t.off(40); const t = opSndTry.t = ixTune(c, fx.opv), a = c.currentTime + .03; t.wood(a); [0, 1, 2].forEach(i => t.up(i, a + .34 + i * .09)); opSndTry.h = setTimeout(() => { t.off(60); opSndTry.t = null; }, 1700); } catch (e) {} }
 $("simpleBody").addEventListener("input", e => { if (e.target.id === "fxOpv") { fx.opv = +e.target.value; const n = $("fxOpN"); if (n) n.textContent = opSndN(); } });
-$("simpleBody").addEventListener("change", e => { const t = e.target; if (t.id === "fxOpv") { fx.opv = +t.value; saveFx(); opSndTry(); } else if (t.id === "fxOp") { fx.op = t.checked; if (fx.op && !fx.opv) fx.opv = 60; saveFx(); renderCustom(); const b = $("fxOp"); if (b) b.focus({ preventScroll: true }); opSndTry(); } });
+$("simpleBody").addEventListener("change", e => { const t = e.target; if (t.id === "fxOpv") { fx.opv = +t.value; saveFx(); opSndTry(); } else if (t.id === "fxOp") { fx.op = t.checked; if (fx.op && !fx.opv) fx.opv = 60; saveFx(); renderCustom(); const b = $("fxOp"); if (b) b.focus({ preventScroll: true }); opSndTry(); } else if (t.id === "fxOpb") { fx.opb = t.checked; saveFx(); if (fx.opb) opSndTry(); } });
 $("simpleBody").addEventListener("click", e => { const b = e.target.closest("[data-fxop]"); if (!b || !window.ixOpening) return; if (fx.op && fx.opv > 0) audioCtx(); if (opSndTry.t) opSndTry.t.off(20); ixOpening(); });
 /* the sample box in Settings: type and see how the letters shine */
 function fxTryRender(grew) {
@@ -6735,11 +6835,12 @@ function pgLoad(s) { const seen = new Set(); return typeof s === "string" && s ?
 let lay = null, layDrag = null;
 const homeTiles = () => [...document.querySelectorAll("#homeView .tiles > .tile, #homeView .tiles > .hwidget")];
 const tileId = t => t.dataset.go || t.dataset.card || t.dataset.w;
-function homeLayout() { const h = (look && look.home) || {}, g = {}; [4, 6, 9].forEach(n => { const v = h.g && typeof h.g === "object" ? h.g[n] : ""; if (typeof v === "string" && v.length < 4000 && /^[\w |!-]+$/.test(v)) g[n] = v; }); return { o: Array.isArray(h.o) ? h.o : [], h: Array.isArray(h.h) ? h.h : [], w: Array.isArray(h.w) ? h.w : [], c: Array.isArray(h.c) ? h.c : [], b: Array.isArray(h.b) ? h.b : [], n: hmap(h.n, v => typeof v === "string" && v.trim() ? v.trim().slice(0, 30) : null), i: hmap(h.i, v => HICONS[v] ? v : null), z: zmap(h.z), s: sumSan(h.s), g }; }
+function homeLayout() { const h = (look && look.home) || {}, g = {}; [4, 6, 9].forEach(n => { const v = h.g && typeof h.g === "object" ? h.g[n] : ""; if (typeof v === "string" && v.length < 4000 && /^[\w |!-]+$/.test(v)) g[n] = v; }); return { o: Array.isArray(h.o) ? h.o : [], h: Array.isArray(h.h) ? h.h : [], w: Array.isArray(h.w) ? h.w : [], c: Array.isArray(h.c) ? h.c : [], b: Array.isArray(h.b) ? h.b : [], n: hmap(h.n, v => typeof v === "string" && v.trim() ? v.trim().slice(0, 30) : null), i: hmap(h.i, v => HICONS[v] ? v : null), z: zmap(h.z), s: sumSan(h.s), k: clkSan(h.k), g }; }
 /* Version 8.2 · the size of each thing on the Main Menu, as text: columns x rows ("2x3"). w (wide) and c[].h (tall) are still written for a device that isn't up to date yet */
 function zmap(m) { const o = {}; if (m && typeof m === "object" && !Array.isArray(m)) Object.keys(m).slice(0, 80).forEach(k => { if (/^[\w-]{2,60}$/.test(k) && /^[1-3]x[1-3]$/.test(m[k])) o[k] = m[k]; }); return o; }
 function zOf(L, id, el) {
   const z = (L.z || {})[id]; if (z) return [+z[0], +z[2]];
+  if (el && el.dataset.w === "clk") return (PG.ck || [2, 1]).slice();
   const card = el && el.dataset.card && (L.c || []).find(c => c.id === id), sum = el && el.dataset.w;
   return [sum || (L.w || []).includes(id) ? 2 : 1, sum || (card && (card.h == null ? 1 : card.h) >= 2) ? 2 : 1];
 }
@@ -7024,7 +7125,7 @@ function applyHome() {
     t.style.order = order.indexOf(id);
     t.classList.toggle("lhide", L.h.includes(id) && !HOME_LOCKED.includes(id));
     t.classList.toggle("dhide", dvc.hide.includes(id) && !HOME_LOCKED.includes(id));
-    t.classList.toggle("shide", !lay && !t.dataset.card && !t.dataset.w && !smShows(id));
+    t.classList.toggle("shide", !lay && !t.dataset.card && (t.dataset.w ? id === "clk" && simpleOn() && !smAll && !L.o.includes(id) : !smShows(id)));
     t.classList.toggle("ahide", isWeb(id) && !(user && isAdmin(user)));
     t.classList.toggle("lwide", L.w.includes(id)); });
   const box = document.querySelector("#homeView .tiles"); if (box) box.classList.toggle("lediting", !!lay); document.documentElement.classList.toggle("layon", !!lay && !$("homeView").hidden);
@@ -7061,16 +7162,16 @@ function layStart() {
   if (!isAdmin(user)) return;
   const L = homeLayout(); drawCards(L.c); drawSide(L.c, L.o);
   const ids = [...new Set(homeTiles().map(tileId))];
-  lay = { o: homeOrd(L, ids), h: L.h.slice(), w: L.w.slice(), c: L.c.map(c => ({ ...c, side: false })), b: (L.b || []).filter(i => ids.includes(i)), n: { ...L.n }, i: { ...L.i }, z: { ...L.z }, s: { t: L.s.t, x: L.s.x.slice() }, g: { ...L.g }, pg: {}, pd: {} };
+  lay = { o: homeOrd(L, ids), h: L.h.slice(), w: L.w.slice(), c: L.c.map(c => ({ ...c, side: false })), b: (L.b || []).filter(i => ids.includes(i)), n: { ...L.n }, i: { ...L.i }, z: { ...L.z }, s: { t: L.s.t, x: L.s.x.slice() }, k: clkSan(L.k), g: { ...L.g }, pg: {}, pd: {} }; if (!lay.z.clk && PG.ck) lay.z.clk = PG.ck.join("x");
   applyHome();
 }
 let quickAdd = false;
 function layStop() { const s = !!lay; lay = null; layDrag = null; layRs = null; quickAdd = false; if (s && view === "home") renderHome(); else applyHome(); }
 function laySave(reset) {
   if (!isAdmin(user)) return;
-  const cards = (lay ? lay.c : homeLayout().c).map(c => ({ ...c })), z = {}, g = {}, s = lay ? sumSan(lay.s) : { t: "", x: [] };
+  const cards = (lay ? lay.c : homeLayout().c).map(c => ({ ...c })), z = {}, g = {}, s = lay ? sumSan(lay.s) : { t: "", x: [] }, k = clkSan(lay && lay.k);
   if (lay) { Object.keys(lay.z || {}).forEach(k => { if (lay.o.includes(k)) z[k] = lay.z[k]; }); const own = lay.pd[PG.hs] && pgSave(pgAuto(homeOrd(lay, laySee()), PG.sz, PG.c, PG.r, lay.b)) === pgSave(lay.pg[PG.hs]); [4, 6, 9].forEach(n => { const v = lay.pd[n] ? (n === PG.hs && own ? "" : pgSave(lay.pg[n])) : lay.g[n]; if (v) g[n] = v; }); }      /* own: it is how it would come out by itself, so there is nothing to remember */
-  if (reset && !cards.length) delete look.home; else look.home = reset ? { o: [], h: [], w: [], c: cards, b: [] } : { o: lay.o.slice(), h: lay.h.filter(i => !HOME_LOCKED.includes(i)), w: lay.w.slice(), c: cards, b: (lay.b || []).slice(), n: { ...(lay.n || {}) }, i: { ...(lay.i || {}) }, z, s, g };
+  if (reset && !cards.length) delete look.home; else look.home = reset ? { o: [], h: [], w: [], c: cards, b: [] } : { o: lay.o.slice(), h: lay.h.filter(i => !HOME_LOCKED.includes(i)), w: lay.w.slice(), c: cards, b: (lay.b || []).slice(), n: { ...(lay.n || {}) }, i: { ...(lay.i || {}) }, z, s, k, g };
   saveLook(); layStop(); toast(reset ? "Main Menu layout reset" : "Main Menu layout saved");
 }
 let layTapBlock = 0;
@@ -7100,6 +7201,7 @@ function hedDraw() {
       h += `<div class="hedpic" style="background:${safeBg(card.bg) || "var(--bg)"}">${safePic(card.img) ? `<img src="${card.img}" alt="" style="object-fit:${card.fit === "contain" ? "contain" : "cover"}">` : ""}</div><button type="button" class="ghost" data-hed="pic">${esc(L2("Change picture", "Cambiar la foto"))}</button><p class="pinnote">${esc(L2("Pictures fill their space by themselves. If the corners are one color (black or white, say), that color fills the rest.", "Las fotos llenan su espacio solas. Si las esquinas son de un solo color (negro o blanco, por ejemplo), ese color llena el resto."))}</p>`;
     } else { title = L2("Edit note", "Editar nota"); h += `<textarea id="hedText" maxlength="240" rows="4" placeholder="${esc(L2("Write the note…", "Escribe la nota…"))}">${esc(card.text || "")}</textarea>`; }
     h += zPick(id, t);
+  } else if (t.dataset.w === "clk") { const K = clkHed(); title = clkName(); h += K[0] + zPick(id, t) + K[1];
   } else if (t.dataset.w) {
     title = L4("Business card", "Tarjeta del negocio", "Carte du commerce", "Cartão do negócio"); const S = sumSan(lay.s);
     h += `<label class="hedl" for="hedSum">${esc(L2("Name", "Nombre"))}</label><input id="hedSum" type="text" maxlength="40" value="${esc(S.t)}" placeholder="${esc(sumName())}" autocomplete="off" spellcheck="false">` + zPick(id, t)
@@ -7179,7 +7281,7 @@ const pgHs = () => [4, 6, 9].includes(dvc.hs) ? dvc.hs : 6;
 function homeP(L, see) {
   const C = PG.c, R = PG.r, sz = PG.sz, o = homeOrd(L, see), s = pgLoad((L.g || {})[PG.hs]); if (!s) return pgAuto(o, sz, C, R, L.b);
   const all = s.flat(), P = s.map(l => { const a = l.filter(i => see.includes(i)); if (l.k) a.k = true; return a; }), end = [];
-  o.forEach(i => { if (all.includes(i)) return; const p = i === "set" ? P.find(l => l.includes("custom")) : null; if (p) p.splice(p.indexOf("custom") + 1, 0, i); else end.push(i); }); if (end.length) P.push(end);
+  o.forEach(i => { if (all.includes(i)) return; const p = i === "set" ? P.find(l => l.includes("custom")) : null; if (p) { p.splice(p.indexOf("custom") + 1, 0, i); return; } const z = sz(i), q = i === "clk" ? [...P].reverse().find(l => pgFit(l, sz, C, R).spot(z[0], z[1])) : null; if (q) q.push(i); else end.push(i); });      /* Version 8.7 · the clock takes the first free place, from the last page back, and nothing moves for it */ if (end.length) P.push(end);
   return pgTidy(P, sz, C, R, { loose: all.some(i => !see.includes(i)) });
 }
 /* while an Admin arranges them: the ones of this size, as they are now */
@@ -7208,7 +7310,7 @@ function layIn(id) { const P = lay.pg[PG.hs].map(pgCopy), at = [PG.cur, ...P.key
 function layHide(id, on) {
   if (HOME_LOCKED.includes(id) || lay.h.includes(id) === on) return; const h = lay.h.slice(), P = lay.pg[PG.hs].map(pgCopy), o = lay.o.slice(), t = homeTiles().find(x => tileId(x) === id);
   if (!on) { lay.h = h.filter(x => x !== id); layIn(id); return; }
-  lay.h = h.concat(id); layOut(id); const n = t && (t.querySelector(":scope > .tname") || t.__lbl); undoToast(L4("Hidden: ", "Oculto: ", "Masqué : ", "Oculto: ") + (t && t.dataset.w ? sumName() : n ? n.textContent.trim() : ""), () => { if (!lay) return; lay.h = h; lay.o = o; laySet(P); });
+  lay.h = h.concat(id); layOut(id); const n = t && (t.querySelector(":scope > .tname") || t.__lbl); undoToast(L4("Hidden: ", "Oculto: ", "Masqué : ", "Oculto: ") + (t && t.dataset.w ? (id === "clk" ? clkName() : sumName()) : n ? n.textContent.trim() : ""), () => { if (!lay) return; lay.h = h; lay.o = o; laySet(P); });
 }
 /* one place earlier or later, from its window */
 function layStep(id, d) {
@@ -7233,7 +7335,7 @@ function homePages() {
   box.style.gridTemplateRows = `repeat(${R}, ${rowH}px)`; box.style.gridAutoColumns = colW + "px";
   box.style.setProperty("--rowh", rowH + "px");
   const L = lay || homeLayout(), T = new Map(homeTiles().map(t => [tileId(t), t])), sz = id => { const z = zOf(L, id, T.get(id)); return [Math.min(z[0], C), Math.min(z[1], R)]; }, isH = i => L.h.includes(i) && !HOME_LOCKED.includes(i);
-  Object.assign(PG, { c: C, r: R, hs, sz }); const on = [...T.keys()].filter(i => getComputedStyle(T.get(i)).display !== "none"), P = lay ? layNow(on.filter(i => !isH(i))) : homeP(L, on), at = {}, used = Math.max(1, P.length), free = [];
+  Object.assign(PG, { c: C, r: R, hs, sz }); const on = [...T.keys()].filter(i => getComputedStyle(T.get(i)).display !== "none"); if (!lay && !L.z.clk && on.includes("clk")) clkSize(L, on); const P = lay ? layNow(on.filter(i => !isH(i))) : homeP(L, on), at = {}, used = Math.max(1, P.length), free = [];
   const put = (id, p, v) => { const el = T.get(id), [r, c, w, h] = v; at[id] = p; el.style.gridColumn = (p * C + c + 1) + " / span " + w; el.style.gridRow = (r + 1) + " / span " + h; el.classList.toggle("lbig", w > 1 && h > 1); const s = el.querySelector(":scope > .lsize"); if (s) s.classList.toggle("lf", c + w === C && C > 1 && w < C); };      /* at the right edge, the corner to pull is the left one */
   P.forEach((l, p) => { const f = pgFit(l, sz, C, R); f.at.forEach((v, id) => put(id, p, v)); if (lay) f.g.forEach((x, i) => { if (!x) free.push([p, Math.floor(i / C), i % C]); }); });
   /* while editing: the empty page that starts a new one, and after it the hidden ones, together */
@@ -7250,7 +7352,7 @@ function pgPool(box, k, n) { const l = [...box.querySelectorAll(":scope > ." + k
 function layHint() { const t = $("layHint"), h = PG.cur > PG.used; if (!t) return; t.dataset.h = h ? "1" : ""; t.textContent = h ? L4("These are hidden. Tap + to put one back.", "Estos están ocultos. Toca + para volver a poner uno.", "Ceux-ci sont masqués. Touchez + pour en remettre un.", "Estes estão ocultos. Toque em + para colocar um de volta.") : L4("Drag to move. Swipe to change page. Pull a corner to change the size. Tap to edit.", "Arrastra para mover. Desliza para cambiar de página. Hala una esquina para el tamaño. Toca para editar.", "Glissez pour déplacer. Balayez pour changer de page. Tirez un coin pour la taille. Touchez pour modifier.", "Arraste para mover. Deslize para trocar de página. Puxe um canto para o tamanho. Toque para editar."); }
 /* now, and again when the words of the chosen language and its letters are in */
 var fitHT = 0;
-function fitHome() { const f = () => { try { fitNotes(); fitSubs(); fitSum(); } catch (e) {} }; requestAnimationFrame(f); clearTimeout(fitHT); fitHT = setTimeout(f, 450); }
+function fitHome() { const f = () => { try { fitNotes(); fitSubs(); fitSum(); fitClk(); } catch (e) {} }; requestAnimationFrame(f); clearTimeout(fitHT); fitHT = setTimeout(f, 450); }
 /* Version 8.2 · the small text under a button is whole or it isn't there: never cut */
 function fitSubs() {
   document.querySelectorAll("#homeView .tiles.paged > .tile > small").forEach(s => { s.classList.remove("subno"); if (!s.firstChild || !s.offsetParent) return; const t = s.parentElement; const k = [...t.children].filter(x => x.offsetHeight && !/lctl|lsize/.test(x.className)), hi = k.length ? Math.max(...k.map(x => x.offsetTop + x.offsetHeight)) - Math.min(...k.map(x => x.offsetTop)) : 0; const R = document.createRange(); R.selectNodeContents(s); if (s.scrollWidth > s.clientWidth + 1 || R.getBoundingClientRect().width > s.getBoundingClientRect().width + .3 || s.scrollHeight > s.clientHeight + 4 || hi > t.clientHeight - 8) s.classList.add("subno"); });
@@ -7734,7 +7836,7 @@ document.addEventListener("click", e => {
   if (b.id === "cashOpen") { openDrawer(); return; }
   if (b.id === "cashMove") { addMove(); return; }
   if (b.id === "cashClose") { closeDrawer(); return; }
-  if (b.dataset.cp) { const c = b.dataset.cid ? counts.find(x => String(x.id) === b.dataset.cid) : null; if (b.dataset.cp === "now") cashPrint(null); else if (b.dataset.cp === "print" && c) cashPrint(c); else if (b.dataset.cp === "det" && c) { cashDetOpen.has(c.id) ? cashDetOpen.delete(c.id) : cashDetOpen.add(c.id); renderCash(); } return; }
+  if (b.dataset.cp) { const c = b.dataset.cid ? counts.find(x => String(x.id) === b.dataset.cid) : null; if (b.dataset.cp === "now") cashPrint(null); else if (b.dataset.cp === "print" && c) cashPrint(c); else if (b.dataset.cp === "del" && c) cdOpen(c.id); else if (b.dataset.cp === "det" && c) { cashDetOpen.has(c.id) ? cashDetOpen.delete(c.id) : cashDetOpen.add(c.id); renderCash(); } return; }
   if (b.dataset.tip) { pickTip(b.dataset.tip); return; }
   if (b.dataset.gct) { gcTop = gcTop === b.dataset.gct ? "" : b.dataset.gct; renderPay(); return; }
   if (b.dataset.card) { card = b.dataset.card; renderPay(); return; }
@@ -7801,7 +7903,7 @@ const saveLook = () => { try { logCfg(); } catch (e) {} writeJSON(LOOKKEY, look)
 
 /* ===== Drop 8 · this device's own options. Saved only on this device, never synced: tip buttons, quick cash, start screen, hidden tiles, defaults, and comfort (text size, tap size, contrast, accent). ===== */
 const DVCKEY = "indexpos-dvc-v1";
-const DVC_DEF = { tips: [10, 15, 18, 20], qc: [5, 10, 20, 50, 100], qcN: 4, start: "home", hide: [], ot: "", pm: "", fz: 0, tp: 0, hc: false, ac: "green", wm: "auto", pk: "off", wl: "auto", er: false, sv: "off", sm: "auto", tr: "auto", ap: "off", ps: "off", pw: 72, hs: 6, pcs: "on" };
+const DVC_DEF = { tips: [10, 15, 18, 20], qc: [5, 10, 20, 50, 100], qcN: 4, start: "home", hide: [], ot: "", pm: "", fz: 0, tp: 0, hc: false, ac: "green", wm: "auto", pk: "off", wl: "auto", er: false, sv: "off", sm: "auto", tr: "auto", ap: "off", ps: "off", pw: 72, hs: 6, pcs: "on", icl: "pic" };
 const DVC_START = ["home", "pos", "open", "tables", "tabs", "kds"], DVC_PM = ["Cash", "Card", "ATH Móvil"], DVC_AC = ["green", "blue", "teal", "gold", "red", "purple"];
 const DVC_TILES = ["open", "paid", "staff", "inv", "deleted", "cash", "tables", "tabs", "cust", "gift", "kds", "stock", "clock", "reports", "wpickup"];
 function dvcSan(s) {                                              /* anything odd falls back to the standard value */
@@ -7828,7 +7930,7 @@ function dvcSan(s) {                                              /* anything od
   if (["off", "rcpt", "kit", "both"].includes(s.ap)) o.ap = s.ap;
   if (["off", "send", "station"].includes(s.ps)) o.ps = s.ps;
   if ([72, 68, 64, 58].includes(s.pw)) o.pw = s.pw;
-  if (["on", "off"].includes(s.pcs)) o.pcs = s.pcs;      /* Version 8.2 · pictures on the buttons of the Register, on this device */
+  if (["on", "off"].includes(s.pcs)) o.pcs = s.pcs; if (["pic", "cat"].includes(s.icl)) o.icl = s.icl;      /* Version 8.2 · pictures on the buttons of the Register, on this device */
   if ([4, 6, 9].includes(s.hs)) o.hs = s.hs;   /* Version 6.1 · Main Menu: how many fit on a page on this device */
   return o;
 }
@@ -7979,7 +8081,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 8.6.1", APP_BUILD = "2026-12-27", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 8.7", APP_BUILD = "2026-12-27", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const VER_S = window.ixVer = "v" + APP_VER.replace(/^\D+/, ""); { const e = document.getElementById("spVer"); if (e) e.textContent = VER_S; }      /* Version 8.6 · v8.6, in the corner of the opening and at the bottom of the first screens */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
@@ -8116,8 +8218,8 @@ function devHooks() { try { wlSync(); } catch (e) {} try { sndPaint(); } catch (
 
 /* ===== Drop 11 · easy for everyone. A window takes the cursor when it opens, keeps Tab inside, closes with Esc (when it has a Cancel or Close) and hands the cursor back. Every screen has a title and a heading, changes are read out to a screen reader, and the kitchen can flash as well as chime. ===== */
 function announce(msg) { try { const l = $("srLive"); if (!l || !msg) return; l.textContent = ""; clearTimeout(announce.h); announce.h = setTimeout(() => { l.textContent = String(msg); }, 40); } catch (e) {} }
-const DLG_IDS = ["pinModal", "authModal", "lock", "sideModal", "dispModal", "custModal", "keysModal", "detailModal", "restoreModal", "refundModal", "discModal", "splitModal", "evenModal", "vdModal", "noteModal", "comboModal", "tblModal", "helpModal", "pkModal", "tourCard", "paidPop", "colModal", "acctModal", "askModal"];
-const DLG_ESC = { askModal: "askNo", colModal: "colNo", acctModal: "acNo", sideModal: "sdCancel", splitModal: "spNo", evenModal: "evNo", vdModal: "vdNo", noteModal: "ntNo", comboModal: "cbClose", tblModal: "tbClose", helpModal: "hpClose", tourCard: "trSkip", paidPop: "ppX" };   /* the others already close with Esc */
+const DLG_IDS = ["pinModal", "authModal", "lock", "sideModal", "dispModal", "custModal", "keysModal", "detailModal", "restoreModal", "refundModal", "discModal", "splitModal", "evenModal", "vdModal", "cdModal", "noteModal", "comboModal", "tblModal", "helpModal", "pkModal", "tourCard", "paidPop", "colModal", "acctModal", "askModal"];
+const DLG_ESC = { askModal: "askNo", colModal: "colNo", acctModal: "acNo", sideModal: "sdCancel", splitModal: "spNo", evenModal: "evNo", vdModal: "vdNo", cdModal: "cdNo", noteModal: "ntNo", comboModal: "cbClose", tblModal: "tbClose", helpModal: "hpClose", tourCard: "trSkip", paidPop: "ppX" };   /* the others already close with Esc */
 const DLG_FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
 const dlgBack = new Map(), dlgHints = new Map();
 function dlgHint(id) { const a = document.activeElement; if (a && a !== document.body) dlgHints.set(id, a); }   /* a window that takes the cursor off the page first says where it was */
@@ -8476,14 +8578,14 @@ document.addEventListener("click", e => {
 });
 
 const CNKEY = "indexpos-counts-v1";
-let counts = objList(readJSON(CNKEY, []));
+let counts = cntDrop(objList(readJSON(CNKEY, [])));
 /* Reservations are short-lived: a reservation whose last change and whose date are both older than 60 days is dropped. (The server list also drops reservation entries older than 120 days.) */
 function resvPrune() {
   const cut = Date.now() - 60 * 864e5, keep = new Set();
   counts.forEach(c => { if (c.kind === "resv" && Math.max(c.ts || c.id, c.at || 0) >= cut) keep.add(c.rid); });
   if (counts.some(c => c.kind === "resv" && !keep.has(c.rid))) counts = counts.filter(c => c.kind !== "resv" || keep.has(c.rid));
 }
-const saveCounts = () => { resvPrune(); tsvPrune(); writeJSON(CNKEY, counts); };
+const saveCounts = () => { counts = cntDrop(counts); resvPrune(); tsvPrune(); writeJSON(CNKEY, counts); };
 /* Drop 2 · things that leave no other trace (a price change, an order deleted forever) are kept as "audit" entries in the same shared, add-only list as the cash entries */
 function audit(ev, d) { counts.push({ id: evId(), ts: Date.now(), kind: "audit", ev, day: today(), by: user || "", ...d }); saveCounts(); }
 /* ---- Batch 5B · ingredient stock, recipes and the time clock. Stock entries and clock punches are only ever added (merged by id on the server), like the cash entries. ---- */
@@ -9730,7 +9832,7 @@ function svcHTML(from, to) {
 }
 let actF = { type: "all", who: "" };
 const ACT_TYPES = [["all", "All", "Todo"], ["disc", "Discounts", "Descuentos"], ["comp", "Comps", "Cortesías"], ["rv", "Refunds and voids", "Reembolsos y anulaciones"], ["del", "Deletions", "Eliminaciones"], ["cx", "Removed after sending", "Quitado después de enviar"], ["price", "Price changes", "Cambios de precio"], ["cfg", "Settings", "Ajustes"], ["tip", "Automatic tip", "Propina automática"], ["drawer", "Cash drawer", "Caja"], ["tsv", "Tables", "Mesas"], ["clk", "Time clock", "Reloj de horas"]];
-const actGroup = e => e.type === "refund" || e.type === "void" ? "rv" : (e.type === "del" || e.type === "tix" || e.type === "forever") ? "del" : e.type;
+const actGroup = e => e.type === "refund" || e.type === "void" ? "rv" : (e.type === "del" || e.type === "cdel" || e.type === "tix" || e.type === "forever") ? "del" : e.type;
 function actEntries(a, b) {
   const out = [], add = e => { if (e.ts >= a && e.ts <= b) out.push(e); };
   const itxt = t => t.items.map(i => Math.abs(i.qty) + " × " + dn(i.name)).join(", ");
@@ -9745,9 +9847,10 @@ function actEntries(a, b) {
   });
   sales.filter(x => x.refundOf).forEach(x => add({ ts: tsOf(x), type: x.type === "void" ? "void" : "refund", who: x.user || "", appr: x.by && x.by !== x.user ? x.by : "", no: x.no, amt: x.total, why: [x.reason, x.note].filter(Boolean).join(" · ") }));
   counts.forEach(c => {
-    const ts = tsOf(c);
+    const ts = tsOf(c); if (c.gone) return;
     if (c.kind === "audit") {
-      if (c.ev === "price") add({ ts, type: "price", who: c.by || "", d: dn(c.item) + (c.size ? " (" + ds(c.size) + ")" : "") + ": " + money(c.from) + " → " + money(c.to), why: "", amt: 0 });
+      if (c.ev === "cdel") add({ ts, type: "cdel", who: c.by || "", amt: c.amt || 0, c, why: [c.why === "other" ? "" : cdWhyTxt(c.why), c.note || ""].filter(Boolean).join(" · ") });
+      else if (c.ev === "price") add({ ts, type: "price", who: c.by || "", d: dn(c.item) + (c.size ? " (" + ds(c.size) + ")" : "") + ": " + money(c.from) + " → " + money(c.to), why: "", amt: 0 });
       else if (c.ev === "tipw") add({ ts, type: "tip", who: c.by || "", appr: c.appr && c.appr !== c.by ? c.appr : "", no: c.no, d: c.pct + "%", amt: c.lost || 0, why: "" });
       else if (c.ev === "forever") add({ ts, type: "forever", who: c.by || "", no: c.no, amt: c.amt || 0, open: !c.paid, sent: !!c.sent, why: "" });
       else if (c.ev === "tsv") add({ ts, type: "tsv", who: c.by || "", no: c.into != null ? c.into : (c.nos && c.nos.length ? c.nos[0] : null), c, why: "", amt: 0 });
@@ -9773,6 +9876,7 @@ function actTxt(e) {
     case "price": return L2("Price changed: ", "Precio cambiado: ") + e.d;
     case "tsv": return tsvAuditTxt(e.c || {});
     case "clk": return clkAudTxt(e.c || {});
+    case "cdel": { const c = e.c || {}; return L4("Cash count deleted: the one of ", "Conteo de caja eliminado: el de ", "Comptage de caisse supprimé : celui du ", "Contagem de caixa excluída: a de ") + fullDate(c.at || 0) + (c.cby ? " · " + c.cby : "") + " · " + diffTxt(c.diff || 0); }
     case "drawer": {
       const c = e.c || {};
       if (e.sub === "open") return L2("Drawer opened · starting cash ", "Caja abierta · fondo inicial ") + money(c.float || 0);
@@ -11211,7 +11315,7 @@ addEventListener("pagehide", cacheNowIfAny);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") cacheNowIfAny(); });
 window.__remote = {
   mode: setMode, status: setStatus,
-  logCap(id, ls) { if (id === "stockev") ls = stkEvPrune(ls); if (id === "stockev" || id === "clock" || id === "counts") ls = capBytes(ls, 800000, 700000); return ls; },      /* Drop 24 · counts (cash entries and audit) too: one server document holds at most 1 MB */
+  logCap(id, ls) { if (id === "counts") ls = cntDrop(ls); if (id === "stockev") ls = stkEvPrune(ls); if (id === "stockev" || id === "clock" || id === "counts") ls = capBytes(ls, 800000, 700000); return ls; },      /* Drop 24 · counts (cash entries and audit) too: one server document holds at most 1 MB */
   waiting(n) { waitN = n; paintStatus(); },
   today: () => today(),
   idle: () => !typing() && !order.length && view !== "pos",
@@ -11230,7 +11334,7 @@ window.__remote = {
   defaultStaff: () => DEFAULT_STAFF, defaultRoles: () => DEFAULT_ROLES,
   menu(o) { if (applyMenu(o)) { cacheLocal(MKEY, o); if (!typing()) { renderCats(); renderItems(); } refresh(); } },
   look(v) { look = isObj(v) ? lookOut(v) : {}; cfgBase = cfgSig(); cacheLocal(LOOKKEY, look); applyLook(); refresh(); },
-  counts(list) { counts = objList(list); cacheLocal(CNKEY, counts); refreshSoon(); },
+  counts(list) { counts = cntDrop(objList(list)); cacheLocal(CNKEY, counts); refreshSoon(); },
   stock(d) { stk = { ing: Array.isArray(d && d.ing) ? d.ing : [], rec: (d && d.rec && typeof d.rec === "object") ? d.rec : {}, vend: (d && d.vend && typeof d.vend === "object" && !Array.isArray(d.vend)) ? d.vend : {} }; stkV++; cacheLocal(SKKEY, stk); refresh(); },
   stockev(list) { stkEv = objList(list); stkV++; cacheLocal(SEKEY, stkEv); refreshSoon(); },
   clock(list) { clock = clkList(list); clkV++; cacheLocal(CLKEY, clock); refreshSoon(); },
@@ -11701,8 +11805,8 @@ document.addEventListener("click", e => {
 const dspPick = d => ({ reg: d.reg, ord: d.ord, sort: d.sort, dir: d.dir, qk: d.qk, ks: d.ks });
 function dspSan(s) { s = s && typeof s === "object" && !Array.isArray(s) ? s : {}; const o = { reg: "both", ord: "tabs", sort: "placed", dir: "new", qk: true, ks: true };
   if (["both", "cats", "items"].includes(s.reg)) o.reg = s.reg; if (["tabs", "none"].includes(s.ord)) o.ord = s.ord; if (["placed", "fulfil"].includes(s.sort)) o.sort = s.sort; if (["new", "old"].includes(s.dir)) o.dir = s.dir; if (typeof s.qk === "boolean") o.qk = s.qk; if (typeof s.ks === "boolean") o.ks = s.ks; return o; }
-function fxSan(s) { s = s && typeof s === "object" && !Array.isArray(s) ? s : {}; const o = { anim: true, sfx: true, vol: 2, shine: true, shineLvl: 2, shineC: "gold", key: true, swipe: true, op: true, opv: 60 };
-  ["anim", "sfx", "shine", "key", "swipe"].forEach(k => { if (typeof s[k] === "boolean") o[k] = s[k]; }); if ([1, 2, 3].includes(s.vol)) o.vol = s.vol; if ([1, 2, 3].includes(s.shineLvl)) o.shineLvl = s.shineLvl; if (Object.prototype.hasOwnProperty.call(SHC, s.shineC)) o.shineC = s.shineC; if (typeof s.op === "boolean") o.op = s.op; if (Number.isInteger(s.opv) && s.opv >= 0 && s.opv <= 100) o.opv = s.opv; return o; }
+function fxSan(s) { s = s && typeof s === "object" && !Array.isArray(s) ? s : {}; const o = { anim: true, sfx: true, vol: 2, shine: true, shineLvl: 2, shineC: "gold", key: true, swipe: true, op: true, opv: 60, opb: true };
+  ["anim", "sfx", "shine", "key", "swipe"].forEach(k => { if (typeof s[k] === "boolean") o[k] = s[k]; }); if ([1, 2, 3].includes(s.vol)) o.vol = s.vol; if ([1, 2, 3].includes(s.shineLvl)) o.shineLvl = s.shineLvl; if (Object.prototype.hasOwnProperty.call(SHC, s.shineC)) o.shineC = s.shineC; if (typeof s.op === "boolean") o.op = s.op; if (typeof s.opb === "boolean") o.opb = s.opb; if (Number.isInteger(s.opv) && s.opv >= 0 && s.opv <= 100) o.opv = s.opv; return o; }
 const devNow = () => ({ dvc: cfgClone(dvc), dsp: dspPick(dsp), fx: cfgClone(fx) });
 function devClean(d) { if (!d || typeof d !== "object" || Array.isArray(d)) return null; const o = {}; if (d.dvc && typeof d.dvc === "object") o.dvc = dvcSan(d.dvc); if (d.dsp && typeof d.dsp === "object") o.dsp = dspSan(d.dsp); if (d.fx && typeof d.fx === "object") o.fx = fxSan(d.fx); return Object.keys(o).length ? o : null; }
 const devAfter = d => ({ dvc: d.dvc || dvc, dsp: d.dsp || dspPick(dsp), fx: d.fx || fx });
@@ -12071,7 +12175,7 @@ function closeSections(R) {
     { k: "type", t: L2("By order type", "Por tipo de orden"), rows: otRows(od) },
     { k: "comps", t: L2("Comps", "Cortesías"), rows: compRows(od) },
     { k: "tips", t: L2("Tips and tip-out", "Propinas y reparto de propinas"), rows: tipRows(R, docs) },
-    { k: "drawer", t: "Cash drawer", rows: lc ? [].concat(R.open ? [[L2("Starting cash", "Fondo inicial"), money(R.open.float)]] : [], [[(lc.noSales ? L4("No sales, not counted · ", "Sin ventas, no se contó · ", "Aucune vente, non compté · ", "Sem vendas, não contado · ") : L4("Counted by ", "Contado por ", "Compté par ", "Contado por ")) + lc.by, money(lc.counted)], ["Should have", money(lc.expected)], ["Difference", diffTxt(lc.diff)], ["Paid in / out today", money(sumBy(mv.filter(c => c.kind === "in"), c => c.amount)) + " / " + money(sumBy(mv.filter(c => c.kind === "out"), c => c.amount))]], giftCash(R.start, R.to) ? [[L2("Cash for gift cards", "Efectivo de tarjetas de regalo"), money(giftCash(R.start, R.to))]] : []) : [["No drawer count saved for this day", ""]] },
+    { k: "drawer", t: "Cash drawer", rows: lc && lc.gone ? [[L4("The count of this night was deleted (Reports > Activity log)", "El conteo de esta noche se eliminó (Reportes > Registro de actividad)", "Le comptage de cette nuit a été supprimé (Rapports > Journal d’activité)", "A contagem desta noite foi excluída (Relatórios > Registro de atividades)"), ""]] : lc ? [].concat(R.open ? [[L2("Starting cash", "Fondo inicial"), money(R.open.float)]] : [], [[(lc.noSales ? L4("No sales, not counted · ", "Sin ventas, no se contó · ", "Aucune vente, non compté · ", "Sem vendas, não contado · ") : L4("Counted by ", "Contado por ", "Compté par ", "Contado por ")) + lc.by, money(lc.counted)], ["Should have", money(lc.expected)], ["Difference", diffTxt(lc.diff)], ["Paid in / out today", money(sumBy(mv.filter(c => c.kind === "in"), c => c.amount)) + " / " + money(sumBy(mv.filter(c => c.kind === "out"), c => c.amount))]], giftCash(R.start, R.to) ? [[L2("Cash for gift cards", "Efectivo de tarjetas de regalo"), money(giftCash(R.start, R.to))]] : []) : [["No drawer count saved for this day", ""]] },
     { k: "gift", t: L2("Gift cards", "Tarjetas de regalo"), rows: giftRows(R, docs) },
     { k: "emp", t: "By employee", rows: [...who.entries()].map(([k, w]) => [k + " (" + w.n + ")", money(w.net) + " · tips " + money(w.tips)]) },
     { k: "hours", t: "Hours worked", rows: hrs.length ? hrs : [["No clock punches", ""]] },
@@ -12256,6 +12360,7 @@ function renderDisp() {
       dpOpt("reg", "items", L2("Items", "Artículos"), L2("Every item in one grid, no categories. Use the search box to find things fast.", "Todos los artículos en una sola cuadrícula, sin categorías. Usa el buscador para encontrar rápido."), dsp.reg === "items") + "</div>" +
       `<div class="sidegrp">${L2("Top sellers row", "Fila de más vendidos")}</div>` + dpChips("qk", [["1", L2("Show", "Mostrar")], ["0", L2("Hide", "Ocultar")]], dsp.qk ? "1" : "0") +
       `<div class="sidegrp">${L4("Photos of the items", "Fotos de los artículos", "Photos des articles", "Fotos dos itens")}</div>` + dpChips("pcs", [["1", L2("Show", "Mostrar")], ["0", L2("Hide", "Ocultar")]], picsOn() ? "1" : "0") +
+      `<div class="sidegrp">${L4("Color of each item", "Color de cada artículo", "Couleur de chaque article", "Cor de cada item")}</div>` + dpChips("icl", [["pic", L4("From its photo", "De su foto", "De sa photo", "Da sua foto")], ["cat", L4("From its category", "De su categoría", "De sa catégorie", "Da sua categoria")]], dvc.icl) +
       `<div class="sidegrp">${L2("Keyboard shortcuts", "Atajos de teclado")}</div>` + dpChips("ks", [["1", L2("On", "Activados")], ["0", L2("Off", "Desactivados")]], dsp.ks ? "1" : "0") + `<button type="button" class="ghost" data-dpset="keys">${L2("See the list of keys", "Ver la lista de teclas")}</button>`;
   } else if (dpTab === "ord") {
     h = `<p class="dpp">${L2("How the order list is organized on this device.", "Cómo se organiza la lista de órdenes en este dispositivo.")}</p><div class="dpopts">` +
@@ -12288,6 +12393,7 @@ function dpSet(spec) {
   else if (g === "ord") { dsp.ord = v; saveDsp(); }
   else if (g === "ks") { dsp.ks = v === "1"; saveDsp(); }
   else if (g === "pcs") { dvc.pcs = v === "1" ? "on" : "off"; saveDvc(); }
+  else if (g === "icl") { dvc.icl = v === "cat" ? "cat" : "pic"; saveDvc(); }
   else if (g === "keys") { closeDisp(); openKeys(); return; }
   else if (g === "qk") { dsp.qk = v === "1"; saveDsp(); renderTopK(); fitReg(); }
   else if (g === "sort") { dsp.sort = v; saveDsp(); }
@@ -12745,8 +12851,8 @@ function renderTopK() {
   const q = qkCfg(), toks = qToks(), adm = isAdmin(user), sps = spToday(), l = q.on ? qkList() : [];
   if (!dsp.qk || toks.length || (!sps.length && (!q.on || (!qkEdit && !l.length && !adm)))) { el.hidden = true; el.classList.remove("editing"); return; }
   el.hidden = false; el.classList.toggle("editing", qkEdit);
-  el.innerHTML = (sps.length ? `<div class="tgrp sp"><span class="tlbl">${L2("Specials", "Especiales")}</span><div class="tscroll spscroll">${sps.map(s => `<button type="button" class="item qk special" style="--c:${catColor(s.cat)}" data-sp="${esc(s.id)}"><span class="n">${esc(s.name)}${s.size ? " · " + esc(s.size) : ""}</span><span class="p">$${(+s.price).toFixed(2)} <b class="sptag">${L2("SPECIAL", "ESPECIAL")}</b></span></button>`).join("")}</div></div>` : "") +
-    (q.on ? `<div class="tgrp"><span class="tlbl">${L2("Top sellers", "Más vendidos")}</span><div class="tscroll">${l.map(x => `<button type="button" class="item qk${x.pin ? " pinned" : ""}${is86(x.c, x.n, x.s) ? " out" : ""}" style="--c:${catColor(x.c)}" data-cat="${esc(x.c)}" data-n="${esc(x.n)}" data-s="${esc(x.s)}"><span class="n">${esc(dn(x.n))}${x.s ? " · " + esc(ds(x.s)) : ""}</span><span class="p">$${hhPrice(x.c, x.p).toFixed(2)}</span></button>`).join("") || `<span class="pinnote">${L2("Tap an item below to pin it here.", "Toca un artículo abajo para fijarlo aquí.")}</span>`}</div>` +
+  el.innerHTML = (sps.length ? `<div class="tgrp sp"><span class="tlbl">${L2("Specials", "Especiales")}</span><div class="tscroll spscroll">${sps.map(s => { const col = itemCol(s.cat, s.name, catColor(s.cat)); return `<button type="button" class="item qk special" style="--c:${col.c}"${col.at} data-sp="${esc(s.id)}"><span class="n">${esc(s.name)}${s.size ? " · " + esc(s.size) : ""}</span><span class="p">$${(+s.price).toFixed(2)} <b class="sptag">${L2("SPECIAL", "ESPECIAL")}</b></span></button>`; }).join("")}</div></div>` : "") +
+    (q.on ? `<div class="tgrp"><span class="tlbl">${L2("Top sellers", "Más vendidos")}</span><div class="tscroll">${l.map(x => { const col = itemCol(x.c, x.n, catColor(x.c)); return `<button type="button" class="item qk${x.pin ? " pinned" : ""}${is86(x.c, x.n, x.s) ? " out" : ""}" style="--c:${col.c}"${col.at} data-cat="${esc(x.c)}" data-n="${esc(x.n)}" data-s="${esc(x.s)}"><span class="n">${esc(dn(x.n))}${x.s ? " · " + esc(ds(x.s)) : ""}</span><span class="p">$${hhPrice(x.c, x.p).toFixed(2)}</span></button>`; }).join("") || `<span class="pinnote">${L2("Tap an item below to pin it here.", "Toca un artículo abajo para fijarlo aquí.")}</span>`}</div>` +
     (adm ? `<button type="button" class="ghost qedit" data-qk="edit" aria-pressed="${qkEdit}">${qkEdit ? L2("Done", "Listo") : "<i class=ico-star aria-hidden=true></i> " + L2("Pin", "Fijar")}</button>` : "") + `</div>` : "");
 }
 function qkPin(c, n, s) {
@@ -13503,6 +13609,7 @@ const FX = [
   ["font=Tap size", "", "Make the buttons bigger", "Hacer los botones más grandes", "Agrandir les boutons", "Aumentar os botões", "tap touch fingers dedos tocar doigts small tiny pequeno"],
   ["font=Easy read", "", "More room between the letters", "Más espacio entre las letras", "Plus d’espace entre les lettres", "Mais espaço entre as letras", "dyslexia easy read spacing dislexia lectura facil"],
   ["feel~#fxOp", "", "Turn the opening sound on or off", "Poner o quitar el sonido del inicio", "Activer ou couper le son de l’ouverture", "Ligar ou desligar o som da abertura", "startup start launch logo intro music animation splash wood madera"],
+  ["feel~#fxOpb", "", "Hear the startup sound every time I come back to the app", "Oír el sonido del inicio cada vez que vuelvo a la app", "Entendre le son du démarrage à chaque retour dans l’app", "Ouvir o som da abertura cada vez que volto ao app", "opening open always again reopen return abrir siempre otra vez ouvrir toujours abrir sempre"],
   ["feel~#fxOpv", "", "Change the volume of the opening", "Cambiar el volumen del inicio", "Changer le volume de l’ouverture", "Mudar o volume da abertura", "startup start launch logo intro animation splash"],
   ["feel~#fxSfx", "", "Turn the sounds on or off", "Poner o quitar los sonidos", "Activer ou couper les sons", "Ligar ou desligar os sons", "mute silence beep effects annoying molesta click vibration vibrar vibracion"],
   ["feel~[data-fxv]", "", "Change the volume of the sounds", "Cambiar el volumen de los sonidos", "Changer le volume des sons", "Mudar o volume dos sons", "louder quieter loud high low"],
@@ -13516,6 +13623,7 @@ const FX = [
   ["*lay", "eye", "Hide a button of the Main Menu", "Esconder un botón del Menú Principal", "Masquer un bouton du menu principal", "Ocultar um botão do Menu Principal", "take off home inicio"],
   ["*lay", "photo", "Put a photo or a logo on the Main Menu", "Poner una foto o un logo en el Menú Principal", "Mettre une photo ou un logo sur le menu principal", "Pôr uma foto ou um logo no Menu Principal", "home inicio screen picture"],
   ["*lay", "note", "Put a note on the Main Menu", "Poner una nota en el Menú Principal", "Mettre une note sur le menu principal", "Pôr uma nota no Menu Principal", "message reminder mensaje recordatorio home inicio"],
+  ["*clk", "clock", "Put, stretch or change the clock and calendar of the Main Menu", "Poner, estirar o cambiar el reloj y el calendario del Menú Principal", "Mettre, étirer ou changer l’horloge et le calendrier du menu principal", "Pôr, esticar ou mudar o relógio e o calendário do Menu Principal", "time hour date day month widget face hands numbers hora fecha dia mes almanaque agujas numeros heure jour mois cadran aiguilles data ponteiros"],
   ["*lay", "square", "Make a button bigger, or the one with the sales", "Agrandar un botón o el cuadro de las ventas", "Agrandir un bouton ou le cadre des ventes", "Aumentar um botão ou o quadro das vendas", "stretch resize estirar extender main menu home business negocio card"],
   ["hlay=Buttons on each page", "", "Show 4, 6 or 9 buttons on each page", "Ver 4, 6 o 9 botones en cada página", "Voir 4, 6 ou 9 boutons par page", "Ver 4, 6 ou 9 botões por página", "how many per page grid main menu cuantos cuadricula"],
   ["tbar=Bottom bar on phones", "", "Choose the five buttons at the bottom", "Escoger los cinco botones de abajo", "Choisir les cinq boutons du bas", "Escolher os cinco botões de baixo", "bar tabs navigation phone barra pestanas telefono glass cristal"],
@@ -13600,11 +13708,13 @@ const FX = [
   ["@cash~#cashSave", "calc", "Count the cash drawer", "Contar el dinero de la caja", "Compter la caisse", "Contar o caixa", "close closing cuadre cuadrar"],
   ["@cash~#cashNoSales", "check", "Save a day with no sales", "Guardar un día sin ventas", "Enregistrer une journée sans vente", "Salvar um dia sem vendas", "nosales zero even cuadra count"],
   ["@cash~#mvAmt", "tip", "Take cash out of the drawer", "Sacar efectivo de la caja", "Sortir des espèces de la caisse", "Tirar dinheiro do caixa", "took buy pay supplier saque saco comprar pagar suplidor petty cash paid out in put meter"],
+  ["@cash~#cashPast", "trash", "Delete a saved cash count", "Eliminar un conteo de caja guardado", "Supprimer un comptage de caisse enregistré", "Excluir uma contagem de caixa salva", "erase remove past counts details wrong borrar quitar conteos anteriores detalles mal effacer apagar"],
   ["@cash~#cashOpen", "door", "Open the drawer with the starting cash", "Abrir la caja con el fondo", "Ouvrir la caisse avec le fond", "Abrir o caixa com o fundo", "start day empezar dia"],
   ["@inv~[data-inv-act=\"additem\"], [data-invit=\"+\"]", "plus", "Add an item to the menu", "Añadir un artículo al menú", "Ajouter un article au menu", "Adicionar um item ao cardápio", "new dish drink nuevo plato"],
   ["@inv", "dollar", "Change a price", "Cambiar un precio", "Changer un prix", "Mudar um preço", "more expensive cheaper subir bajar"],
   ["@inv", "pencil", "Change the name of an item", "Cambiar el nombre de un artículo", "Renommer un article", "Mudar o nome de um item", "rename dish plato"],
   ["@inv~[data-pc]", "photo", "Put a photo on an item", "Ponerle foto a un artículo", "Mettre une photo sur un article", "Pôr foto em um item", "upload subir menu"],
+  ["@inv", "palette", "Change the color of one item", "Cambiar el color de un artículo", "Changer la couleur d’un article", "Mudar a cor de um item", "dish drink beer label gold golden red blue green yellow plato bebida cerveza etiqueta dorado dorada rojo roja azul verde amarillo plat boisson biere etiquette dore rouge bleu vert jaune prato cerveja rotulo dourado vermelho amarelo"],
   ["@inv", "trash", "Take an item off the menu", "Quitar un artículo del menú", "Retirer un article du menu", "Tirar um item do cardápio", ""],
   ["@inv", "folder", "Add a category, or change its color", "Añadir una categoría o cambiar su color", "Ajouter une catégorie ou changer sa couleur", "Adicionar uma categoria ou mudar a cor", ""],
   ["@reports/close", "chart", "See the sales of today", "Ver las ventas de hoy", "Voir les ventes du jour", "Ver as vendas de hoje", "day dia jour how much did we make cuanto vendimos total money report yesterday week month"],
@@ -13639,6 +13749,8 @@ const FX = [
   ["!#lines", "plus", "Add many of the same item", "Añadir muchos del mismo artículo", "Ajouter plusieurs fois le même article", "Adicionar vários do mesmo item", "holdplus manysame many hold quantity cantidad several varios aguantar"],
   ["!#methods", "card", "Take a payment", "Cobrar una orden", "Encaisser une commande", "Receber um pagamento", "charge pay cash card athmovil pagar"],
   ["!#saveOpen", "bookmark", "Keep an order for later", "Guardar una orden para después", "Garder une commande pour plus tard", "Guardar um pedido para depois", "save open hold"],
+  ["!#regDisp", "sliders", "Color of each item: from its photo or from its category", "Color de cada artículo: de su foto o de su categoría", "Couleur de chaque article : de sa photo ou de sa catégorie", "Cor de cada item: da sua foto ou da categoria", "register line stripe raya franja caja ligne caisse faixa caixa"],
+  ["!#regDisp", "gear", "Display: how the Register looks on this device", "Pantalla: cómo se ve la Caja en este dispositivo", "Affichage : l’apparence de la Caisse sur cet appareil", "Exibição: como o Caixa aparece neste aparelho", "photos items categories grid best sellers row fotos cuadricula mas vendidos fila grille grade"],
   ["!#splitBtn", "receipt", "Make the receipt bigger on the screen", "Ver el recibo más grande en la pantalla", "Agrandir le reçu à l’écran", "Ver o recibo maior na tela", "panel"],
   ["*acct", "shield", "See the data of my account", "Ver los datos de mi cuenta", "Voir les données de mon compte", "Ver os dados da minha conta", "myaccount private only me who am i email correo privado yo profile"],
   ["*out", "door", "Sign this device out", "Sacar la cuenta de este dispositivo", "Déconnecter cet appareil", "Sair da conta neste dispositivo", "signout logout cerrar sesion salir deconnexion"],
@@ -13784,7 +13896,7 @@ function smMean(t) {
   let m = SM.c.get(t); if (m) return m; m = new Map(); let hits = SM.V.map(w => [w, smLike(t, w)]).filter(x => x[1] >= .45); const top = Math.max(0, ...hits.map(x => x[1])); hits = hits.filter(x => top === 1 ? x[1] >= .93 : x[1] >= top - .12).map(x => top === 1 && x[1] < 1 ? [x[0], .8] : x);
   hits.forEach(([w, c]) => { const a = (k, v) => { if (!((m.get(k) || 0) >= v)) m.set(k, v); }; a("w" + w, c); (SM.G.get(w) || []).forEach(g => a("g" + g, c)); }); if (SM.c.size > 400) SM.c.clear(); SM.c.set(t, m); return m;
 }
-const smHere = at => at !== "@online" || !!pkCfg().on;      /* no online orders, no screen for them */
+const smHere = at => at === "@online" ? !!pkCfg().on : at !== "feel~#fxOpb" || touchDev();      /* no online orders, no screen for them; coming back with sound is for phones and tablets */
 const smAt = a => a.replace(/^@reports\/(acct|own)$/, "@$1").replace(/^(@\w+)\/.*/, "$1");
 /* the best answers for q: [{ id, name, sub, ic, lit }]. lit: it says what was typed, so there is nothing to ask */
 function smFind(q, max) {
@@ -13806,7 +13918,7 @@ function smItems(ts) {
 }
 const smViewN = v => v === "cash" ? L2("Cash Count", "Conteo de Caja") : v === "tabs" ? L2("Bar Tabs", "Cuentas de Barra") : v === "inv" ? L2("Inventory", "Inventario") : v === "deleted" ? L2("Deleted Orders", "Órdenes Eliminadas") : v === "acct" ? viewName("reports") + " · " + L4("Accountant", "Contador", "Comptable", "Contador") : v === "own" ? viewName("reports") + " · " + L4("Owner", "Dueño", "Propriétaire", "Dono") : viewName(v);
 function smSub(at) {
-  const c = at[0]; if (c === "*") return at === "*lay" ? viewName("home") : at === "*new" || at === "*help" ? L2("Help", "Ayuda") : at === "*biz" ? L4("Your business", "Tu negocio", "Votre commerce", "Seu negócio") : L4("Your account", "Tu cuenta", "Votre compte", "Sua conta");
+  const c = at[0]; if (c === "*") return at === "*lay" || at === "*clk" ? viewName("home") : at === "*new" || at === "*help" ? L2("Help", "Ayuda") : at === "*biz" ? L4("Your business", "Tu negocio", "Votre commerce", "Seu negócio") : L4("Your account", "Tu cuenta", "Votre compte", "Sua conta");
   if (c === "!") return viewName("pos"); if (c === "@") { const [v, t] = at.slice(1).split(/[~=]/)[0].split("/"), x = { tax: ["Tax (IVU)", "Impuesto (IVU)"], pay: ["Payroll and tips", "Nómina y propinas"], items: ["Items and margins", "Artículos y márgenes"], hours: ["Sales by hour", "Ventas por hora"], close: ["Nightly close", "Cierre de la noche"], pl: ["Profit and loss", "Ganancias y pérdidas"], act: ["Activity log", "Registro de actividad"] }[t]; return t === "acct" || t === "own" ? smViewN(t) : smViewN(v) + (x ? " · " + L2(...x) : ""); }
   const k = at.split(/[~=:]/)[0]; return (ctView(k) === "custom" ? L4("Personalization", "Personalización", "Personnalisation", "Personalização") : L4("Settings", "Ajustes", "Réglages", "Ajustes")) + " · " + fsTabName(k);
 }
@@ -13839,6 +13951,7 @@ function smGo(id) {
   const n = +id.slice(1); if (id[0] === "s") { fsGo(n); return; } const r = FX[n]; if (!r) return; const w = r[0], name = L4(r[2], r[3], r[4], r[5]), c = w[0]; fsQ = ""; fsPend = null; const seq = ++fsSeq;
   if (c === "*") {
     if (w === "*lay") { go("home"); if (view === "home") { layStart(); toast(L4("Hold and drag to move. Tap one to change its name, icon or size.", "Aguanta y arrastra para mover. Toca uno para cambiar su nombre, ícono o tamaño.", "Maintenez et glissez pour déplacer. Touchez-en un pour changer son nom, son icône ou sa taille.", "Segure e arraste para mover. Toque em um para mudar nome, ícone ou tamanho.")); } }
+    else if (w === "*clk") { go("home"); if (view !== "home") return; layStart(); if (lay && lay.h.includes("clk")) layHide("clk", false); if (PG.at.clk !== undefined) pgGo(PG.at.clk, true); hedOpen("clk"); }
     else if (w === "*acct") acOpen(); else if (w === "*new") whatsNew(); else if (w === "*help") openHelp(); else if (w === "*biz") { const b = document.querySelector("#homeView [data-ix-biz]"); if (b) b.click(); } else if (w === "*out") { go("home"); smLand(seq, () => smSee("#homeView [data-acct-box]"), null, name); } return;
   }
   if (c === "!") { go("pos"); setTimeout(() => { if (view === "pos" && seq === fsSeq) smShow(w.slice(1), name); }, 260); return; }
@@ -13849,7 +13962,7 @@ function smGo(id) {
 /* on the Register, the thing is pointed at, with what it does. The words are the ones of the tours */
 function smShow(sel, name) {
   const D = trDefs(), st = Object.values(D).flatMap(d => d.steps).find(s => s.sel === sel || (sel === "#splitEven" && s.sel === "#splitChk")), el = trFind(sel);
-  const own = { "#discBtn": L4("A percent, an amount, a promo code, or something for free. It comes off before the tax.", "Un por ciento, una cantidad, un código o algo gratis. Se quita antes del impuesto.", "Un pourcentage, un montant, un code promo ou un article offert. C’est retiré avant la taxe.", "Uma porcentagem, um valor, um código ou algo grátis. Sai antes do imposto."), "#custBtn": L4("Type the name or the phone. Their orders are kept together, and the receipt can go to that phone.", "Escribe el nombre o el teléfono. Sus órdenes quedan juntas y el recibo puede ir a ese teléfono.", "Tapez le nom ou le téléphone. Ses commandes restent ensemble et le reçu peut aller à ce téléphone.", "Digite o nome ou o telefone. Os pedidos ficam juntos e o recibo pode ir para esse telefone."), "#splitBtn": L4("The order takes half of the screen. Tap it again to go back.", "La orden ocupa la mitad de la pantalla. Tócalo otra vez para volver.", "La commande prend la moitié de l’écran. Touchez encore pour revenir.", "O pedido ocupa metade da tela. Toque de novo para voltar.") }[sel];
+  const own = { "#discBtn": L4("A percent, an amount, a promo code, or something for free. It comes off before the tax.", "Un por ciento, una cantidad, un código o algo gratis. Se quita antes del impuesto.", "Un pourcentage, un montant, un code promo ou un article offert. C’est retiré avant la taxe.", "Uma porcentagem, um valor, um código ou algo grátis. Sai antes do imposto."), "#custBtn": L4("Type the name or the phone. Their orders are kept together, and the receipt can go to that phone.", "Escribe el nombre o el teléfono. Sus órdenes quedan juntas y el recibo puede ir a ese teléfono.", "Tapez le nom ou le téléphone. Ses commandes restent ensemble et le reçu peut aller à ce téléphone.", "Digite o nome ou o telefone. Os pedidos ficam juntos e o recibo pode ir para esse telefone."), "#regDisp": L4("The photos, the color of each item, the best sellers and how the items are laid out. Only on this device.", "Las fotos, el color de cada artículo, los más vendidos y cómo se acomodan los artículos. Solo en este dispositivo.", "Les photos, la couleur de chaque article, les meilleures ventes et la disposition des articles. Seulement sur cet appareil.", "As fotos, a cor de cada item, os mais vendidos e a disposição dos itens. Só neste aparelho."), "#splitBtn": L4("The order takes half of the screen. Tap it again to go back.", "La orden ocupa la mitad de la pantalla. Tócalo otra vez para volver.", "La commande prend la moitié de l’écran. Touchez encore pour revenir.", "O pedido ocupa metade da tela. Toque de novo para voltar.") }[sel];
   const b = (own || (st ? st.b : "")) + (el ? "" : " " + L4("It shows here once the order has something in it.", "Sale aquí cuando la orden tiene algo.", "Il apparaît ici quand la commande contient quelque chose.", "Aparece aqui quando o pedido tem algum item.")); tourEnd();
   TOUR = { id: "", one: true, i: 0, steps: [{ sel, t: name, b }], name }; clearInterval(trTick); trTick = setInterval(() => { if (TOUR) trPlace(); }, 500); trShow();
 }
@@ -14221,9 +14334,32 @@ function okInPlace(msg) {
   }, 40);
   return true;
 }
+/* Version 8.7 · the white bar leaves when it is slid to a side: it follows the finger and goes out that way. What it says stays done, because Undo is only its button. While it is held its time stops, and if it isn't slid far enough it goes back to its place */
+const TSL = { p: null, eat: 0, ms: 0, t0: 0 };
+function tslReset(ms) { const t = document.getElementById("toast"); clearTimeout(TSL.h); TSL.p = null; TSL.ms = ms; TSL.t0 = performance.now(); if (!t) return; t.classList.remove("tsl", "tsb"); t.style.transform = t.style.opacity = t.style.animation = ""; }
+onReady(() => {
+  const t = document.getElementById("toast"); if (!t) return; const still = () => !moOn();
+  const put = x => { t.style.transform = `translateX(calc(-50% + ${x.toFixed(1)}px))`; t.style.opacity = String(Math.max(.25, 1 - Math.abs(x) / 420)); }, close = () => { clearTimeout(toast.h); t.hidden = true; undoOff(); tslReset(0); };
+  const later = () => { const left = Math.max(1200, TSL.ms); TSL.t0 = performance.now(); clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; undoOff(); }, left); };
+  t.addEventListener("pointerdown", e => { if (e.button > 0 || t.hidden || TSL.p) return; TSL.p = { id: e.pointerId, x: e.clientX, y: e.clientY, d: 0, on: false, l: [[performance.now(), e.clientX]] }; });
+  document.addEventListener("pointermove", e => {
+    const p = TSL.p; if (!p || e.pointerId !== p.id) return; const x = e.clientX - p.x, y = e.clientY - p.y;
+    if (!p.on) { if (Math.abs(x) < 7 || Math.abs(x) < Math.abs(y)) return; p.on = true; p.x += Math.sign(x) * 7; clearTimeout(toast.h); TSL.ms -= performance.now() - TSL.t0; t.classList.remove("tsb"); t.classList.add("tsl"); t.style.animation = "none"; try { t.setPointerCapture(p.id); } catch (er) {} }
+    p.d = e.clientX - p.x; p.l.push([performance.now(), e.clientX]); if (p.l.length > 6) p.l.shift(); put(p.d);
+  }, { passive: true });
+  const end = e => {
+    const p = TSL.p; if (!p || e.pointerId !== p.id) return; TSL.p = null; if (!p.on) return; TSL.eat = performance.now() + 350; const a = p.l[0], b = p.l[p.l.length - 1], v = b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0;      /* pixels in a thousandth of a second */
+    const out = e.type === "pointerup" && (Math.abs(p.d) > Math.min(110, t.offsetWidth * .33) || (Math.abs(v) > .45 && Math.abs(p.d) > 18 && Math.sign(v) === Math.sign(p.d)));
+    if (out && still()) { close(); return; } t.classList.remove("tsl"); t.classList.add("tsb");
+    if (out) { t.style.transform = `translateX(calc(-50% + ${Math.sign(p.d) * (innerWidth / 2 + t.offsetWidth)}px))`; t.style.opacity = "0"; try { haptic(); } catch (er) {} TSL.h = setTimeout(close, 210); }
+    else { t.style.transform = ""; t.style.opacity = ""; TSL.h = setTimeout(() => t.classList.remove("tsb"), 260); later(); }
+  };
+  ["pointerup", "pointercancel"].forEach(n => document.addEventListener(n, end));
+  t.addEventListener("click", e => { if (performance.now() < TSL.eat) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);      /* letting it go over Undo is not touching Undo */
+});
 /* Version 7 · Undo instead of "are you sure?" when nothing has gone to the kitchen yet */
 function undoToast(msg, fn) {
-  const t = document.getElementById("toast"); t.textContent = ""; const s = document.createElement("span"), b = document.createElement("button");
+  const t = document.getElementById("toast"); tslReset(6000); t.textContent = ""; const s = document.createElement("span"), b = document.createElement("button");
   s.textContent = msg; b.type = "button"; b.className = "undob"; b.textContent = L4("Undo", "Deshacer", "Annuler", "Desfazer"); t.append(s, b); t.classList.add("hasundo"); t.removeAttribute("aria-hidden"); t.hidden = false;
   b.onclick = () => { clearTimeout(toast.h); undoOff(); t.hidden = true; MO.back = true; try { fn(); } catch (e) { console.warn("Undo", e); } queueMicrotask(() => { MO.back = false; }); };
   try { announce(msg); } catch (e) {} clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; undoOff(); }, 6000);
@@ -14262,17 +14398,18 @@ function removeWithUndo(id, k) {
     if (!cl && !ok) return off();
     const sig = [cl ? txt(cl) : "", ok ? txt(ok) : "", title].join("|");
     [cl, ok].forEach(b => b && b.classList.add("shmoved")); if (title) tel.classList.add("shmoved");
-    if (bar && m.__shsig === sig) return;
+    const dim = () => { const o = bar && bar.querySelector(":scope > .shok"), v = !!(ok && ok.disabled); if (o && o.disabled !== v) o.disabled = v; };
+    if (bar && m.__shsig === sig) { dim(); return; }
     m.__shsig = sig;
     if (!bar) { bar = document.createElement("div"); bar.className = "shbar"; card.insertBefore(bar, card.firstChild); }
     bar.innerHTML = '<button type="button" class="shx"></button><b class="sht"></b><button type="button" class="shok"></button>';
     const [bx, bt, bo] = bar.children;
     if (cl) { bx.textContent = txt(cl); bx.onclick = () => { const c = [...card.querySelectorAll("button")].find(b => !b.closest(".shbar") && CL.test(txt(b))); (c || cl).click(); }; } else bx.style.visibility = "hidden";
     if (ok) { bo.textContent = txt(ok); bo.onclick = () => ok.click(); } else bo.style.visibility = "hidden";
-    bt.textContent = title;
+    bt.textContent = title; dim();
   }
   const mo = window.MutationObserver ? new MutationObserver(recs => { const seen = new Set(); recs.forEach(r => { if (r.target.closest && r.target.closest(".shbar")) return; const m = r.target.closest && r.target.closest(".modal"); if (m && !seen.has(m)) { seen.add(m); if (r.type === "attributes" && !m.hidden) try { build(m); } catch (e) {} setTimeout(() => build(m), 0); } }); }) : null;
-  function watch() { if (!mo) return; document.querySelectorAll(".modal").forEach(m => { if (!m.__shw) { m.__shw = 1; mo.observe(m, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true }); } }); }
+  function watch() { if (!mo) return; document.querySelectorAll(".modal").forEach(m => { if (!m.__shw) { m.__shw = 1; mo.observe(m, { attributes: true, attributeFilter: ["hidden", "disabled"], childList: true, subtree: true }); } }); }
   onReady(() => { watch(); setInterval(watch, 4000); });
   if (PH && PH.addEventListener) PH.addEventListener("change", () => document.querySelectorAll(".modal").forEach(build));
 })();
@@ -14613,6 +14750,73 @@ document.addEventListener("click", e => {
   if (t.closest("#webModal .sumall button")) { webWinOff(); return; }
   if (t.closest("#homePanel") && !lay && (t.closest(".sumopen") || !t.closest("button, a, input"))) sumOpen();
 });
+/* ===== Version 8.7 · the clock and the day: one more card among the buttons of the Main Menu. It takes any size: the time and the day, then the hands next to them, and the whole month where there is room. A tap opens the calendar.
+   An Admin picks its face: look.home.k = { f: "" (by itself), "n" (numbers) or "h" (hands), h: 12 or 24 (0: what the language uses), x: what was taken off, "sec" and "cal" } ===== */
+const clkName = () => L4("Clock and day", "Reloj y día", "Horloge et date", "Relógio e data"), clkL = () => LOCMAP[lang] || "en-US", clkUp = s => s.charAt(0).toLocaleUpperCase(clkL()) + s.slice(1);
+function clkSan(v) { v = isObj(v) ? v : {}; return { f: ["n", "h"].includes(v.f) ? v.f : "", h: [12, 24].includes(v.h) ? v.h : 0, x: ["sec", "cal"].filter(k => Array.isArray(v.x) && v.x.includes(k)) }; }
+const clkCf = () => clkSan(lay ? lay.k : homeLayout().k), clk24 = C => C.h ? C.h === 24 : !new Intl.DateTimeFormat(clkL(), { hour: "numeric" }).resolvedOptions().hour12;
+const clkStill = () => !MO_OK || document.documentElement.classList.contains("noanim") || !!(MO.rm && MO.rm.matches), clkDate = (d, o) => d.toLocaleDateString(clkL(), o);
+function clkTime(d, C) {
+  const h24 = clk24(C), p = new Intl.DateTimeFormat(clkL(), { hour: h24 ? "2-digit" : "numeric", minute: "2-digit", hourCycle: h24 ? "h23" : "h12" }).formatToParts(d), g = k => (p.find(x => x.type === k) || { value: "" }).value;
+  return { t: g("hour") + ":" + g("minute"), s: g("dayPeriod").replace(/\s+/g, "\u00a0") };
+}
+/* without a size of its own it is two places wide, or one when that saves a page */
+function clkSize(L, see) { const n = z => { PG.ck = z; return homeP(L, see).length; }, one = n([1, 1]); if (n([2, 1]) > one) PG.ck = [1, 1]; }
+const CK = { t: 0, m: -1, d: "", s0: 0 };
+const clkFace = sec => { let t = ""; for (let i = 0; i < 12; i++) t += `<path${i % 3 ? "" : ' class="q"'} d="M50 7.5V${i % 3 ? 12.5 : 15.5}" transform="rotate(${i * 30} 50 50)"/>`; return `<span class="ckf"><svg viewBox="0 0 100 100"><circle class="ckd" cx="50" cy="50" r="47.5"/><g class="ckt">${t}</g><path class="ckh" d="M50 56V28"/><path class="ckm" d="M50 58V14"/>${sec ? '<path class="cks" d="M50 62V12"/>' : ""}<circle class="ckc" cx="50" cy="50" r="3.4"/></svg></span>`; };
+/* a month: its name, and its days under the letter of each one. Weeks start on Sunday, and on Monday in French */
+function clkMonth(off) {
+  const n = new Date(), a = new Date(n.getFullYear(), n.getMonth() + off, 1, 12), ws = lang === "fr" ? 1 : 0, lead = (a.getDay() - ws + 7) % 7, len = new Date(a.getFullYear(), a.getMonth() + 1, 0, 12).getDate(), c = [];
+  for (let i = 0; i < 7; i++) c.push(`<i>${esc(clkDate(new Date(2023, 0, 1 + ws + i, 12), { weekday: "narrow" }).toUpperCase())}</i>`); for (let i = 0; i < lead; i++) c.push("<span></span>"); for (let i = 1; i <= len; i++) c.push(!off && i === n.getDate() ? `<b>${i}</b>` : `<span>${i}</span>`);
+  return { name: clkUp(clkDate(a, { month: "long", year: "numeric" })), rows: Math.ceil((lead + len) / 7), h: c.join("") };
+}
+/* its parts, for the place it has. It is made again only when its size, its face, the day or the language change; after that only the hands and the numbers move */
+function fitClk() {
+  const p = $("homeClk"); if (!p || !p.offsetParent || p.clientWidth < 40) return; const C = clkCf(), w = p.clientWidth, h = p.clientHeight, day = dstr(new Date()), still = clkStill(), key = [w, h, lang, JSON.stringify(C), day, still, getComputedStyle(document.documentElement).getPropertyValue("--fz"), document.fonts ? document.fonts.status : ""].join("|");
+  let k = p.querySelector(":scope > .ck"); if (k && p.__k === key) { clkTick(); return; } p.__k = key; if (!k) { k = document.createElement("div"); k.className = "ck"; p.prepend(k); } p.setAttribute("aria-label", clkName());
+  /* where the month goes, if it fits: next to the clock or under it, the one that leaves it larger */
+  const Mo = C.x.includes("cal") ? null : clkMonth(0), zz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fz")) || 1, nameH = 22 * zz, cellAt = (cw, ch) => Mo ? Math.min(cw / 7, (ch - nameH) / (Mo.rows + .85), 52) : 0;
+  const cs = w >= 330 && h >= 170 ? cellAt(Math.min((w - 32) * .55, 380), h - 28) : 0, cu = w >= 205 ? cellAt(w - 32, (h - 28) * .64) : 0, cell = Math.max(cs, cu), side = cell >= 24.5 && (cs > cu || (cs > cu * .9 && w > h * 1.4)), under = cell >= 24.5 && !side, mo = side || under ? Mo : null, d = new Date();
+  const wide = w >= 205 && !(side && w - 54 - cell * 7 < 280), tall = h >= 205 || side, low = !wide && h < 94 + 32 * zz, hands = C.f === "h" ? !low : C.f === "" && (wide || tall), nums = C.f !== "h" || low;      /* low: there is no room for the hands and the day, so it shows the numbers */
+  k.className = "ck" + (wide ? " wide" : "") + (side ? " side" : under ? " under" : "") + (!wide && tall ? " tall" : "");
+  k.innerHTML = `<button type="button" class="ckopen"></button><div class="cktop" aria-hidden="true">${hands ? clkFace(!C.x.includes("sec") && !still) : ""}<div class="ckx"><span class="ckw"></span>${nums ? '<span class="ckn"><b></b><small></small></span>' : ""}<span class="ckdd"></span></div></div>` + (mo ? `<div class="ckmo" aria-hidden="true"><em>${esc(mo.name)}</em><div class="ckcal">${mo.h}</div></div>` : "");
+  CK.m = -1; CK.d = day; clkTick(); const q = s => k.querySelector(s), top = q(".cktop"), x = q(".ckx"), f = q(".ckf"), nb = q(".ckn"), a = q(".ckw"), b = q(".ckdd"), pad = getComputedStyle(k), W = k.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight), H = k.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom), row = wide;
+  /* the month takes what it needs, and the clock the rest */
+  let topH = H, topW = W; if (mo) { k.style.setProperty("--cc", cell.toFixed(1) + "px"); if (side) topW = W - cell * 7 - 22; else topH = H - q(".ckmo em").offsetHeight - cell * (mo.rows + .85) - 12; }
+  const face = hands ? Math.min(row ? topW * (nums ? .42 : .5) : topW, row ? topH : nums ? topH - 84 * zz : topH - 32 * zz, 250) : 0; k.style.setProperty("--cf", Math.max(0, face).toFixed(1) + "px"); if (f && face < 34) f.remove();
+  const room = row && f && f.isConnected ? topW - face - 14 : topW, fits = e => e.scrollWidth <= Math.ceil(room) + .5, S = (el, l) => { el.style.fontSize = ""; for (const s of l) { el.textContent = clkUp(s); if (fits(el)) return; } el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * room / el.scrollWidth * 10) / 10 + "px"; }; x.style.maxWidth = room + "px";
+  /* the longest way of saying the day that fits in one line, and the numbers as large as they fit. In a big card the day grows with them */
+  const wd = o => clkDate(d, { weekday: o }), dm = o => clkDate(d, { day: "numeric", month: o }), all = o => clkDate(d, { weekday: "short", day: "numeric", month: o }), two = () => { S(a, [wd("long"), wd("short")]); S(b, [dm("long"), dm("short")]); }, big = v => k.style.setProperty("--ct", v.toFixed(1) + "px"), base = (wide ? 16.5 : 15) * zz; big(base); two();
+  if (nb) {
+    const max = row ? topH : topH - (f && f.isConnected ? face + 8 : 0); k.style.setProperty("--cn", "40px"); const by = room / Math.max(20, nb.scrollWidth) * 40, G = .21; let s = Math.min(by, row ? Math.max(74, face * .5) : 64, (max - a.offsetHeight - b.offsetHeight) / 1.02);
+    if (s * G > base) { s = Math.min(s, max / (1.02 + G * 2.6)); big(Math.max(base, s * G)); two(); } if (s < 26) { a.textContent = ""; S(b, [all("long"), all("short"), dm("short")]); s = Math.min(by, 64, (max - b.offsetHeight) / 1.02); } if (s < 18) { b.textContent = ""; s = Math.min(by, max / 1.05); } k.style.setProperty("--cn", Math.max(13, s).toFixed(1) + "px");
+  } else if (!row || topH < 60) { a.textContent = ""; S(b, [all("long"), all("short"), dm("short")]); }
+}
+/* the hands and the numbers. Once a second with the second hand, or once a minute without it, and only while it is on the screen */
+function clkTick() {
+  clearTimeout(CK.t); const p = $("homeClk"), k = p && p.querySelector(":scope > .ck"); if (!k || document.hidden || !p.offsetParent) return; const d = new Date(), t = +d, m = Math.floor(t / 6e4), s = k.querySelector(".cks");
+  if (CK.d !== dstr(d)) { fitClk(); return; }
+  if (m !== CK.m) { const C = clkCf(), T = clkTime(d, C), nb = k.querySelector(".ckn"), mn = d.getMinutes(), rot = (q, a) => { const e = k.querySelector(q); if (e) e.setAttribute("transform", `rotate(${a} 50 50)`); }, was = nb ? nb.textContent.length : 0;
+    if (CK.m < 0) CK.s0 = Math.floor(t / 1000) - d.getSeconds(); CK.m = m; rot(".ckm", mn * 6); rot(".ckh", (d.getHours() % 12) * 30 + mn / 2); if (nb) { nb.children[0].textContent = T.t; nb.children[1].textContent = T.s; }
+    k.querySelector(".ckopen").setAttribute("aria-label", T.t + (T.s ? " " + T.s : "") + ", " + clkDate(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + ". " + L4("Open the calendar", "Abrir el calendario", "Ouvrir le calendrier", "Abrir o calendário")); try { tick(); } catch (e) {} if (was && nb.textContent.length !== was) { p.__k = ""; requestAnimationFrame(fitClk); } }
+  if (s) s.style.transform = `rotate(${(Math.floor(t / 1000) - CK.s0) * 6}deg)`; CK.t = setTimeout(clkTick, s ? 1012 - t % 1000 : 60030 - t % 6e4);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) clkTick(); });
+/* its window: the month, and the ones before and after */
+let ckOff = 0;
+const clkWin = () => { const m = clkMonth(ckOff), d = new Date(), T = clkTime(d, clkCf()); return `<p class="cknow"><b>${esc(clkUp(clkDate(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" })))}</b><span>${esc(T.t + (T.s ? " " + T.s : ""))}</span></p><div class="cknav"><button type="button" class="ghost" data-ckgo="-1" aria-label="${esc(L4("The month before", "El mes anterior", "Le mois précédent", "O mês anterior"))}">‹</button><b aria-live="polite">${esc(m.name)}</b><button type="button" class="ghost" data-ckgo="1" aria-label="${esc(L4("The next month", "El mes siguiente", "Le mois suivant", "O próximo mês"))}">›</button></div><div class="ckcal" role="img" aria-label="${esc(m.name)}">${m.h}</div><div class="ckbts"${ckOff || (isAdmin(user) && !lay) ? "" : " hidden"}>${ckOff ? `<button type="button" class="ghost" data-ckgo="0">${esc(L4("Go back to today", "Volver a hoy", "Revenir à aujourd’hui", "Voltar para hoje"))}</button>` : ""}${isAdmin(user) ? `<button type="button" class="ghost" data-ckgo="edit"><i class=ico-edit aria-hidden=true></i> ${esc(L4("Change this card", "Cambiar esta tarjeta", "Modifier cette carte", "Mudar este cartão"))}</button>` : ""}</div>`; };
+document.addEventListener("click", e => {
+  const t = e.target; if (!t.closest) return; if (t.closest(".ckopen") && !lay && user) { ckOff = 0; webWin({ t: L4("Calendar", "Calendario", "Calendrier", "Calendário"), h: `<div class="ckwin">${clkWin()}</div>` }); return; }
+  const b = t.closest("[data-ckgo]"); if (b) { const g = b.dataset.ckgo; if (g === "edit") { webWinOff(); if (view !== "home") go("home"); layStart(); if (PG.at.clk !== undefined) pgGo(PG.at.clk, true); hedOpen("clk"); return; } ckOff = g === "0" ? 0 : ckOff + +g; const w = b.closest(".ckwin"); w.innerHTML = clkWin(); const n = w.querySelector(`[data-ckgo="${g === "0" ? "1" : g}"]`); if (n) n.focus({ preventScroll: true }); sfx("tap"); return; }
+  const c = t.closest("[data-ckf]"); if (c && lay) { const [k, v] = c.dataset.ckf.split(":"), K = clkSan(lay.k); K[k] = k === "h" ? +v : v; lay.k = K; fitClk(); hedDraw(); const n = document.querySelector(`[data-ckf="${c.dataset.ckf}"]`); if (n) n.focus({ preventScroll: true }); sfx("tap"); }
+});
+document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.ckx; if (!k || !lay) return; const K = clkSan(lay.k); K.x = K.x.filter(x => x !== k); if (!e.target.checked) K.x.push(k); lay.k = K; fitClk(); });
+/* what an Admin can change, in its window of Edit layout */
+function clkHed() {
+  const K = clkSan(lay.k), C = (g, l, v) => `<div class="chips">${l.map(([k, n]) => `<button type="button" data-ckf="${g}:${k}" aria-pressed="${String(k) === String(v)}">${esc(n)}</button>`).join("")}</div>`, X = (k, n) => `<label><input type="checkbox" data-ckx="${k}"${K.x.includes(k) ? "" : " checked"}> ${esc(n)}</label>`;
+  return [`<span class="hedl">${esc(L4("Face of the clock", "Cara del reloj", "Cadran", "Mostrador"))}</span>` + C("f", [["", L4("By itself", "Automática", "Automatique", "Automático")], ["n", L4("Numbers", "Números", "Chiffres", "Números")], ["h", L4("Hands", "Agujas", "Aiguilles", "Ponteiros")]], K.f) + `<span class="hedl">${esc(L4("Hours", "Horas", "Heures", "Horas"))}</span>` + C("h", [[12, L4("12 hours", "12 horas", "12 heures", "12 horas")], [24, L4("24 hours", "24 horas", "24 heures", "24 horas")]], clk24(K) ? 24 : 12),
+    `<span class="hedl">${esc(L4("When there is room", "Cuando hay espacio", "Quand il y a la place", "Quando há espaço"))}</span><div class="sumpick">${X("sec", L4("The second hand", "La aguja de los segundos", "L’aiguille des secondes", "O ponteiro dos segundos"))}${X("cal", L4("The whole month", "El mes completo", "Le mois entier", "O mês inteiro"))}</div>`];
+}
 /* pull the corner: it takes one more column or row each time the finger reaches the next one */
 let layRs = null;
 document.addEventListener("pointerdown", e => {
@@ -14629,6 +14833,69 @@ document.addEventListener("input", e => { if (e.target.id === "hedSum" && lay) {
 document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.sumk; if (!k || !lay) return; const s = sumSan(lay.s); s.x = s.x.filter(x => x !== k); if (!e.target.checked) s.x.push(k); lay.s = s; sumDraw(); });
 function sumDraw() { const p = $("homePanel"); if (!p) return; const keep = [...p.querySelectorAll(":scope > .lctl, :scope > .lsize")]; p.innerHTML = sumHTML(false); p.append(...keep); requestAnimationFrame(() => fitSum()); }
 
+/* ===== Version 8.7 · each item wears the color its photo has the most of: Medalla is gold, Coors is red. It shows on the Register and on Best sellers, instead of one color for the whole category.
+   White, gray and black don't count. A photo without colors, or an item without a photo, keeps the color of its category. An Admin can give any item another color, in its window (look.icol = { "category|item": "#rrggbb" }).
+   The color of each photo is worked out once on this device, from its small copy, and kept */
+const TNK = "indexpos-tints-v1", TN = { m: {}, q: [], on: 0, sv: 0 };
+try { const m = JSON.parse(localStorage.getItem(TNK) || "{}"); if (m && typeof m === "object") Object.keys(m).slice(-500).forEach(k => { if (/^[a-z0-9]{12,24}$/.test(k) && (m[k] === "" || okHex(m[k]))) TN.m[k] = m[k]; }); } catch (e) {}
+const tnKey = id => id.startsWith("data:") ? "d" + id.length.toString(36) + id.slice(-40).replace(/[^A-Za-z0-9]/g, "") : id;
+const tnOwn = (c, n) => { const m = look && look.icol, v = m && typeof m === "object" && !Array.isArray(m) ? m[picKey(c, n)] : ""; return okHex(v) ? v.toLowerCase() : ""; };
+/* the color of an item: its own one, the one of its photo or, if it has neither, the one of its category. The mark after it says it is its own, or which photo is being read, so it can change in place */
+function itemCol(c, n, base) {
+  const no = { c: base, at: "" }; try {
+    const own = tnOwn(c, n); if (own) return { c: own, at: " data-tint" }; const id = dvc.icl === "cat" ? "" : picId(c, n); if (!id) return no;
+    const k = tnKey(id), v = TN.m[k]; if (v === undefined) { tnAsk(k, id); return { c: base, at: ` data-tn="${k}"` }; } return v ? { c: v, at: " data-tint" } : no;
+  } catch (e) { return no; }
+}
+function tnAsk(k, id) { if (TN.q.some(x => x[0] === k)) return; TN.q.push([k, id, 0]); if (!TN.on) setTimeout(tnNext, 60); }
+function tnNext() {
+  const x = TN.q.find(q => !q[2]); if (!x || TN.on >= 3) return; x[2] = 1; TN.on++; const im = new Image(); if (!x[1].startsWith("data:")) im.crossOrigin = "anonymous"; im.decoding = "async";
+  const end = v => { TN.on--; TN.q = TN.q.filter(q => q !== x); if (v !== null) tnSet(x[0], v); tnNext(); };
+  im.onload = () => { let v = null; try { v = tintOf(im); } catch (e) {} end(v); }; im.onerror = () => { TN.on--; setTimeout(() => { TN.q = TN.q.filter(q => q !== x); }, 30000); tnNext(); }; im.src = picUrl(x[1]); tnNext();      /* without internet it is tried again later */
+}
+function tnSet(k, v) {
+  TN.m[k] = v; clearTimeout(TN.sv); TN.sv = setTimeout(() => { try { const o = {}; Object.keys(TN.m).filter(q => /^[a-z0-9]{12,24}$/.test(q)).slice(-500).forEach(q => { o[q] = TN.m[q]; }); localStorage.setItem(TNK, JSON.stringify(o)); } catch (e) {} }, 400);
+  const box = $("items"); if (box && box.__h) box.__h = box.__h.replace(new RegExp('style="--c:([^"]*)" data-tn="' + k + '"', "g"), (q, b) => 'style="--c:' + (v || b) + '"' + (v ? " data-tint" : ""));      /* so the next time it is drawn, nothing is made again */
+  document.querySelectorAll('[data-tn="' + k + '"]').forEach(e => { e.removeAttribute("data-tn"); if (v) { e.style.setProperty("--c", v); e.setAttribute("data-tint", ""); } }); const r = $("picCol"); if (r && picId(r.dataset.c, r.dataset.n) && tnKey(picId(r.dataset.c, r.dataset.n)) === k) colRowDraw();
+}
+/* the color that takes the most room in a photo, as it is seen on its button (the middle, 16 by 10). "" if it has none */
+function tintOf(im) {
+  const w = im.naturalWidth, h = im.naturalHeight, R = 1.6, sw = Math.min(w, h * R), sh = Math.min(h, w / R), W = 96, H = 60, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d", { willReadFrequently: true }); cx.imageSmoothingQuality = "high"; cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H); cx.drawImage(im, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, W, H);
+  return tintPx(cx.getImageData(0, 0, W, H).data);
+}
+const TN_B = 24;
+function tintPx(d) {
+  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }, N = new Float64Array(TN_B), S = Array.from({ length: TN_B }, () => [0, 0, 0, 0]); let all = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = lin(d[i]), g = lin(d[i + 1]), b = lin(d[i + 2]), l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    const L = .2104542553 * l + .793617785 * m - .0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s, C = Math.hypot(A, B), q = Math.max(0, Math.min(1, (C - .022) / .05)) * Math.max(0, Math.min(1, (L - .12) / .24)); if (!q) continue;      /* how far it is from gray, and from black: very dark letters look black, whatever color they have */
+    const k = Math.floor(((Math.atan2(B, A) / (2 * Math.PI)) + 1) % 1 * TN_B) % TN_B, o = S[k], z = q * C * C; N[k] += q; all += q; o[0] += L * z; o[1] += A * z; o[2] += B * z; o[3] += z;      /* its room says which color wins; the strongest parts say how it looks, not the edges, where it mixes with the white */
+  }
+  if (all < d.length / 4 * .02) return ""; let j = 0, top = -1; const at = i => (i + TN_B) % TN_B;
+  for (let i = 0; i < TN_B; i++) { const v = N[at(i - 1)] * .7 + N[i] + N[at(i + 1)] * .7; if (v > top) { top = v; j = i; } }
+  const I = [at(j - 1), j, at(j + 1)], n = I.reduce((t, i) => t + S[i][3], 0), a = [0, 1, 2].map(x => I.reduce((t, i) => t + S[i][x], 0) / n), C = Math.hypot(a[1], a[2]), H = (Math.atan2(a[2], a[1]) * 180 / Math.PI + 360) % 360;
+  /* seen on a dark button and on a light one: not too dark, not too pale, and never dull */
+  const L = Math.max(.52 + .1 * (1 - Math.min(1, C / .16)), Math.min(.8, a[0]));
+  return ofLch(L, Math.max(.085, Math.min(.2, C * (L > a[0] + .1 ? 1.25 : 1.05))), H);
+}
+/* in the window of an item: its color, and a way to pick another one */
+const colRowHTML = (c, n) => {
+  if (c === PIC_NEW) return ""; const own = tnOwn(c, n), id = picId(c, n), x = itemCol(c, n, catColor(c)).c, T = L4("Color on the Register", "Color en la caja", "Couleur à la caisse", "Cor no caixa");
+  return `<div class="picol" id="picCol" data-c="${esc(c)}" data-n="${esc(n)}">${colBox('data-icol="1"', okHex(x) ? x : "#6d7366", T + ": " + dn(n))}<span><b>${esc(T)}</b><small>${esc(own ? L4("Picked by you", "Escogido por ti", "Choisie par vous", "Escolhida por você") : id && dvc.icl !== "cat" ? L4("From its photo", "De su foto", "De sa photo", "Da sua foto") : L4("From its category", "De su categoría", "De sa catégorie", "Da sua categoria"))}</small></span>${own ? `<button type="button" class="ghost" data-icolx="1">${esc(id && dvc.icl !== "cat" ? L4("Back to the photo's", "Volver al de la foto", "Revenir à la photo", "Voltar à da foto") : L4("Back to the category's", "Volver al de la categoría", "Revenir à la catégorie", "Voltar à da categoria"))}</button>` : ""}</div>`;
+};
+function colRowDraw() { const r = $("picCol"); if (r) r.outerHTML = colRowHTML(r.dataset.c, r.dataset.n); }
+function icolSet(c, n, v) {
+  if (!isAdmin(user)) return; const m = { ...(isObj(look.icol) ? look.icol : {}) }; if (okHex(v)) m[picKey(c, n)] = v.toLowerCase(); else delete m[picKey(c, n)]; if (Object.keys(m).length) look.icol = m; else delete look.icol;
+  saveLook(); const box = $("items"); if (box) box.__h = null; try { renderItems(); } catch (e) {} colRowDraw();
+}
+document.addEventListener("change", e => { const t = e.target, r = t.dataset && t.dataset.icol && t.closest("#picCol"); if (!r) return; const { c, n } = r.dataset, was = tnOwn(c, n); icolSet(c, n, t.value); undoToast(L4("Color saved: ", "Color guardado: ", "Couleur enregistrée : ", "Cor salva: ") + dn(n), () => icolSet(c, n, was)); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-icolx]"), r = b && b.closest("#picCol"); if (r) { icolSet(r.dataset.c, r.dataset.n, ""); sfx("tap"); } });
+/* an item was renamed or moved: its color goes with it */
+function colRename(fc, fi, tc, ti) {
+  const m = look && look.icol; if (!isObj(m)) return; const nm = k => k.slice(0, k.indexOf("|")), o = { ...m }, cp = (a, b) => { if (o[a] && !o[b]) o[b] = o[a]; };
+  if (fi == null) Object.keys(m).filter(x => x.startsWith(fc + "|")).forEach(x => cp(x, tc + x.slice(fc.length))); else cp(picKey(fc, nm(fi)), picKey(tc, nm(ti))); if (JSON.stringify(o) !== JSON.stringify(m)) look.icol = o;
+}
 /* ===== Version 8.2 · pictures of the items. An Admin adds them here (Inventory, or the pencil of each website); the Register, the ordering page and the menu website show them.
    The phone makes two copies of each one, small and large, and sends them to the alerts server, which keeps them and gives them to anyone with their address. look.pics = { "category|item": its code } ===== */
 const PIC_NEW = "*new"; var picTmp = "", picNew = new Map();      /* picNew: the ones just added are shown from this phone, without waiting · picTmp: the one of an item that isn't saved yet */
@@ -14675,9 +14942,9 @@ let picBusy = "";
 const picBoxHTML = (c, n) => {
   const id = picId(c, n), wait = picBusy === picKey(c, n) ? `<div class="picwait" role="status">${L4("Uploading…", "Subiendo…", "Envoi…", "Enviando…")}</div>` : "";
   return `<div class="picbox" id="picBox" data-c="${esc(c)}" data-n="${esc(n)}">` + (id ? `<div class="pview on">${picImg(id, "", true)}${wait}</div><div class="picbts"><button type="button" class="ghost" data-pc="pick"><i class=ico-photo aria-hidden=true></i> ${L4("Change photo", "Cambiar foto", "Changer la photo", "Trocar foto")}</button><button type="button" class="ghost" data-pc="del">${L4("Remove", "Quitar", "Retirer", "Remover")}</button></div>`
-    : `<button type="button" class="pview" data-pc="pick"><span><i class=ico-photo aria-hidden=true></i>${L4("Add a photo", "Añadir una foto", "Ajouter une photo", "Adicionar uma foto")}<small>${L4("From your photos or the camera", "De tus fotos o de la cámara", "De vos photos ou de l’appareil", "Das suas fotos ou da câmera")}</small></span>${wait}</button>`) + `</div>`;
+    : `<button type="button" class="pview" data-pc="pick"><span><i class=ico-photo aria-hidden=true></i>${L4("Add a photo", "Añadir una foto", "Ajouter une photo", "Adicionar uma foto")}<small>${L4("From your photos or the camera", "De tus fotos o de la cámara", "De vos photos ou de l’appareil", "Das suas fotos ou da câmera")}</small></span>${wait}</button>`) + `</div>` + colRowHTML(c, n);
 };
-function picBoxDraw() { const b = $("picBox"); if (b) b.outerHTML = picBoxHTML(b.dataset.c, b.dataset.n); }
+function picBoxDraw() { const b = $("picBox"), r = $("picCol"); if (r) r.remove(); if (b) b.outerHTML = picBoxHTML(b.dataset.c, b.dataset.n); }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-pc]"); if (!b || !isAdmin(user)) return; const x = b.closest("[data-c][data-n]"), c = x.dataset.c, n = x.dataset.n, a = b.dataset.pc;
   if (a === "pick") picPick(c, n); else if (a === "win") { if (picId(c, n)) webWin({ t: dn(n), h: picBoxHTML(c, n) }); else picPick(c, n); }
@@ -14686,6 +14953,7 @@ document.addEventListener("click", e => {
 const picThumb = (c, n, act) => { const id = picId(c, n), t = id ? L4("Change the photo of ", "Cambiar la foto de ", "Changer la photo de ", "Trocar a foto de ") : L4("Add a photo of ", "Añadir una foto de ", "Ajouter une photo de ", "Adicionar uma foto de "); return `<button type="button" class="thumb${id ? " on" : ""}" data-pc="${act || "win"}" aria-label="${esc(t + dn(n))}" title="${esc(t + dn(n))}">${id ? picImg(id) : "<i class=ico-photo aria-hidden=true></i>"}</button>`; };
 /* an item was renamed or moved: its picture goes with it */
 function picRename(fc, fi, tc, ti) {
+  colRename(fc, fi, tc, ti);
   const m = look && look.pics; if (!m || typeof m !== "object") return; const nm = k => k.slice(0, k.indexOf("|")), o = { ...m }, cp = (a, b) => { if (o[a] && !o[b]) o[b] = o[a]; };
   if (fi == null) Object.keys(m).filter(x => x.startsWith(fc + "|")).forEach(x => cp(x, tc + x.slice(fc.length))); else cp(picKey(fc, nm(fi)), picKey(tc, nm(ti))); if (JSON.stringify(o) !== JSON.stringify(m)) look.pics = o;
 }
@@ -14950,6 +15218,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 8.7 · On the Register, each item has the main color of its photo, instead of one color for the whole category. To pick another one, open the item in Inventory. To go back to the color of the category: Display > Color of each item. Display is now at the top right, and your name, your role and the time are under the name of the place. The white bar that comes up at the bottom leaves when you slide it to a side. The Main Menu has a new card with the clock and the day: tap it to see the calendar, stretch it or change its face in Edit layout. In Cash Count, an Admin can delete a saved count: pick the reason, tap Next and confirm. It can't be restored, and the Activity log keeps who did it and why. The startup sound also plays by itself when you come back to the app.", "Versión 8.7 · En la Caja, cada artículo lleva el color principal de su foto, en vez de un solo color para toda la categoría. Para escoger otro, abre el artículo en Inventario. Para volver al color de la categoría: Pantalla > Color de cada artículo. Pantalla ahora está arriba a la derecha, y tu nombre, tu puesto y la hora van debajo del nombre del negocio. La barra blanca que sale abajo se va cuando la deslizas hacia un lado. El Menú Principal tiene una tarjeta nueva con el reloj y el día: tócala para ver el calendario, estírala o cámbiale la cara en Editar diseño. En Conteo de Caja, un Admin puede eliminar un conteo guardado: escoge la razón, toca Siguiente y confirma. No se puede restaurar, y el Registro de actividad guarda quién lo hizo y por qué. El sonido del inicio también sale por sí solo cuando vuelves a la app."),
     L2("Version 8.6.1 · The opening no longer has the “Tap for sound” button, and the startup sound comes every time. On an iPhone it comes with your first touch, because Apple keeps an app like this quiet until then. On other devices it plays by itself if they allow it.", "Versión 8.6.1 · El inicio ya no tiene el botón “Toca para oírlo”, y su sonido sale todas las veces. En un iPhone sale con tu primer toque, porque Apple deja callada una app como esta hasta ese momento. En los demás equipos suena por sí solo, si lo permiten."),
     L2("Version 8.6 · The opening has sound. In Personalization > Sounds you change its volume or turn it off. The search in Settings understands what you describe: write “color changing” and it asks if you mean Change the background color. It also finds what is on other screens, and the dishes of the menu. Colors have their own window: Done saves, Cancel leaves it as it was. 164 more icons for the buttons, by groups and with a search. The version shows at the bottom of the Main Menu: tap it to see what is new. Tap your account, at the bottom of the Main Menu, to see its data. It asks for the password of the account every time, so only you can open it; everyone else sees a few letters of it. Hold + or − on a line of the order to keep adding or taking off. In the cash count, No sales saves a day when nothing was sold in cash, and cash taken out of the drawer, like for buying beer, is written down with its reason so the count doesn’t come out short. A new device shows the front page at once.", "Versión 8.6 · El inicio tiene sonido. En Personalización > Sonidos le cambias el volumen o lo quitas. La búsqueda de Ajustes entiende lo que describes: escribe “función para cambiar colores” y te pregunta si quisiste decir Cambiar el color del fondo. También encuentra lo que está en otras pantallas y los platos del menú. Los colores tienen su propia ventana: Listo guarda y Cancelar lo deja como estaba. 164 íconos más para los botones, por grupos y con búsqueda. La versión sale abajo en el Menú Principal: tócala para ver lo nuevo. Toca tu cuenta, abajo en el Menú Principal, para ver sus datos. Pide la contraseña de la cuenta cada vez, así que solo tú puedes abrirla; los demás ven unas pocas letras. Aguanta + o − en una línea de la orden para seguir añadiendo o quitando. En el conteo de caja, Sin ventas guarda un día en que no se vendió nada en efectivo, y el efectivo que se saca de la caja, como para comprar cerveza, se anota con su razón para que el conteo no salga corto. Un equipo nuevo muestra la portada enseguida."),
     L2("Version 8.3 · A new screen, Settings, with everything that is not about looks: how the Main Menu and the bar are arranged, receipts, team, safety, this device, language and backups. It is a list: tap a line to open it. Personalization is now only for how the app looks and sounds: colors, letters, sounds and your text. The pages of the Main Menu arrange themselves like the ones of a phone: with 4, 6 or 9 buttons every page stays full, and what is under your sales card stays under it, whatever its size. To move a button, hold it a moment and drag it; a quick swipe turns the page. The colored circle opens its window with movement.", "Versión 8.3 · Una pantalla nueva, Ajustes, con todo lo que no es de apariencia: el orden del Menú Principal y de la barra, recibos, equipo, seguridad, este dispositivo, idioma y respaldos. Es una lista: toca una línea para abrirla. Personalización ahora es solo para cómo se ve y suena la app: colores, letra, sonidos y tu texto. Las páginas del Menú Principal se organizan solas como las de un teléfono: con 4, 6 o 9 botones cada página queda llena, y lo que va debajo de tu tarjeta de ventas se queda debajo, sea del tamaño que sea. Para mover un botón, mantenlo presionado un momento y arrástralo; si deslizas rápido, cambias de página. El círculo de color abre su ventana con movimiento."),
@@ -15915,7 +16184,7 @@ async function metaRun(id) {
             const bl = base.look, ml = pay.look, tl = cur.look, out = {}, clash = [];
             new Set([...Object.keys(bl), ...Object.keys(ml), ...Object.keys(tl)]).forEach(k => {
               const b = stable(bl[k]), m = stable(ml[k]), t = stable(tl[k]); let v = m === b ? tl[k] : ml[k];
-              if (m !== b && t !== b && m !== t) { if (k === "pics") { const B = bl[k] || {}, X = ml[k] || {}, Y = tl[k] || {}, o = {}; new Set([...Object.keys(B), ...Object.keys(X), ...Object.keys(Y)]).forEach(q => { const z = X[q] === B[q] ? Y[q] : X[q]; if (z !== undefined) o[q] = z; }); v = Object.keys(o).length ? o : undefined; } else clash.push(k); }      /* Version 8.2 · the photos: each item on its own */
+              if (m !== b && t !== b && m !== t) { if (k === "pics" || k === "icol") { const B = bl[k] || {}, X = ml[k] || {}, Y = tl[k] || {}, o = {}; new Set([...Object.keys(B), ...Object.keys(X), ...Object.keys(Y)]).forEach(q => { const z = X[q] === B[q] ? Y[q] : X[q]; if (z !== undefined) o[q] = z; }); v = Object.keys(o).length ? o : undefined; } else clash.push(k); }      /* Version 8.2 · the photos: each item on its own */
               if (v !== undefined) out[k] = v;
             });
             const d = { ...cur, look: out, version: cv + 1, updatedAt: Date.now() }, same = x => { const c = { ...x }; delete c.version; delete c.updatedAt; delete c.updatedBy; return stable(c); };
