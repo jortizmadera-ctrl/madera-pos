@@ -54,6 +54,7 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `404.html` | Search-engine and AI-crawler files, and a real "not found" page |
 | `sw.js` | Service worker for offline use. Bump its cache name when you change the app. |
 | `_redirects` | Sends `/order/…` to the ordering page (Cloudflare Pages) |
+| `signin/` | A small site of its own (Cloudflare Pages project `madera-pos`): it lends its address to Google's sign-in, so Google says `madera-pos.pages.dev` and not the name of the Firebase project. Publish it only if it changes |
 | `manifest.json`, `icon-*.png`, `pos-icon-*.png` | Install-to-home-screen settings and icons |
 | `alerts/` | The Worker behind phone alerts, the photos of the items, the order limit, error reports and the 5-minute check, and its database tables |
 | `tests/`, `.github/workflows/` | The tests, the two jobs GitHub runs by itself, and the one that builds the Android app |
