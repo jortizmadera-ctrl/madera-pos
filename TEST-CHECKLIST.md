@@ -33,11 +33,11 @@ Plain steps. Do these once before opening to real customers, and again after big
 - [ ] Run section B again at the end.
 
 ## E. Version 8.6 (3 minutes)
-- [ ] Close the app and open it again. While the logo plays, touch the screen once: it has sound. Its volume and the off button are in **Personalization**, **Sounds**.
+- [ ] Close the app and open it again. The logo has no button on it, and the startup sound comes: by itself or, on an iPhone, with your first touch. Its volume and the off button are in **Personalization**, **Sounds**.
 - [ ] In **Settings**, write "color changing" in the box at the top. It asks **Did you mean: Change the background color**. Tap it.
 - [ ] Tap the circle of the background, move the color and tap **Cancel**: nothing changed. Try again with **Done**: it is saved.
 - [ ] At the bottom of the Main Menu, tap **Account** and type the password of the account. It shows its data. Nobody else can open it without that password.
-- [ ] The version, like **v8.6**, is at the bottom of the Main Menu. Tap it to see what is new.
+- [ ] The version, like **v8.6.1**, is at the bottom of the Main Menu. Tap it to see what is new.
 
 ## If anything fails
 Write down what you tapped and what you saw, take a photo of the screen, and send it to Claude. Do not guess or retry in the middle of a rush.

@@ -1,12 +1,12 @@
-/* Version 8.6: the sound of the opening, the search that understands descriptions, the color window with Done, more icons, the version at the bottom, the private account window and the first screen of a new device. */
-import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { createRequire } from "node:module"; import { serve, browser, phone, enter, suite, until, world, cfg, POS } from "./lib/kit.mjs";
+/* Version 8.6: the sound of the opening (8.6.1: it always comes, and no button asks for it), the search that understands descriptions, the color window with Done, more icons, the version at the bottom, the private account window and the first screen of a new device. */
+import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { createRequire } from "node:module"; import { chromium } from "playwright"; import { serve, browser, phone, enter, suite, until, world, cfg, POS } from "./lib/kit.mjs";
 const MAD = cfg.app === "madera", S = suite("Version 8.6"), site = await serve(POS), b = await browser(), PW = "correct-horse";
 let x = await enter(b, site, { w: 402, cloud: world() }), { pg } = x; const txt = s => pg.locator(s).first().innerText(), W = ms => pg.waitForTimeout(ms);
 
 /* ---- the version ---- */
-await S.test("v8.6 is at the bottom of the Main Menu, and a tap opens what is new", async () => {
-  assert.equal(await pg.evaluate(() => APP_VER), "Version 8.6"); await x.go("home"); assert.equal(await txt("#verHome"), "v8.6"); await pg.locator("#verHome").click(); await until(() => pg.evaluate(() => { const d = document.querySelector("#hpBody [data-new]"); return d && d.open && /Version 8\.6/.test(d.textContent); }));
-  await pg.evaluate(() => document.querySelectorAll(".modal:not([hidden])").forEach(m => m.hidden = true)); await x.go("set"); assert.match(await txt(".setver"), /POS v8\.6/); assert.equal(await pg.evaluate(() => document.getElementById("verUser").textContent), "v8.6");
+await S.test("v8.6.1 is at the bottom of the Main Menu, and a tap opens what is new", async () => {
+  assert.equal(await pg.evaluate(() => APP_VER), "Version 8.6.1"); await x.go("home"); assert.equal(await txt("#verHome"), "v8.6.1"); await pg.locator("#verHome").click(); await until(() => pg.evaluate(() => { const d = document.querySelector("#hpBody [data-new]"); return d && d.open && /Version 8\.6\.1/.test(d.textContent); }));
+  await pg.evaluate(() => document.querySelectorAll(".modal:not([hidden])").forEach(m => m.hidden = true)); await x.go("set"); assert.match(await txt(".setver"), /POS v8\.6\.1/); assert.equal(await pg.evaluate(() => document.getElementById("verUser").textContent), "v8.6.1");
 });
 
 /* ---- the search ---- */
@@ -94,14 +94,38 @@ for (const [wide, dark] of [[false, false], [false, true], [true, false], [true,
 });
 
 /* ---- the opening ---- */
-await S.test("the opening: the first touch turns the sound on, the second one skips it, and neither presses what is behind", async () => {
-  const y = await phone(b, {}), p = y.pg; await y.c.addInitScript(() => { window.__clicks = []; document.addEventListener("click", e => { if (!(e.target.closest && e.target.closest("#splash"))) window.__clicks.push(e.target.id || e.target.tagName); }); }); await world().attach(y.c); await y.c.route(/madera-alerts/, r => r.abort());
-  await p.goto(site.url + "/"); await p.waitForSelector("#splash"); await p.waitForTimeout(700); const quiet = await p.evaluate(() => !!(window.ixAudio && ixAudio.state !== "running")); await p.touchscreen.tap(195, 420); if (quiet) { await until(() => p.evaluate(() => ixAudio.state === "running"), 3000, "for the sound"); assert.equal(await p.evaluate(() => !!document.getElementById("splash")), true); await p.touchscreen.tap(195, 420); }
-  await p.waitForFunction(() => !document.getElementById("splash"), null, { timeout: 2500 }); await p.waitForTimeout(500); assert.deepEqual(await p.evaluate(() => window.__clicks), []); assert.deepEqual(y.errors, []); await y.close();
+/* EAR writes down every sound of the opening when it is asked for, and every click that lands behind it. The browsers of these tests keep a page quiet until someone touches it, like an iPhone. */
+const EAR = () => { const L = window.__L = []; window.__clicks = []; let f; Object.defineProperty(window, "ixTune", { configurable: true, get: () => f, set(v) { f = (...a) => { const o = v(...a), w = {}; for (const k in o) w[k] = (...n) => { if (k !== "off") L.push(k); return o[k](...n); }; return w; }; } }); document.addEventListener("click", e => { if (!(e.target.closest && e.target.closest("#splash"))) window.__clicks.push(e.target.id || e.target.tagName); }); };
+const start = async (o = {}) => {
+  const y = await phone(o.b || b, { init: EAR }), p = y.pg; await world().attach(y.c); await y.c.route(/madera-alerts/, r => r.abort()); await p.goto(site.url + "/"); await p.waitForSelector("#splash");
+  return { p, ear: () => p.evaluate(() => window.__L.join(" ")), on: () => p.evaluate(() => !!window.ixAudio && ixAudio.state === "running"), up: () => p.evaluate(() => !!document.getElementById("splash")), tap: (at = 420) => p.touchscreen.tap(195, at), over: (ms = 20000) => p.waitForFunction(() => !document.getElementById("splash"), null, { timeout: ms }), end: async () => { assert.deepEqual(y.errors, []); await y.close(); } };
+};
+const SIGN = "wood up up up", woods = L => (L.match(/wood/g) || []).length;
+await S.test("the opening: no button on it, the first touch brings the sound, the second one skips it, and neither presses what is behind", async () => {
+  const s = await start(); await s.p.waitForTimeout(700); assert.equal(await s.p.locator("#spSnd, #splash .spsnd, #splash button").count(), 0); assert.doesNotMatch(await s.p.locator("#splash").innerText(), /sound/i);
+  if (!(await s.on())) { await s.tap(); await until(s.on, 3000, "for the sound"); assert.equal(await s.up(), true); }
+  await s.tap(); await s.over(2500); await until(async () => woods(await s.ear()), 3000, "for the startup sound"); await s.p.waitForTimeout(500); assert.equal(woods(await s.ear()), 1); assert.deepEqual(await s.p.evaluate(() => window.__clicks), []); await s.end();
 });
 await S.test("the opening ends by itself, and says its version", async () => {
-  const y = await phone(b, {}), p = y.pg; await world().attach(y.c); await y.c.route(/madera-alerts/, r => r.abort()); await p.goto(site.url + "/"); await p.waitForSelector("#splash"); assert.equal(await p.locator("#spVer").textContent(), "v8.6"); await p.waitForFunction(() => typeof window.ixOpening === "function");
-  await p.waitForFunction(() => !document.getElementById("splash"), null, { timeout: 20000 }); assert.deepEqual(y.errors, []); await y.close();
+  const s = await start(); assert.equal(await s.p.locator("#spVer").textContent(), "v8.6.1"); await s.p.waitForFunction(() => typeof window.ixOpening === "function"); await s.over(); await s.end();
+});
+await S.test("the startup sound always comes: if nobody touched the opening, with the first touch after it, and only once", async () => {
+  const s = await start(); await s.over(); if (!(await s.on())) { assert.equal(await s.ear(), ""); await s.tap(3); await until(async () => woods(await s.ear()), 4000, "for the startup sound"); assert.equal(await s.ear(), SIGN); }
+  await s.p.waitForTimeout(400); await s.tap(3); await s.p.waitForTimeout(900); assert.equal(woods(await s.ear()), 1); await s.end();
+});
+await S.test("a touch when the name is already made of wood still brings the wood", async () => {
+  const s = await start(); await s.p.waitForFunction(() => { const a = document.getElementById("spA"); return a && a.className === "wood"; }); if (!(await s.on())) { assert.equal(await s.ear(), ""); await s.tap(); await until(async () => woods(await s.ear()), 4000, "for the wood"); assert.match(await s.ear(), /^wood/); }
+  await s.over(); await s.p.waitForTimeout(300); assert.equal(woods(await s.ear()), 1); await s.end();
+});
+await S.test("turned off in Personalization, the next opening is quiet, and so is the first touch; turned on, it comes back", async () => {
+  const y = await enter(b, site, { cloud: world(), init: EAR }), p = y.pg, again = async () => { await p.evaluate(() => ["tbt-splash-seen", "indexpos-splash-seen"].forEach(k => sessionStorage.removeItem(k))); await p.reload(); await p.waitForSelector("#splash"); await p.waitForFunction(() => !document.getElementById("splash"), null, { timeout: 20000 }); await p.touchscreen.tap(195, 3); await p.waitForTimeout(900); return p.evaluate(() => window.__L.join(" ")); };
+  await y.go("set"); await p.evaluate(() => goCt("feel")); await p.waitForSelector("#fxOp"); assert.equal(await p.locator("#fxOp").isChecked(), true); await p.evaluate(() => document.getElementById("fxOp").click()); assert.equal(await p.evaluate(() => fx.op), false); assert.equal(await again(), "");
+  await p.evaluate(() => { fx.op = true; saveFx(); }); assert.equal(woods(await again()), 1); await p.evaluate(() => { fx.sfx = false; delete fx.op; saveFx(); }); assert.equal(woods(await again()), 1, "with the other sounds off, the opening keeps its own"); assert.deepEqual(y.errors, []); await y.close();
+});
+if (process.env.ENGINE !== "webkit") await S.test("where the device lets it, the opening sounds by itself, and skipping it brings the short sound", async () => {
+  const free = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"] });
+  let s = await start({ b: free }); await s.over(); const L = await s.ear(); assert.match(L, /wood .*up up up shine$/); assert.equal(woods(L), 1); await s.tap(3); await s.p.waitForTimeout(700); assert.equal(await s.ear(), L); await s.end();
+  s = await start({ b: free }); await until(s.on, 3000, "for the sound"); await s.p.waitForTimeout(300); await s.tap(); await s.over(2500); await s.p.waitForTimeout(500); assert.equal(woods(await s.ear()), 1); assert.deepEqual(await s.p.evaluate(() => window.__clicks), []); await s.end(); await free.close();
 });
 
 /* ---- the first screen of a new device ---- */
