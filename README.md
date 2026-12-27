@@ -56,8 +56,10 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | `_redirects` | Sends `/order/…` to the ordering page (Cloudflare Pages) |
 | `manifest.json`, `icon-*.png`, `pos-icon-*.png` | Install-to-home-screen settings and icons |
 | `alerts/` | The Worker behind phone alerts, the photos of the items, the order limit, error reports and the 5-minute check, and its database tables |
-| `tests/`, `.github/workflows/` | The tests, and the two jobs GitHub runs by itself |
-| `privacy.html`, `terms.html`, `refunds.html`, `cookies.html`, `accessibility.html`, `operator.html` | Legal and information pages, filled in from `config.js` |
+| `tests/`, `.github/workflows/` | The tests, the two jobs GitHub runs by itself, and the one that builds the Android app |
+| `privacy.html`, `terms.html`, `refunds.html`, `cookies.html`, `accessibility.html`, `delete-account.html`, `operator.html` | Legal and information pages, filled in from `config.js` |
+| `android/` | The Android app for Google Play: it opens the site full screen. See [The Android app](#the-android-app) |
+| `.well-known/assetlinks.json` | Tells Android that the app and the site have the same owner. Without it, the app shows a browser bar |
 | `SETUP.md` | Step-by-step guide to run your own copy |
 | `ROLLBACK.md` | How to go back to the last good version in one step |
 | `TEST-CHECKLIST.md` | Checks to run before relying on it in a real shop |
@@ -79,6 +81,16 @@ npm test
 ```
 
 One group only: `node run.mjs selling`.
+
+## The Android app
+
+`android/` is a small app that opens the site full screen in the phone's own browser engine (a [Trusted Web Activity](https://developer.chrome.com/docs/android/trusted-web-activity/)). What is published on the site shows up in the app by itself, so the app only needs a new file on Google Play when Google asks for a newer Android version or its icon or permissions change.
+
+- **Build it:** on GitHub, **Actions > Android app > Run workflow**. The files come out at the bottom of that run's page: `madera-pos.aab` for Google Play and `madera-pos.apk` to try on a phone. The same job opens the app on a virtual phone and leaves pictures of it.
+- **A new file for Google Play:** first add 1 to `versionCode` in `android/app/build.gradle`.
+- **The signing key:** it lives in this project's secrets (`ANDROID_KEYSTORE`, in base64, and `ANDROID_KEYSTORE_PASSWORD`), never in the files.
+- **The link with the site:** `.well-known/assetlinks.json` lists the fingerprint of the key that signs the app. Google Play signs it again with its own key, so that fingerprint goes in the list too (Play Console shows it under **App signing**).
+- **Your own copy:** change `applicationId`, the address of the site and the icons, and use your own key.
 
 ## Run your own copy
 

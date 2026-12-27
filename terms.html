@@ -97,7 +97,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <nav aria-label="Legal" id="nav"></nav>
 <script>
 (function () {
-  var C = window.INDEXPOS_CONFIG || {}, NAV = [["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"]], KEY = "indexpos-lang-v1", here = location.pathname.split("/").pop() || "terms.html";
+  var C = window.INDEXPOS_CONFIG || {}, NAV = [["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"], ["delete-account.html", "Delete your account", "Borrar tu cuenta"]], KEY = "indexpos-lang-v1", here = "terms.html";
   function lang() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return (v || navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"; }
   var missing = false;
   document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });

@@ -1,0 +1,36 @@
+// Madera POS for Android: it opens https://maderapos.pages.dev full screen, in the phone's own browser engine (a "Trusted Web Activity").
+// The app itself almost never changes: what is published on the website shows up here by itself.
+plugins { id "com.android.application" }
+
+android {
+    namespace = "com.maderapos.app"
+    compileSdk = 36
+    defaultConfig {
+        applicationId = "com.maderapos.app"      // its name inside Google Play. It can never change once it is published
+        minSdk = 24                              // Android 7, the oldest one the library works with
+        targetSdk = 36                           // Google Play asks for Android 16 (36) since August 31, 2026
+        versionCode = 1                          // one more each time a new file goes to Google Play
+        versionName = "1.0.0"
+    }
+    buildFeatures { resValues = true }
+    // the key and its password come from GitHub's secrets, never from a file of the project
+    def key = System.getenv("MADERA_KEYSTORE"), pass = System.getenv("MADERA_PASSWORD")
+    signingConfigs { if (key && pass) release { storeFile = file(key); storeType = "pkcs12"; storePassword = pass; keyAlias = "madera"; keyPassword = pass } }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            if (key && pass) signingConfig = signingConfigs.release
+            resValue "string", "launch_url", "https://maderapos.pages.dev/"
+        }
+        debug {      // only for the tests: the same app, but it opens a copy of the site that runs on the test computer
+            applicationIdSuffix = ".test"
+            resValue "string", "launch_url", "http://localhost:8080/"
+        }
+    }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    lint { abortOnError = false }
+}
+
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0" }

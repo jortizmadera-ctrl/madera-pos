@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.maderapos.app",
+      "sha256_cert_fingerprints": [
+        "61:B7:A5:DA:0F:AE:95:E9:4B:7F:5A:85:34:B7:84:35:40:F3:7F:F4:E0:E5:30:4F:62:B8:53:79:14:25:7C:B2"
+      ]
+    }
+  }
+]

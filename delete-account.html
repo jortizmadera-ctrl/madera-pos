@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete your account · Madera POS</title><meta name="description" content="How to delete your Madera POS account and its data: in the app, or by writing to us."><link rel="icon" href="pos-icon-512.png">
+<style>
+:root { color-scheme: light dark; --fg:#26130a; --muted:#5f4c40; --bg:#faf6f0; --panel:#fff; --line:#eadfd2; --accent:#2f6b34; }
+@media (prefers-color-scheme: dark) { :root { --fg:#fff6ea; --muted:#d9c4ae; --bg:#230b00; --panel:#2f1408; --line:#4d2c19; --accent:#7ccb80; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto; padding: 18px 18px 0; }
+.logo { font-weight: 800; font-size: 24px; letter-spacing: .03em; color: var(--fg); text-decoration: none; } .logo img { display: block; width: 198px; height: auto; } @media (prefers-color-scheme: light) { .logo img { filter: brightness(.9) saturate(1.2); } }
+button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
+main { max-width: 760px; margin: 12px auto 30px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; } h2 { font-size: 19px; margin: 26px 0 6px; }
+.upd { color: var(--muted); margin: 0 0 16px; } a { color: var(--accent); } li { margin: 4px 0; }
+.f.miss { background: #fde68a; color: #111; border-radius: 4px; padding: 0 4px; }
+.draft { background: #fef3c7; color: #111; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
+nav { max-width: 760px; margin: 0 auto 40px; padding: 0 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 700; text-decoration: none; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; } .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border-radius: 12px; font-weight: 700; text-decoration: none; background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn { color: #102011; } }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+ol { padding-left: 24px; } ol li { margin: 8px 0; padding-left: 4px; }
+[hidden] { display: none !important; }
+</style>
+<script src="config.js"></script></head>
+<body>
+<header><a class="logo" href="./" aria-label="Madera POS"><img src="logo-wood.webp" alt="" width="198" height="26"></a><button type="button" id="lang"></button></header>
+<main>
+<div class="draft" id="draft" hidden></div>
+<article lang="en" id="en"><h1>Delete your Madera POS account</h1><p class="upd">Madera POS is run by <span class="f" data-f="operator">[operator]</span>. You can delete your account and its data yourself, or ask us to do it.</p>
+<h2>Do it yourself, in the app</h2>
+<ol>
+<li>Open Madera POS, on the web or in the Android app, and sign in.</li>
+<li>If you own a business, delete it first: open it, tap <b>Business</b> at the bottom of the screen, and then <b>Delete business…</b> Do the same with each business you own.</li>
+<li>On the Welcome screen, or at the end of the Business window, tap <b>Delete my account…</b></li>
+<li>Confirm with your password or with Google, and tap <b>Delete my account for good</b>.</li>
+</ol>
+<p>It is erased at that moment, and it can't be undone.</p>
+<div class="btns"><a class="btn" href="./">Open Madera POS</a></div>
+<h2>Or ask us to do it</h2>
+<p>If you can't sign in, write to us from the email you use in Madera POS. We check that it's you and delete your account and its data within 30 days.</p>
+<div class="btns"><a class="btn" data-mail="en" href="#">Write the email</a></div>
+<p><span class="f" data-f="contactEmail">[contact email]</span></p>
+<h2>What is deleted</h2>
+<ul>
+<li><b>Your account:</b> your name, your email and the way you sign in.</li>
+<li><b>Each business you delete:</b> its details, orders, recorded payments, menu and photos, employees, PINs, time clock, stock, settings, online orders, backups and codes.</li>
+</ul>
+<h2>What is kept</h2>
+<ul>
+<li>The date your free period ends, with no name or email. This one stays.</li>
+<li>The orders and records of a business you worked in but don't own. They belong to that business.</li>
+<li>Anything the law requires us to keep, only for as long as it requires, and the standard technical logs that Google Firebase and Cloudflare keep for a limited time.</li>
+</ul>
+<h2>Delete only a part</h2>
+<ul>
+<li><b>One business, and keep your account:</b> follow step 2 only.</li>
+<li><b>A person or a device of your business:</b> open Business and tap <b>Remove</b> next to its name.</li>
+<li><b>Anything else:</b> write to us and say what to delete. It also takes 30 days at most.</li>
+</ul>
+<h2>If you ordered from a restaurant (Madera Pickup)</h2>
+<p>On the restaurant's ordering page, sign in, open your account at the top and tap <b>Delete my account</b>. That erases your name, phone and list of recent orders. Orders you already sent stay at the restaurant, like any order.</p>
+</article>
+<article lang="es" id="es" hidden><h1>Borra tu cuenta de Madera POS</h1><p class="upd">Madera POS lo administra <span class="f" data-f="operator">[operator]</span>. Puedes borrar tu cuenta y sus datos tú mismo, o pedirnos que lo hagamos.</p>
+<h2>Hazlo tú, en la app</h2>
+<ol>
+<li>Abre Madera POS, en la web o en la app de Android, y entra a tu cuenta.</li>
+<li>Si eres dueño de un negocio, bórralo primero: ábrelo, toca <b>Negocio</b> al final de la pantalla y luego <b>Borrar negocio…</b> Haz lo mismo con cada negocio que tengas.</li>
+<li>En la pantalla de bienvenida, o al final de la ventana Negocio, toca <b>Borrar mi cuenta…</b></li>
+<li>Confirma con tu contraseña o con Google, y toca <b>Borrar mi cuenta para siempre</b>.</li>
+</ol>
+<p>Se borra en ese momento y no se puede deshacer.</p>
+<div class="btns"><a class="btn" href="./">Abrir Madera POS</a></div>
+<h2>O pídenos que lo hagamos</h2>
+<p>Si no puedes entrar, escríbenos desde el correo que usas en Madera POS. Verificamos que eres tú y borramos tu cuenta y sus datos en un máximo de 30 días.</p>
+<div class="btns"><a class="btn" data-mail="es" href="#">Escribir el correo</a></div>
+<p><span class="f" data-f="contactEmail">[contact email]</span></p>
+<h2>Qué se borra</h2>
+<ul>
+<li><b>Tu cuenta:</b> tu nombre, tu correo y tu forma de entrar.</li>
+<li><b>Cada negocio que borres:</b> sus datos, órdenes, pagos registrados, menú y fotos, empleados, PIN, ponches, inventario, ajustes, órdenes en línea, respaldos y códigos.</li>
+</ul>
+<h2>Qué se guarda</h2>
+<ul>
+<li>La fecha en que termina tu periodo gratis, sin nombre ni correo. Ese dato se queda.</li>
+<li>Las órdenes y los registros de un negocio donde trabajaste pero que no es tuyo. Son de ese negocio.</li>
+<li>Lo que la ley nos exija guardar, solo por el tiempo que lo exija, y los registros técnicos normales que Google Firebase y Cloudflare guardan por un tiempo limitado.</li>
+</ul>
+<h2>Borrar solo una parte</h2>
+<ul>
+<li><b>Un negocio, y quedarte con tu cuenta:</b> haz solo el paso 2.</li>
+<li><b>Una persona o un equipo de tu negocio:</b> abre Negocio y toca <b>Quitar</b> al lado de su nombre.</li>
+<li><b>Cualquier otra cosa:</b> escríbenos y dinos qué borrar. También toma 30 días como máximo.</li>
+</ul>
+<h2>Si ordenaste en un restaurante (Madera Pickup)</h2>
+<p>En la página para ordenar del restaurante, entra, abre tu cuenta arriba y toca <b>Borrar mi cuenta</b>. Eso borra tu nombre, tu teléfono y la lista de tus órdenes recientes. Las órdenes que ya enviaste se quedan en el restaurante, como cualquier orden.</p>
+</article>
+</main>
+<nav aria-label="Legal" id="nav"></nav>
+<script>
+(function () {
+  var C = window.INDEXPOS_CONFIG || {}, NAV = [["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"], ["delete-account.html", "Delete your account", "Borrar tu cuenta"]], KEY = "indexpos-lang-v1", here = "delete-account.html";
+  function lang() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return (v || navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"; }
+  // the email, already written: only the blanks are left to fill in
+  var MAIL = { en: ["Delete my Madera POS account", "Please delete my Madera POS account and its data.\n\nEmail I use in Madera POS: \nName of my business, if I have one: \n"], es: ["Borrar mi cuenta de Madera POS", "Por favor, borren mi cuenta de Madera POS y sus datos.\n\nCorreo que uso en Madera POS: \nNombre de mi negocio, si tengo uno: \n"] };
+  document.querySelectorAll("[data-mail]").forEach(function (a) { var m = MAIL[a.dataset.mail]; if (C.contactEmail) a.href = "mailto:" + String(C.contactEmail).replace(/[^\w.@+-]/g, "") + "?subject=" + encodeURIComponent(m[0]) + "&body=" + encodeURIComponent(m[1].replace(/\n/g, "\r\n")); else a.parentNode.hidden = true; });
+  var missing = false;
+  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });
+  function paint() {
+    var l = lang(), es = l === "es";
+    document.documentElement.lang = l;
+    document.getElementById("en").hidden = es; document.getElementById("es").hidden = !es;
+    var b = document.getElementById("lang"); b.textContent = es ? "English" : "Español"; b.lang = es ? "en" : "es";
+    document.title = (es ? "Borra tu cuenta" : "Delete your account") + " · Madera POS";
+    document.getElementById("nav").innerHTML = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : "") + ">" + (es ? n[2] : n[1]) + "</a>"; }).join("");
+    var d = document.getElementById("draft"); d.hidden = !missing;
+    d.textContent = es ? "Borrador: faltan los datos marcados en amarillo (se llenan en config.js). Que un abogado de Puerto Rico lo revise antes de usarlo con negocios." : "Draft: the details marked in yellow are missing (they are filled in from config.js). Have a Puerto Rico lawyer review this before businesses use it.";
+  }
+  document.getElementById("lang").onclick = function () { try { localStorage.setItem(KEY, lang() === "es" ? "en" : "es"); } catch (e) {} paint(); };
+  paint();
+})();
+</script>
+</body></html>
