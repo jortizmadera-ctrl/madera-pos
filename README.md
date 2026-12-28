@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.7 (2026-12-27) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.8 (2026-12-27) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -58,6 +58,7 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | `manifest.json`, `icon-*.png`, `pos-icon-*.png` | Install-to-home-screen settings and icons |
 | `alerts/` | The Worker behind phone alerts, the photos of the items, the order limit, error reports and the 5-minute check, and its database tables |
 | `tests/`, `.github/workflows/` | The tests, the two jobs GitHub runs by itself, and the one that builds the Android app |
+| `about.html` | What Madera POS is, in plain words: the home page for Google's review of the sign-in |
 | `privacy.html`, `terms.html`, `refunds.html`, `cookies.html`, `accessibility.html`, `delete-account.html`, `operator.html` | Legal and information pages, filled in from `config.js` |
 | `android/` | The Android app for Google Play: it opens the site full screen. See [The Android app](#the-android-app) |
 | `.well-known/assetlinks.json` | Tells Android that the app and the site have the same owner. Without it, the app shows a browser bar |

@@ -5,8 +5,8 @@ let x = await enter(b, site, { w: 402, cloud: world() }), { pg } = x; const txt 
 
 /* ---- the version ---- */
 await S.test("the version is at the bottom of the Main Menu, and a tap opens what is new", async () => {
-  assert.equal(await pg.evaluate(() => APP_VER), "Version 8.7"); await x.go("home"); assert.equal(await txt("#verHome"), "v8.7"); await pg.locator("#verHome").click(); await until(() => pg.evaluate(() => { const d = document.querySelector("#hpBody [data-new]"); return d && d.open && /Version 8\.7/.test(d.textContent); }));
-  await pg.evaluate(() => document.querySelectorAll(".modal:not([hidden])").forEach(m => m.hidden = true)); await x.go("set"); assert.match(await txt(".setver"), /POS v8\.7/); assert.equal(await pg.evaluate(() => document.getElementById("verUser").textContent), "v8.7");
+  assert.equal(await pg.evaluate(() => APP_VER), "Version 8.8"); await x.go("home"); assert.equal(await txt("#verHome"), "v8.8"); await pg.locator("#verHome").click(); await until(() => pg.evaluate(() => { const d = document.querySelector("#hpBody [data-new]"); return d && d.open && /Version 8\.8/.test(d.textContent); }));
+  await pg.evaluate(() => document.querySelectorAll(".modal:not([hidden])").forEach(m => m.hidden = true)); await x.go("set"); assert.match(await txt(".setver"), /POS v8\.8/); assert.equal(await pg.evaluate(() => document.getElementById("verUser").textContent), "v8.8");
 });
 
 /* ---- the search ---- */
@@ -107,7 +107,7 @@ await S.test("the opening: no button on it, the first touch brings the sound, th
   await s.tap(); await s.over(2500); await until(async () => woods(await s.ear()), 3000, "for the startup sound"); await s.p.waitForTimeout(500); assert.equal(woods(await s.ear()), 1); assert.deepEqual(await s.p.evaluate(() => window.__clicks), []); await s.end();
 });
 await S.test("the opening ends by itself, and says its version", async () => {
-  const s = await start(); assert.equal(await s.p.locator("#spVer").textContent(), "v8.7"); await s.p.waitForFunction(() => typeof window.ixOpening === "function"); await s.over(); await s.end();
+  const s = await start(); assert.equal(await s.p.locator("#spVer").textContent(), "v8.8"); await s.p.waitForFunction(() => typeof window.ixOpening === "function"); await s.over(); await s.end();
 });
 await S.test("the startup sound always comes: if nobody touched the opening, with the first touch after it, and only once", async () => {
   const s = await start(); await s.over(); if (!(await s.on())) { assert.equal(await s.ear(), ""); await s.tap(3); await until(async () => woods(await s.ear()), 4000, "for the startup sound"); assert.equal(await s.ear(), SIGN); }

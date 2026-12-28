@@ -19,7 +19,7 @@
    Version 8.2 · the pictures of the items on the menu (kept in SUBS, with a line for each one in the table "pics"):
    - POST /pic       a form with p, b, t, dev, l (the picture) and s (the small one)  a device of the business adds a picture and gets its code
    - GET  /pic/m/<business>/<code>  or  /pic/t/tbt/<code>  the picture (with -s at the end, the small one). Anyone can see it, like the menu
-   - POST /pic-wipe  {p, b, t}   the owner of a business that was deleted erases its pictures
+   - POST /pic-wipe  {p, b, t}   the owner of a business that was deleted erases its pictures and, with the last ones, the list of devices that had its alerts and its error reports
    The message always comes from the order's real status in Firebase, so a call to /notify can't send made-up text.
    Settings it needs in Cloudflare: SUBS (a KV store), DB (a D1 database made with schema.sql), HOME_BIZ (the id of the business that belongs to
    whoever runs Madera POS), a Cron Trigger every 5 minutes, the compatibility flag global_fetch_strictly_public (without it Cloudflare doesn't let
@@ -374,6 +374,7 @@ async function picWipe(req, env) {
   const l = (await env.DB.prepare("SELECT id FROM pics WHERE b = ?1 ORDER BY t LIMIT 20").bind("m:" + b).all()).results;
   for (const x of l) await Promise.all([env.SUBS.delete(picKV("m", b, x.id)), env.SUBS.delete(picKV("m", b, x.id) + "-s")]);
   if (l.length) await env.DB.batch(l.map(x => env.DB.prepare("DELETE FROM pics WHERE id = ?1").bind(x.id)));
+  if (l.length < 20) { await env.SUBS.delete(posKey("m", b)); await env.DB.batch(["errs", "hits"].map(x => env.DB.prepare(`DELETE FROM ${x} WHERE b = ?1`).bind("m:" + b))); }      /* Version 8.8 · nothing of it stays here */
   return out(req, 200, { gone: l.length, more: l.length === 20 });
 }
 

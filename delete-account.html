@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto; padding: 18px 18px 0; }
-.logo { font-weight: 800; font-size: 24px; letter-spacing: .03em; color: var(--fg); text-decoration: none; } .logo img { display: block; width: 198px; height: auto; } @media (prefers-color-scheme: light) { .logo img { filter: brightness(.9) saturate(1.2); } }
+.logo { font-weight: 800; font-size: 24px; letter-spacing: .03em; color: var(--fg); text-decoration: none; } .logo { min-width: 0; } .logo img { display: block; width: 198px; max-width: 100%; height: auto; } @media (prefers-color-scheme: light) { .logo img { filter: brightness(.9) saturate(1.2); } }
 button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
 main { max-width: 760px; margin: 12px auto 30px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
 h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; } h2 { font-size: 19px; margin: 26px 0 6px; }
@@ -44,7 +44,7 @@ ol { padding-left: 24px; } ol li { margin: 8px 0; padding-left: 4px; }
 <h2>What is deleted</h2>
 <ul>
 <li><b>Your account:</b> your name, your email and the way you sign in.</li>
-<li><b>Each business you delete:</b> its details, orders, recorded payments, menu and photos, employees, PINs, time clock, stock, settings, online orders, backups and codes.</li>
+<li><b>Each business you delete:</b> its details, orders, recorded payments, menu and photos, employees, PINs, time clock, stock, settings, online orders, backups, codes, the list of devices that had its alerts, and its error reports.</li>
 </ul>
 <h2>What is kept</h2>
 <ul>
@@ -59,7 +59,7 @@ ol { padding-left: 24px; } ol li { margin: 8px 0; padding-left: 4px; }
 <li><b>Anything else:</b> write to us and say what to delete. It also takes 30 days at most.</li>
 </ul>
 <h2>If you ordered from a restaurant (Madera Pickup)</h2>
-<p>On the restaurant's ordering page, sign in, open your account at the top and tap <b>Delete my account</b>. That erases your name, phone and list of recent orders. Orders you already sent stay at the restaurant, like any order.</p>
+<p>On the restaurant's ordering page, sign in, open your account at the top and tap <b>Delete my account</b>. That erases your name, your phone number, your list of recent orders, and what that phone remembered of you. Orders you already sent stay at the restaurant, like any order.</p>
 </article>
 <article lang="es" id="es" hidden><h1>Borra tu cuenta de Madera POS</h1><p class="upd">Madera POS lo administra <span class="f" data-f="operator">[operator]</span>. Puedes borrar tu cuenta y sus datos tú mismo, o pedirnos que lo hagamos.</p>
 <h2>Hazlo tú, en la app</h2>
@@ -78,7 +78,7 @@ ol { padding-left: 24px; } ol li { margin: 8px 0; padding-left: 4px; }
 <h2>Qué se borra</h2>
 <ul>
 <li><b>Tu cuenta:</b> tu nombre, tu correo y tu forma de entrar.</li>
-<li><b>Cada negocio que borres:</b> sus datos, órdenes, pagos registrados, menú y fotos, empleados, PIN, ponches, inventario, ajustes, órdenes en línea, respaldos y códigos.</li>
+<li><b>Cada negocio que borres:</b> sus datos, órdenes, pagos registrados, menú y fotos, empleados, PIN, ponches, inventario, ajustes, órdenes en línea, respaldos, códigos, la lista de equipos que tenían sus alertas y sus reportes de errores.</li>
 </ul>
 <h2>Qué se guarda</h2>
 <ul>
@@ -93,13 +93,13 @@ ol { padding-left: 24px; } ol li { margin: 8px 0; padding-left: 4px; }
 <li><b>Cualquier otra cosa:</b> escríbenos y dinos qué borrar. También toma 30 días como máximo.</li>
 </ul>
 <h2>Si ordenaste en un restaurante (Madera Pickup)</h2>
-<p>En la página para ordenar del restaurante, entra, abre tu cuenta arriba y toca <b>Borrar mi cuenta</b>. Eso borra tu nombre, tu teléfono y la lista de tus órdenes recientes. Las órdenes que ya enviaste se quedan en el restaurante, como cualquier orden.</p>
+<p>En la página para ordenar del restaurante, entra, abre tu cuenta arriba y toca <b>Borrar mi cuenta</b>. Eso borra tu nombre, tu número de teléfono, la lista de tus órdenes recientes y lo que ese teléfono recordaba de ti. Las órdenes que ya enviaste se quedan en el restaurante, como cualquier orden.</p>
 </article>
 </main>
 <nav aria-label="Legal" id="nav"></nav>
 <script>
 (function () {
-  var C = window.INDEXPOS_CONFIG || {}, NAV = [["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"], ["delete-account.html", "Delete your account", "Borrar tu cuenta"]], KEY = "indexpos-lang-v1", here = "delete-account.html";
+  var C = window.INDEXPOS_CONFIG || {}, NAV = [["about.html", "About", "Acerca de"], ["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"], ["delete-account.html", "Delete your account", "Borrar tu cuenta"]], KEY = "indexpos-lang-v1", here = "delete-account.html";
   function lang() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return (v || navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"; }
   // the email, already written: only the blanks are left to fill in
   var MAIL = { en: ["Delete my Madera POS account", "Please delete my Madera POS account and its data.\n\nEmail I use in Madera POS: \nName of my business, if I have one: \n"], es: ["Borrar mi cuenta de Madera POS", "Por favor, borren mi cuenta de Madera POS y sus datos.\n\nCorreo que uso en Madera POS: \nNombre de mi negocio, si tengo uno: \n"] };

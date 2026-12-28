@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto; padding: 18px 18px 0; }
-.logo { font-weight: 800; font-size: 24px; letter-spacing: .03em; color: var(--fg); text-decoration: none; } .logo img { display: block; width: 198px; height: auto; } @media (prefers-color-scheme: light) { .logo img { filter: brightness(.9) saturate(1.2); } }
+.logo { font-weight: 800; font-size: 24px; letter-spacing: .03em; color: var(--fg); text-decoration: none; } .logo { min-width: 0; } .logo img { display: block; width: 198px; max-width: 100%; height: auto; } @media (prefers-color-scheme: light) { .logo img { filter: brightness(.9) saturate(1.2); } }
 button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
 main { max-width: 760px; margin: 12px auto 30px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
 h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; } h2 { font-size: 19px; margin: 26px 0 6px; }
@@ -38,8 +38,22 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <p>Madera POS does not request Social Security numbers, run ads, perform ad tracking, or sell or rent data.</p>
 <h2>Why we use it</h2>
 <p>Solely to authenticate users, sync orders across devices, support offline operation, generate reports, maintain backups, and send essential account emails (for example, password resets or verification).</p>
-<h2>Service providers and disclosures</h2>
-<p>We rely on Google Firebase (sign-in and database), Cloudflare (hosting and Stripe notices), Stripe (plan payments), optional Apple or Google sign-in, and any integrations you turn on (such as nightly summary emails or WhatsApp receipts). Providers may process data outside Puerto Rico, including elsewhere in the United States, under their own security commitments. We disclose data otherwise only when required by law.</p>
+<h2 id="where">Where your data goes</h2>
+<p>This is the whole list. Each company gets only what its part needs, and nobody else gets your data.</p>
+<ul>
+<li><b>Google Firebase</b> (sign-in and database): keeps the accounts, the businesses, and everything the POS saves.</li>
+<li><b>Google or Apple sign-in</b>, only if you use it: tells us your name, your email address, and a code for your account.</li>
+<li><b>Cloudflare</b> (the app's pages and the alerts service): serves the app and keeps the photos of the menu, the notification addresses, the error reports, and the code that stops fake orders.</li>
+<li><b>Apple, Google, Mozilla, or Microsoft</b> (notifications), only if you turn alerts on: each alert reaches your phone through the company that makes its browser. The text travels encrypted, so they can't read it.</li>
+<li><b>Google Fonts:</b> your browser downloads the lettering of the app from Google, which sees the address of your connection and the kind of browser. No business data is sent.</li>
+<li><b>Stripe</b> (plan payments), only if you buy a plan: your email address, a code for your business, and the card, which you type on Stripe's own page. We never see the card.</li>
+<li><b>Formspree</b>, only if you turn on the summary by email: the text of that summary, with the parts you left on, such as totals and employees' names and hours.</li>
+<li><b>WhatsApp, text messages, or your email app (Gmail on a computer)</b>, only when you tap to send something: the receipt, schedule, or invitation opens there with the phone number or email you typed. You are the one who sends it.</li>
+<li><b>Google Maps</b>, only when a customer taps the address on your ordering page.</li>
+</ul>
+<p>Madera POS doesn't use Google Analytics or any other analytics, advertising networks, or artificial intelligence services such as OpenAI. These companies may process data outside Puerto Rico, including elsewhere in the United States, under their own security commitments. Apart from this list, we disclose data only when the law requires it.</p>
+<h2 id="google">If you sign in with Google</h2>
+<p>Google gives us your name, your email address, the address of your profile picture, and a code for your account. We use the name and the email only to sign you in, to show whose account it is, and to write to you about it. We don't use the picture. We don't ask for your Gmail, contacts, files, or anything else in your Google account, and we don't sell this information or use it for ads. It is kept until you delete your Madera POS account. You can also remove the connection in your Google Account, under Third-party apps and services.</p>
 <h2>Business separation and open-source code</h2>
 <p>Each business's data is kept separate and is accessible only to accounts added by that business. The Firebase web settings in the public GitHub repository are public by design; actual data access is governed by sign-in and server-side Firebase access rules. The public code never contains any business's data, orders, accounts, or passwords.</p>
 <h2>Staff information</h2>
@@ -66,8 +80,22 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <p>Madera POS no solicita números de Seguro Social, no muestra anuncios, no rastrea con fines publicitarios y no vende ni alquila datos.</p>
 <h2>Para qué lo usamos</h2>
 <p>Únicamente para autenticar usuarios, sincronizar órdenes entre equipos, operar sin conexión, generar reportes, conservar respaldos y enviar correos esenciales de cuenta (por ejemplo, para restablecer contraseñas o verificar correos).</p>
-<h2>Proveedores y divulgaciones</h2>
-<p>Usamos Google Firebase (entrada y base de datos), Cloudflare (alojamiento y avisos de Stripe), Stripe (cobros de planes), acceso opcional de Apple o Google y los servicios que tú actives (como correo de resumen nocturno o recibos por WhatsApp). Los proveedores pueden procesar datos fuera de Puerto Rico, incluso en otras partes de Estados Unidos, bajo sus propios compromisos de seguridad. Fuera de eso, solo divulgamos datos si la ley lo exige.</p>
+<h2 id="adonde">A dónde van tus datos</h2>
+<p>Esta es la lista completa. Cada compañía recibe solo lo que su parte necesita, y nadie más recibe tus datos.</p>
+<ul>
+<li><b>Google Firebase</b> (entrada y base de datos): guarda las cuentas, los negocios y todo lo que el POS guarda.</li>
+<li><b>Entrada con Google o Apple</b>, solo si la usas: nos dice tu nombre, tu correo electrónico y un código de tu cuenta.</li>
+<li><b>Cloudflare</b> (las páginas de la app y el servicio de alertas): sirve la app y guarda las fotos del menú, las direcciones de notificaciones, los reportes de errores y el código que frena las órdenes falsas.</li>
+<li><b>Apple, Google, Mozilla o Microsoft</b> (notificaciones), solo si activas las alertas: cada alerta llega a tu teléfono a través de la compañía que hace su navegador. El texto viaja cifrado, así que no lo pueden leer.</li>
+<li><b>Google Fonts:</b> tu navegador baja las letras de la app desde Google, que ve la dirección de tu conexión y el tipo de navegador. No se envía ningún dato del negocio.</li>
+<li><b>Stripe</b> (cobros de planes), solo si compras un plan: tu correo, un código de tu negocio y la tarjeta, que escribes en la página de Stripe. Nosotros nunca vemos la tarjeta.</li>
+<li><b>Formspree</b>, solo si activas el resumen por correo: el texto de ese resumen, con las partes que dejaste encendidas, como los totales y los nombres y horas de los empleados.</li>
+<li><b>WhatsApp, mensajes de texto o tu app de correo (Gmail en una computadora)</b>, solo cuando tocas para enviar algo: el recibo, el horario o la invitación se abre allí con el teléfono o el correo que escribiste. Quien lo envía eres tú.</li>
+<li><b>Google Maps</b>, solo cuando un cliente toca la dirección en tu página para ordenar.</li>
+</ul>
+<p>Madera POS no usa Google Analytics ni otras analíticas, ni redes de anuncios, ni servicios de inteligencia artificial como OpenAI. Estas compañías pueden procesar datos fuera de Puerto Rico, incluso en otras partes de Estados Unidos, bajo sus propios compromisos de seguridad. Fuera de esta lista, solo divulgamos datos si la ley lo exige.</p>
+<h2 id="con-google">Si entras con Google</h2>
+<p>Google nos da tu nombre, tu correo electrónico, la dirección de tu foto de perfil y un código de tu cuenta. Usamos el nombre y el correo solo para darte entrada, mostrar de quién es la cuenta y escribirte sobre ella. No usamos la foto. No pedimos tu Gmail, tus contactos, tus archivos ni nada más de tu cuenta de Google, y no vendemos esta información ni la usamos para anuncios. Se guarda hasta que borres tu cuenta de Madera POS. También puedes quitar la conexión en tu Cuenta de Google, en Apps y servicios de terceros.</p>
 <h2>Separación de negocios y código abierto</h2>
 <p>Los datos de cada negocio se mantienen separados y solo los ven las cuentas que ese negocio autorizó. Los ajustes web de Firebase en el repositorio público de GitHub son públicos por diseño; el acceso real a los datos lo controlan el inicio de sesión y las reglas de acceso de Firebase. El código público nunca contiene datos, órdenes, cuentas ni contraseñas de ningún negocio.</p>
 <h2>Información del personal</h2>
@@ -83,7 +111,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 <nav aria-label="Legal" id="nav"></nav>
 <script>
 (function () {
-  var C = window.INDEXPOS_CONFIG || {}, NAV = [["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"], ["delete-account.html", "Delete your account", "Borrar tu cuenta"]], KEY = "indexpos-lang-v1", here = "privacy.html";
+  var C = window.INDEXPOS_CONFIG || {}, NAV = [["about.html", "About", "Acerca de"], ["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"], ["delete-account.html", "Delete your account", "Borrar tu cuenta"]], KEY = "indexpos-lang-v1", here = "privacy.html";
   function lang() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return (v || navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"; }
   var missing = false;
   document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });

@@ -36,7 +36,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 26px rgba(0,0,0,.35);
 }}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+html{-webkit-text-size-adjust:100%;scroll-padding:120px 0 104px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -543,7 +543,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 8.2";
+const APP_VER = "Madera Pickup · Version 8.8";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -704,10 +704,28 @@ function chime(kind) {
     if (navigator.vibrate) navigator.vibrate(kind === "ready" ? [60, 60, 120] : 30);
   } catch (e) {}
 }
-let openSheet = null, lastFocus = null;
+let openSheet = null, lastFocus = null, lastKey = null;
+/* Version 8.8 · the keyboard keeps its place: the menu and the order are drawn again after almost every press, so the focus goes back to the same button, or to the one that took its place. Only after a key or a screen reader; with a finger or a mouse nothing moves */
+const kp = { el: null, k: null, on: false, pt: -1e9, w: 0 }, kpSel = 'a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+const kpOk = e => !!e && e.isConnected && !e.disabled && !e.closest("[inert]") && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden";
+const kpAll = () => [...((openSheet && $(openSheet)) || document.body).querySelectorAll(kpSel)].filter(x => kpOk(x) && (openSheet || !x.closest(".sheet")));      /* a window that is closing doesn't count */
+const kpSig = e => e.tagName + [...e.attributes].filter(a => a.name.startsWith("data-") || a.name === "href").map(a => "|" + a.name + "=" + a.value).sort().join(""), kpTxt = e => (e.getAttribute("aria-label") || e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), kpTag = e => kpSig(e) + "¦" + kpTxt(e);
+function kpKey(el) { if (!el || !el.matches || !el.matches(kpSel)) return null; const l = kpAll(), i = l.indexOf(el); return { id: el.id, s: kpSig(el), t: kpTxt(el), p: i > 0 ? kpTag(l[i - 1]) : "", n: i >= 0 && l[i + 1] ? kpTag(l[i + 1]) : "" }; }
+function kpGo(k, last) {
+  const a = document.activeElement; if (!kp.on || (a && a !== document.body && kpOk(a))) return true; let e = k && k.id ? $(k.id) : null; const l = kpAll();
+  if (!kpOk(e) && k) { const s = l.filter(x => kpSig(x) === k.s); e = s.find(x => kpTxt(x) === k.t) || (k.s.includes("|") ? s[0] : null); if (!e && last) { const i = k.p ? l.findIndex(x => kpTag(x) === k.p) : -1; e = i >= 0 ? l[i + 1] || l[i] : l.find(x => kpTag(x) === k.n); } }
+  if (!kpOk(e)) { if (!last) return false; if (openSheet) e = l[0]; else { e = [...document.querySelectorAll("h1")].find(x => x.getClientRects().length); if (e) e.tabIndex = -1; } }
+  if (e && !(kpBox(e) && kpTouch() && !/^(checkbox|radio)$/.test(e.type))) try { e.focus({ preventScroll: true }); } catch (x) {} return true;
+}
+document.addEventListener("focusin", e => { kp.el = e.target; kp.k = kp.on ? kpKey(e.target) : null; }, true);
+const kpTouch = () => { try { return matchMedia("(pointer: coarse)").matches; } catch (e) { return false; } }, kpBox = e => !!e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName);
+document.addEventListener("keydown", e => { if (kp.on || /^(Shift|Control|Alt|Meta)$/.test(e.key) || (e.key !== "Tab" && kpTouch() && kpBox(document.activeElement))) return; kp.on = true;      /* the letters of a phone's own keyboard are not using it with a keyboard */ if (kp.el && kp.el === document.activeElement) kp.k = kpKey(kp.el); }, true);
+document.addEventListener("pointerdown", e => { kp.on = (e.width === 0 && e.height === 0) || (e.width === 1 && e.height === 1 && e.pressure === 0 && e.detail === 0 && e.pointerType === "mouse"); if (!kp.on) kp.pt = performance.now(); }, true);      /* the taps of a screen reader come with no size */
+document.addEventListener("click", e => { if (!e.isTrusted || performance.now() - kp.pt < 800) return; if (e.detail === 0 && !kpTouch()) kp.on = true; const f = kp.on && e.target.closest && e.target.closest(kpSel); if (f) { kp.el = f; kp.k = kpKey(f); } }, true);
+new MutationObserver(() => { if (!kp.on || kp.w || !kp.k || kp.el.isConnected) return; if (kpGo(kp.k)) { if (kp.el && !kp.el.isConnected) kp.k = null; return; } kp.w = setTimeout(() => { kp.w = 0; if (kp.k && !kp.el.isConnected) kpGo(kp.k, true); }, 160); }).observe(document.body, { childList: true, subtree: true });
 function showSheet(id) {
   if (openSheet && openSheet !== id) hideSheet(true);
-  lastFocus = document.activeElement; openSheet = id;
+  lastFocus = document.activeElement; lastKey = kp.on ? kpKey(lastFocus) : null; openSheet = id;
   const s = $(id), sc = $("scrim");
   sc.hidden = false; s.hidden = false; $("app").inert = true;
   requestAnimationFrame(() => { sc.classList.add("on"); s.classList.add("on"); });
@@ -720,7 +738,8 @@ function hideSheet(quick) {
   s.classList.remove("on"); sc.classList.remove("on"); $("app").inert = false;
   const done = () => { if (!s.classList.contains("on")) s.hidden = true; if (!document.querySelector(".sheet.on")) sc.hidden = true; };
   if (quick || reduceMotion()) done(); else setTimeout(done, 300);
-  if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  if (kp.on && !kpOk(lastFocus)) { const a = document.activeElement; if (a && a !== document.body) a.blur(); kpGo(lastKey, true); }      /* Version 8.8 · the button that opened it was drawn again, or it is gone */
+  else if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
 }
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && openSheet) { hideSheet(); return; }
@@ -1115,8 +1134,8 @@ $("cartSheet").addEventListener("click", e => {
   const keep = () => { const n = $("ctName"), p = $("ctPhone"), nt = $("ctNote"); return { n: n ? n.value : null, p: p ? p.value : null, nt: nt ? nt.value : null }; };
   const put = v => { if (v.n != null && $("ctName")) $("ctName").value = v.n; if (v.p != null && $("ctPhone")) $("ctPhone").value = v.p; if (v.nt != null && $("ctNote")) $("ctNote").value = v.nt; };
   if (b.id === "ctX") { hideSheet(); return; }
-  if (b.dataset.qd) { const [i, d] = b.dataset.qd.split("|").map(Number), v = keep(); cart[i].q = Math.max(0, Math.min(40, cart[i].q + d)); if (!cart[i].q) cart.splice(i, 1); saveCart(); drawCart(); put(v); renderMenu(); renderCartBar(); if (!cart.length) setTimeout(hideSheet, 500); return; }
-  if (b.dataset.rm !== undefined) { const v = keep(); cart.splice(+b.dataset.rm, 1); saveCart(); drawCart(); put(v); renderMenu(); renderCartBar(); if (!cart.length) setTimeout(hideSheet, 500); return; }
+  if (b.dataset.qd) { const [i, d] = b.dataset.qd.split("|").map(Number), v = keep(), l8 = cart[i]; cart[i].q = Math.max(0, Math.min(40, cart[i].q + d)); if (!cart[i].q) cart.splice(i, 1); saveCart(); drawCart(); put(v); renderMenu(); renderCartBar(); ctSay(l8); if (!cart.length) setTimeout(hideSheet, 500); return; }
+  if (b.dataset.rm !== undefined) { const v = keep(), l8 = cart[+b.dataset.rm]; cart.splice(+b.dataset.rm, 1); saveCart(); drawCart(); put(v); renderMenu(); renderCartBar(); l8.q = 0; ctSay(l8); if (!cart.length) setTimeout(hideSheet, 500); return; }
   if (b.dataset.edit !== undefined) { const l = cart[+b.dataset.edit]; hideSheet(true); startItem(l.c, l.n, l.s, +b.dataset.edit); return; }
   if (b.dataset.when) { const v = keep(); when = b.dataset.when === "asap" ? "asap" : (slots()[0] || "asap"); drawCart(); put(v); return; }
   if (b.id === "ctGo") send();
@@ -1346,6 +1365,7 @@ function ask(msg, yes, no) {
 /* ===== Version 7 of the checklist ===== */
 let hapEl = null;
 function haptic() { try { if (navigator.vibrate) { navigator.vibrate(12); return; } if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) return; if (!hapEl) { hapEl = document.createElement("label"); hapEl.setAttribute("aria-hidden", "true"); hapEl.style.cssText = "position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden"; hapEl.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(hapEl); } hapEl.click(); } catch (e) {} }
+const ctSay = l => srSay((l.q ? l.q + " × " : T("Quitado: ", "Removed: ", "Retiré : ", "Removido: ")) + dn(l.n) + ". Total " + money(totals(cart).total));      /* Version 8.8 · the order changed: a screen reader says how many are left and the total */
 function srSay(m) { let r = document.getElementById("srLive"); if (!r) { r = document.createElement("div"); r.id = "srLive"; r.setAttribute("aria-live", "polite"); r.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"; document.body.appendChild(r); } r.textContent = ""; setTimeout(() => { r.textContent = m; }, 40); }
 /* sheets: close on the left, the main button on the right of the top bar too; drag the top down to close */
 (function () {
@@ -1438,7 +1458,7 @@ function drawAccount() {
   if (user && acMode === "del") {
     const pw = user.prov === "password";
     $("acT").textContent = T("Borrar tu cuenta", "Delete your account"); $("acP").textContent = user.email || "";
-    B.innerHTML = `<p>${T("Esto borra tu cuenta y los datos guardados en ella (nombre, teléfono y la lista de órdenes recientes). Las órdenes que ya enviaste se quedan en el restaurante, como cualquier orden.", "This deletes your account and the details saved in it (name, phone and your recent orders list). Orders you already sent stay at the restaurant, like any order.")}</p>
+    B.innerHTML = `<p>${T("Esto borra tu cuenta y los datos guardados en ella (nombre, teléfono y la lista de órdenes recientes), y lo que este teléfono recuerda de ti. Las órdenes que ya enviaste se quedan en el restaurante, como cualquier orden.", "This deletes your account and the details saved in it (name, phone and your recent orders list), and what this phone remembers of you. Orders you already sent stay at the restaurant, like any order.", "Cela supprime votre compte et les données qu’il contient (nom, téléphone et la liste de vos commandes récentes), et ce que ce téléphone retient de vous. Les commandes déjà envoyées restent au restaurant, comme toute commande.", "Isso apaga sua conta e os dados salvos nela (nome, telefone e a lista de pedidos recentes), e o que este celular lembra de você. Os pedidos já enviados ficam no restaurante, como qualquer pedido.")}</p>
       ${pw ? `<div class="fld"><label for="acDelPw">${T("Escribe tu contraseña para confirmar", "Type your password to confirm")}</label><input id="acDelPw" type="password" autocomplete="current-password"></div>` : `<p class="sub" style="color:var(--mut)">${T("Google te pedirá confirmar que eres tú.", "Google will ask you to confirm it's you.")}</p>`}
       ${msg}<div class="acts"><button type="button" class="ghost" id="acDelNo">${T("No, volver", "No, go back")}</button><button type="button" class="go" style="background:var(--bad);color:#fff" id="acDelYes"${acBusy ? " disabled" : ""}>${T("Borrar mi cuenta", "Delete my account")}</button></div>`;
     return;
@@ -1526,7 +1546,7 @@ $("acSheet").addEventListener("click", async e => {
     const pw = $("acDelPw") ? $("acDelPw").value : null;
     if (pw !== null && !pw) { say("bad", T("Escribe tu contraseña.", "Type your password.")); return; }
     b.disabled = true;
-    try { await ensureApi(); await api.del(pw); hideSheet(); toast(T("Tu cuenta se borró", "Your account was deleted")); }
+    try { await ensureApi(); await api.del(pw); ["mdp-me", "mdp-id"].forEach(k => LS.del(k)); hideSheet();      /* Version 8.8 · and what this phone remembered: the name, the phone and the ID */ toast(T("Tu cuenta se borró", "Your account was deleted")); }
     catch (x) { if (QUIET.includes(x && x.code)) say(); else say("bad", authErr(x)); }
   });
   if (b.dataset.again) {
@@ -1549,6 +1569,7 @@ function drawInfo() {
   <h3>${T("Si creas una cuenta", "If you create an account")}</h3><p>${T("Guardamos tu nombre, teléfono, email y la lista de tus últimas 10 órdenes, para llenar tus datos solos. Solo tú puedes verlos desde la app. Puedes cambiarlos o borrar tu cuenta cuando quieras en Tu cuenta. Si entras con Google, Google nos da tu nombre y email.", "We keep your name, phone, email and a list of your last 10 orders, so your details fill in by themselves. Only you can see them in the app. You can change them or delete your account any time in Your account. If you sign in with Google, Google gives us your name and email.")}</p>
   <h3>${T("Si escaneas tu ID", "If you scan your ID")}</h3><p>${T("Para bebidas con alcohol, la app lee el código de barras de tu licencia o ID en este teléfono. Solo toma tu nombre y fecha de nacimiento, y revisa que tengas 18 años o más y que no esté vencida. La foto no se guarda ni se envía a nadie. Tu nombre y fecha se quedan solo en este teléfono, y el restaurante solo ve tu primer nombre y el año, por ejemplo FULANO ****, **/***/1960. Puedes borrarlo cuando quieras.", "For alcoholic drinks, the app reads the barcode on your license or ID on this phone. It only takes your name and date of birth, and checks that you're 18 or older and that it isn't expired. The photo is never kept or sent to anyone. Your name and date stay only on this phone, and the restaurant only sees your first name and the year, for example FULANO ****, **/***/1960. You can erase it any time.")}</p>
   <h3>${T("Alertas, límite y errores", "Alerts, limit and errors", "Alertes, limite et erreurs", "Alertas, limite e erros")}</h3><p>${T("Si activas las alertas, guardamos la dirección de notificaciones de este teléfono hasta 2 días. Para frenar órdenes falsas, guardamos por 1 día un código que no dice quién eres ni dónde estás. Si algo falla en esta página, se envía qué falló y el tipo de teléfono, nunca tu nombre, tu teléfono ni tu orden.", "If you turn on alerts, we keep this phone's notification address for up to 2 days. To stop fake orders, we keep a code for 1 day that doesn't say who or where you are. If something fails on this page, what failed and the kind of phone are sent, never your name, phone or order.", "Si vous activez les alertes, nous gardons l’adresse de notification de ce téléphone jusqu’à 2 jours. Pour empêcher les fausses commandes, nous gardons pendant 1 jour un code qui ne dit ni qui ni où vous êtes. Si quelque chose échoue sur cette page, ce qui a échoué et le type de téléphone sont envoyés, jamais votre nom, votre téléphone ni votre commande.", "Se você ativar os alertas, guardamos o endereço de notificações deste celular por até 2 dias. Para impedir pedidos falsos, guardamos por 1 dia um código que não diz quem você é nem onde está. Se algo falhar nesta página, enviamos o que falhou e o tipo de celular, nunca seu nome, telefone ou pedido.")}</p>
+  <h3>${T("Quién más recibe algo", "Who else gets something", "Qui d’autre reçoit quelque chose", "Quem mais recebe algo")}</h3><p>${T("Google Firebase guarda tu orden y, si la creas, tu cuenta. Cloudflare publica esta página, y guarda la dirección de las alertas, el código contra órdenes falsas y los errores. Para llegar a tu teléfono, cada alerta pasa cifrada por Apple, Google, Mozilla o Microsoft. Google Maps se abre solo si tocas la dirección. Nadie más: aquí no hay anuncios ni analíticas. El sistema es de Madera POS.", "Google Firebase keeps your order and, if you create one, your account. Cloudflare serves this page, and keeps the alerts’ address, the code against fake orders and the errors. To reach your phone, each alert travels encrypted through Apple, Google, Mozilla or Microsoft. Google Maps only opens if you tap the address. Nobody else: there are no ads or analytics here. The system is made by Madera POS.", "Google Firebase garde votre commande et, si vous en créez un, votre compte. Cloudflare publie cette page et garde l’adresse des alertes, le code contre les fausses commandes et les erreurs. Pour arriver sur votre téléphone, chaque alerte passe chiffrée par Apple, Google, Mozilla ou Microsoft. Google Maps ne s’ouvre que si vous touchez l’adresse. Personne d’autre : ici, ni publicité ni mesure d’audience. Le système est de Madera POS.", "O Google Firebase guarda seu pedido e, se você criar uma, sua conta. A Cloudflare publica esta página e guarda o endereço dos alertas, o código contra pedidos falsos e os erros. Para chegar ao seu celular, cada alerta passa criptografado pela Apple, Google, Mozilla ou Microsoft. O Google Maps só abre se você tocar no endereço. Mais ninguém: aqui não há anúncios nem análises. O sistema é do Madera POS.")} <a href="/privacy">${T("Su política de privacidad", "Its privacy policy", "Sa politique de confidentialité", "Sua política de privacidade")}</a>${""}</p>
     <h3>${T("Sin cookies de rastreo", "No tracking cookies")}</h3><p>${T("Esta app no usa cookies de anuncios ni de rastreo.", "This app doesn't use ad or tracking cookies.")}</p>
   <h3>${T("Preguntas", "Questions")}</h3><p>${esc(shopInfo().name)} · <a href="${esc(telHref(shopInfo().tel))}">${esc(shopInfo().tel)}</a></p>
   <div class="acts"><button type="button" class="ghost danger" id="inErase">${T("Borrar mis datos de este teléfono", "Erase my data from this phone")}</button></div></div>`;

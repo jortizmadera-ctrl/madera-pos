@@ -173,9 +173,9 @@ await S.test("coming back to the app has its startup sound, without a touch, if 
 
 /* ---- finding it all, and reading it ---- */
 await S.test("the search finds the new things, and what's new says them, in the four languages", async () => {
-  const x = await enter(b, site, { cloud: world() }), { pg } = x, ask = q => pg.evaluate(q => smFind(q).slice(0, 3).map(r => r.name).join(" | "), q); assert.equal(await pg.evaluate(() => APP_VER), "Version 8.7");
+  const x = await enter(b, site, { cloud: world() }), { pg } = x, ask = q => pg.evaluate(q => smFind(q).slice(0, 3).map(r => r.name).join(" | "), q);
   for (const [l, L, w] of [["en", [["put a clock on the menu", /clock and calendar/], ["delete a cash count", /Delete a saved cash count/], ["color of the beer from the photo", /Color of each item|color of one item/], ["startup sound when I come back", /come back to the app/], ["display settings of the register", /Display: how/]], /slide it to a side/], ["es", [["reloj en el menú principal", /reloj y el calendario/], ["borrar un conteo de caja", /Eliminar un conteo/], ["color de los artículos de la foto", /Color de cada artículo|color de un artículo/], ["sonido cuando vuelvo a la app", /vuelvo a la app/]], /deslizas hacia un lado/], ["fr", [["horloge du menu principal", /horloge et le calendrier/], ["supprimer un comptage de caisse", /Supprimer un comptage/]], /glissez sur le côté/], ["pt", [["relógio do menu principal", /relógio e o calendário/], ["excluir contagem de caixa", /Excluir uma contagem/]], /desliza para um lado/]]) {
-    await pg.evaluate(l => setLang(l), l); await wait(700); for (const [q, re] of L) assert.match(await ask(q), re, l + ": " + q); await pg.evaluate(() => whatsNew()); await wait(250); const t = await pg.locator("#hpBody [data-new]").textContent(); assert.match(t, /8\.7/); assert.match(t, w, l); await pg.evaluate(() => document.querySelectorAll(".modal:not([hidden])").forEach(m => m.hidden = true)); }
+    await pg.evaluate(l => setLang(l), l); await wait(700); for (const [q, re] of L) assert.match(await ask(q), re, l + ": " + q); const t = await pg.evaluate(() => helpNew().find(h => / 8\.7 · /.test(h)) || ""); assert.match(t, w, l); }
   assert.deepEqual(x.errors, []); await x.close();
 });
 const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");

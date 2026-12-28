@@ -2148,6 +2148,14 @@ html.dev-land #posView > .top > .langpair button { min-width: 38px; padding-inli
 #hedModal .chips { justify-content: flex-start; }
 /* why a cash count is deleted */
 .cdsum { padding: 10px 0; border-block: 1px solid var(--line); } .cdwhy { display: grid; gap: 2px; margin-bottom: 10px; } .cdwhy label { display: flex; align-items: center; gap: 11px; min-height: 44px; } .cdwhy input { flex: none; width: 21px; height: 21px; margin: 0; accent-color: var(--accent); } #cdNote { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; } #cdModal .rsbtns button { min-height: 48px; margin: 0; } #cdModal .rsbtns button:disabled { opacity: .5; } .modal > .pcard > .shbar .shok:disabled { opacity: .4; } .delask .cdwhyt { margin: 10px 0 0; } .orow .ghost.dangerline .ico-trash { vertical-align: -3px; }
+/* ===== Version 8.8 ===== */
+@media (max-width: 700px) { html.hastbar { scroll-padding: calc(66px + env(safe-area-inset-top, 0px)) 0 calc(96px + env(safe-area-inset-bottom, 0px)); } html.hastbar.onpos { scroll-padding: 8px 0 calc(100px + 76px * var(--fz, 1) + env(safe-area-inset-bottom, 0px)); } html.hastbar.onpos.tkseen { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }      /* what the keyboard lands on is never behind the bars of a phone */
+#tabs button:focus-visible { outline-offset: -3px; }      /* the row cuts what sticks out */
+.ncrow { display: flex; align-items: flex-start; gap: 11px; min-height: 44px; margin: 12px 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; text-align: left; cursor: pointer; } .ncrow input { flex: none; width: 21px; height: 21px; margin: 1px 0 0; accent-color: var(--accent); } .ncrow span { display: grid; gap: 2px; min-width: 0; } .ncrow small { font-size: .9em; line-height: 1.4; color: var(--muted); }
+.cashdet .cnsr { margin-top: 10px; } .cashdet .pinnote { margin: 10px 0 0; }
+.ck:not(.wide) .ckx { justify-content: center; }      /* a time that is wider than its place goes out the same on both sides */
+.colown { display: flex; flex-wrap: wrap; } .colown label { flex: 1 1 0; min-width: max-content; }      /* the two colors side by side; on the narrowest phones, or with the largest letters, one below the other, not off the edge */
+.fld input[type="datetime-local"] { min-width: 0; padding-inline: 8px; }      /* the same for a date with its time */
 </style>
 
 <script>
@@ -2718,6 +2726,8 @@ const LANGKEY = "indexpos-lang-v1";
 const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español", fr: "Français", pt: "Português" }, LOCMAP = { en: "en-US", es: "es-PR", fr: "fr-FR", pt: "pt-BR" };
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
 const LXD = Object.create(null); LXD["Version 8.3 · A new screen, Settings, with everything that is not about looks: how the Main Menu and the bar are arranged, receipts, team, safety, this device, language and backups. It is a list: tap a line to open it. Personalization is now only for how the app looks and sounds: colors, letters, sounds and your text. The pages of the Main Menu arrange themselves like the ones of a phone: with 4, 6 or 9 buttons every page stays full, and what is under your sales card stays under it, whatever its size. To move a button, hold it a moment and drag it; a quick swipe turns the page. The colored circle opens its window with movement."] = ["Version 8.3 · Un nouvel écran, Réglages, avec tout ce qui ne concerne pas l’apparence : l’ordre du menu principal et de la barre, les reçus, l’équipe, la sécurité, cet appareil, la langue et les sauvegardes. C’est une liste : touchez une ligne pour l’ouvrir. Personnalisation sert maintenant seulement à l’apparence et aux sons de l’app : couleurs, police, sons et votre texte. Les pages du menu principal s’organisent toutes seules, comme celles d’un téléphone : avec 4, 6 ou 9 boutons, chaque page reste pleine, et ce qui est sous votre carte de ventes y reste, quelle que soit sa taille. Pour déplacer un bouton, maintenez-le un instant puis glissez-le ; un balayage rapide change de page. Le cercle de couleur ouvre sa fenêtre en mouvement.", "Versão 8.3 · Uma tela nova, Ajustes, com tudo o que não é aparência: a ordem do Menu Principal e da barra, recibos, equipe, segurança, este dispositivo, idioma e backups. É uma lista: toque em uma linha para abrir. Personalização agora é só para como o app aparece e soa: cores, letra, sons e seu texto. As páginas do Menu Principal se organizam sozinhas, como as de um celular: com 4, 6 ou 9 botões, cada página fica cheia, e o que está abaixo do seu cartão de vendas continua abaixo, seja qual for o tamanho. Para mover um botão, segure-o um momento e arraste; um deslize rápido troca de página. O círculo colorido abre sua janela com movimento."]; Object.assign(LXD, {"Text at the bottom": ["Texte du bas", "Texto de baixo"], "Two short lines shown at the bottom of the app for every device.": ["Deux lignes courtes au bas de l’app, sur tous les appareils.", "Duas linhas curtas no fim do app, em todos os dispositivos."], "Main Menu layout": ["Disposition du menu principal", "Layout do Menu Principal"], "Buttons on each page": ["Boutons sur chaque page", "Botões em cada página"], "Buttons on each page (this device)": ["Boutons sur chaque page (cet appareil)", "Botões em cada página (este dispositivo)"], "Bottom bar on phones": ["Barre du bas sur les téléphones", "Barra de baixo nos celulares"], "Movement and sounds (this device)": ["Mouvement et sons (cet appareil)", "Movimento e sons (este dispositivo)"], "Tap a name below to read what its settings and buttons do. Reading this changes nothing. The Open this page button takes you there.": ["Touchez un nom ci-dessous pour lire ce que font ses réglages et ses boutons. Lire ne change rien. Le bouton Ouvrir cette page vous y amène.", "Toque em um nome abaixo para ler o que fazem seus ajustes e botões. Ler não muda nada. O botão Abrir esta página leva você até lá."]});
+LXD["Undo, while the white bar shows it"] = ["Annuler, tant que la barre blanche l’affiche", "Desfazer, enquanto aparece na barra branca"];
+LXD["Version 8.8 · Everything works with only the keyboard, and with a screen reader: the focus stays where you were after each press, every window closes with Esc, what you add to an order is read out, and Ctrl + Z presses Undo. In Cash Count, the details of a past count have No sales: if nothing was sold in cash, that count becomes even, and you can go back to what it said. When you delete a cash receipt, mark “The money never came in” if it was a test or a mistake, and the cash count stops expecting it. The privacy policy names who gets each piece of data. Deleting a business also erases the list of devices that had its alerts, and its error reports."] = ["Version 8.8 · Tout fonctionne avec le clavier seul et avec un lecteur d’écran : le focus reste où vous étiez après chaque touche, chaque fenêtre se ferme avec Échap, ce que vous ajoutez à une commande est lu à voix haute, et Ctrl + Z appuie sur Annuler. Dans le Comptage de caisse, les détails d’un comptage passé ont Aucune vente : si rien n’a été vendu en espèces, ce comptage devient juste, et vous pouvez revenir à ce qu’il disait. Quand vous supprimez un reçu en espèces, cochez « L’argent n’est jamais entré » si c’était un essai ou une erreur, et le comptage ne l’attend plus. La politique de confidentialité nomme qui reçoit chaque donnée. Supprimer un commerce efface aussi la liste des appareils qui avaient ses alertes, et ses rapports d’erreurs.", "Versão 8.8 · Tudo funciona só com o teclado, e com um leitor de tela: o foco fica onde você estava depois de cada toque, toda janela fecha com Esc, o que você adiciona a um pedido é lido em voz alta, e Ctrl + Z toca em Desfazer. Na Contagem de caixa, os detalhes de uma contagem anterior têm Sem vendas: se nada foi vendido em dinheiro, essa contagem fica certa, e você pode voltar ao que ela dizia. Ao excluir um recibo em dinheiro, marque “O dinheiro nunca entrou” se foi um teste ou um erro, e a contagem deixa de esperá-lo. A política de privacidade diz por nome quem recebe cada dado. Excluir um negócio também apaga a lista de aparelhos que tinham os alertas dele, e os relatórios de erros."];
 LXD["Version 8.7 · On the Register, each item has the main color of its photo, instead of one color for the whole category. To pick another one, open the item in Inventory. To go back to the color of the category: Display > Color of each item. Display is now at the top right, and your name, your role and the time are under the name of the place. The white bar that comes up at the bottom leaves when you slide it to a side. The Main Menu has a new card with the clock and the day: tap it to see the calendar, stretch it or change its face in Edit layout. In Cash Count, an Admin can delete a saved count: pick the reason, tap Next and confirm. It can't be restored, and the Activity log keeps who did it and why. The startup sound also plays by itself when you come back to the app."] = ["Version 8.7 · À la Caisse, chaque article a la couleur principale de sa photo, au lieu d’une seule couleur pour toute la catégorie. Pour en choisir une autre, ouvrez l’article dans l’Inventaire. Pour revenir à la couleur de la catégorie : Affichage > Couleur de chaque article. Affichage est maintenant en haut à droite, et votre nom, votre rôle et l’heure sont sous le nom du commerce. La barre blanche qui apparaît en bas s’en va quand vous la glissez sur le côté. Le menu principal a une nouvelle carte avec l’horloge et la date : touchez-la pour voir le calendrier, étirez-la ou changez son cadran dans Modifier la disposition. Dans le Comptage de caisse, un Admin peut supprimer un comptage enregistré : choisissez la raison, touchez Suivant et confirmez. Il ne peut pas être restauré, et le Journal d’activité garde qui l’a fait et pourquoi. Le son du démarrage joue aussi tout seul quand vous revenez dans l’app.", "Versão 8.7 · No Caixa, cada item tem a cor principal da sua foto, em vez de uma só cor para toda a categoria. Para escolher outra, abra o item no Inventário. Para voltar à cor da categoria: Exibição > Cor de cada item. Exibição agora fica no alto à direita, e o seu nome, a sua função e a hora ficam embaixo do nome do negócio. A barra branca que aparece embaixo vai embora quando você a desliza para um lado. O Menu Principal tem um cartão novo com o relógio e a data: toque nele para ver o calendário, estique-o ou mude o mostrador em Editar layout. Na Contagem de caixa, um Admin pode excluir uma contagem salva: escolha o motivo, toque em Próximo e confirme. Ela não pode ser restaurada, e o Registro de atividades guarda quem fez e por quê. O som da abertura também toca sozinho quando você volta ao app."];
 LXD["Version 8.6.1 · The opening no longer has the “Tap for sound” button, and the startup sound comes every time. On an iPhone it comes with your first touch, because Apple keeps an app like this quiet until then. On other devices it plays by itself if they allow it."] = ["Version 8.6.1 · L’ouverture n’a plus le bouton « Touchez pour le son », et le son du démarrage vient à chaque fois. Sur un iPhone, il vient avec votre premier toucher, car Apple garde une app comme celle-ci muette jusque-là. Sur les autres appareils, il joue tout seul s’ils le permettent.", "Versão 8.6.1 · A abertura não tem mais o botão “Toque para ouvir”, e o som dela vem todas as vezes. No iPhone ele vem com o seu primeiro toque, porque a Apple deixa um app como este mudo até esse momento. Nos outros aparelhos ele toca sozinho, se eles permitirem."];
 LXD["Version 8.6 · The opening has sound. In Personalization > Sounds you change its volume or turn it off. The search in Settings understands what you describe: write “color changing” and it asks if you mean Change the background color. It also finds what is on other screens, and the dishes of the menu. Colors have their own window: Done saves, Cancel leaves it as it was. 164 more icons for the buttons, by groups and with a search. The version shows at the bottom of the Main Menu: tap it to see what is new. Tap your account, at the bottom of the Main Menu, to see its data. It asks for the password of the account every time, so only you can open it; everyone else sees a few letters of it. Hold + or − on a line of the order to keep adding or taking off. In the cash count, No sales saves a day when nothing was sold in cash, and cash taken out of the drawer, like for buying beer, is written down with its reason so the count doesn’t come out short. A new device shows the front page at once."] = ["Version 8.6 · L’ouverture a du son. Dans Personnalisation > Sons, vous changez son volume ou vous le coupez. La recherche des Réglages comprend ce que vous décrivez : écrivez « changer couleurs » et elle demande si vous vouliez dire Changer la couleur du fond. Elle trouve aussi ce qui est sur d’autres écrans, et les plats du menu. Les couleurs ont leur propre fenêtre : Terminé enregistre, Annuler laisse tout comme avant. 164 icônes de plus pour les boutons, par groupes et avec une recherche. La version s’affiche en bas du menu principal : touchez-la pour voir les nouveautés. Touchez votre compte, en bas du menu principal, pour voir ses données. Il demande le mot de passe du compte à chaque fois, donc vous seul pouvez l’ouvrir ; les autres n’en voient que quelques lettres. Maintenez + ou − sur une ligne de la commande pour continuer d’ajouter ou de retirer. Dans le comptage de caisse, Aucune vente enregistre un jour sans vente en espèces, et l’argent sorti de la caisse, comme pour acheter de la bière, est noté avec sa raison pour que le compte ne soit pas faux. Un nouvel appareil affiche la page d’accueil tout de suite.", "Versão 8.6 · A abertura tem som. Em Personalização > Sons você muda o volume ou desliga. A busca dos Ajustes entende o que você descreve: escreva “mudar cores” e ela pergunta se você quis dizer Mudar a cor do fundo. Também encontra o que está em outras telas e os pratos do cardápio. As cores têm sua própria janela: Concluído salva e Cancelar deixa como estava. Mais 164 ícones para os botões, por grupos e com busca. A versão aparece embaixo no Menu Principal: toque nela para ver o que há de novo. Toque na sua conta, embaixo no Menu Principal, para ver os dados dela. Ela pede a senha da conta toda vez, então só você pode abrir; os outros veem só algumas letras. Segure + ou − em uma linha do pedido para continuar adicionando ou tirando. Na contagem de caixa, Sem vendas salva um dia em que nada foi vendido em dinheiro, e o dinheiro tirado do caixa, como para comprar cerveja, é anotado com o motivo para a contagem não ficar errada. Um dispositivo novo mostra a página inicial na hora."];
@@ -3265,8 +3275,10 @@ function add(catName, n, s, sides, mods, xp) {
   const key = catName + "|" + n + "|" + label + "|" + allSides.join("+") + (hh ? "|hh" + hh : "") + (seatRowOn() && curSeat > 0 ? "|@" + curSeat : "") + (sp ? "|sp" : "");
   const ex = order.find(l => l.key === key);
   if (ex) ex.qty += qty; else order.push({ key, name: n, size: label, sides: allSides, price, inc: !!it[3], qty, ...(hh ? { hh } : {}) });
-  qty = 1; style = "Mofongo"; flashKey = key; sfx("add"); renderQty(); renderItems(); renderOrder();
+  qty = 1; style = "Mofongo"; flashKey = key; sfx("add"); renderQty(); renderItems(); renderOrder(); ordSay(ex || order[order.length - 1]);
 }
+/* Version 8.8 · for a screen reader: how many there are now, and the total */
+function ordSay(l) { if (l) announce(l.qty + " × " + dn(l.name) + (l.size ? " " + ds(l.size) : "") + ". Total " + money(calc().grand)); }
 
 /* Paste order follows the category rules too: Admins-only items are left out, and PIN items ask for the PIN once */
 async function pasteOrder() {
@@ -4272,7 +4284,7 @@ document.addEventListener("click", e => {
   else if (b.id === "splitBtn") { setSplit(!splitWide); }
   else if (b.dataset.d) {
     const l = order[+b.dataset.i]; if (!l) return; const d = +b.dataset.d, k = lineCat(l);
-    const apply = () => { const i = order.indexOf(l); if (i < 0) return; const sentQ = d < 0 && editingId ? (() => { let q = 0; tixOf(opens.find(x => x.id === editingId)).forEach(x => x.items.forEach(it => { if (it.key === lkey(l)) q += it.qty; })); return q; })() : 0; const undoS = d < 0 && l.qty + d <= 0 && !sentQ ? regSnap() : null; l.qty += d; if (l.qty <= 0) order.splice(i, 1); if (!order.length) resetPay(); renderOrder(); if (undoS) regUndo(undoS, L4("Removed ", "Se quitó ", "Retiré : ", "Removido: ") + dn(l.name)); if (sentQ > Math.max(0, l.qty)) toast(L2("This was already sent. The kitchen gets a cancel ticket when you send or save.", "Esto ya se envió. La cocina recibe un ticket de cancelación cuando envíes o guardes.")); };
+    const apply = () => { const i = order.indexOf(l); if (i < 0) return; const sentQ = d < 0 && editingId ? (() => { let q = 0; tixOf(opens.find(x => x.id === editingId)).forEach(x => x.items.forEach(it => { if (it.key === lkey(l)) q += it.qty; })); return q; })() : 0; const undoS = d < 0 && l.qty + d <= 0 && !sentQ ? regSnap() : null; l.qty += d; if (l.qty <= 0) order.splice(i, 1); if (!order.length) resetPay(); renderOrder(); if (l.qty > 0) ordSay(l); if (undoS) regUndo(undoS, L4("Removed ", "Se quitó ", "Retiré : ", "Removido: ") + dn(l.name)); if (sentQ > Math.max(0, l.qty)) toast(L2("This was already sent. The kitchen gets a cancel ticket when you send or save.", "Esto ya se envió. La cocina recibe un ticket de cancelación cuando envíes o guardes.")); };
     if (d > 0 && sellNeed(k)) sellGate(k).then(ok => { if (ok) apply(); }); else apply();
   }
   else if (b.dataset.p) { method = b.dataset.p; if (method !== "Card") card = ""; if (method !== "Gift card") gcTop = ""; renderPay(); }
@@ -4492,11 +4504,19 @@ const grpKind = it => { const kids = sales.filter(x => x.refundOf === (it.refund
 const needsVoidDelete = x => grp(x, "paid").some(s => s.refundOf && !s.deleted);
 const DEL_WHY = [["Test order", "Orden de prueba"], ["Entered by mistake", "Registrada por error"], ["Duplicate entry", "Entrada duplicada"], ["Other", "Otro"]];
 const delWhyTxt = w => { const f = DEL_WHY.find(x => x[0] === w); return f ? L2(f[0], f[1]) : (w || ""); };
+/* Version 8.8 · a cash receipt is being deleted: the drawer still expects its money (Version 6.5), unless it never came in because it was a test or a mistake. deleted.nc = when that was said */
+const ncSum = g => cashKeepDel() ? nsSum(g.filter(x => x.method === "Cash")) : 0;
+const ncNote = (sum, on) => on ? L4("The cash count stops expecting " + money(sum) + ".", "El conteo de caja ya no espera " + money(sum) + ".", "Le comptage de caisse n’attend plus " + money(sum) + ".", "A contagem do caixa não espera mais " + money(sum) + ".") : L4("The cash count still expects " + money(sum) + ", because it was received.", "El conteo de caja todavía espera " + money(sum) + ", porque se recibió.", "Le comptage de caisse attend toujours " + money(sum) + ", car il a été reçu.", "A contagem do caixa ainda espera " + money(sum) + ", porque foi recebido.");
+const ncRow = (sum, on) => sum ? `<label class="ncrow"><input type="checkbox" data-nc="${sum}"${on ? " checked" : ""}><span><b>${L4("The money never came in", "El dinero nunca entró", "L’argent n’est jamais entré", "O dinheiro nunca entrou")}</b><small>${ncNote(sum, on)}</small></span></label>` : "";
+document.addEventListener("change", e => {
+  const t = e.target; if (!t.matches || !t.matches("input[data-nc]")) return; const on = t.checked;
+  if (t.closest("#vdModal")) { if (vdTarget) { vdTarget.nc = on; renderVoidDelete(); } } else { if (delAsk[0]) delAsk[0].nc = on; t.nextElementSibling.lastChild.textContent = ncNote(+t.dataset.nc, on); } announce(ncNote(+t.dataset.nc, on));
+});
 let vdTarget = null, vdBusy = false;
-function removalEffect(items) {
+function removalEffect(items, nc) {
   const sum = (a, f) => a.reduce((t, x) => t + f(x), 0), days = {};
   items.forEach(x => { const d = days[x.day] = days[x.day] || { total: 0, tax: 0 }; d.total += x.total; d.tax += x.tax; });
-  const before = cashNums().expected, ts = { by: user, ts: 0 };
+  const before = cashNums().expected, ts = { by: user, ts: 0, ...(nc ? { nc: 1 } : {}) };
   items.forEach(x => { x.deleted = ts; });
   const after = cashNums().expected;
   items.forEach(x => { delete x.deleted; });
@@ -4505,12 +4525,12 @@ function removalEffect(items) {
 function openVoidDelete(id) {
   if (!isAdmin(user)) { toast("Only an Admin can delete paid orders"); return; }
   const it = sales.find(x => x.id === id); if (!it || it.deleted) return;
-  vdTarget = { id, why: "", note: "" }; renderVoidDelete(); $("vdModal").hidden = false;
+  vdTarget = { id, why: "", note: "", nc: false }; renderVoidDelete(); $("vdModal").hidden = false;
 }
 function renderVoidDelete() {
   const t = vdTarget; if (!t) return;
   const it = sales.find(x => x.id === t.id); if (!it || it.deleted) { closeVoidDelete(); return; }
-  const items = grp(it, "paid").filter(x => !x.deleted).sort((a, b) => a.id - b.id), fx = removalEffect(items), signed = c => (c > 0 ? "+" : "") + money(c);
+  const items = grp(it, "paid").filter(x => !x.deleted).sort((a, b) => a.id - b.id), fx = removalEffect(items, t.nc), signed = c => (c > 0 ? "+" : "") + money(c);
   const kind = x => !x.refundOf ? L2("Paid order", "Orden pagada") : x.type === "void" ? L2("Void", "Anulación") : L2("Refund", "Reembolso");
   const same = !fx.days.length && !fx.drawer;
   $("vdT").textContent = L2("Delete order #", "Borrar la orden #") + it.no;
@@ -4519,7 +4539,7 @@ function renderVoidDelete() {
     (same ? `<p class="osum"><b>${L2("Totals, Reports, IVU and the drawer stay the same.", "Los totales, los reportes, el IVU y la caja quedan igual.")}</b></p>`
       : `<div class="vdwarn"><b>${L2("Careful: this changes your numbers.", "Cuidado: esto cambia tus números.")}</b>` +
         fx.days.map(([d, v]) => `<div>${d}: ${L2("sales total", "total de ventas")} ${signed(-v.total)} · IVU ${signed(-v.tax)}</div>`).join("") +
-        (fx.drawer ? `<div>${L2("Cash expected in the drawer", "Efectivo esperado en la caja")}: ${signed(fx.drawer)}</div>` : "") + "</div>") +
+        (fx.drawer ? `<div>${L2("Cash expected in the drawer", "Efectivo esperado en la caja")}: ${signed(fx.drawer)}</div>` : "") + "</div>") + ncRow(ncSum(items), t.nc) +
     `<div class="fld"><label for="vdWhy">${L2("Reason (required)", "Razón (obligatoria)")}</label><select id="vdWhy"><option value="">${L2("Choose…", "Escoge…")}</option>${DEL_WHY.map(w => `<option value="${w[0]}"${t.why === w[0] ? " selected" : ""}>${L2(w[0], w[1])}</option>`).join("")}</select>
       <input id="vdNote" type="text" maxlength="80" placeholder="${L2("Note (optional)", "Nota (opcional)")}" value="${esc(t.note)}"></div>`;
   $("vdYes").textContent = L2("Delete with PIN", "Borrar con PIN"); $("vdNo").textContent = L2("Cancel", "Cancelar"); $("vdYes").disabled = !t.why;
@@ -4536,7 +4556,7 @@ async function confirmVoidDelete() {
   if (vdTarget !== t) return;
   if (!ok) { if (vdTarget) $("vdModal").hidden = false; return; }
   if (key() !== shown) { toast(L2("This order changed. Please check it again.", "Esta orden cambió. Revísala otra vez.")); renderVoidDelete(); if (vdTarget) $("vdModal").hidden = false; return; }
-  const stamp = { by: user, ts: Date.now(), why: t.why, note: t.note.trim() };
+  const stamp = { by: user, ts: Date.now(), why: t.why, note: t.note.trim(), ...(t.nc ? { nc: Date.now() } : {}) };
   grp(it, "paid").forEach(x => { if (!x.deleted) x.deleted = { ...stamp }; });
   saveSales(sales); closeVoidDelete(); renderList(); renderTabs();
   toast(L2("Order #" + it.no + " moved to Deleted Orders", "La orden #" + it.no + " pasó a Órdenes Eliminadas"));
@@ -4551,7 +4571,7 @@ const ordFind = s => (s && ordItems.find(x => x.kind === s.kind && x.id === s.id
 function metaOf(it) {
   const open = it.kind === "open", del = !!it.deleted, rf = !!it.refundOf, info = !open && !rf ? (RM.get(it.id) || null) : null;
   return (it.table ? tbNmE(it.table) + " · " : "") + (rf ? refMeta(it) : byTxt(it, true) + (info && info.refunded ? " · Refunded " + money(info.refunded) + (info.over ? " · WARNING: refunds are more than this sale" : "") : "")) + (del ? " · Deleted by " + rl(it.deleted.by, true) + " · " + fullDate(it.deleted.ts) : "") +
-    (del && it.deleted.why ? " · " + delWhyTxt(it.deleted.why) + (it.deleted.note ? " · " + it.deleted.note : "") : "") +
+    (del && it.deleted.why ? " · " + delWhyTxt(it.deleted.why) + (it.deleted.note ? " · " + it.deleted.note : "") : "") + (del && it.deleted.nc ? " · " + L4("the money never came in", "el dinero nunca entró", "l’argent n’est jamais entré", "o dinheiro nunca entrou") : "") +
     (rf && !del && !sales.some(s => s.id === it.refundOf && !s.deleted) ? " · " + L2("WARNING: its order was deleted. Tap Delete to remove this too.", "AVISO: su orden fue borrada. Toca Borrar para quitar esto también.") : "");
 }
 let cmFor = null;
@@ -4770,7 +4790,7 @@ function delDetail(d) {
 function askDelete(its, ever, note) {
   delAsk = its; its.forEach(d => { d.ever = ever; }); const one = its.length === 1;
   return ask("", { danger: true, yesFirst: true, title: one ? L4("Are you sure you want to delete:", "¿Seguro que quieres eliminar esta orden?", "Voulez-vous vraiment supprimer cette commande ?", "Tem certeza de que quer excluir este pedido?") : L4("Are you sure you want to delete:", "¿Seguro que quieres eliminar estas órdenes?", "Voulez-vous vraiment supprimer ces commandes ?", "Tem certeza de que quer excluir estes pedidos?"),
-    html: `<div class="dlist">` + its.map((d, i) => `<div><button type="button" class="delx" data-delx="${i}" aria-expanded="false"><span class="dlab"><b>${d.x.refundOf ? L4("Refund of order", "Reembolso de la orden", "Remboursement de la commande", "Reembolso do pedido") : L4("Order", "Orden", "Commande", "Pedido")} ${d.x.no}</b> <span>(${esc(delDate(d.x))})</span></span><span class="dstar" role="img" aria-label="${L4("Details", "Detalles", "Détails", "Detalhes")}"></span></button><div class="deld" hidden></div></div>`).join("") + `</div>` +
+    html: `<div class="dlist">` + its.map((d, i) => `<div><button type="button" class="delx" data-delx="${i}" aria-expanded="false"><span class="dlab"><b>${d.x.refundOf ? L4("Refund of order", "Reembolso de la orden", "Remboursement de la commande", "Reembolso do pedido") : L4("Order", "Orden", "Commande", "Pedido")} ${d.x.no}</b> <span>(${esc(delDate(d.x))})</span></span><span class="dstar" role="img" aria-label="${L4("Details", "Detalles", "Détails", "Detalhes")}"></span></button><div class="deld" hidden></div></div>`).join("") + `</div>` + (!ever && one && its[0].kind !== "open" ? ncRow(ncSum(its[0].g)) : "") +
       `<p class="dnote">${one ? L4("* Tap to see what it has.", "* Toca para ver lo que tiene.", "* Touchez pour voir son contenu.", "* Toque para ver o que ele tem.") : L4("* Tap to see what each order has.", "* Toca para ver lo que tiene cada orden.", "* Touchez pour voir le contenu de chaque commande.", "* Toque para ver o que cada pedido tem.")}<br>${esc(note || (ever ? L4("This can't be undone.", "Esto no se puede deshacer.", "C’est irréversible.", "Isso não pode ser desfeito.") : L4("It goes to Deleted Orders, where an Admin can restore it.", "Pasa a Órdenes Eliminadas, donde se puede restaurar.", "Elle va dans les Commandes supprimées, où on peut la restaurer.", "Ele vai para Pedidos Excluídos, onde pode ser restaurado.")))}</p>`,
     ok: L4("Yes, delete", "Sí, eliminar", "Oui, supprimer", "Sim, excluir"), cancel: one ? L4("No, keep it", "No, dejarla", "Non, la garder", "Não, manter") : L4("No, keep them", "No, dejarlas", "Non, les garder", "Não, manter") });
 }
@@ -4795,9 +4815,9 @@ function purgeDeleted() { return eraseAsk(...delAll()); }
 function delOne(kind, id, note) {
   const f = () => (kind === "open" ? opens : sales).find(x => x.id === id && !x.deleted), x = f(); if (!x) return;
   if (kind !== "open" && !isAdmin(user)) { toast(L2("Only an Admin can delete paid orders", "Solo un Admin puede eliminar órdenes pagadas")); return; }
-  askDelete([{ x, kind, g: grp(x, kind) }], false, note).then(yes => {
+  const its = [{ x, kind, g: grp(x, kind) }]; askDelete(its, false, note).then(yes => {
     const it = yes && f(); if (!it) return; if (kind === "paid" && needsVoidDelete(it)) { openVoidDelete(id); return; }
-    const stamp = { by: user, ts: Date.now() }, g = grp(it, kind); g.forEach(y => { y.deleted = { ...stamp }; });
+    const stamp = { by: user, ts: Date.now(), ...(its[0].nc && kind !== "open" ? { nc: Date.now() } : {}) }, g = grp(it, kind); g.forEach(y => { y.deleted = { ...stamp }; });
     if (kind === "open") { writeJSON(OKEY, opens); if (editingId === id) { editingId = null; editingNo = null; } } else saveSales(sales);
     renderList(); renderTabs(); haptic(); toast("Order #" + it.no + " moved to Deleted Orders" + (kind !== "open" && g.length > 1 ? " with its refund or void" : ""));
   });
@@ -5684,7 +5704,7 @@ function cashPastHTML(c) {
   const r = cashRec(c), q = r.q || {}, rows = [];
   if (r.noSales) rows.push([L4("No sales: nothing was sold in cash", "Sin ventas: no se vendió nada en efectivo", "Aucune vente : rien n’a été vendu en espèces", "Sem vendas: nada foi vendido em dinheiro"), ""]);
   if (r.open) rows.push([L2("Opened", "Abierta"), fullDate(tsOf(r.open)) + " · " + (r.open.by || "")]);
-  if (r.det) { rows.push([L2("Cash orders", "Órdenes en efectivo") + " (" + r.det.nSales + ")", money(r.det.gross)]); if (r.det.nRef) rows.push([L2("Cash refunds and voids", "Reembolsos y anulaciones en efectivo") + " (" + r.det.nRef + ")", money(r.det.refunds)]); if (r.det.tips) rows.push([L2("Tips paid in cash", "Propinas en efectivo"), money(r.det.tips)]); }
+  if (r.det && !(r.noSales && !r.det.nSales)) { rows.push([L2("Cash orders", "Órdenes en efectivo") + " (" + r.det.nSales + ")", money(r.det.gross)]); if (r.det.nRef) rows.push([L2("Cash refunds and voids", "Reembolsos y anulaciones en efectivo") + " (" + r.det.nRef + ")", money(r.det.refunds)]); if (r.det.tips) rows.push([L2("Tips paid in cash", "Propinas en efectivo"), money(r.det.tips)]); }
   if (r.gift) rows.push([L2("Cash for gift cards", "Efectivo de tarjetas de regalo"), money(r.gift)]);
   if (r.pin) rows.push([L2("Paid in", "Entradas"), money(r.pin)]); if (r.pout) rows.push([L2("Paid out", "Salidas"), money(-r.pout)]);
   (r.moves || []).forEach(m => rows.push([(m.kind === "in" ? L2("Paid in", "Entrada") : L2("Paid out", "Salida")) + " · " + (m.reason || "") + " · " + (m.by || ""), money(m.kind === "in" ? m.amount : -m.amount)]));
@@ -5725,7 +5745,7 @@ function renderCash() {
    <div class="confirm">${op ? '<button type="button" class="savebtn" id="cashClose">Close drawer</button>' : '<button type="button" class="savebtn" id="cashSave">Save count</button>'}<button type="button" class="ghost" id="cashNoSales">${L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas")}</button><button type="button" class="ghost" data-cp="now">${L2("Print count", "Imprimir conteo")}</button></div>
    <p class="pinnote">${L4("No sales: nothing was sold in cash, so the drawer has what it should (the starting cash, less what was taken out). It saves the count as even without counting the coins.", "Sin ventas: no se vendió nada en efectivo, así que la caja tiene lo que debe (el fondo, menos lo que se sacó). Guarda el conteo cuadrado sin contar las monedas.", "Aucune vente : rien n’a été vendu en espèces, donc la caisse a ce qu’elle doit (le fond, moins ce qui a été sorti). Le comptage est enregistré juste sans compter les pièces.", "Sem vendas: nada foi vendido em dinheiro, então o caixa tem o que deve (o fundo, menos o que foi retirado). Salva a contagem certa sem contar as moedas.")}</p>
    <h3 class="dayh" id="cashPast">Past counts</h3>` + (all.length ? all.slice(0, 30).map(c => `<div class="orow"><div class="ohead"><b>${esc(fullDate(tsOf(c)))}</b>${c.kind === "close" ? '<span class="badge">Drawer closed</span>' : ""}${c.noSales ? '<span class="badge">' + L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas") + '</span>' : ""}<span class="pm">${esc(c.by)}</span><b class="oamt">${money(c.counted)}</b></div>${c.kind === "close" && counts.find(x => x.kind === "open" && x.id === c.openId) ? `<div class="osum">${L2("Opened", "Abierto")} ${esc(fullDate(tsOf(counts.find(x => x.kind === "open" && x.id === c.openId))))} · ${L2("closed", "cerrado")} ${esc(fullDate(tsOf(c)))}</div>` : ""}<div class="osum">${L2("Starting cash", "Fondo")} ${money(c.float)} · ${L2("cash sales", "ventas en efectivo")} ${money(c.sales)}${c.paid ? " · " + L2("paid in/out", "entradas/salidas") + " " + money(c.paid) : ""} · ${L2("should be", "debía haber")} ${money(c.expected)} · <b>${diffTxt(c.diff)}</b>${c.note ? " · " + esc(c.note) : ""}</div>` +
-     (cashDetOpen.has(c.id) ? `<div class="cashbox cashdet">${cashPastHTML(c)}</div>` : "") +
+     (cashDetOpen.has(c.id) ? `<div class="cashbox cashdet">${cashPastHTML(c)}${cnsRow(c)}</div>` : "") +
      `<div class="confirm" style="margin-top:6px"><button type="button" class="ghost" data-cp="det" data-cid="${c.id}" aria-expanded="${cashDetOpen.has(c.id)}">${cashDetOpen.has(c.id) ? L2("Hide details", "Ocultar detalles") : L2("Details", "Detalles")}</button><button type="button" class="ghost" data-cp="print" data-cid="${c.id}">${L2("Print", "Imprimir")}</button>${isAdmin(user) ? `<button type="button" class="ghost dangerline" data-cp="del" data-cid="${c.id}" aria-haspopup="dialog"><i class=ico-trash aria-hidden=true></i> ${L4("Delete", "Eliminar", "Supprimer", "Excluir")}</button>` : ""}</div></div>`).join("") : '<div class="empty">No counts saved yet.</div>') + cdGone();
 }
 $("cashView").addEventListener("input", e => {
@@ -5742,8 +5762,8 @@ $("cashView").addEventListener("input", e => {
 /* ===== Version 8.7 · an Admin can delete a saved cash count: first the reason, then a second question. The count goes for good on every device, and Activity (Reports) keeps who deleted it, when, why and how much it said.
    Its entry is { kind: "audit", ev: "cdel", ref: the count, at: when it was counted, amt, diff, cby, why, note }. A count that closed the drawer leaves only that it was closed, without its amounts, so the drawer doesn't look open again and the nights in Reports stay as they were */
 function cntDrop(ls) {
-  if (!Array.isArray(ls)) return ls; const del = new Set(); ls.forEach(c => { if (c && c.kind === "audit" && c.ev === "cdel" && c.ref != null) del.add(String(c.ref)); }); if (!del.size) return ls;
-  return ls.filter(c => c && (c.kind || !del.has(String(c.id)))).map(c => c.kind === "close" && !c.gone && del.has(String(c.id)) ? { id: c.id, ...(c.ts ? { ts: c.ts } : {}), kind: "close", day: c.day, by: c.by || "", openId: c.openId, float: 0, counted: 0, sales: 0, expected: 0, diff: 0, gone: 1 } : c);
+  if (!Array.isArray(ls)) return ls; const del = new Set(); ls.forEach(c => { if (c && c.kind === "audit" && c.ev === "cdel" && c.ref != null) del.add(String(c.ref)); });
+  return cnsSet(!del.size ? ls : ls.filter(c => c && (c.kind || !del.has(String(c.id)))).map(c => c.kind === "close" && !c.gone && del.has(String(c.id)) ? { id: c.id, ...(c.ts ? { ts: c.ts } : {}), kind: "close", day: c.day, by: c.by || "", openId: c.openId, float: 0, counted: 0, sales: 0, expected: 0, diff: 0, gone: 1 } : c));
 }
 const CD_WHY = () => [["test", L4("It was a test", "Era una prueba", "C’était un essai", "Era um teste")], ["wrong", L4("It was counted wrong", "Se contó mal", "Il a été mal compté", "Foi contada errado")], ["dup", L4("It is repeated", "Está repetido", "Il est en double", "Está repetida")], ["other", L4("Another reason", "Otra razón", "Une autre raison", "Outro motivo")]];
 const cdWhyTxt = w => { const x = CD_WHY().find(q => q[0] === w); return x ? x[1] : w || ""; }, cdOk = () => !!cdT && !!cdT.why && (cdT.why !== "other" || cdT.note.trim().length > 2);
@@ -5771,6 +5791,45 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 document.addEventListener("change", e => { if (cdT && e.target.name === "cdWhy") { cdT.why = e.target.value; cdPaint(); if (cdT.why === "other" && !cdT.note) { const n = $("cdNote"); try { n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); } catch (x) {} } } });
 document.addEventListener("input", e => { if (cdT && e.target.id === "cdNote") { cdT.note = e.target.value; cdPaint(); } });
 const cdGone = () => { const n = isAdmin(user) ? counts.filter(c => c.kind === "audit" && c.ev === "cdel").length : 0; return n ? `<p class="pinnote">${n === 1 ? L4("1 count deleted. Who, when and why is in Reports > Activity log.", "1 conteo eliminado. Quién, cuándo y por qué está en Reportes > Registro de actividad.", "1 comptage supprimé. Qui, quand et pourquoi : Rapports > Journal d’activité.", "1 contagem excluída. Quem, quando e por que está em Relatórios > Registro de atividades.") : n + L4(" counts deleted. Who, when and why is in Reports > Activity log.", " conteos eliminados. Quién, cuándo y por qué está en Reportes > Registro de actividad.", " comptages supprimés. Qui, quand et pourquoi : Rapports > Journal d’activité.", " contagens excluídas. Quem, quando e por que está em Relatórios > Registro de atividades.")}</p>` : ""; };
+/* ===== Version 8.8 · No sales, also in the details of a count that is already saved (Admins). What was counted becomes what should be there, the starting cash less what was taken out, so the count is even. What it said before stays inside it (was), to go back to it, and Activity keeps who changed it.
+   The entry is { kind: "audit", ev: "cns", ref: the count, on, at: when it was counted, amt, diff, cby }, and the newest one decides. A count never changes the sales: only the drawer looks at it ===== */
+const CNS_K = ["counted", "sales", "gift", "expected", "diff", "q", "det"], cnsOld = c => { if (!c.was) return c; const { was, nsBy, nsAt, noSales, ...o } = c; return { ...o, ...was }; }, cnsE = c => (c.expected || 0) - (c.sales || 0) - (c.gift || 0);
+function cnsSet(ls) {
+  const m = new Map(); ls.forEach(c => { if (!c || c.kind !== "audit" || c.ev !== "cns" || c.ref == null) return; const k = String(c.ref), p = m.get(k); if (!p || tsOf(c) > tsOf(p) || (tsOf(c) === tsOf(p) && c.id > p.id)) m.set(k, c); }); if (!m.size) return ls;
+  return ls.map(c => {
+    const a = c && (!c.kind || c.kind === "close") && !c.gone ? m.get(String(c.id)) : null; if (!a) return c; const o = cnsOld(c); if (!a.on) return o; const e = cnsE(o);
+    return { ...o, was: Object.fromEntries(CNS_K.filter(k => o[k] !== undefined).map(k => [k, o[k]])), noSales: true, nsBy: a.by || "", nsAt: tsOf(a), counted: e, sales: 0, gift: 0, expected: e, diff: 0, q: {}, ...(o.det ? { det: { ...o.det, nSales: 0, gross: 0, nRef: 0, refunds: 0, tips: 0 } } : {}) };
+  });
+}
+const nsCash = (a, b) => sales.filter(x => x.method === "Cash" && tsOf(x) >= a && tsOf(x) <= b), nsSum = xs => xs.reduce((t, x) => t + (x.total || 0), 0);
+/* the only cash sales of that time are receipts that were deleted, and the drawer still expects their money: did it ever come in? */
+async function nsDeleted(a, b) {
+  const xs = nsCash(a, b), del = xs.filter(x => x.deleted && !x.deleted.nc); if (!del.length || !cashKeepDel() || !isAdmin(user) || xs.some(x => !x.deleted)) return;
+  const yes = await ask("", { title: L4("Did this money come in?", "¿Este dinero entró?", "Cet argent est-il entré ?", "Este dinheiro entrou?"),
+    html: `<div class="rcpt cdsum">${delIts(del, []).map(d => `<div>${L4("Order", "Orden", "Commande", "Pedido")} ${d.x.no} (${esc(delDate(d.x))})</div><div class="r">${money(nsSum(d.g))}</div>`).join("")}</div><p class="dnote">${L4("These cash receipts were deleted, and the drawer still expects their money. If they were a test or a mistake, it never came in.", "Estos recibos en efectivo se eliminaron, y la caja todavía espera su dinero. Si fueron una prueba o un error, nunca entró.", "Ces reçus en espèces ont été supprimés, et la caisse attend encore leur argent. Si c’était un essai ou une erreur, il n’est jamais entré.", "Estes recibos em dinheiro foram excluídos, e o caixa ainda espera o dinheiro deles. Se foram um teste ou um erro, ele nunca entrou.")}</p>`,
+    ok: L4("No, it never came in", "No, nunca entró", "Non, jamais", "Não, nunca entrou"), cancel: L4("Yes, it did", "Sí, entró", "Oui", "Sim, entrou") });
+  if (yes) { const t = Date.now(); del.forEach(x => { if (x.deleted) x.deleted = { ...x.deleted, nc: t }; }); saveSales(sales); }
+}
+async function nsGo() { const op = drawerSession(); await nsDeleted(op ? tsOf(op) : dayStartTs(today()), Date.now() + 1e4); if (view !== "cash") return; if (drawerSession()) closeDrawer(true); else saveCount(true); }
+async function cnsGo(id) {
+  if (!isAdmin(user)) { toast(L2("Admin only", "Solo Admin")); return; } const get = () => countsOnly().find(x => String(x.id) === String(id)); let c = get(); if (!c || (c.noSales && !c.was)) return;
+  const put = on => { const k = get(); if (!k || !!k.was === on) return; const o = cnsOld(k); audit("cns", { ref: k.id, on, at: tsOf(k), amt: o.counted || 0, diff: o.diff || 0, cby: k.by || "" }); if (view === "cash") renderCash(); renderTabs(); };
+  if (!c.was) {
+    const op = c.kind === "close" ? counts.find(x => x.kind === "open" && x.id === c.openId) : null, a = op ? tsOf(op) : dayStartTs(c.day), b = tsOf(c); await nsDeleted(a, b); c = get(); if (!c || c.was) return;
+    const xs = nsCash(a, b), live = xs.filter(x => !x.deleted || (cashKeepDel() && !x.deleted.nc)), d = c.det || {}, sold = live.length ? nsSum(live) : !xs.length && (c.sales || d.nSales || d.nRef) ? c.sales || 0 : null;
+    if (sold !== null || c.gift) {
+      const has = [sold !== null ? money(sold) + " " + L4("in cash sales", "en ventas en efectivo", "de ventes en espèces", "em vendas em dinheiro") : "", c.gift ? money(c.gift) + " " + L4("in gift cards paid in cash", "en tarjetas de regalo pagadas en efectivo", "de cartes-cadeaux payées en espèces", "em cartões-presente pagos em dinheiro") : ""].filter(Boolean).join(" + ");
+      ask("", { info: true, title: L4("This count had cash sales", "Este conteo tuvo ventas en efectivo", "Ce comptage a des ventes en espèces", "Esta contagem teve vendas em dinheiro"), html: `<p class="dnote">${L4("It has " + has + ", so it can’t be No sales. If they were a test or a mistake, delete those receipts in Transactions and mark “The money never came in”. Then try again.", "Tiene " + has + ", así que no puede quedar Sin ventas. Si fueron una prueba o un error, elimina esos recibos en Transacciones y marca «El dinero nunca entró». Luego vuelve a intentarlo.", "Il a " + has + ", il ne peut donc pas être marqué Aucune vente. Si c’était un essai ou une erreur, supprimez ces reçus dans Transactions et cochez « L’argent n’est jamais entré ». Puis réessayez.", "Ela tem " + has + ", então não pode ficar Sem vendas. Se foram um teste ou um erro, exclua esses recibos em Transações e marque “O dinheiro nunca entrou”. Depois tente de novo.")}</p>` }); return;
+    }
+  }
+  const on = !c.was; put(on); sfx("tap"); undoToast(on ? L4("Marked as No sales", "Marcado como Sin ventas", "Marqué Aucune vente", "Marcada como Sem vendas") : L4("It says what it said before", "Vuelve a decir lo de antes", "Il dit de nouveau ce qu’il disait", "Voltou a dizer o que dizia antes"), () => put(!on));
+}
+/* the last part of the details of a count */
+function cnsRow(c) {
+  if (!isAdmin(user) || (c.noSales && !c.was)) return ""; const w = c.was;
+  return (w ? `<p class="pinnote">${L4("Before, it said: counted ", "Antes decía: contado ", "Avant : compté ", "Antes dizia: contado ")}${money(w.counted || 0)} · ${diffTxt(w.diff || 0)}${c.nsBy ? "<br>" + L4("Marked by ", "Marcado por ", "Marqué par ", "Marcada por ") + esc(c.nsBy) + " · " + esc(fullDate(c.nsAt || 0)) : ""}</p>` : c.sales || c.gift ? "" : `<p class="pinnote">${L4("If nothing was sold in cash, No sales leaves this count even, at " + money(cnsE(c)) + ".", "Si no se vendió nada en efectivo, Sin ventas deja este conteo cuadrado, en " + money(cnsE(c)) + ".", "Si rien n’a été vendu en espèces, Aucune vente laisse ce comptage juste, à " + money(cnsE(c)) + ".", "Se nada foi vendido em dinheiro, Sem vendas deixa esta contagem certa, em " + money(cnsE(c)) + ".")}</p>`) +
+    `<div class="confirm cnsr"><button type="button" class="ghost" data-cp="ns" data-cid="${c.id}">${w ? L4("Undo No sales", "Quitar Sin ventas", "Annuler Aucune vente", "Desfazer Sem vendas") : L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas")}</button></div>`;
+}
 /* Version 4.5 · print the cash count on the receipt printer */
 function cashRec(c) {      /* a saved count, or null for the count on screen now */
   if (!c) { const n = cashNums(), op = drawerSession(); return { live: true, ts: Date.now(), by: user, open: op, float: n.f, q: { ...cashDraft.q }, counted: n.counted, sales: n.sales, gift: n.gift, pin: n.pin, pout: n.pout, paid: n.paid, expected: n.expected, diff: n.diff, note: (cashDraft.note || "").trim(), det: n.det, moves: op ? drawerMoves(op).slice().reverse() : looseMoves(today(), Date.now() + 1e4) }; }
@@ -6513,7 +6572,7 @@ function ctTap(t) {
   const top = custTab === "top"; if (top) { setIn = true; setY = scrollY; } custTab = t; renderCustom(); if (view !== "set") return; scrollTo({ top: 0 }); if (!setTwo()) { const m = document.querySelector("#simpleBody .setmain"); if (m && moOn()) moSwipe(m, 1); }
 }
 /* the help opens at the page it was asked from: that one, open, comes to the top of the screen */
-function helpSee() { const d = helpAt && custTab === "help" && document.querySelector(`#simpleBody [data-hk="${helpAt}"]`); if (d) scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + scrollY - (innerWidth <= 700 ? 84 : 20)) }); }
+function helpSee() { const d = helpAt && custTab === "help" && document.querySelector(`#simpleBody [data-hk="${helpAt}"]`); if (!d) return; const to = () => scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + scrollY - (innerWidth <= 700 ? 84 : 20)) }); to(); const y = scrollY; setTimeout(() => { if (d.isConnected && Math.abs(scrollY - y) < 3) to(); }, 420); }      /* Version 8.8 · once more when the title is small */
 /* Back, from a page that was opened from the list */
 function setBack() {
   if (view === "set" && custTab === "help" && ctFrom) { goCt(ctFrom); return true; }
@@ -7832,11 +7891,11 @@ document.addEventListener("click", e => {
   if (b.dataset.rcl) { rcLang = b.dataset.rcl; document.querySelectorAll("[data-rcl]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.rcl === rcLang))); return; }
   if (b.id === "dtPrint" || b.id === "dtPrintK" || b.id === "dtCopyTxt" || b.id === "dtDlPic" || b.id === "dtText" || b.id === "dtWa" || b.id === "dtEmail" || b.id === "dtPic") { dtAct(b.id); return; }
   if (b.id === "cashSave") { saveCount(); return; }
-  if (b.id === "cashNoSales") { if (drawerSession()) closeDrawer(true); else saveCount(true); return; }
+  if (b.id === "cashNoSales") { nsGo(); return; }
   if (b.id === "cashOpen") { openDrawer(); return; }
   if (b.id === "cashMove") { addMove(); return; }
   if (b.id === "cashClose") { closeDrawer(); return; }
-  if (b.dataset.cp) { const c = b.dataset.cid ? counts.find(x => String(x.id) === b.dataset.cid) : null; if (b.dataset.cp === "now") cashPrint(null); else if (b.dataset.cp === "print" && c) cashPrint(c); else if (b.dataset.cp === "del" && c) cdOpen(c.id); else if (b.dataset.cp === "det" && c) { cashDetOpen.has(c.id) ? cashDetOpen.delete(c.id) : cashDetOpen.add(c.id); renderCash(); } return; }
+  if (b.dataset.cp) { const c = b.dataset.cid ? counts.find(x => String(x.id) === b.dataset.cid) : null; if (b.dataset.cp === "now") cashPrint(null); else if (b.dataset.cp === "print" && c) cashPrint(c); else if (b.dataset.cp === "del" && c) cdOpen(c.id); else if (b.dataset.cp === "ns" && c) cnsGo(c.id); else if (b.dataset.cp === "det" && c) { cashDetOpen.has(c.id) ? cashDetOpen.delete(c.id) : cashDetOpen.add(c.id); renderCash(); } return; }
   if (b.dataset.tip) { pickTip(b.dataset.tip); return; }
   if (b.dataset.gct) { gcTop = gcTop === b.dataset.gct ? "" : b.dataset.gct; renderPay(); return; }
   if (b.dataset.card) { card = b.dataset.card; renderPay(); return; }
@@ -8081,7 +8140,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 8.7", APP_BUILD = "2026-12-27", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 8.8", APP_BUILD = "2026-12-27", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const VER_S = window.ixVer = "v" + APP_VER.replace(/^\D+/, ""); { const e = document.getElementById("spVer"); if (e) e.textContent = VER_S; }      /* Version 8.6 · v8.6, in the corner of the opening and at the bottom of the first screens */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
@@ -8218,11 +8277,11 @@ function devHooks() { try { wlSync(); } catch (e) {} try { sndPaint(); } catch (
 
 /* ===== Drop 11 · easy for everyone. A window takes the cursor when it opens, keeps Tab inside, closes with Esc (when it has a Cancel or Close) and hands the cursor back. Every screen has a title and a heading, changes are read out to a screen reader, and the kitchen can flash as well as chime. ===== */
 function announce(msg) { try { const l = $("srLive"); if (!l || !msg) return; l.textContent = ""; clearTimeout(announce.h); announce.h = setTimeout(() => { l.textContent = String(msg); }, 40); } catch (e) {} }
-const DLG_IDS = ["pinModal", "authModal", "lock", "sideModal", "dispModal", "custModal", "keysModal", "detailModal", "restoreModal", "refundModal", "discModal", "splitModal", "evenModal", "vdModal", "cdModal", "noteModal", "comboModal", "tblModal", "helpModal", "pkModal", "tourCard", "paidPop", "colModal", "acctModal", "askModal"];
-const DLG_ESC = { askModal: "askNo", colModal: "colNo", acctModal: "acNo", sideModal: "sdCancel", splitModal: "spNo", evenModal: "evNo", vdModal: "vdNo", cdModal: "cdNo", noteModal: "ntNo", comboModal: "cbClose", tblModal: "tbClose", helpModal: "hpClose", tourCard: "trSkip", paidPop: "ppX" };   /* the others already close with Esc */
-const DLG_FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+const DLG_IDS = ["pinModal", "authModal", "lock", "sideModal", "dispModal", "custModal", "keysModal", "detailModal", "restoreModal", "refundModal", "discModal", "splitModal", "evenModal", "vdModal", "cdModal", "noteModal", "comboModal", "tblModal", "helpModal", "pkModal", "tourCard", "paidPop", "hedModal", "webModal", "combineModal", "ixBizModal", "colModal", "acctModal", "askModal"];
+const DLG_ESC = { hedModal: "hedOk", combineModal: "cmNo", askModal: "askNo", colModal: "colNo", acctModal: "acNo", sideModal: "sdCancel", splitModal: "spNo", evenModal: "evNo", vdModal: "vdNo", cdModal: "cdNo", noteModal: "ntNo", comboModal: "cbClose", tblModal: "tbClose", helpModal: "hpClose", tourCard: "trSkip", paidPop: "ppX" };   /* the others already close with Esc */
+const DLG_FOCUSABLE = ["a[href]", "button", "input", "select", "textarea", "summary", "[tabindex]"].map(s => s + ':not([tabindex="-1"])').join(", ");
 const dlgBack = new Map(), dlgHints = new Map();
-function dlgHint(id) { const a = document.activeElement; if (a && a !== document.body) dlgHints.set(id, a); }   /* a window that takes the cursor off the page first says where it was */
+function dlgHint(id) { const a = document.activeElement; if (a && a !== document.body) dlgHints.set(id, { el: a, k: KP.on ? kpKey(a) : null }); }   /* a window that takes the cursor off the page first says where it was */
 const dlgCan = el => { try { return !el.disabled && el.type !== "hidden" && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden"; } catch (e) { return false; } };
 const dlgTop = () => {
   const ds = DLG_IDS.map($).filter(d => d && !d.hidden); if (!ds.length) return null;
@@ -8234,7 +8293,7 @@ function dlgFocus(d) {
     if (!d || d.hidden) return;
     const a = document.activeElement; if (a && a !== d && d.contains(a)) return;                   /* the screen already put the cursor inside */
     const card = d.querySelector(".pcard") || d;
-    let t = isCoarse() ? null : [...card.querySelectorAll("input, textarea, select")].find(e => !/^(checkbox|radio|range|color|file|hidden|button|submit)$/.test(e.type) && dlgCan(e));   /* a phone keeps its keyboard down until you tap a field */
+    let t = isCoarse() ? null : [...card.querySelectorAll("input, textarea, select")].find(e => !/^(checkbox|radio|range|color|file|hidden|button|submit)$/.test(e.type) && e.tabIndex >= 0 && dlgCan(e));   /* a phone keeps its keyboard down until you tap a field */
     if (!t && d.id === "lock") { const g = $("lockGo"); if (g && !g.hidden && dlgCan(g)) t = g; }                        /* POS turned off: the cursor sits on "Enter PIN", so Enter starts it */
     if (!t) { const id = d.getAttribute("aria-labelledby"), h = id && $(id); t = h || card; if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); }
     t.focus({ preventScroll: true });
@@ -8243,16 +8302,18 @@ function dlgFocus(d) {
 function dlgReturn(b) {
   try {
     const top = dlgTop();
-    if (top) { if (b && b.el && b.el.isConnected && top.contains(b.el) && dlgCan(b.el)) b.el.focus({ preventScroll: true }); else dlgFocus(top); return; }
-    let el = b && b.el; if (!(el && el.isConnected) && b && b.id) el = $(b.id);
-    if (!el || !dlgCan(el)) return;
+    let el = b && b.el; if (!(el && el.isConnected) && b && b.id) el = $(b.id); if (!(el && el.isConnected && dlgCan(el))) el = b && b.k && b.k.v === view ? kpFind(b.k, true) : null;      /* Version 8.8 · it was drawn again: the new one */
+    if (top) { if (el && top.contains(el)) el.focus({ preventScroll: true }); else dlgFocus(top); return; }
+    if (!el && KP.on && b && b.v === view) el = kpHead();
+    if (!el) return;
     if (isCoarse() && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
     el.focus({ preventScroll: true });
   } catch (e) {}
 }
 const dlgOb = new MutationObserver(ms => ms.forEach(m => {
   const d = m.target, id = d.id;
-  if (!d.hidden && !dlgBack.has(id)) { const a = document.activeElement, h = dlgHints.get(id); dlgHints.delete(id); const el = a && a !== document.body && !d.contains(a) ? a : (h && h.isConnected && !d.contains(h) ? h : null); dlgBack.set(id, { el, id: el && el.id ? el.id : "" }); setTimeout(() => dlgFocus(d), 90); }
+  if (!d.hidden && !dlgBack.has(id)) { const a = document.activeElement, w = KP.was && KP.was.m === id ? KP.was : null, h = dlgHints.get(id) || w; dlgHints.delete(id); KP.was = null; const out = a && a !== document.body && !d.contains(a) ? a : null, el = out || (h && h.el && h.el.isConnected && !d.contains(h.el) ? h.el : null);
+    dlgBack.set(id, { el, id: el && el.id ? el.id : "", v: view, k: !KP.on ? null : el ? kpKey(el) : h && h.k ? h.k : KP.el && !KP.el.isConnected ? KP.k : null }); setTimeout(() => dlgFocus(d), 90); }
   else if (d.hidden && dlgBack.has(id)) { const b = dlgBack.get(id); dlgBack.delete(id); setTimeout(() => dlgReturn(b), 0); }
 }));
 DLG_IDS.forEach(id => { const d = $(id); if (d) dlgOb.observe(d, { attributes: true, attributeFilter: ["hidden"] }); });
@@ -8266,10 +8327,61 @@ document.addEventListener("keydown", e => {
   else if (e.shiftKey && (a === f || !fs.includes(a))) { e.preventDefault(); l.focus(); }
   else if (!e.shiftKey && a === l) { e.preventDefault(); f.focus(); }
 });
+/* Version 8.8 · Ctrl + Z (⌘ Z on a Mac) presses Undo while the white bar shows it */
+document.addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || String(e.key).toLowerCase() !== "z" || typing()) return; const t = $("toast"), b = !t.hidden && t.querySelector(".undob"); if (b) { e.preventDefault(); b.click(); } });
 /* each screen: a title for the browser tab and for a screen reader, and a heading the cursor can land on */
 document.querySelectorAll("#posView, #staffView, #listView, #simpleView, #cashView, #tablesView, #giftView, #custView, #tabsView, #kdsView, #stockView, #clockView, #reportsView").forEach(e => e.setAttribute("role", "main"));
 document.querySelectorAll(".top .brand").forEach(b => { b.setAttribute("role", "heading"); b.setAttribute("aria-level", "1"); });
 const VIEW_SECS = ["userView", "homeView", "posView", "staffView", "listView", "simpleView", "cashView", "tablesView", "giftView", "custView", "tabsView", "kdsView", "stockView", "clockView", "reportsView", "webView"];
+/* ===== Version 8.8 · the keyboard keeps its place. Almost every press draws the screen again, and some screens do it by themselves every minute: the button that had the focus was gone, and whoever uses a keyboard or a screen reader started over from the top. Now the same button gets the focus back, or the one that took its place.
+   Only after a press of the keyboard or of a screen reader: with a finger or a mouse nothing moves. KP = { el: what has the focus, k: how to find it again, on: the last press was not a finger or a mouse, was: who opened a window that takes the focus by itself } */
+const KP = { el: null, k: null, on: false, w: 0, pt: -1e9, was: null };
+const kpSig = el => el.tagName + [...el.attributes].filter(a => (a.name.startsWith("data-") && a.name !== "data-okfx" && a.name !== "data-ferr") || /^(name|for|href)$/.test(a.name) || (a.name === "value" && /^(checkbox|radio)$/.test(el.type))).map(a => "|" + a.name + "=" + a.value).sort().join("");
+const kpTxt = el => (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), kpTag = el => kpSig(el) + "¦" + kpTxt(el);
+const kpOk = e => !!e && dlgCan(e) && !e.closest("[inert], [aria-hidden=true]"), kpList = box => [...box.querySelectorAll(DLG_FOCUSABLE)].filter(kpOk);
+function kpKey(el) {
+  const r = el.closest(".modal, .lock, .ixgate, section[id$='View']") || document.body, l = kpList(r), i = l.indexOf(el), s = kpSig(el);
+  return { id: el.id, s, n: l.filter(e => kpSig(e) === s).indexOf(el), t: kpTxt(el), r: r.id || "", a: i > 0 ? kpTag(l[i - 1]) : "", b: i >= 0 && l[i + 1] ? kpTag(l[i + 1]) : "", v: view };
+}
+function kpFind(k, last) {
+  if (!k) return null; if (k.id && kpOk($(k.id))) return $(k.id);
+  const r = k.r ? $(k.r) : document.body; if (!r) return null; const l = kpList(r), s = l.filter(e => kpSig(e) === k.s), at = s[k.n];
+  if (at && kpTxt(at) === k.t) return at; const t = s.find(e => kpTxt(e) === k.t); if (t) return t; if (s.length && k.s.includes("|")) return at || s[s.length - 1];
+  if (!last) return null; const a = k.a ? l.findIndex(e => kpTag(e) === k.a) : -1; if (a >= 0) return l[a + 1] || l[a]; return (k.b && l.find(e => kpTag(e) === k.b)) || null;
+}
+function kpHead() { const s = VIEW_SECS.map($).find(x => x && !x.hidden), h = s && (s.id === "homeView" ? $("homeH") : s.querySelector(".top .brand, h2.pick")); if (!h || !dlgCan(h)) return null; h.setAttribute("tabindex", "-1"); return h; }
+function kpBack(last) {
+  try {
+    const a = document.activeElement; if (!KP.on || !KP.k || KP.k.v !== view || (a && a !== document.body && a.isConnected)) return true;      /* something else has it already, or it is another screen, and its heading takes it */
+    const top = dlgTop(); let e = kpFind(KP.k, last); if (e && top && !top.contains(e)) e = null;
+    if (!e) { if (!last) return false; if (top) { dlgFocus(top); return true; } e = kpHead(); if (!e) return true; }
+    const box = /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) && !/^(checkbox|radio|range)$/.test(e.type); if (box && isCoarse()) return true;      /* a phone doesn't open its keyboard by itself */
+    e.focus({ preventScroll: true }); if (box && e.tagName !== "SELECT") { try { e.setSelectionRange(e.value.length, e.value.length); } catch (x) {} }
+  } catch (x) {}
+  return true;
+}
+document.addEventListener("focusin", e => {
+  const t = e.target; if (!t || !t.closest || t.closest("#toast, #actToast")) return;      /* the white bar is only a visit: when it leaves, the focus goes back to where it was */
+  const m = t.closest(".modal"); if (m && !dlgBack.has(m.id) && !(KP.el && m.contains(KP.el))) KP.was = { m: m.id, el: KP.el, k: KP.k };
+  KP.el = t; KP.k = KP.on && t.matches(DLG_FOCUSABLE) ? kpKey(t) : null;
+}, true);
+window.addEventListener("keydown", e => {
+  if (KP.on || /^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key) || (e.key !== "Tab" && isCoarse() && typing())) return;      /* the letters of a phone's own keyboard are not using it with a keyboard */
+  const a = document.activeElement; KP.on = true; if (a && a !== document.body && a === KP.el && a.matches(DLG_FOCUSABLE)) KP.k = kpKey(a);
+}, true);
+/* the taps of a screen reader come with no size */
+document.addEventListener("pointerdown", e => { const v = (e.width === 0 && e.height === 0) || (e.width === 1 && e.height === 1 && e.pressure === 0 && e.detail === 0 && e.pointerType === "mouse"); KP.on = v; if (!v) KP.pt = performance.now(); }, true);
+document.addEventListener("click", e => {
+  if (!e.isTrusted || performance.now() - KP.pt < 800) return; if (e.detail === 0 && !isCoarse()) KP.on = true; if (!KP.on) return;
+  const f = e.target.closest && e.target.closest(DLG_FOCUSABLE); if (f && !f.closest("#toast, #actToast")) { KP.el = f; KP.k = kpKey(f); }
+}, true);
+new MutationObserver(() => {
+  if (!KP.on || KP.w || !KP.el || !KP.k || KP.el.isConnected) return; const a = document.activeElement; if (a && a.closest && a.closest("#toast, #actToast")) return;
+  if (kpBack(false)) { if (KP.el && !KP.el.isConnected) KP.el = null; return; }
+  KP.w = setTimeout(() => { KP.w = 0; if (KP.el && !KP.el.isConnected) { kpBack(true); if (KP.el && !KP.el.isConnected) KP.el = null; } }, 160);      /* a list that comes back a moment later; if it doesn't, what took its place */
+}).observe(document.body, { childList: true, subtree: true });
+/* the button of the white bar was pressed: the focus goes back to where it was */
+document.addEventListener("click", e => { if (!KP.on || !e.target.closest || !e.target.closest("#toast, #actToast")) return; setTimeout(() => { const a = document.activeElement; if (!KP.el || (a && a !== document.body && kpOk(a))) return; if (KP.el.isConnected && kpOk(KP.el)) KP.el.focus({ preventScroll: true }); else kpBack(true); }, 0); });
 let a11yKey = "";
 function screenName() {
   if (view === "users") return L2("Who is working?", "¿Quién está trabajando?");
@@ -9832,14 +9944,14 @@ function svcHTML(from, to) {
 }
 let actF = { type: "all", who: "" };
 const ACT_TYPES = [["all", "All", "Todo"], ["disc", "Discounts", "Descuentos"], ["comp", "Comps", "Cortesías"], ["rv", "Refunds and voids", "Reembolsos y anulaciones"], ["del", "Deletions", "Eliminaciones"], ["cx", "Removed after sending", "Quitado después de enviar"], ["price", "Price changes", "Cambios de precio"], ["cfg", "Settings", "Ajustes"], ["tip", "Automatic tip", "Propina automática"], ["drawer", "Cash drawer", "Caja"], ["tsv", "Tables", "Mesas"], ["clk", "Time clock", "Reloj de horas"]];
-const actGroup = e => e.type === "refund" || e.type === "void" ? "rv" : (e.type === "del" || e.type === "cdel" || e.type === "tix" || e.type === "forever") ? "del" : e.type;
+const actGroup = e => e.type === "cns" ? "drawer" : e.type === "refund" || e.type === "void" ? "rv" : (e.type === "del" || e.type === "cdel" || e.type === "tix" || e.type === "forever") ? "del" : e.type;
 function actEntries(a, b) {
   const out = [], add = e => { if (e.ts >= a && e.ts <= b) out.push(e); };
   const itxt = t => t.items.map(i => Math.abs(i.qty) + " × " + dn(i.name)).join(", ");
   orderSources().forEach(([o, kind]) => {
     const isOpen = kind === "open", gone = !!o.deleted, tot = isOpen ? calcLines(o.lines, o.disc).total : o.total;
     if (o.disc && !gone) add({ ts: o.disc.ts || tsOf(o), type: o.disc.kind === "comp" ? "comp" : "disc", who: o.disc.by === "Admin PIN" ? (o.user || "") : (o.disc.by || o.user || ""), appr: o.disc.by === "Admin PIN", no: o.no, d: discLabel(o.disc), why: o.disc.reason || "", amt: isOpen ? 0 : (o.disc.amount || 0) });
-    if (gone && !o.merged) add({ ts: (o.deleted && o.deleted.ts) || tsOf(o), type: "del", who: (o.deleted && o.deleted.by) || "", no: o.no, amt: tot, open: isOpen, sent: tixOf(o).some(t => !t.moved && !t.cx), why: "" });
+    if (gone && !o.merged) add({ ts: (o.deleted && o.deleted.ts) || tsOf(o), type: "del", who: (o.deleted && o.deleted.by) || "", no: o.no, amt: tot, open: isOpen, sent: tixOf(o).some(t => !t.moved && !t.cx), nc: !!(o.deleted && o.deleted.nc), why: "" });
     tixOf(o).forEach(t => {
       if (t.cx && !t.mv) add({ ts: t.at, type: "cx", who: t.by || "", no: o.no, d: itxt(t), why: t.why ? cxWhyTxt(t.why) : "", amt: t.items.reduce((s, i) => s - i.qty * (i.pr || 0), 0) });
       else if (t.del && !t.cx && !t.moved) add({ ts: t.del.ts || t.at, type: "tix", who: t.del.by || "", no: o.no, d: itxt(t), purged: !!t.purged, why: "" });
@@ -9850,6 +9962,7 @@ function actEntries(a, b) {
     const ts = tsOf(c); if (c.gone) return;
     if (c.kind === "audit") {
       if (c.ev === "cdel") add({ ts, type: "cdel", who: c.by || "", amt: c.amt || 0, c, why: [c.why === "other" ? "" : cdWhyTxt(c.why), c.note || ""].filter(Boolean).join(" · ") });
+      else if (c.ev === "cns") add({ ts, type: "cns", who: c.by || "", amt: c.amt || 0, c, why: "" });
       else if (c.ev === "price") add({ ts, type: "price", who: c.by || "", d: dn(c.item) + (c.size ? " (" + ds(c.size) + ")" : "") + ": " + money(c.from) + " → " + money(c.to), why: "", amt: 0 });
       else if (c.ev === "tipw") add({ ts, type: "tip", who: c.by || "", appr: c.appr && c.appr !== c.by ? c.appr : "", no: c.no, d: c.pct + "%", amt: c.lost || 0, why: "" });
       else if (c.ev === "forever") add({ ts, type: "forever", who: c.by || "", no: c.no, amt: c.amt || 0, open: !c.paid, sent: !!c.sent, why: "" });
@@ -9867,7 +9980,7 @@ function actTxt(e) {
     case "comp": return e.d + (e.appr ? L2(" · Admin PIN", " · PIN de Admin") : "");
     case "refund": return L2("Refund", "Reembolso") + (e.appr ? L2(" · approved by ", " · aprobado por ") + e.appr : "");
     case "void": return L2("Void", "Anulación") + (e.appr ? L2(" · approved by ", " · aprobado por ") + e.appr : "");
-    case "del": return L2("Order deleted", "Orden eliminada") + (e.open ? L2(" · not paid", " · sin pagar") : L2(" · paid", " · pagada")) + (e.sent ? L2(" · had been sent to the kitchen", " · ya se había enviado a la cocina") : "");
+    case "del": return L2("Order deleted", "Orden eliminada") + (e.open ? L2(" · not paid", " · sin pagar") : L2(" · paid", " · pagada")) + (e.sent ? L2(" · had been sent to the kitchen", " · ya se había enviado a la cocina") : "") + (e.nc ? L4(" · the money never came in", " · el dinero nunca entró", " · l’argent n’est jamais entré", " · o dinheiro nunca entrou") : "");
     case "forever": return L2("Order deleted forever", "Orden eliminada para siempre") + (e.open ? L2(" · not paid", " · sin pagar") : L2(" · paid", " · pagada")) + (e.sent ? L2(" · had been sent to the kitchen", " · ya se había enviado a la cocina") : "");
     case "cx": return L2("Removed after sending: ", "Quitado después de enviar: ") + e.d;
     case "tip": return L2("Automatic tip (", "Propina automática (") + e.d + L2(") lowered or removed", ") bajada o quitada") + (e.appr ? L2(" · approved by ", " · aprobado por ") + e.appr : "");
@@ -9877,6 +9990,7 @@ function actTxt(e) {
     case "tsv": return tsvAuditTxt(e.c || {});
     case "clk": return clkAudTxt(e.c || {});
     case "cdel": { const c = e.c || {}; return L4("Cash count deleted: the one of ", "Conteo de caja eliminado: el de ", "Comptage de caisse supprimé : celui du ", "Contagem de caixa excluída: a de ") + fullDate(c.at || 0) + (c.cby ? " · " + c.cby : "") + " · " + diffTxt(c.diff || 0); }
+    case "cns": { const c = e.c || {}; return (c.on ? L4("Cash count marked as No sales: the one of ", "Conteo de caja marcado Sin ventas: el de ", "Comptage de caisse marqué Aucune vente : celui du ", "Contagem de caixa marcada Sem vendas: a de ") : L4("No sales taken off a cash count: the one of ", "Se quitó Sin ventas de un conteo de caja: el de ", "Aucune vente retiré d’un comptage de caisse : celui du ", "Sem vendas retirado de uma contagem de caixa: a de ")) + fullDate(c.at || 0) + (c.cby ? " · " + c.cby : "") + " · " + L4("it said ", "decía ", "il disait ", "dizia ") + diffTxt(c.diff || 0); }
     case "drawer": {
       const c = e.c || {};
       if (e.sub === "open") return L2("Drawer opened · starting cash ", "Caja abierta · fondo inicial ") + money(c.float || 0);
@@ -12759,7 +12873,7 @@ D4P.push({ id: "comps", html: () => `<div class="skpanel" style="margin-bottom:1
 
 /* 4c · keyboard shortcuts (this device; Display > Register display). They press the same buttons you would tap, so every permission and PIN rule still applies. */
 const KEYMAP = [["/", "Search the menu", "Buscar en el menú"], ["1 … 9, 0", "Quantity for the next item (0 = 10)", "Cantidad del próximo artículo (0 = 10)"], ["S", "Send to kitchen", "Enviar a cocina"], ["F", "Fire held items", "Enviar los retenidos"], ["A", "Same again (repeat the last round)", "Lo mismo otra vez (repetir la última ronda)"],
-  ["Shift + Enter", "Charge", "Cobrar"], ["R", "Register", "Registro"], ["O", "Current orders", "Órdenes actuales"], ["T", "Tables", "Mesas"], ["K", "Kitchen", "Cocina"], ["G", "Gift cards", "Tarjetas de regalo"], ["M", "Main menu", "Menú principal"], ["Esc", "Close a window", "Cerrar una ventana"], ["?", "Show this list", "Mostrar esta lista"]];
+  ["Shift + Enter", "Charge", "Cobrar"], ["R", "Register", "Registro"], ["O", "Current orders", "Órdenes actuales"], ["T", "Tables", "Mesas"], ["K", "Kitchen", "Cocina"], ["G", "Gift cards", "Tarjetas de regalo"], ["M", "Main menu", "Menú principal"], ["Ctrl + Z", "Undo, while the white bar shows it", "Deshacer, mientras sale en la barra blanca"], ["Esc", "Close a window", "Cerrar una ventana"], ["?", "Show this list", "Mostrar esta lista"]];
 function openKeys() { $("kyT").textContent = L2("Keyboard shortcuts", "Atajos de teclado"); $("kyClose").textContent = L2("Close", "Cerrar"); $("kyBody").innerHTML = `<p class="dpp">${L2("They work when you are not typing in a box. Tap outside a box first.", "Funcionan cuando no estás escribiendo en una casilla. Toca fuera de la casilla primero.")}</p><table class="kytab"><tbody>${KEYMAP.map(k => `<tr><td><kbd>${esc(k[0])}</kbd></td><td>${esc(L2(k[1], k[2]))}</td></tr>`).join("")}</tbody></table>`; $("keysModal").hidden = false; try { $("kyClose").focus({ preventScroll: true }); } catch (e) {} }
 const closeKeys = () => { $("keysModal").hidden = true; };
 $("kyClose").addEventListener("click", closeKeys);
@@ -13709,6 +13823,7 @@ const FX = [
   ["@cash~#cashNoSales", "check", "Save a day with no sales", "Guardar un día sin ventas", "Enregistrer une journée sans vente", "Salvar um dia sem vendas", "nosales zero even cuadra count"],
   ["@cash~#mvAmt", "tip", "Take cash out of the drawer", "Sacar efectivo de la caja", "Sortir des espèces de la caisse", "Tirar dinheiro do caixa", "took buy pay supplier saque saco comprar pagar suplidor petty cash paid out in put meter"],
   ["@cash~#cashPast", "trash", "Delete a saved cash count", "Eliminar un conteo de caja guardado", "Supprimer un comptage de caisse enregistré", "Excluir uma contagem de caixa salva", "erase remove past counts details wrong borrar quitar conteos anteriores detalles mal effacer apagar"],
+  ["@cash~#cashPast", "check", "Mark a past count as No sales", "Marcar un conteo anterior Sin ventas", "Marquer un comptage passé Aucune vente", "Marcar uma contagem anterior Sem vendas", "nosales details wrong fake mistake zero even detalles falso error cuadrar faux erreur errado"],
   ["@cash~#cashOpen", "door", "Open the drawer with the starting cash", "Abrir la caja con el fondo", "Ouvrir la caisse avec le fond", "Abrir o caixa com o fundo", "start day empezar dia"],
   ["@inv~[data-inv-act=\"additem\"], [data-invit=\"+\"]", "plus", "Add an item to the menu", "Añadir un artículo al menú", "Ajouter un article au menu", "Adicionar um item ao cardápio", "new dish drink nuevo plato"],
   ["@inv", "dollar", "Change a price", "Cambiar un precio", "Changer un prix", "Mudar um preço", "more expensive cheaper subir bajar"],
@@ -13762,6 +13877,7 @@ const FX = [
   ["*biz", "trash", "Delete my account or my business", "Borrar mi cuenta o mi negocio", "Supprimer mon compte ou mon commerce", "Apagar minha conta ou meu negócio", "close cancel cerrar cancelar"],
   ["!", "cart", "Go to the Register", "Ir a la Caja", "Aller à la Caisse", "Ir para o Caixa", "registro take orders sell start new order"],
   ["@open", "receipt", "Go to Current Orders", "Ir a Órdenes Abiertas", "Aller aux Commandes en cours", "Ir para Pedidos atuais", "unpaid pending"],
+  ["@paid", "trash", "Delete a receipt whose money never came in", "Eliminar un recibo cuyo dinero nunca entró", "Supprimer un reçu dont l’argent n’est jamais entré", "Excluir um recibo cujo dinheiro nunca entrou", "fake test mistake wrong cash drawer falso prueba error caja efectivo faux essai erreur caisse teste erro caixa"],
   ["@paid", "history", "Go to Transactions", "Ir a Transacciones", "Aller aux Transactions", "Ir para Transações", "paid sales history past orders pagadas"],
   ["@inv", "clipboard", "Go to Inventory: items and prices", "Ir a Inventario: artículos y precios", "Aller à l’Inventaire : articles et prix", "Ir para o Inventário: itens e preços", "menu items inventory"],
   ["@stock", "box", "Go to Stock", "Ir a Existencias", "Aller au Stock", "Ir para o Estoque", "supplies"],
@@ -13969,7 +14085,7 @@ function smShow(sel, name) {
 function whatsNew() { openHelp(); const d = document.querySelector("#hpBody [data-new]"); if (d) { d.open = true; try { d.scrollIntoView({ block: "start" }); d.firstElementChild.focus({ preventScroll: true }); } catch (e) {} } }
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-sm], [data-fstry], [data-ver]"); if (!t) return; if (t.dataset.sm) smGo(t.dataset.sm); else if (t.dataset.ver) whatsNew(); else { const q = $("fsQ"); fsQ = t.textContent; if (q) { q.value = fsQ; try { q.focus({ preventScroll: true }); } catch (x) {} } fsPaint(); } });
 document.addEventListener("focusin", e => { if (e.target.id === "fsQ" && !fsQ) fsPaint(); });
-document.addEventListener("focusout", e => { if (e.target.id === "fsQ") setTimeout(() => { if (!fsQ && document.activeElement !== $("fsQ")) fsPaint(); }, 180); });
+document.addEventListener("focusout", e => { const s = "#fsQ, #fsRes *"; if (e.target.matches && e.target.matches(s)) setTimeout(() => { const a = document.activeElement; if (!fsQ && !(a && a.matches && a.matches(s))) fsPaint(); }, 180); });      /* Version 8.8 · they stay while the keyboard is on them */
 /* the Register: when no item is called that, the ones that look like it */
 function qNear(q) {
   const t = fsFold(q).trim(); if (t.length < 3) return []; const ws = smToks(q), out = new Map();
@@ -14281,14 +14397,14 @@ document.addEventListener("click", e => {
 /* ===== Version 6.5 · Cash count and deleted orders. By default a paid order that is deleted (even forever) still counts in the cash count,
    because the money was already received; a setting in Speed and safety turns that off. Refunds and voids always count. Open orders never count. ===== */
 const cashKeepDel = () => !(look && look.cashDel === "out");
-function cashAll() { return cashKeepDel() ? sales.slice() : liveAll(); }
+function cashAll() { return cashKeepDel() ? sales.filter(x => !(x.deleted && x.deleted.nc)) : liveAll(); }      /* Version 8.8 · nc: its money never came in */
 D4ORD.splice(Math.max(0, D4ORD.indexOf("paid") + 1), 0, "cashdel");
 D4P.push({ id: "cashdel", html: () => `<div class="skpanel" style="margin-bottom:14px"><b>${L4("Cash count and deleted orders", "Caja y órdenes eliminadas", "Caisse et commandes supprimées", "Caixa e pedidos excluídos")}</b>
   <label class="ordname pkchk" style="margin-top:6px"><input type="checkbox" id="cashDelKeep"${cashKeepDel() ? " checked" : ""}> ${L4("A paid order that is deleted still counts in the cash count", "Una orden pagada que se elimina sigue contando en la caja", "Une commande payée supprimée compte toujours dans la caisse", "Um pedido pago que é excluído continua contando no caixa")}</label>
-  <p class="pinnote">${L4("On: deleting a paid order, even forever, doesn't change the cash the drawer expects, because the money was already received. Off: a deleted paid order comes out of the cash count. Refunds and voids always change the cash count. Open orders that were never paid never count.", "Encendido: eliminar una orden pagada, aunque sea para siempre, no cambia el efectivo que la caja espera, porque el dinero ya se recibió. Apagado: una orden pagada eliminada sale del conteo de caja. Los reembolsos y anulaciones siempre cambian la caja. Las órdenes abiertas que nunca se pagaron nunca cuentan.", "Activé : supprimer une commande payée, même définitivement, ne change pas l’argent attendu dans la caisse, car il a déjà été reçu. Désactivé : une commande payée supprimée sort du comptage. Les remboursements et annulations changent toujours la caisse. Les commandes ouvertes jamais payées ne comptent jamais.", "Ligado: excluir um pedido pago, mesmo para sempre, não muda o dinheiro que o caixa espera, porque o dinheiro já foi recebido. Desligado: um pedido pago excluído sai da contagem do caixa. Reembolsos e anulações sempre mudam o caixa. Pedidos abertos nunca pagos nunca contam.")}</p></div>`,
+  <p class="pinnote">${L4("On: deleting a paid order, even forever, doesn't change the cash the drawer expects, because the money was already received; if it never came in, say so when you delete it. Off: a deleted paid order comes out of the cash count. Refunds and voids always change the cash count. Open orders that were never paid never count.", "Encendido: eliminar una orden pagada, aunque sea para siempre, no cambia el efectivo que la caja espera, porque el dinero ya se recibió; si nunca entró, dilo al eliminarla. Apagado: una orden pagada eliminada sale del conteo de caja. Los reembolsos y anulaciones siempre cambian la caja. Las órdenes abiertas que nunca se pagaron nunca cuentan.", "Activé : supprimer une commande payée, même définitivement, ne change pas l’argent attendu dans la caisse, car il a déjà été reçu ; s’il n’est jamais entré, dites-le en la supprimant. Désactivé : une commande payée supprimée sort du comptage. Les remboursements et annulations changent toujours la caisse. Les commandes ouvertes jamais payées ne comptent jamais.", "Ligado: excluir um pedido pago, mesmo para sempre, não muda o dinheiro que o caixa espera, porque o dinheiro já foi recebido; se nunca entrou, diga isso ao excluir. Desligado: um pedido pago excluído sai da contagem do caixa. Reembolsos e anulações sempre mudam o caixa. Pedidos abertos nunca pagos nunca contam.")}</p></div>`,
   save: () => { const el = $("cashDelKeep"); if (el) look.cashDel = el.checked ? "keep" : "out"; } });
 /* deleting forever: a deleted cash order from today or the open drawer leaves a tiny hidden record, so the cash count doesn't change */
-function cashStubOk(x) { if (!cashKeepDel() || !x || x.method !== "Cash") return false; const op = drawerSession(); return x.day === today() || (op && tsOf(x) >= tsOf(op)); }
+function cashStubOk(x) { if (!cashKeepDel() || !x || x.method !== "Cash" || (x.deleted && x.deleted.nc)) return false; const op = drawerSession(); return x.day === today() || (op && tsOf(x) >= tsOf(op)); }
 const cashStub = x => ({ id: x.id, ts: x.ts || x.id, day: x.day, no: x.no, user: x.user, method: "Cash", total: x.total || 0, tip: x.tip || 0, sub: x.sub || 0, tax: x.tax || 0, ...(x.refundOf ? { refundOf: x.refundOf } : {}), lines: [], deleted: { ...(x.deleted || {}), forever: Date.now() }, purged: true });
 
 /* ===== Version 6.6 · online orders: the 4-digit code the customer shows (same as on their phone); "Clear finished orders" hides recent ones
@@ -14341,6 +14457,8 @@ onReady(() => {
   const t = document.getElementById("toast"); if (!t) return; const still = () => !moOn();
   const put = x => { t.style.transform = `translateX(calc(-50% + ${x.toFixed(1)}px))`; t.style.opacity = String(Math.max(.25, 1 - Math.abs(x) / 420)); }, close = () => { clearTimeout(toast.h); t.hidden = true; undoOff(); tslReset(0); };
   const later = () => { const left = Math.max(1200, TSL.ms); TSL.t0 = performance.now(); clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; undoOff(); }, left); };
+  const hold = () => { if (t.hidden || TSL.p) return; clearTimeout(toast.h); TSL.ms -= performance.now() - TSL.t0; TSL.t0 = performance.now(); }, on = () => t.contains(document.activeElement);      /* Version 8.8 */
+  t.addEventListener("focusin", hold); t.addEventListener("focusout", e => { if (!t.hidden && !TSL.p && !t.contains(e.relatedTarget)) later(); }); t.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hold(); }); t.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !t.hidden && !TSL.p && !on()) later(); });
   t.addEventListener("pointerdown", e => { if (e.button > 0 || t.hidden || TSL.p) return; TSL.p = { id: e.pointerId, x: e.clientX, y: e.clientY, d: 0, on: false, l: [[performance.now(), e.clientX]] }; });
   document.addEventListener("pointermove", e => {
     const p = TSL.p; if (!p || e.pointerId !== p.id) return; const x = e.clientX - p.x, y = e.clientY - p.y;
@@ -14789,7 +14907,7 @@ function fitClk() {
   const wd = o => clkDate(d, { weekday: o }), dm = o => clkDate(d, { day: "numeric", month: o }), all = o => clkDate(d, { weekday: "short", day: "numeric", month: o }), two = () => { S(a, [wd("long"), wd("short")]); S(b, [dm("long"), dm("short")]); }, big = v => k.style.setProperty("--ct", v.toFixed(1) + "px"), base = (wide ? 16.5 : 15) * zz; big(base); two();
   if (nb) {
     const max = row ? topH : topH - (f && f.isConnected ? face + 8 : 0); k.style.setProperty("--cn", "40px"); const by = room / Math.max(20, nb.scrollWidth) * 40, G = .21; let s = Math.min(by, row ? Math.max(74, face * .5) : 64, (max - a.offsetHeight - b.offsetHeight) / 1.02);
-    if (s * G > base) { s = Math.min(s, max / (1.02 + G * 2.6)); big(Math.max(base, s * G)); two(); } if (s < 26) { a.textContent = ""; S(b, [all("long"), all("short"), dm("short")]); s = Math.min(by, 64, (max - b.offsetHeight) / 1.02); } if (s < 18) { b.textContent = ""; s = Math.min(by, max / 1.05); } k.style.setProperty("--cn", Math.max(13, s).toFixed(1) + "px");
+    if (s * G > base) { s = Math.min(s, max / (1.02 + G * 2.6)); big(Math.max(base, s * G)); two(); } if (s < 26) { a.textContent = ""; S(b, [all("long"), all("short"), dm("short")]); s = Math.min(by, 64, (max - b.offsetHeight) / 1.02); } if (s < 18) { b.textContent = ""; s = Math.min(by, max / 1.05); } k.style.setProperty("--cn", Math.max(13, s).toFixed(1) + "px"); const lim = room + (row ? 0 : 14); for (let i = 0; i < 3 && s > 13 && nb.scrollWidth > lim + .5; i++) { s = Math.max(13, s * lim / nb.scrollWidth); k.style.setProperty("--cn", s.toFixed(1) + "px"); }      /* Version 8.8 · "p. m." doesn't get smaller than 11 px, so the first calculation can fall short */
   } else if (!row || topH < 60) { a.textContent = ""; S(b, [all("long"), all("short"), dm("short")]); }
 }
 /* the hands and the numbers. Once a second with the second hand, or once a minute without it, and only while it is on the screen */
@@ -15218,6 +15336,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 8.8 · Everything works with only the keyboard, and with a screen reader: the focus stays where you were after each press, every window closes with Esc, what you add to an order is read out, and Ctrl + Z presses Undo. In Cash Count, the details of a past count have No sales: if nothing was sold in cash, that count becomes even, and you can go back to what it said. When you delete a cash receipt, mark “The money never came in” if it was a test or a mistake, and the cash count stops expecting it. The privacy policy names who gets each piece of data. Deleting a business also erases the list of devices that had its alerts, and its error reports.", "Versión 8.8 · Todo funciona solo con el teclado, y con un lector de pantalla: el foco se queda donde estabas después de cada toque, cada ventana cierra con Esc, lo que añades a una orden se lee en voz alta, y Ctrl + Z toca Deshacer. En Conteo de Caja, los detalles de un conteo anterior tienen Sin ventas: si no se vendió nada en efectivo, ese conteo queda cuadrado, y puedes volver a lo que decía. Cuando elimines un recibo en efectivo, marca «El dinero nunca entró» si fue una prueba o un error, y el conteo de caja deja de esperarlo. La política de privacidad dice por nombre quién recibe cada dato. Borrar un negocio también borra la lista de equipos que tenían sus alertas y sus reportes de errores."),
     L2("Version 8.7 · On the Register, each item has the main color of its photo, instead of one color for the whole category. To pick another one, open the item in Inventory. To go back to the color of the category: Display > Color of each item. Display is now at the top right, and your name, your role and the time are under the name of the place. The white bar that comes up at the bottom leaves when you slide it to a side. The Main Menu has a new card with the clock and the day: tap it to see the calendar, stretch it or change its face in Edit layout. In Cash Count, an Admin can delete a saved count: pick the reason, tap Next and confirm. It can't be restored, and the Activity log keeps who did it and why. The startup sound also plays by itself when you come back to the app.", "Versión 8.7 · En la Caja, cada artículo lleva el color principal de su foto, en vez de un solo color para toda la categoría. Para escoger otro, abre el artículo en Inventario. Para volver al color de la categoría: Pantalla > Color de cada artículo. Pantalla ahora está arriba a la derecha, y tu nombre, tu puesto y la hora van debajo del nombre del negocio. La barra blanca que sale abajo se va cuando la deslizas hacia un lado. El Menú Principal tiene una tarjeta nueva con el reloj y el día: tócala para ver el calendario, estírala o cámbiale la cara en Editar diseño. En Conteo de Caja, un Admin puede eliminar un conteo guardado: escoge la razón, toca Siguiente y confirma. No se puede restaurar, y el Registro de actividad guarda quién lo hizo y por qué. El sonido del inicio también sale por sí solo cuando vuelves a la app."),
     L2("Version 8.6.1 · The opening no longer has the “Tap for sound” button, and the startup sound comes every time. On an iPhone it comes with your first touch, because Apple keeps an app like this quiet until then. On other devices it plays by itself if they allow it.", "Versión 8.6.1 · El inicio ya no tiene el botón “Toca para oírlo”, y su sonido sale todas las veces. En un iPhone sale con tu primer toque, porque Apple deja callada una app como esta hasta ese momento. En los demás equipos suena por sí solo, si lo permiten."),
     L2("Version 8.6 · The opening has sound. In Personalization > Sounds you change its volume or turn it off. The search in Settings understands what you describe: write “color changing” and it asks if you mean Change the background color. It also finds what is on other screens, and the dishes of the menu. Colors have their own window: Done saves, Cancel leaves it as it was. 164 more icons for the buttons, by groups and with a search. The version shows at the bottom of the Main Menu: tap it to see what is new. Tap your account, at the bottom of the Main Menu, to see its data. It asks for the password of the account every time, so only you can open it; everyone else sees a few letters of it. Hold + or − on a line of the order to keep adding or taking off. In the cash count, No sales saves a day when nothing was sold in cash, and cash taken out of the drawer, like for buying beer, is written down with its reason so the count doesn’t come out short. A new device shows the front page at once.", "Versión 8.6 · El inicio tiene sonido. En Personalización > Sonidos le cambias el volumen o lo quitas. La búsqueda de Ajustes entiende lo que describes: escribe “función para cambiar colores” y te pregunta si quisiste decir Cambiar el color del fondo. También encuentra lo que está en otras pantallas y los platos del menú. Los colores tienen su propia ventana: Listo guarda y Cancelar lo deja como estaba. 164 íconos más para los botones, por grupos y con búsqueda. La versión sale abajo en el Menú Principal: tócala para ver lo nuevo. Toca tu cuenta, abajo en el Menú Principal, para ver sus datos. Pide la contraseña de la cuenta cada vez, así que solo tú puedes abrirla; los demás ven unas pocas letras. Aguanta + o − en una línea de la orden para seguir añadiendo o quitando. En el conteo de caja, Sin ventas guarda un día en que no se vendió nada en efectivo, y el efectivo que se saca de la caja, como para comprar cerveza, se anota con su razón para que el conteo no salga corto. Un equipo nuevo muestra la portada enseguida."),
@@ -15687,7 +15806,7 @@ $("webModal").addEventListener("click", e => {
   else if (a === "offx") { WBW.off = WBW.off.filter(x => x !== b.dataset.d); $("wbOffL").innerHTML = webOffHTML(WBW.off); }
   else if (a === "copy" || a === "print" || a === "sys") webShareDo(a, WBW.u, WBW.sign);
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("webModal").hidden && !($("askModal") && !$("askModal").hidden)) webWinOff(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && !$("webModal").hidden && !($("askModal") && !$("askModal").hidden)) webWinOff(); });
 const webCats = sel => ["Food", "Drinks"].map(k => `<optgroup label="${k === "Food" ? L4("Food", "Comida", "Plats", "Comidas") : L4("Drinks", "Bebidas", "Boissons", "Bebidas")}">${M[k].map(x => `<option value="${esc(x[0])}"${x[0] === sel ? " selected" : ""}>${esc(dc(x[0]))}</option>`).join("")}</optgroup>`).join("");
 const webF = (id, t, v, x) => `<label class="wbf">${esc(t)}<input id="${id}" autocomplete="off" value="${esc(v)}"${x || ' maxlength="60"'}></label>`, webA = (id, t, v) => `<label class="wbf">${esc(t)}<textarea id="${id}" maxlength="200" rows="3">${esc(v)}</textarea></label>`, webK = (id, t, on) => `<label class="ordname pkchk"><input type="checkbox" id="${id}"${on ? " checked" : ""}> ${esc(t)}</label>`;
 const webVal = (id, n) => impClean($(id).value, n || 60), webLong = id => $(id).value.replace(/\s+/g, " ").trim().slice(0, 200);
@@ -17112,7 +17231,7 @@ async function acctDelete(u, inGate, back) {
         if (pwd) await au.reauthenticateWithCredential(cu, au.EmailAuthProvider.credential(cu.email, pw));
         else await au.reauthenticateWithPopup(cu, apple ? new au.OAuthProvider("apple.com") : new au.GoogleAuthProvider());
         const n = await acctBiz(u); if (n.own.length) return acctDelete(u, inGate, back);
-        window.__ixDenied = () => {}; if (link) { stopSync(); stopped = true; }
+        window.__ixDenied = () => {}; if (link) { try { await window.__paOff(); } catch (e) {} stopSync(); stopped = true; }      /* Version 8.8 · and its alerts */
         if (n.purge) await ixPurge(n.purge, u.uid);
         for (const x of n.joined) await drop("biz", x.id, "members", u.uid);
         await drop("users", u.uid);
@@ -17136,7 +17255,7 @@ async function acctGone() {
 
 /* Madera POS 5 · clear a deleted business's data: every order, menu, PIN, backup and code, then this account's own membership last.
    Safe to run again: it picks up where it stopped. onStep(n) reports how many records are gone so far. */
-/* Version 8.2 · the photos of its items, which the alerts service keeps, 20 at a time. Without internet this stops, and the next time finishes it */
+/* Version 8.2 · the photos of its items, which the alerts service keeps, 20 at a time. Without internet this stops, and the next time finishes it. Version 8.8 · with the last one go the devices that had its alerts, and its error reports */
 async function ixPics(bid) {
   for (let i = 0; i < 80; i++) {
     const r = await tmo(fetch(PA_URL + "/pic-wipe", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: bid, t: await IXF.auth.currentUser.getIdToken() }) }), 25000);
@@ -17428,6 +17547,7 @@ function bizDelete(p, members, codes, u) {
           w.update(ar, { ownBiz: "", purge: B, updatedAt: now });
           w.delete(fs.doc(db, "users", u.uid));
           await tmo(w.commit(), 30000);
+          try { await Promise.race([window.__paGone(), new Promise(ok => setTimeout(ok, 4000))]); } catch (e) {}      /* Version 8.8 · this device stops getting its alerts; the list of the others is erased with its data */
           bizMsg(tx("Deleted. Erasing its data…", "Borrado. Eliminando sus datos…"), true);
           try { await ixPurge(B, u.uid, n => bizMsg(tx("Deleted. Erasing its data… " + n, "Borrado. Eliminando sus datos… " + n), true)); }
           catch (x) { console.warn("Purge will finish next time", x); }
@@ -17576,7 +17696,7 @@ function bizDemo() {
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ix-biz]"); if (b) { e.preventDefault(); ixBizOpen(b.dataset.ixBiz === "edit"); } });
 { const c = ixId("ixBizClose"); if (c) c.onclick = bizClose; }
-document.addEventListener("keydown", e => { if (e.key === "Escape" && bizOpen && ixId("pinModal").hidden) bizClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && bizOpen && ixId("pinModal").hidden) bizClose(); });
 /* ---- Madera POS 1.1 · plans and billing.
    The plan is kept on biz/<id> as plan ("pilot", "trial", "esencial" or "completo") and billing ({ status, paidThrough, dueSince, customer, sub, cancelAtEnd, updatedAt }).
    Only the operator page (operator.html) or the Stripe webhook (stripe-worker.js) can change them; the Firestore rules stop everyone else.
