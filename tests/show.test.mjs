@@ -2,7 +2,7 @@
 import assert from "node:assert/strict"; import { readFile } from "node:fs/promises"; import { createRequire } from "node:module"; import { serve, browser, phone, suite, until, world, POS } from "./lib/kit.mjs";
 const S = suite("The slides of the first page"), b = await browser(), site = await serve(POS), ALL = ["orders", "tables", "offline", "pickup", "team", "sales", "open"], KEY = "madera-show-v1";
 /* seen: a device that already saw it · lang · set: what the device had saved */
-const open = async (o = {}) => { const x = await phone(b, { w: 390, ...o, show: true }), { pg } = x; if (o.net) await o.net(x); await world().attach(x.c); await x.c.route(/madera-alerts/, r => r.abort());
+const open = async (o = {}) => { const x = await phone(b, { w: 390, ...o, show: true, opening: true }), { pg } = x; if (o.net) await o.net(x); await world().attach(x.c); await x.c.route(/madera-alerts/, r => r.abort());
   await x.c.addInitScript(o => { try { if (!sessionStorage.getItem("t")) { sessionStorage.setItem("t", "1"); if (!o.splash) sessionStorage.setItem("indexpos-splash-seen", "1"); if (o.lang) localStorage.setItem("indexpos-lang-v1", o.lang); if (o.seen) localStorage.setItem("madera-show-v1", "1"); for (const [k, v] of Object.entries(o.set || {})) localStorage.setItem(k, v); } } catch (e) {} }, { splash: o.splash, lang: o.lang, seen: o.seen, set: o.set });
   await pg.goto(site.url + "/"); await pg.waitForSelector(o.wait || "#ixEm", { state: "attached", timeout: 20000 }); return x; };
 const at = pg => pg.evaluate(() => { const h = document.querySelector("[data-show]"); if (!h) return null; const r = h.shadowRoot, on = r.querySelector(".sd.on"); return on ? /s-(\w+)/.exec(on.className)[1] : ""; });

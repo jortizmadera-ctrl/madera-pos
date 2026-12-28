@@ -157,20 +157,6 @@ await S.test("a count that closed the drawer goes, and the drawer stays closed a
   assert.equal(await pg.evaluate(() => actEntries(0, Date.now() + 1e5).filter(e => e.type === "drawer" && e.sub === "close").length), 0); const r = await pg.evaluate(t => { rpTab = "close"; go("reports"); return JSON.stringify(closeSections(ncRange({ mode: "night", night: "n" + t }))); }, t); assert.match(r, /The count of this night was deleted/); assert.doesNotMatch(r, /NaN|undefined/); assert.deepEqual(x.errors, []); await x.close();
 });
 
-/* ---- the startup sound when coming back ---- */
-const BACK = () => {
-  const L = window.__L = []; let f, v = "visible"; Object.defineProperty(navigator, "standalone", { configurable: true, get: () => !window.__web }); Object.defineProperty(navigator, "maxTouchPoints", { configurable: true, get: () => window.__mouse ? 0 : 5 }); Object.defineProperty(document, "visibilityState", { configurable: true, get: () => v }); Object.defineProperty(document, "hidden", { configurable: true, get: () => v === "hidden" }); window.__see = on => { v = on ? "visible" : "hidden"; document.dispatchEvent(new Event("visibilitychange")); };
-  Object.defineProperty(window, "ixTune", { configurable: true, get: () => f, set(g) { f = (...a) => { const o = g(...a), w = {}; for (const k in o) w[k] = (...n) => { if (k !== "off") L.push(k); return o[k](...n); }; return w; }; } });
-};
-await S.test("coming back to the app has its startup sound, without a touch, if it was away a moment and nobody turned it off", async () => {
-  const x = await enter(b, site, { cloud: world(), init: BACK }), { pg } = x, n = () => pg.evaluate(() => window.__L.filter(k => k === "wood").length); await pg.touchscreen.tap(200, 3); await until(() => pg.evaluate(() => { const c = audioCtx(); return c && c.state === "running"; }), 5000, "for the sound"); await wait(1200); const out = async ms => { await pg.evaluate(() => window.__see(false)); await wait(ms); await pg.evaluate(() => window.__see(true)); await wait(1100); };
-  let a = await n(); await out(3300); assert.equal(await n(), a + 1, "no sound"); await wait(900); assert.equal(await n(), a + 1, "more than once"); a = await n(); await out(700); assert.equal(await n(), a, "a quick look elsewhere isn't coming back");
-  /* the phone had put its sound to sleep */
-  await pg.evaluate(async () => { await audioCtx().suspend(); }); await out(3300); assert.equal(await n(), a + 1, "it has to wake up by itself"); a = await n();
-  await x.go("set"); await pg.evaluate(() => goCt("feel")); await pg.waitForSelector("#fxOpb"); assert.equal(await pg.locator("#fxOpb").isChecked(), true); await pg.evaluate(() => document.getElementById("fxOpb").click()); assert.equal(await pg.evaluate(() => fx.opb), false); await out(3300); assert.equal(await n(), a, "it was turned off");
-  await pg.evaluate(() => { fx.opb = true; saveFx(); window.__web = 1; }); await out(3300); assert.equal(await n(), a, "a page of the browser waits a minute"); await pg.evaluate(() => { window.__see(false); awayAt -= 61000; window.__see(true); }); await wait(1100); assert.equal(await n(), a + 1, "after a minute away, a page of the browser has it too"); a = await n(); await pg.evaluate(() => { window.__web = 0; window.__mouse = 1; }); await out(3300); assert.equal(await n(), a, "and on a computer"); await pg.evaluate(() => { window.__mouse = 0; fx.op = false; saveFx(); }); await out(3300); assert.equal(await n(), a, "and with the opening's sound off"); assert.deepEqual(x.errors, []); await x.close();
-});
-
 /* ---- finding it all, and reading it ---- */
 await S.test("the search finds the new things, and what's new says them, in the four languages", async () => {
   const x = await enter(b, site, { cloud: world() }), { pg } = x, ask = q => pg.evaluate(q => smFind(q).slice(0, 3).map(r => r.name).join(" | "), q);

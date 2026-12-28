@@ -1,5 +1,5 @@
 /* INDEXPOS service worker: keeps the POS working offline, with a short wait for a slow connection ("Lie-Fi"). */
-const V = "indexpos-v52";   /* Version 8.9 · Version 8.8 · Version 6.2 · front page, French and Portuguese load only when used, Madera Pickup in 4 languages and on the home screen */   /* change this name when you publish a new index.html, so every device picks it up */
+const V = "indexpos-v53";   /* Version 8.9.1 · Version 8.9 · Version 8.8 · Version 6.2 · front page, French and Portuguese load only when used, Madera Pickup in 4 languages and on the home screen */   /* change this name when you publish a new index.html, so every device picks it up */
 const SHELL = ["./", "index.html", "config.js", "manifest.json", "pos-icon-512.png", "pos-icon-192.png", "pos-icon-180.png", "lang-frpt.json"];
 const PAGES = ["privacy.html", "terms.html", "refunds.html", "cookies.html", "accessibility.html", "logo-wood.webp", "show.js"];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
@@ -114,7 +114,7 @@ self.addEventListener("notificationclick", e => {
   try { const u = new URL((e.notification.data && e.notification.data.url) || "/", self.location.origin); if (u.origin === self.location.origin) url = u.href; } catch (x) {}
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const c of all) { if (c.url.split("#")[0].split("?")[0] === url.split("?")[0] && "focus" in c) return c.focus(); }
+    for (const c of all) { if (c.url.split("#")[0].split("?")[0] === url.split("?")[0] && "focus" in c) { try { c.postMessage("ix-note"); } catch (x) {} return c.focus(); } }
     return self.clients.openWindow(url);
   })());
 });
