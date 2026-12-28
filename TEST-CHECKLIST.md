@@ -33,11 +33,11 @@ Plain steps. Do these once before opening to real customers, and again after big
 - [ ] Run section B again at the end.
 
 ## E. Version 8.6 (3 minutes)
-- [ ] Close the app and open it again. The logo has no button on it, and the startup sound comes with it: at the start or, on an iPhone, right after your PIN. Its volume and the off button are in **Personalization**, **Sounds**.
+- [ ] Close the app and open it again. The logo has no button on it, and the startup sound comes with it or, on an iPhone, with your first touch. Its volume and the off button are in **Personalization**, **Sounds**.
 - [ ] In **Settings**, write "color changing" in the box at the top. It asks **Did you mean: Change the background color**. Tap it.
 - [ ] Tap the circle of the background, move the color and tap **Cancel**: nothing changed. Try again with **Done**: it is saved.
 - [ ] At the bottom of the Main Menu, tap **Account** and type the password of the account. It shows its data. Nobody else can open it without that password.
-- [ ] The version, like **v8.9.1**, is at the bottom of the Main Menu. Tap it to see what is new.
+- [ ] The version, like **v8.9.2**, is at the bottom of the Main Menu. Tap it to see what is new.
 
 ## F. Version 8.7 (3 minutes)
 - [ ] In the Register, the items with a photo have its main color: a gold label, a gold button. **Display** (top right) has **Color of each item** to go back to the one of the category.
@@ -58,7 +58,8 @@ The tests check all of this by themselves with every change. This is how to see 
 - [ ] **3. Deleting an account really deletes it.** The steps are on the page **Delete your account**. It erases the login and the records in the database, not only the screen. The tests look inside the database afterwards.
 
 ## I. Version 8.9 (3 minutes)
-- [ ] Close the app and open it again. On an iPhone it opens straight to **Who is working?**, and the whole opening comes right after your PIN, with its sound. On an Android phone with the app installed, or on a computer, it plays at the start. Nobody taps for it.
+- [ ] Close the app and open it again. The whole opening plays at the start. On an Android phone with the app installed, or on a computer, its sound plays with it. On an iPhone the sound comes with your first touch, for example when you tap your name.
+- [ ] Type your PIN: you are in at once. No logo and no sound stand in the way.
 - [ ] Write an order, leave the app for a few seconds and come back: nothing covers it, and nothing sounds.
 - [ ] Leave the app for a few seconds and come back: the logo and its sound play together.
 - [ ] On a phone, open **Stock** and tap the last field at the bottom. With the keyboard open, you can still see what you write.

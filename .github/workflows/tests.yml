@@ -12,9 +12,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   tests:
-    name: All the tests
+    name: All the tests (${{ matrix.part }})
+    strategy:      # 5 machines at the same time, each with its part of the tests
+      fail-fast: false
+      matrix:
+        part: ["1/5", "2/5", "3/5", "4/5", "5/5"]
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: tests
@@ -29,10 +33,16 @@ jobs:
         run: npx playwright install --with-deps --only-shell chromium
       - name: Run the tests
         run: npm test
+        env:
+          PART: ${{ matrix.part }}
   iphone:      # every browser on an iPhone uses Safari's engine (WebKit)
-    name: The main ones, in the engine iPhones use
+    name: The main ones, in the engine iPhones use (${{ matrix.part }})
+    strategy:      # 5 machines at the same time, each with its part of the tests
+      fail-fast: false
+      matrix:
+        part: ["1/5", "2/5", "3/5", "4/5", "5/5"]
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: tests
@@ -49,3 +59,4 @@ jobs:
         run: node run.mjs keep account newbiz selling orders inside backup phone motion moves symbols show web home look pics v84 v86 v87 v88 v89 opening data erase      # the others need things this engine does not have on Linux (service workers without internet, the real letters)
         env:
           ENGINE: webkit
+          PART: ${{ matrix.part }}
