@@ -6,7 +6,9 @@ async function look(u) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 20000), t0 = Date.now();
   try {
     const r = await fetch(u, { signal: c.signal, headers: { "user-agent": "Mozilla/5.0 (compatible; uptime check)", "cache-control": "no-cache" } }), b = await r.text();
-    if (r.status !== 200) return { why: "answered " + r.status }; if (want[u] && !b.includes(want[u])) return { why: `opened, but without “${want[u]}”` }; return { ms: Date.now() - t0 };
+    if (r.status !== 200) return { why: "answered " + r.status }; if (want[u] && !b.includes(want[u])) return { why: `opened, but without “${want[u]}”` };
+    const p = b.match(/<script src="(pos-[0-9a-f]{12}\.js)"/); if (p) { const q = await fetch(new URL(p[1], u), { signal: c.signal }), n = q.status === 200 ? (await q.text()).length : 0; if (n < 1e6) return { why: "opened, but its program " + (n ? "is cut" : "answered " + q.status) }; }      /* Version 8.9 · the program of a POS app is a file of its own */
+    return { ms: Date.now() - t0 };
   } catch (e) { return { why: e.name === "AbortError" ? "took more than 20 seconds" : `didn't answer (${(e.cause && e.cause.code) || e.message})` }; } finally { clearTimeout(t); }
 }
 const list = await Promise.all(cfg.live.map(async u => { let r; for (let i = 0; i < 3; i++) { if (i) await sleep(20000); r = await look(u); if (!r.why) break; } return [u.replace(/^https:\/\//, ""), r]; }));      /* three tries, 20 seconds apart, before saying it's down */

@@ -37,7 +37,7 @@ Plain steps. Do these once before opening to real customers, and again after big
 - [ ] In **Settings**, write "color changing" in the box at the top. It asks **Did you mean: Change the background color**. Tap it.
 - [ ] Tap the circle of the background, move the color and tap **Cancel**: nothing changed. Try again with **Done**: it is saved.
 - [ ] At the bottom of the Main Menu, tap **Account** and type the password of the account. It shows its data. Nobody else can open it without that password.
-- [ ] The version, like **v8.8**, is at the bottom of the Main Menu. Tap it to see what is new.
+- [ ] The version, like **v8.9**, is at the bottom of the Main Menu. Tap it to see what is new.
 
 ## F. Version 8.7 (3 minutes)
 - [ ] In the Register, the items with a photo have its main color: a gold label, a gold button. **Display** (top right) has **Color of each item** to go back to the one of the category.
@@ -56,6 +56,28 @@ The tests check all of this by themselves with every change. This is how to see 
 - [ ] **1. Everybody can use it (ADA).** On a computer, don't touch the mouse: **Tab** moves, **Enter** presses, **Esc** closes. The mark never gets lost and never leaves an open window. On an iPhone, turn on VoiceOver (Settings > Accessibility): every button says its name, and what you add to an order is read out.
 - [ ] **2. The privacy policy is ours and it is true.** Open **Privacy** at the bottom of the first page. "Where your data goes" names every company and what it gets. If the code ever talks to a company that isn't there, the tests fail.
 - [ ] **3. Deleting an account really deletes it.** The steps are on the page **Delete your account**. It erases the login and the records in the database, not only the screen. The tests look inside the database afterwards.
+
+## I. Version 8.9 (3 minutes)
+- [ ] Close the app and open it again. Don't touch anything while the logo is made. On an Android phone with the app installed, or on a computer, the startup sound plays with the logo. On an iPhone, type your PIN: the sound comes by itself with that screen. Nobody taps for it.
+- [ ] Leave the app for a few seconds and come back: the startup sound plays by itself.
+- [ ] On a phone, open **Stock** and tap the last field at the bottom. With the keyboard open, you can still see what you write.
+- [ ] Turn on airplane mode, close the app and open it: it opens. Turn it off again.
+
+## J. The look: 18 points
+The tests check most of these by themselves (`tests/v89.test.mjs`). With your own eyes, look at the Main Menu, the Register, Reports, Settings and one window.
+- [ ] **1. Text starts on the left.** Only buttons, the PIN pad and the paid window are centered.
+- [ ] **2. One set of icons.** Arrows, checks and stars are drawn like the rest, never an emoji.
+- [ ] **3. Real names and pictures.** Nothing made up: your team, your items, your photos.
+- [ ] **4. Color comes last.** With the phone in gray (Accessibility), you can still tell what is selected and what is wrong.
+- [ ] **5. Titles in one line.** **6. Short words** on every button.
+- [ ] **7. The same space** between things. **8. Few lines:** only between rows, and long explanations wait behind **More**.
+- [ ] **9. Names in full,** in two lines if they need it. Never "Bolitas de Qu…".
+- [ ] **10. Plain colors,** no washes. **11. One kind of card.** A line around it means it can be pressed.
+- [ ] **12. Photos cut the same way.**
+- [ ] **13. The strip of the clock** has the color of the top of the screen.
+- [ ] **14. The keyboard** never covers what you are writing.
+- [ ] **15. Settings in groups.** **16. Dates in words:** "Mon, Dec 28", not "2026-12-28".
+- [ ] **17. What you press shows it.** **18. A real icon** on the home screen.
 
 ## If anything fails
 Write down what you tapped and what you saw, take a photo of the screen, and send it to Claude. Do not guess or retry in the middle of a rush.

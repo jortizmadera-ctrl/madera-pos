@@ -38,7 +38,7 @@ await S.test("every word is there in Spanish, French and Portuguese", async () =
     await pg.evaluate(() => { go("custom"); custTab = "d4"; renderCustom(); }); await pg.waitForTimeout(400); assert.match(await pg.locator(".bizwarn").innerText(), /customers won't know where to pick up or how to call you/); await pg.evaluate(() => { custTab = "shop"; renderCustom(); }); await pg.waitForTimeout(300); await pg.locator('[data-sc="go"][data-v="tab:biz"]').click(); await until(() => pg.locator("#bizPanel").isVisible());
   });
   await S.test("Settings > Your business shows what's missing, and the finder leads there", async () => {
-    const t = await pg.locator("#bizPanel").innerText(); assert.match(t, /Kiosko Rosa/); assert.match(t, /Food truck or kiosk/); assert.equal((t.match(/Not added yet/g) || []).length, 3); assert.match(t, /Add the address and phone/);
+    const t = await pg.locator("#bizPanel").innerText(); assert.match(t, /Kiosko Rosa/); assert.match(t, /Food truck or kiosk/); assert.equal((t.match(/Not added/g) || []).length, 3); assert.match(t, /Complete the details/);
     await pg.evaluate(() => go("set")); await pg.fill("#fsQ", "phone"); await until(async () => /Address, town and phone/.test(await pg.locator("#fsRes").innerText())); await pg.locator("#fsRes button", { hasText: "Address, town and phone" }).click(); await until(() => pg.evaluate(() => custTab === "biz" && !!document.querySelector("#bizPanel")));
   });
   await S.test("the details: the town can wait, the ZIP and phone are still checked, and they reach the database", async () => {

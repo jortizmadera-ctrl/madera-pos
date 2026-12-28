@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Madera Pickup · Ordena para recoger</title>
 <meta name="description" content="Ordena para recoger en los restaurantes y barras que usan Madera POS. Order ahead and pick up.">
-<meta name="theme-color" content="#2f6b34" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131611" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Madera Pickup">
@@ -21,6 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/pickup-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/pickup-icon-180.png">
 <link rel="manifest" href="/pickup.webmanifest">
+<script>/* the menu comes from Firebase: its two files start coming down with the page, not after it. A practice page asks for nothing */ try { if (!/[?&]demo\b/.test(location.search)) ["app", "firestore"].forEach(function (n) { var l = document.createElement("link"); l.rel = "modulepreload"; l.href = "https://www.gstatic.com/firebasejs/10.12.2/firebase-" + n + ".js"; document.head.appendChild(l); }); } catch (e) {}</script>
 <style>
 :root{
   color-scheme:light dark;
@@ -323,6 +324,23 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
 .sh .shok{flex:none;background:none;border:0;color:var(--acc);font:inherit;font-weight:700;font-size:17px;padding:10px 4px;min-height:44px}.sh .shok[hidden]{display:none}
 @supports (corner-shape:squircle){.items,.card,.sheet,.askcard,.hero{corner-shape:squircle}}
 .load .ldT{display:block;font-size:19px;font-weight:700;color:var(--fg)}.load p{margin:6px auto 16px;max-width:30ch}.load .go{flex:none;display:inline-flex;min-width:190px}
+/* ===== Version 8.9 · plain colors, one kind of card, names in full, sentences from the left, and the phone's keyboard never on top of what is being written ===== */
+.hero{background:var(--acc);border-radius:var(--r);min-height:174px}.hero::after{display:none}
+@media (prefers-color-scheme:dark){.hero{background:color-mix(in srgb,var(--acc) 38%,#14210f)}}
+.card,.note{border:0;border-radius:var(--r);padding:16px}.note.closed{background:color-mix(in srgb,var(--warm) 12%,var(--card))}
+.brand b,.brand small span:last-child,.who small,.rec small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.brand b{text-wrap:balance}.brand small{align-items:baseline}.brand small .dot{transform:translateY(-1px)}
+.cats{top:var(--toph,61px);min-height:58px}.cat{scroll-margin-top:calc(var(--toph,61px) + 57px)}html{scroll-padding-top:calc(var(--toph,61px) + 59px)}
+.cats .catfix{position:sticky;left:-16px;z-index:2;flex:none;margin:-8px -8px -10px -16px;padding:8px 8px 10px 16px;background:var(--bg)}.cats .catfix .catall{position:static;box-shadow:none}.cats .catfixr{display:none}
+@media (hover:hover) and (pointer:fine){.cats .catfixr{display:block;position:sticky;right:-16px;z-index:2;flex:none;margin:-8px -16px -10px -8px;padding:8px 16px 10px 8px;background:var(--bg)}.cats .catfixr .catnext{position:static;box-shadow:none}}
+footer,.alertok,.alertios,.links{text-align:left}footer button,.links .lnk:first-child{padding-left:0}
+.sh{align-items:flex-start}.sh>div:first-child,.sh>h2{min-height:48px;display:flex;flex-direction:column;justify-content:center}.sh .x{margin-top:4px}.sh .shok{margin-top:2px}
+.chips button[aria-pressed="true"]::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:6px;vertical-align:-.12em;background:var(--acc);-webkit-mask:var(--ck) center/contain no-repeat;mask:var(--ck) center/contain no-repeat;--ck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.idacts svg{width:18px;height:18px;flex:none}
+button:active:not(:disabled):not([aria-disabled="true"]),a:active,select:active,label:has(>input):active{opacity:.7}
+html.kbopen .sheet{bottom:var(--kb,0px);max-height:calc(var(--vvh,92dvh) - 10px)}html.kbopen .askbox{bottom:var(--kb,0px)}html.kbopen .sheet .sf{padding-bottom:12px}
+@media (min-width:700px){html.kbopen .sheet{bottom:auto;top:calc(var(--vvt,0px) + var(--vvh,100dvh) / 2)}}
+.hero{display:grid;align-content:center;justify-items:start}#list:has(>.load){min-height:110vh}
+.hero .info a,.hero .info span{background:rgba(255,255,255,.13)}
 </style>
 <style>
 /* ===== Version 3 · start animation, the same as INDEXPOS's: types TBT PICKUP, deletes UP, types -UP in green, then the tagline.
@@ -344,7 +362,7 @@ i[class^="ico-"],i[class*=" ico-"]{display:inline-block;width:1.15em;height:1.15
    Once per launch, a tap or a key skips it, and reduced motion shows it still. Letters: Montserrat Black (SIL Open Font License), only the letters used here. */
 @font-face { font-family: "MaderaWood"; src: url("data:font/woff2;base64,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") format("woff2"); font-weight: 900; font-display: block; }
 html.ixbrown, html.ixbrown body { background: #230b00; }
-.splash-screen { background: #230b00 radial-gradient(120% 60% at 50% 46%, #3a1604 0%, #230b00 75%); color: #fff6ea; animation-delay: 9s; }
+.splash-screen { background: #230b00; color: #fff6ea; animation-delay: 9s; }
 .splash-screen .logo-line { font-family: "MaderaWood", Montserrat, ui-sans-serif, system-ui, sans-serif; font-weight: 900; font-size: min(calc((100vw - 44px) / 8.95), 5.6rem); letter-spacing: -.022em; line-height: 1.15; min-height: 1.15em; white-space: pre; text-align: left; justify-content: flex-start; }
 .splash-screen .logo-line > span, #spA, #spB { position: relative; display: inline-block; }
 .splash-screen .cursor { position: absolute !important; left: calc(100% + 5px) !important; top: .12em; width: max(3px, .055em); height: .92em; background: #fff6ea; }
@@ -481,7 +499,7 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
   <div class="demo" id="demoBar" role="note" hidden></div>
   <main>
     <div id="menuView">
-      <section class="hero"><h1 id="heroT">Ordena y recoge</h1><p id="heroP"></p><div class="info" id="heroInfo"></div></section>
+      <section class="hero"><h1 id="heroT">Ordena y recoge</h1><p id="heroP">Escoge del menú, envía tu orden y paga cuando la recojas.</p><div class="info" id="heroInfo"><span style="visibility:hidden"><i class=ico-mappin aria-hidden=true></i> Guayanilla, PR</span><span style="visibility:hidden"><i class=ico-phone aria-hidden=true></i> 787-000-0000</span></div></section>
       <p class="note closed" id="closedNote" role="status" hidden></p>
       <p class="note" id="shopMsg" hidden></p>
       <nav class="cats" id="cats" aria-label="Categorías"></nav>
@@ -543,7 +561,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 8.8";
+const APP_VER = "Madera Pickup · Version 8.9";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -834,9 +852,9 @@ function renderMenu() {
       }).join("")}</div>${boss ? `<button type="button" class="add"${ped("+|" + c[0])}>+ ${adName()}</button>` : ""}</div>`).join("")}${boss ? `<button type="button" class="add"${ped("n|" + (k === "food" ? "Food" : "Drinks"))}>+ ${adCat()}</button>` : ""}</section>`;
   }).join("");
   putList(secs);
-  $("cats").innerHTML = `<button type="button" class="catall" data-allcats="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>${T("Menú", "Menu")}</button>`
+  $("cats").innerHTML = `<span class="catfix"><button type="button" class="catall" data-allcats="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>${T("Menú", "Menu")}</button></span>`
     + mains().map(([k, cats]) => cats.map((c, ci) => catShown(k, c) && (c[2] || []).length ? `<button type="button" data-jump="cat-${k}-${ci}">${esc(dc(c[0]))}</button>` : "").join("")).join("")
-    + `<button type="button" class="catnext" data-catnext="1" aria-label="${T("Más categorías", "More categories")}" tabindex="-1">›</button>`;
+    + `<span class="catfixr"><button type="button" class="catnext" data-catnext="1" aria-label="${T("Más categorías", "More categories")}" tabindex="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span>`;
   $("foot").innerHTML = `<p>${esc(T("Los precios no incluyen IVU (" + (Math.round((menu.tax || 0) * 10000) / 100) + "%), menos donde dice incluido.", "Prices don't include IVU tax (" + (Math.round((menu.tax || 0) * 10000) / 100) + "%) unless marked included.", "Les prix n'incluent pas l'IVU (" + (Math.round((menu.tax || 0) * 10000) / 100) + " %), sauf mention « inclus ».", "Os preços não incluem o IVU (" + (Math.round((menu.tax || 0) * 10000) / 100) + "%), exceto quando indicado como incluído."))}${alcOK() ? " " + esc(T("Para bebidas con alcohol debes tener 18 años o más y mostrar tu ID al recoger.", "For alcoholic drinks you must be 18 or older and show your ID at pickup.")) : ""}</p><button type="button" id="privBtn">${T("Privacidad", "Privacy")}</button> · <span>${esc(APP_VER)}</span>`;
   spy();
 }
@@ -887,7 +905,7 @@ function drawCats() {
     if (!vis.length) return "";
     return `<div class="cgh">${k === "food" ? T("Comida", "Food") : T("Bebidas", "Drinks")}</div><div class="cgrid">${vis.map(([c, ci]) => { const n = (c[2] || []).length, id = "cat-" + k + "-" + ci;
       return `<button type="button" data-jump="${id}"${curCat === id ? ' aria-current="true"' : ""}><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}<small>${n} ${n === 1 ? T("artículo", "item") : T("artículos", "items")}${blocked(c[0]) ? " · 18+" : ""}</small></button>`; }).join("")}</div>`;
-  }).join("") + `<div class="idacts"><button type="button" data-jumptop="1">↑ ${T("Volver arriba", "Back to top")}</button></div>`;
+  }).join("") + `<div class="idacts"><button type="button" data-jumptop="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg> ${T("Volver arriba", "Back to top")}</button></div>`;
 }
 
 
@@ -1114,7 +1132,7 @@ function drawCart() {
   h += `<div class="pay"><span aria-hidden="true" style="font-size:22px"><i class=ico-cash aria-hidden=true></i></span><span><b>${T("Pagas al recoger", "Pay at pickup")}</b>${T("En efectivo o con tarjeta en el restaurante.", "Cash or card at the restaurant.")}</span></div>`;
   if (cart.length && st.open) {
     h += `<div class="grp" style="margin-top:18px">${T("¿Cuándo la recoges?", "When will you pick it up?")}</div>
-      <div class="seg"><button type="button" data-when="asap" aria-pressed="${when === "asap"}">${T("Lo antes posible", "As soon as possible")}<small>${T("unos " + prep() + " minutos", "about " + prep() + " minutes", "environ " + prep() + " minutes", "cerca de " + prep() + " minutos")}</small></button>
+      <div class="seg"><button type="button" data-when="asap" aria-pressed="${when === "asap"}">${T("Ahora", "Now", "Maintenant", "Agora")}<small>${T("unos " + prep() + " minutos", "about " + prep() + " minutes", "environ " + prep() + " minutes", "cerca de " + prep() + " minutos")}</small></button>
       <button type="button" data-when="later" aria-pressed="${when !== "asap"}"${sl.length ? "" : " disabled"}>${T("Más tarde hoy", "Later today")}<small>${sl.length ? T("escoge la hora", "pick a time") : T("no hay horas", "no times left")}</small></button></div>
       ${when !== "asap" ? `<div class="fld"><label for="ctWhen">${T("Hora de recogido", "Pickup time")}</label><select id="ctWhen">${sl.map(x => `<option value="${x}"${x === when ? " selected" : ""}>${clock(x)}</option>`).join("")}</select></div>` : ""}
       <div class="fld"><label for="ctName">${T("Tu nombre", "Your name")}</label><input id="ctName" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="40" value="${esc(me.n || "")}"><div class="err" id="ctNameE" hidden></div></div>
@@ -1307,7 +1325,7 @@ function renderStatus() {
   if (s === "unsent") { icon = "<i class=ico-warn aria-hidden=true></i>"; cls = "bad"; h1 = T("Tu orden todavía no se envió", "Your order hasn't been sent yet"); sub = T("Revisa tu conexión y trata otra vez. Si ya llegó, esta pantalla cambia sola.", "Check your connection and try again. If it already arrived, this screen changes by itself.");
     if (active.many) sub = T("El restaurante no puede recibir más órdenes en línea ahora mismo. Espera unos minutos y trata otra vez, o llámanos.", "The restaurant can't take more online orders right now. Wait a few minutes and try again, or call us.", "Le restaurant ne peut pas recevoir d’autres commandes en ligne pour le moment. Attendez quelques minutes et réessayez, ou appelez-nous.", "O restaurante não pode receber mais pedidos online agora. Aguarde alguns minutos e tente de novo, ou ligue para nós."); }
   else if (s === "new") { h1 = T("Orden enviada", "Order sent"); sub = waitLong ? T("Está tardando más de lo normal. Puedes llamarnos.", "This is taking longer than usual. You can call us.") : T("Esperando que el restaurante la acepte.", "Waiting for the restaurant to accept it."); }
-  else if (s === "acc") { icon = "<i class=ico-flame aria-hidden=true></i>"; cls = ""; h1 = T("¡Aceptada! La estamos preparando", "Accepted! We're making it"); sub = eta ? T("Estará lista cerca de las " + clock(eta) + ".", "It'll be ready around " + clock(eta) + ".", "Elle sera prête vers " + clock(eta) + ".", "Vai ficar pronto por volta das " + clock(eta) + ".") : ""; }
+  else if (s === "acc") { icon = "<i class=ico-flame aria-hidden=true></i>"; cls = ""; h1 = T("¡La estamos preparando!", "We're making it!", "Nous la préparons !", "Estamos preparando!"); sub = eta ? T("Estará lista cerca de las " + clock(eta) + ".", "It'll be ready around " + clock(eta) + ".", "Elle sera prête vers " + clock(eta) + ".", "Vai ficar pronto por volta das " + clock(eta) + ".") : ""; }
   else if (s === "rdy") { icon = "<i class=ico-check aria-hidden=true></i>"; cls = "ready-burst"; h1 = T("¡Tu orden está lista!", "Your order is ready!"); sub = T("Pasa a recogerla. Pagas al recoger.", "Come pick it up. You pay at pickup."); }
   else if (s === "done") { icon = "<i class=ico-bag aria-hidden=true></i>"; cls = ""; h1 = T("¡Gracias, buen provecho!", "Thank you, enjoy!"); sub = T("Ya recogiste esta orden.", "You picked up this order."); }
   else if (s === "dec") { icon = "<i class=ico-x aria-hidden=true></i>"; cls = "bad"; h1 = T("No pudimos aceptar tu orden", "We couldn't accept your order"); sub = ({ busy: T("Estamos muy llenos ahora mismo.", "We're very busy right now."), closing: T("Estamos por cerrar.", "We're about to close."), item: T("Algo de tu orden no está disponible.", "Something in your order isn't available."), other: T("Llámanos si tienes preguntas.", "Call us if you have questions.") })[d.why] || T("Llámanos si tienes preguntas.", "Call us if you have questions."); }
@@ -1367,6 +1385,15 @@ let hapEl = null;
 function haptic() { try { if (navigator.vibrate) { navigator.vibrate(12); return; } if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) return; if (!hapEl) { hapEl = document.createElement("label"); hapEl.setAttribute("aria-hidden", "true"); hapEl.style.cssText = "position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden"; hapEl.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(hapEl); } hapEl.click(); } catch (e) {} }
 const ctSay = l => srSay((l.q ? l.q + " × " : T("Quitado: ", "Removed: ", "Retiré : ", "Removido: ")) + dn(l.n) + ". Total " + money(totals(cart).total));      /* Version 8.8 · the order changed: a screen reader says how many are left and the total */
 function srSay(m) { let r = document.getElementById("srLive"); if (!r) { r = document.createElement("div"); r.id = "srLive"; r.setAttribute("aria-live", "polite"); r.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"; document.body.appendChild(r); } r.textContent = ""; setTimeout(() => { r.textContent = m; }, 40); }
+/* Version 8.9 · the chips of the categories stay right under the name of the business, however many lines it takes */
+{ const tp = $("top"), set = () => document.documentElement.style.setProperty("--toph", tp.offsetHeight + "px"); if (window.ResizeObserver) new ResizeObserver(set).observe(tp); set(); }
+/* Version 8.9 · the phone's keyboard covers part of the page without telling it: the open window stands on top of the keyboard, and what is being written stays in sight */
+(function () {
+  const v = window.visualViewport, r = document.documentElement; let raf = 0; if (!v) return;
+  const upd = () => { raf = 0; const on = innerHeight - v.height > 100 && (v.scale || 1) <= 1.05; if (on) { r.style.setProperty("--kb", Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)) + "px"); r.style.setProperty("--vvt", Math.round(v.offsetTop) + "px"); r.style.setProperty("--vvh", Math.round(v.height) + "px"); } else if (r.classList.contains("kbopen")) ["--kb", "--vvt", "--vvh"].forEach(k => r.style.removeProperty(k)); r.classList.toggle("kbopen", on); };
+  const go = () => { if (!raf) raf = requestAnimationFrame(upd); }; v.addEventListener("resize", go); v.addEventListener("scroll", go);
+  addEventListener("focusin", e => { const t = e.target; if (!t || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || !matchMedia("(pointer: coarse)").matches) return; setTimeout(() => { if (document.activeElement !== t) return; const q = t.getBoundingClientRect(), sh = t.closest(".sheet"), f = sh && sh.querySelector(":scope > .sf"), b = Math.min(v.offsetTop + v.height, f && f.getClientRects().length ? f.getBoundingClientRect().top : 1e9); if (q.bottom > b - 8 || q.top < v.offsetTop + 60) t.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" }); }, 340); });
+})();
 /* sheets: close on the left, the main button on the right of the top bar too; drag the top down to close */
 (function () {
   const OK = { itemSheet: ["itGo", () => T("Añadir", "Add")], cartSheet: ["ctGo", () => T("Enviar", "Send")] };

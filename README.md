@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.8 (2026-12-27) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.9 (2026-12-28) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -33,7 +33,7 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 
 | Piece | Choice |
 | --- | --- |
-| App | One self-contained `index.html`, and `pickup.html` for the customers' ordering page. No build step and no framework to install. |
+| App | One self-contained `index.html`, and `pickup.html` for the customers' ordering page. No build step and no framework to install. When it is published, the big program inside `index.html` goes out in a file of its own (`pos-<12 letters>.js`, named after what it says), so opening the app again brings about 165 KB instead of 750 KB. `sw.js` keeps the page and its program as a pair, also with no internet; a copy published as one file works just the same. |
 | Data | Firebase Authentication and Cloud Firestore |
 | Hosting | Cloudflare Pages (any static host works) |
 | Offline | Service worker (`sw.js`) plus a local cache and sync queue |
@@ -52,6 +52,7 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | `show.js` | The slides that play by themselves on someone's first visit, and from the button at the bottom of the first page. Only that page loads it |
 | `config.js` | The one file you edit to run your own copy (Firebase project, who runs it, contact email) |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `404.html` | Search-engine and AI-crawler files, and a real "not found" page |
+| `8c1f4e0b7a2d49d6b35e9a7710c6f2de.txt` | Tells Bing and the other search engines of IndexNow that this address is ours. It is public by design |
 | `sw.js` | Service worker for offline use. Bump its cache name when you change the app. |
 | `_redirects` | Sends `/order/…` to the ordering page (Cloudflare Pages) |
 | `signin/` | A small site of its own (Cloudflare Pages project `madera-pos`): it lends its address to Google's sign-in, so Google says `madera-pos.pages.dev` and not the name of the Firebase project. Publish it only if it changes |

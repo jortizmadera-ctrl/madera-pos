@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Madera POS</title><meta name="application-name" content="Madera POS"><meta name="description" content="Madera POS is a point of sale for bars and restaurants in Puerto Rico: orders, kitchen screen, cash drawer, team and reports, on the phones, tablets and computers you already have."><link rel="canonical" href="https://maderapos.pages.dev/about"><link rel="icon" href="pos-icon-512.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Madera POS"><meta property="og:title" content="Madera POS"><meta property="og:description" content="Madera POS is a point of sale for bars and restaurants in Puerto Rico: orders, kitchen screen, cash drawer, team and reports, on the phones, tablets and computers you already have."><meta property="og:url" content="https://maderapos.pages.dev/about"><meta property="og:image" content="https://maderapos.pages.dev/pos-icon-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Madera POS">
+<title>Madera POS</title><meta name="application-name" content="Madera POS"><meta name="description" content="Punto de venta para bares y restaurantes en Puerto Rico. Point of sale: orders, kitchen screen, cash drawer, team and reports, on the devices you already have."><link rel="canonical" href="https://maderapos.pages.dev/about"><link rel="icon" href="pos-icon-512.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Madera POS"><meta property="og:title" content="Madera POS"><meta property="og:description" content="Punto de venta para bares y restaurantes en Puerto Rico. Point of sale: orders, kitchen screen, cash drawer, team and reports, on the devices you already have."><meta property="og:url" content="https://maderapos.pages.dev/about"><meta property="og:image" content="https://maderapos.pages.dev/pos-icon-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Madera POS">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Madera POS", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser (Android, iOS, Windows, macOS)", "description": "Madera POS is a point of sale for bars and restaurants in Puerto Rico: orders, kitchen screen, cash drawer, team and reports, on the phones, tablets and computers you already have.", "url": "https://maderapos.pages.dev/", "inLanguage": ["en", "es", "fr", "pt"], "areaServed": {"@type": "Country", "name": "Puerto Rico"}, "publisher": {"@type": "Person", "name": "Jan L. Ortiz"}}</script>
 <style>
 :root { color-scheme: light dark; --fg:#26130a; --muted:#5f4c40; --bg:#faf6f0; --panel:#fff; --line:#eadfd2; --accent:#2f6b34; }
@@ -20,6 +20,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 @media (prefers-color-scheme: dark) { .btn { color: #102011; } }
 .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 ul { padding-left: 22px; }
+a:active, button:active { opacity: .7; }      /* Version 8.9 · what is pressed shows it */
 [hidden] { display: none !important; }
 </style>
 <script src="config.js"></script></head>
@@ -76,7 +77,7 @@ ul { padding-left: 22px; }
 (function () {
   var C = window.INDEXPOS_CONFIG || {}, NAV = [["about.html", "About", "Acerca de"], ["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"], ["delete-account.html", "Delete your account", "Borrar tu cuenta"]], KEY = "indexpos-lang-v1", here = "about.html";
   function lang() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return (v || navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"; }
-  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } });
+  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (e.dataset.f === "legalUpdated" && /^\d{4}-\d\d-\d\d$/.test(v)) { var es = !!e.closest('[lang="es"]'), p = v.split("-"), M = es ? "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre" : "January February March April May June July August September October November December"; M = M.split(" ")[p[1] - 1]; e.textContent = es ? +p[2] + " de " + M + " de " + p[0] : M + " " + +p[2] + ", " + p[0]; return; } if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } });
   function paint() {
     var l = lang(), es = l === "es";
     document.documentElement.lang = l;

@@ -20,6 +20,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
 @media (prefers-color-scheme: dark) { .btn { color: #102011; } }
 .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 ol { padding-left: 24px; } ol li { margin: 8px 0; padding-left: 4px; }
+a:active, button:active { opacity: .7; }      /* Version 8.9 · what is pressed shows it */
 [hidden] { display: none !important; }
 </style>
 <script src="config.js"></script></head>
@@ -105,7 +106,7 @@ ol { padding-left: 24px; } ol li { margin: 8px 0; padding-left: 4px; }
   var MAIL = { en: ["Delete my Madera POS account", "Please delete my Madera POS account and its data.\n\nEmail I use in Madera POS: \nName of my business, if I have one: \n"], es: ["Borrar mi cuenta de Madera POS", "Por favor, borren mi cuenta de Madera POS y sus datos.\n\nCorreo que uso en Madera POS: \nNombre de mi negocio, si tengo uno: \n"] };
   document.querySelectorAll("[data-mail]").forEach(function (a) { var m = MAIL[a.dataset.mail]; if (C.contactEmail) a.href = "mailto:" + String(C.contactEmail).replace(/[^\w.@+-]/g, "") + "?subject=" + encodeURIComponent(m[0]) + "&body=" + encodeURIComponent(m[1].replace(/\n/g, "\r\n")); else a.parentNode.hidden = true; });
   var missing = false;
-  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });
+  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (e.dataset.f === "legalUpdated" && /^\d{4}-\d\d-\d\d$/.test(v)) { var es = !!e.closest('[lang="es"]'), p = v.split("-"), M = es ? "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre" : "January February March April May June July August September October November December"; M = M.split(" ")[p[1] - 1]; e.textContent = es ? +p[2] + " de " + M + " de " + p[0] : M + " " + +p[2] + ", " + p[0]; return; } if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });
   function paint() {
     var l = lang(), es = l === "es";
     document.documentElement.lang = l;

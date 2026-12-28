@@ -16,6 +16,7 @@ h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; } h2 { font-size: 19px;
 .draft { background: #fef3c7; color: #111; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
 nav { max-width: 760px; margin: 0 auto 40px; padding: 0 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
 nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 700; text-decoration: none; }
+a:active, button:active { opacity: .7; }      /* Version 8.9 · what is pressed shows it */
 [hidden] { display: none !important; }
 </style>
 <script src="config.js"></script></head>
@@ -114,7 +115,7 @@ nav a { padding: 8px 0; } nav a[aria-current] { color: var(--fg); font-weight: 7
   var C = window.INDEXPOS_CONFIG || {}, NAV = [["about.html", "About", "Acerca de"], ["privacy.html", "Privacy", "Privacidad"], ["terms.html", "Terms", "Términos"], ["refunds.html", "Refunds", "Reembolsos"], ["cookies.html", "Cookies", "Cookies"], ["accessibility.html", "Accessibility", "Accesibilidad"], ["delete-account.html", "Delete your account", "Borrar tu cuenta"]], KEY = "indexpos-lang-v1", here = "privacy.html";
   function lang() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return (v || navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"; }
   var missing = false;
-  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });
+  document.querySelectorAll(".f").forEach(function (e) { var v = C[e.dataset.f]; if (e.dataset.f === "legalUpdated" && /^\d{4}-\d\d-\d\d$/.test(v)) { var es = !!e.closest('[lang="es"]'), p = v.split("-"), M = es ? "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre" : "January February March April May June July August September October November December"; M = M.split(" ")[p[1] - 1]; e.textContent = es ? +p[2] + " de " + M + " de " + p[0] : M + " " + +p[2] + ", " + p[0]; return; } if (v) { e.textContent = v; if (e.dataset.f === "contactEmail") e.innerHTML = '<a href="mailto:' + String(v).replace(/[^\w.@+-]/g, "") + '">' + e.textContent.replace(/</g, "&lt;") + "</a>"; } else { e.classList.add("miss"); missing = true; } });
   function paint() {
     var l = lang(), es = l === "es";
     document.documentElement.lang = l;
