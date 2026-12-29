@@ -94,7 +94,7 @@ if (!WK) await S.test("a computer that keeps it quiet: the start is whole but qu
 await S.test("Settings and what's new say it, in the four languages", async () => {
   for (const w of [390, 320]) { const y = await on({ w, ctx: { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1" } }), p = y.pg;
     for (const [l, a, z] of [["en", /with your first touch[\s\S]+ten minutes away/, /takes you straight into the app/], ["es", /con tu primer toque[\s\S]+diez minutos/, /te lleva directo a la app/], ["fr", /avec votre premier toucher[\s\S]+dix minutes/, /mène directement dans l’app/], ["pt", /no seu primeiro toque[\s\S]+dez minutos/, /leva você direto ao app/]]) {
-      await p.evaluate(l => setLang(l), l); await wait(600); await y.go("set"); await p.evaluate(() => goCt("feel")); await p.waitForSelector("#opSnd .pinnote"); await wait(200); assert.match(await p.locator("#opSnd").evaluate(e => e.textContent), a, l); assert.match(await p.evaluate(() => helpNew()[0]), z, l); assert.match(await p.evaluate(() => helpNew()[0]), /8\.9\.2/); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), l + " " + w); }
+      await p.evaluate(l => setLang(l), l); await wait(600); await y.go("set"); await p.evaluate(() => goCt("feel")); await p.waitForSelector("#opSnd .pinnote"); await wait(200); assert.match(await p.locator("#opSnd").evaluate(e => e.textContent), a, l); assert.match(await p.evaluate(() => helpNew().find(t => /8\.9\.2/.test(t)) || ""), z, l); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), l + " " + w); }
     await y.end(); }
 });
 await b.close(); await site.close(); S.end();

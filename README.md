@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.9.2 (2026-12-28) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.9.3 (2026-12-28) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -34,7 +34,7 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 | Piece | Choice |
 | --- | --- |
 | App | One self-contained `index.html`, and `pickup.html` for the customers' ordering page. No build step and no framework to install. When it is published, the big program inside `index.html` goes out in a file of its own (`pos-<12 letters>.js`, named after what it says), so opening the app again brings about 165 KB instead of 750 KB. `sw.js` keeps the page and its program as a pair, also with no internet; a copy published as one file works just the same. |
-| Data | Firebase Authentication and Cloud Firestore |
+| Data | Firebase Authentication and Cloud Firestore. Each device keeps its own copy of every paid order and asks only for the ones that changed |
 | Hosting | Cloudflare Pages (any static host works) |
 | Offline | Service worker (`sw.js`) plus a local cache and sync queue |
 | Alerts, photos of the items, order limit, error reports, a check every 5 minutes | A small Cloudflare Worker with a KV store and a D1 database (`alerts/`) |

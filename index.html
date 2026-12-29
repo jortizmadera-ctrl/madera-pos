@@ -19,7 +19,7 @@
   var wAll = (rg("indexpos-wipe") || "").split(",").filter(function (w) { return /^[A-Za-z0-9_-]{1,40}$/.test(w); });
   var wipe = wAll.filter(function (w) { return w !== biz; }), wLater = wAll.filter(function (w) { return w === biz; }).slice(0, 1);   /* the open business itself waits for later */
   function wDone() { if (wLater.length) s.call(ls, "indexpos-wipe", wLater.join(",")); else r.call(ls, "indexpos-wipe"); }
-  function doWipe(last) { try { for (var j = ls.length - 1; j >= 0; j--) { var kw = ls.key(j); for (var q = 0; q < wipe.length; q++) if (kw && kw.indexOf("ix@" + wipe[q] + ":") === 0) { r.call(ls, kw); break; } }
+  function doWipe(last) { try { if (window.indexedDB) wipe.forEach(function (w) { indexedDB.deleteDatabase("ix-orders:" + w); }); } catch (e) {} try { for (var j = ls.length - 1; j >= 0; j--) { var kw = ls.key(j); for (var q = 0; q < wipe.length; q++) if (kw && kw.indexOf("ix@" + wipe[q] + ":") === 0) { r.call(ls, kw); break; } }
     if (last) { var pf = {}; try { pf = JSON.parse(rg(PROF) || "{}") || {}; } catch (e) {} wipe.forEach(function (w) { delete pf[w]; }); s.call(ls, PROF, JSON.stringify(pf)); wDone(); } } catch (e) {} }
   if (wipe.length && ls) { doWipe(false); setTimeout(function () { doWipe(true); }, 3000); }   /* again a moment later, for anything the closing page saved late */
   else if (ls && rg("indexpos-wipe") && rg("indexpos-wipe") !== wLater.join(",")) { try { wDone(); } catch (e) {} }
@@ -2832,6 +2832,7 @@ const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español",
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
 const LXD = Object.create(null); LXD["Version 8.3 · A new screen, Settings, with everything that is not about looks: how the Main Menu and the bar are arranged, receipts, team, safety, this device, language and backups. It is a list: tap a line to open it. Personalization is now only for how the app looks and sounds: colors, letters, sounds and your text. The pages of the Main Menu arrange themselves like the ones of a phone: with 4, 6 or 9 buttons every page stays full, and what is under your sales card stays under it, whatever its size. To move a button, hold it a moment and drag it; a quick swipe turns the page. The colored circle opens its window with movement."] = ["Version 8.3 · Un nouvel écran, Réglages, avec tout ce qui ne concerne pas l’apparence : l’ordre du menu principal et de la barre, les reçus, l’équipe, la sécurité, cet appareil, la langue et les sauvegardes. C’est une liste : touchez une ligne pour l’ouvrir. Personnalisation sert maintenant seulement à l’apparence et aux sons de l’app : couleurs, police, sons et votre texte. Les pages du menu principal s’organisent toutes seules, comme celles d’un téléphone : avec 4, 6 ou 9 boutons, chaque page reste pleine, et ce qui est sous votre carte de ventes y reste, quelle que soit sa taille. Pour déplacer un bouton, maintenez-le un instant puis glissez-le ; un balayage rapide change de page. Le cercle de couleur ouvre sa fenêtre en mouvement.", "Versão 8.3 · Uma tela nova, Ajustes, com tudo o que não é aparência: a ordem do Menu Principal e da barra, recibos, equipe, segurança, este dispositivo, idioma e backups. É uma lista: toque em uma linha para abrir. Personalização agora é só para como o app aparece e soa: cores, letra, sons e seu texto. As páginas do Menu Principal se organizam sozinhas, como as de um celular: com 4, 6 ou 9 botões, cada página fica cheia, e o que está abaixo do seu cartão de vendas continua abaixo, seja qual for o tamanho. Para mover um botão, segure-o um momento e arraste; um deslize rápido troca de página. O círculo colorido abre sua janela com movimento."]; Object.assign(LXD, {"Text at the bottom": ["Texte du bas", "Texto de baixo"], "Two short lines shown at the bottom of the app for every device.": ["Deux lignes courtes au bas de l’app, sur tous les appareils.", "Duas linhas curtas no fim do app, em todos os dispositivos."], "Main Menu layout": ["Disposition du menu principal", "Layout do Menu Principal"], "Buttons on each page": ["Boutons sur chaque page", "Botões em cada página"], "Buttons per page": ["Boutons par page", "Botões por página"], "Bottom bar on phones": ["Barre du bas sur les téléphones", "Barra de baixo nos celulares"], "Movement and sounds": ["Mouvement et sons", "Movimento e sons"], "Tap a name below to read what its settings and buttons do. Reading this changes nothing. The Open this page button takes you there.": ["Touchez un nom ci-dessous pour lire ce que font ses réglages et ses boutons. Lire ne change rien. Le bouton Ouvrir cette page vous y amène.", "Toque em um nome abaixo para ler o que fazem seus ajustes e botões. Ler não muda nada. O botão Abrir esta página leva você até lá."]});
 LXD["Undo, while the white bar shows it"] = ["Annuler, tant que la barre blanche l’affiche", "Desfazer, enquanto aparece na barra branca"];
+LXD["Version 8.9.3 · Each device now keeps its own copy of every paid order and asks the internet only for what changed. Before, it read all of them every time it opened. It uses much less internet, no matter how many orders you have. When it opens, it also checks that no order is missing."] = ["Version 8.9.3 · Chaque appareil garde maintenant sa propre copie de toutes les commandes payées et ne demande à Internet que ce qui a changé. Avant, il les lisait toutes à chaque ouverture. Il utilise beaucoup moins Internet, quel que soit le nombre de commandes. À l’ouverture, il vérifie aussi qu’il ne manque aucune commande.", "Versão 8.9.3 · Agora cada aparelho guarda a própria cópia de todos os pedidos pagos e só pede à internet o que mudou. Antes, ele lia todos cada vez que abria. Usa muito menos internet, não importa quantos pedidos você tenha. Ao abrir, ele também confere se não falta nenhum pedido."];
 LXD["Version 8.9.2 · Your PIN takes you straight into the app, with nothing in between. The opening is back at the start. On an iPhone its sound comes with your first touch, because Apple keeps every web app quiet until then. If the app was still open, coming back to it shows the logo with its sound. It never covers an order you are writing or an open window."] = ["Version 8.9.2 · Votre PIN vous mène directement dans l’app, sans rien entre les deux. L’ouverture revient au démarrage. Sur un iPhone, le son vient avec votre premier toucher, car Apple garde muette toute app web jusque-là. Si l’app était encore ouverte, le logo revient avec le son. Il ne couvre jamais une commande en cours ni une fenêtre ouverte.", "Versão 8.9.2 · Seu PIN leva você direto ao app, sem nada no meio. A abertura volta para o início. No iPhone, o som vem no seu primeiro toque, porque a Apple deixa mudo todo app web até esse momento. Se o app ainda estava aberto, ao voltar aparece o logo com o som. Ele nunca cobre um pedido que você está escrevendo nem uma janela aberta."];
 LXD["Version 8.9 · Where the phone or the computer allows it, the startup sound plays with the logo, without a tap. The app opens faster and uses less data. Dates are written the way people say them. Every screen was tidied: one kind of card, one set of symbols, shorter words, names in full, and long explanations wait behind More. With the phone's keyboard open, the field you are writing in stays in sight."] = ["Version 8.9 · Là où le téléphone ou l’ordinateur le permet, le son de l’ouverture accompagne le logo, sans rien toucher. L’app s’ouvre plus vite et utilise moins de données. Les dates sont écrites comme on les dit. Chaque écran a été rangé : une seule sorte de carte, un seul jeu de symboles, des mots plus courts, les noms en entier, et les longues explications attendent derrière Plus. Avec le clavier du téléphone ouvert, le champ où vous écrivez reste visible. Le français a été corrigé.", "Versão 8.9 · Onde o celular ou o computador permite, o som da abertura sai com o logo, sem tocar em nada. O app abre mais rápido e gasta menos dados. As datas estão escritas como as pessoas dizem. Cada tela foi arrumada: um só tipo de cartão, um só conjunto de símbolos, palavras mais curtas, nomes completos, e as explicações longas esperam atrás de Mais. Com o teclado do celular aberto, o campo em que você escreve fica à vista. O português foi corrigido."];
 LXD["Version 8.8 · Everything works with only the keyboard, and with a screen reader: the focus stays where you were after each press, every window closes with Esc, what you add to an order is read out, and Ctrl + Z presses Undo. In Cash Count, the details of a past count have No sales: if nothing was sold in cash, that count becomes even, and you can go back to what it said. When you delete a cash receipt, mark “The money never came in” if it was a test or a mistake, and the cash count stops expecting it. The titles at the top of each screen fit next to their buttons, with any letters you choose. The privacy policy names who gets each piece of data. Deleting a business also erases the list of devices that had its alerts, and its error reports."] = ["Version 8.8 · Tout fonctionne avec le clavier seul et avec un lecteur d’écran : le focus reste où vous étiez après chaque touche, chaque fenêtre se ferme avec Échap, ce que vous ajoutez à une commande est lu à voix haute, et Ctrl + Z appuie sur Annuler. Dans le Comptage de caisse, les détails d’un comptage passé ont Aucune vente : si rien n’a été vendu en espèces, ce comptage devient juste, et vous pouvez revenir à ce qu’il disait. Quand vous supprimez un reçu en espèces, cochez « L’argent n’est jamais entré » si c’était un essai ou une erreur, et le comptage ne l’attend plus. Les titres en haut des écrans tiennent à côté de leurs boutons, quelle que soit la police choisie. La politique de confidentialité nomme qui reçoit chaque donnée. Supprimer un commerce efface aussi la liste des appareils qui avaient ses alertes, et ses rapports d’erreurs.", "Versão 8.8 · Tudo funciona só com o teclado, e com um leitor de tela: o foco fica onde você estava depois de cada toque, toda janela fecha com Esc, o que você adiciona a um pedido é lido em voz alta, e Ctrl + Z toca em Desfazer. Na Contagem de caixa, os detalhes de uma contagem anterior têm Sem vendas: se nada foi vendido em dinheiro, essa contagem fica certa, e você pode voltar ao que ela dizia. Ao excluir um recibo em dinheiro, marque “O dinheiro nunca entrou” se foi um teste ou um erro, e a contagem deixa de esperá-lo. Os títulos no alto das telas cabem ao lado dos botões, com qualquer letra que você escolher. A política de privacidade diz por nome quem recebe cada dado. Excluir um negócio também apaga a lista de aparelhos que tinham os alertas dele, e os relatórios de erros."];
@@ -2980,7 +2981,7 @@ const objList = a => (Array.isArray(a) ? a : []).filter(isObj);
 const clkList = a => objList(a).filter(x => typeof x.ts === "number" && isFinite(x.ts) && (!/^(in|out|bin|bout)$/.test(x.kind) || (typeof x.who === "string" && x.who)));
 function loadSales() { try { return recList(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { return []; } }
 let salesGen = 0;                                          /* goes up every time sales are saved or arrive, so the stock numbers know to be worked out again */
-function saveSales(a) { salesGen++; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} if (window.__sync) window.__sync(KEY, a); }
+function saveSales(a) { salesGen++; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { cacheLocal(KEY, a); } if (window.__sync) window.__sync(KEY, a); }
 let sales = loadSales();
 let TRAIN = false, trainSeq = 9001, spNext = null, curCust = null, custOk = 0, cpPass = false, modeArm = "";     /* Drop 4: training mode, and the special being added right now */
 const today = () => { const d = new Date(), p = n => (n < 10 ? "0" : "") + n; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); };
@@ -8304,7 +8305,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 8.9.2", APP_BUILD = "2026-12-28", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 8.9.3", APP_BUILD = "2026-12-28", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const VER_S = window.ixVer = "v" + APP_VER.replace(/^\D+/, ""); { const e = document.getElementById("spVer"); if (e) e.textContent = VER_S; }      /* Version 8.6 · v8.6, in the corner of the opening and at the bottom of the first screens */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
@@ -8413,7 +8414,8 @@ function dcRows() {
     if (why) r.push([si.broken ? "warn" : "info", L2("Last sync refusal", "Último rechazo de sincronización"), why + (why === "permission-denied" ? L2(" · this device's account ID is not in the Firestore rules, or the rules were changed", " · el ID de la cuenta de este equipo no está en las reglas de Firestore, o las reglas cambiaron") : why === "resource-exhausted" ? L2(" · Firebase's free daily limit was used up; it resets by itself overnight", " · se agotó el límite diario gratis de Firebase; se reinicia solo de madrugada") : "") + (si.bad ? L2(" · " + si.bad + " still off", " · " + si.bad + " todavía apagadas") : "")]);
     { const wl = window.__waitList ? window.__waitList() : [];
       r.push([wq ? "warn" : "ok", L2("Changes waiting to send", "Cambios esperando para enviarse"), wq ? String(wq) + (wl.length ? " · " + wl.slice(0, 8).map(x => x.what + (x.why ? " (" + x.why + ")" : "")).join("; ") + (wl.length > 8 ? " · +" + (wl.length - 8) : "") : "") : L2("None", "Ninguno")]); }
-    if (typeof ns === "number") r.push([ns >= 2000 ? "warn" : "info", L2("Paid orders on the server", "Órdenes pagadas en el servidor"), ns + (n.opens != null ? L4(" · open orders ", " · órdenes abiertas ", " · commandes en cours ", " · pedidos em aberto ") + n.opens : "") + L4(" · each time a device opens the POS it reads about ", " · cada vez que un equipo abre el POS lee unos ", " · chaque fois qu’un appareil ouvre le POS, il lit environ ", " · cada vez que um aparelho abre o PDV, ele lê uns ") + (ns + (n.opens || 0) + 15) + L4(" documents (the free plan allows 50,000 a day)", " documentos (el plan gratis permite 50,000 al día)", " documents (le forfait gratuit en permet 50 000 par jour)", " documentos (o plano grátis permite 50.000 por dia)")]);
+    if (typeof ns === "number") r.push([si.odd ? "warn" : "info", L2("Paid orders on the server", "Órdenes pagadas en el servidor"), ns + (n.opens != null ? L4(" · open orders ", " · órdenes abiertas ", " · commandes en cours ", " · pedidos em aberto ") + n.opens : "") + (si.odd ? L4(" · this device's copy isn't the same as the server's yet", " · la copia de este equipo todavía no es igual a la del servidor", " · la copie de cet appareil n’est pas encore identique à celle du serveur", " · a cópia deste aparelho ainda não é igual à do servidor") : L4(" · this device keeps a copy of them all and asks only for what changes", " · este equipo guarda una copia de todas y solo pide lo que cambia", " · cet appareil en garde une copie complète et ne demande que ce qui change", " · este aparelho guarda uma cópia de todos e só pede o que muda"))]);
+    if (si.reads && si.on) r.push(["info", L4("Read from the internet today", "Leído de internet hoy", "Lu sur Internet aujourd’hui", "Lido da internet hoje"), L4("About " + si.reads() + " records on this device (the free plan gives 50,000 a day for all the devices together)", "Unos " + si.reads() + " registros en este equipo (el plan gratis da 50,000 al día para todos los equipos juntos)", "Environ " + si.reads() + " enregistrements sur cet appareil (le forfait gratuit en donne 50 000 par jour pour tous les appareils ensemble)", "Cerca de " + si.reads() + " registros neste aparelho (o plano grátis dá 50.000 por dia para todos os aparelhos juntos)")]);
   }
   r.push([tzBad() ? "warn" : "ok", L2("Time zone", "Zona horaria"), utcLabel(tzMin()) + (tzBad() ? " · " + L2("Puerto Rico is " + utcLabel(SHOP_UTC * 60), "Puerto Rico es " + utcLabel(SHOP_UTC * 60)) : " · " + L2("same as Puerto Rico", "igual que Puerto Rico"))]);
   { const el = (window.__tbtErr ? window.__tbtErr.list() : []); r.push(["info", L2("Recent errors", "Errores recientes"), el.length ? el.length + " · " + el[el.length - 1].m.slice(0, 80) + L2(" · tap Copy device info and send it", " · toca Copiar información y mándala") : L2("None in the last 3 days", "Ninguno en los últimos 3 días")]); }
@@ -10781,7 +10783,7 @@ function bkCheck(d, man) {
   return [head, body, ...bad, es ? "No se cambió nada." : "Nothing was changed."].join("\n");
 }
 function bkHtml() {
-  const on = !!window.__bk;
+  const on = !!window.__bk; if (on && window.__bk.all) setTimeout(() => { if (window.__bk) window.__bk.all(); }, 0);
   return '<h3 class="dayh">Backups</h3><p class="pinnote">A copy of all orders, settings and counts is saved to the cloud automatically about every 3 hours while this device is online (the last 14 days of automatic copies are kept). ' +
     'Restoring only adds orders that are missing. It never deletes or overwrites anything.</p>' +
     '<div class="addstaff"><button type="button" class="ghost" data-bk="now"' + (on && !bkBusyUI ? "" : " disabled") + '>' + (bkBusyUI ? "Working…" : "Back up now") + '</button> <span class="osum" id="bkMsg">' + esc(on ? bkMsg : L2("Connect to the internet to use backups.", "Conéctate a internet para usar las copias de seguridad.")) + '</span></div>' +
@@ -11605,6 +11607,15 @@ window.__remote = {
   get: n => n === "sales" ? sales : opens,
   who: () => user, notice: m => toast(m),
   linked() { try { warmNo(); } catch (e) {} },   /* 5.1 · the shared counter is reachable again */
+  now: () => Date.now() - (skewBad() ? skew.off : 0),      /* Version 8.9.3 · the time, corrected when this device's clock is wrong */
+  room() { const cut = Date.now() - 30 * 864e5; try { localStorage.setItem(KEY, JSON.stringify(sales.filter(x => x.id >= cut || (window.__isPending && window.__isPending("sales", x.id))))); } catch (e) {} },      /* the small storage is full and something has to be saved: only the last 30 days stay in it */
+  patch(list, out) {                                        /* Version 8.9.3 · only the paid orders that changed, or that were deleted for good */
+    const at = new Map(sales.map((x, i) => [String(x.id), i])), add = new Map(), no = new Set((out || []).map(String)); let ch = false;
+    (list || []).forEach(o => { o = recFix(o); if (!o) return; const id = String(o.id), i = at.get(id); if (i === undefined) add.set(id, o); else sales[i] = o; ch = true; });
+    if (no.size && sales.some(x => no.has(String(x.id)))) { sales = sales.filter(x => !no.has(String(x.id))); ch = true; }
+    if (add.size) sales = [...sales, ...add.values()].sort((a, b) => a.id - b.id);
+    if (ch) { salesGen++; cacheSoon(KEY); refreshSoon(); }
+  },
   counter(c) { shared = { day: c.day || "", n: c.n || 0 }; if (view === "pos" && !editingNo && !heldOk()) $("ordNo").textContent = "#" + peekNo(); },
   put(name, id, obj) {
     const arr = name === "sales" ? sales : opens, i = arr.findIndex(x => String(x.id) === String(id));
@@ -15507,6 +15518,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 8.9.3 · Each device now keeps its own copy of every paid order and asks the internet only for what changed. Before, it read all of them every time it opened. It uses much less internet, no matter how many orders you have. When it opens, it also checks that no order is missing.", "Versión 8.9.3 · Cada equipo guarda su propia copia de todas las órdenes pagadas y le pide a internet solo lo que cambió. Antes las leía todas cada vez que abría. Usa mucho menos internet, sin importar cuántas órdenes tengas. Al abrir, también revisa que no falte ninguna orden."),
     L2("Version 8.9.2 · Your PIN takes you straight into the app, with nothing in between. The opening is back at the start. On an iPhone its sound comes with your first touch, because Apple keeps every web app quiet until then. If the app was still open, coming back to it shows the logo with its sound. It never covers an order you are writing or an open window.", "Versión 8.9.2 · Tu PIN te lleva directo a la app, sin nada en el medio. El inicio vuelve a salir al abrir. En un iPhone su sonido sale con tu primer toque, porque Apple deja callada toda app web hasta ese momento. Si la app seguía abierta, al volver sale el logo con su sonido. Nunca tapa una orden que estás escribiendo ni una ventana abierta."),
     L2("Version 8.9 · Where the phone or the computer allows it, the startup sound plays with the logo, without a tap. The app opens faster and uses less data. Dates are written the way people say them. Every screen was tidied: one kind of card, one set of symbols, shorter words, names in full, and long explanations wait behind More. With the phone's keyboard open, the field you are writing in stays in sight.", "Versión 8.9 · Donde el teléfono o la computadora lo permite, el sonido del inicio sale con el logo, sin tocar nada. La app abre más rápido y gasta menos datos. Las fechas están escritas como las dice la gente. Cada pantalla quedó recogida: un solo tipo de tarjeta, un solo juego de símbolos, palabras más cortas, los nombres completos, y las explicaciones largas esperan detrás de Más. Con el teclado del teléfono abierto, el campo donde escribes se queda a la vista."),
     L2("Version 8.8 · Everything works with only the keyboard, and with a screen reader: the focus stays where you were after each press, every window closes with Esc, what you add to an order is read out, and Ctrl + Z presses Undo. In Cash Count, the details of a past count have No sales: if nothing was sold in cash, that count becomes even, and you can go back to what it said. When you delete a cash receipt, mark “The money never came in” if it was a test or a mistake, and the cash count stops expecting it. The titles at the top of each screen fit next to their buttons, with any letters you choose. The privacy policy names who gets each piece of data. Deleting a business also erases the list of devices that had its alerts, and its error reports.", "Versión 8.8 · Todo funciona solo con el teclado, y con un lector de pantalla: el foco se queda donde estabas después de cada toque, cada ventana cierra con Esc, lo que añades a una orden se lee en voz alta, y Ctrl + Z toca Deshacer. En Conteo de Caja, los detalles de un conteo anterior tienen Sin ventas: si no se vendió nada en efectivo, ese conteo queda cuadrado, y puedes volver a lo que decía. Cuando elimines un recibo en efectivo, marca «El dinero nunca entró» si fue una prueba o un error, y el conteo de caja deja de esperarlo. Los títulos de arriba caben al lado de sus botones, con cualquier letra que escojas. La política de privacidad dice por nombre quién recibe cada dato. Borrar un negocio también borra la lista de equipos que tenían sus alertas y sus reportes de errores."),
@@ -16170,7 +16182,7 @@ let lockQ = null, link = false, T = null;
 function saveOutbox() {
   const o = { v: 1, sales: {}, opens: {}, del: { sales: {}, opens: {} }, meta: metaQ, pins: pinsQ, lock: lockQ };
   NAMES.forEach(n => { pend[n].forEach(id => { o[n][id] = { b: baseOf[n].has(id) ? baseOf[n].get(id) : null }; }); tomb[n].forEach((e, id) => { o.del[n][id] = e; }); });
-  if (!LS.set(OUTKEY, JSON.stringify(o)) && !saveOutbox.warned) { saveOutbox.warned = true; R.notice("This device is out of storage. Connect to the internet soon so nothing is lost."); }
+  if (goneQ.size) o.gone = Object.fromEntries(goneQ); const text = JSON.stringify(o); if (!LS.set(OUTKEY, text) && !(R.room && (R.room(), LS.set(OUTKEY, text))) && !saveOutbox.warned) { saveOutbox.warned = true; R.notice("This device is out of storage. Connect to the internet soon so nothing is lost."); }
   showWaiting();
 }
 let lazyT = 0;
@@ -16200,6 +16212,66 @@ function showWaiting() { const n = waitingCount(); if (n !== lastW) { lastW = n;
   showWaiting();
 })();
 const saveMB = () => LS.set(MBKEY, JSON.stringify(metaStr));
+/* ---------------------------------------------------------------------------------------------------------------------------------
+   Version 8.9.3 · the drawer: every paid order, kept on this device. Before, each time a device opened the POS (or came back from sleeping) it read
+   every paid order ever saved, and Firebase's free plan gives 50,000 reads a day for everybody. Now the device keeps them all in a database of its
+   own (IndexedDB) and only asks for the ones that changed since the last time (watchNew, further down).
+   box.mark = up to what moment the drawer has everything: the newest "updatedAt" of what the server sent. It is saved together with the orders, all or
+              nothing, so if the app is closed halfway, the next time it just asks again from the mark before.
+   whole    = the list on this device is complete. Until it is, the complete list is read once, as always.
+   Without a drawer (a private window, a device with no room) the POS works as before: it reads everything when it opens.
+   --------------------------------------------------------------------------------------------------------------------------------- */
+const nowS = () => (R.now ? R.now() : Date.now()), nap = ms => new Promise(ok => setTimeout(ok, ms));      /* nowS: the time, corrected when this device's clock is wrong */
+const BOX = "ix-orders:" + ((window.__ix || {}).biz || "none"), NOBOX = !(window.__ix && window.__ix.biz) || !!window.__ix.demo;      /* one drawer per business. The practice business never leaves the device, so it has none */
+const box = { db: null, q: new Set(), t: 0, busy: false, clear: false, mark: 0, saved: 0, bad: NOBOX ? 9 : 0 };
+let whole = false, moved = 0; const goneQ = new Map();                                                                /* goneQ: what this device deleted for good and hasn't told the others yet (goneNote). It waits in the outbox */
+try { Object.entries(JSON.parse(LS.get(OUTKEY) || "{}").gone || {}).forEach(([id, t]) => goneQ.set(id, t)); } catch (e) {}
+const upTo = v => { const u = +(v && v.updatedAt) || 0; if (u > box.mark && u < nowS() + 3e5) box.mark = u; };      /* a date from the future (a wrong clock) never moves the mark */
+const boxSoon = () => { if (!box.t && box.bad < 3) box.t = setTimeout(boxSave, 400); };
+{ const m = srv.sales, set = m.set.bind(m), del = m.delete.bind(m);                                                    /* whatever changes in what this device knows of the server goes to the drawer too */
+  m.quiet = set; m.set = (id, e) => { set(id, e); box.q.add(id); moved++; boxSoon(); return m; }; m.delete = id => { const r = del(id); if (r) { box.q.add(id); moved++; boxSoon(); } return r; }; }
+const boxOpen = () => new Promise(ok => {
+  let done = false, r = null; const end = d => { if (done) { try { if (d) d.close(); } catch (e) {} return; } done = true; ok(d); };
+  setTimeout(end, 4000, null);                                                                                          /* some iPhones never answer: don't wait forever */
+  try { r = indexedDB.open(BOX, 1); } catch (e) { end(null); return; }
+  r.onupgradeneeded = () => { r.result.createObjectStore("o", { keyPath: "i" }); }; r.onerror = () => end(null);
+  r.onsuccess = () => { const d = r.result, shut = () => { try { d.close(); } catch (e) {} if (box.db === d) box.db = null; }; d.onversionchange = shut; d.onclose = shut; end(d); };
+});
+async function boxSave() {
+  clearTimeout(box.t); box.t = 0; if (!whole || box.busy || box.bad > 2 || (!box.q.size && box.mark === box.saved)) return;      /* a list that isn't complete is never saved as if it were */
+  box.busy = true; if (!box.db) box.db = await boxOpen(); const ids = [...box.q], mark = box.mark, clear = box.clear; box.q.clear(); box.clear = false;
+  try {
+    await new Promise((ok, no) => {
+      const tx = box.db.transaction("o", "readwrite"), o = tx.objectStore("o"); tx.oncomplete = ok; tx.onerror = tx.onabort = () => no(tx.error); if (clear) o.clear();
+      ids.forEach(i => {
+        const e = srv.sales.get(i); if (!e) { if (!clear) o.delete(i); return; } if (clear) { o.put({ i, v: e.v, s: e.s }); return; }
+        let u = 0; try { u = +JSON.parse(e.s).updatedAt || 0; } catch (x) {}
+        const g = o.get(i); g.onsuccess = () => { const k = g.result; if (!k || k.v <= e.v || (k.u || 0) < u) o.put({ i, v: e.v, s: e.s, u }); };      /* another window of the POS may have saved a newer one */
+      });
+      o.put({ i: "#", mark });
+    });
+    box.saved = mark; box.bad = 0;
+  } catch (e) { console.warn("Orders on this device", e); ids.forEach(i => box.q.add(i)); if (clear) box.clear = true; box.bad++; try { box.db.close(); } catch (x) {} box.db = null; }
+  box.busy = false; if (!box.t && box.bad < 3 && (box.q.size || box.mark !== box.saved)) box.t = setTimeout(boxSave, box.bad ? 5000 : 400);
+}
+/* what the drawer has joins what is already on the screen (the newest orders are also kept the old way, so the POS starts at once) */
+const boxReady = (async () => {
+  if (NOBOX) return; const db = await boxOpen(); if (!db) return; box.db = db;
+  const rows = await new Promise((ok, no) => { const r = db.transaction("o").objectStore("o").getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => no(r.error); });
+  const head = rows.find(r => r.i === "#"); if (!head || !(head.mark > 0) || link) return; const put = [], inside = new Set();
+  rows.forEach(r => {
+    if (r.i === "#") return; inside.add(r.i); const e = srv.sales.get(r.i); if (e && e.v >= r.v) { if (e.v > r.v) box.q.add(r.i); return; }
+    const busy = pend.sales.has(r.i) || tomb.sales.has(r.i); if (e && busy) return; srv.sales.quiet(r.i, { s: r.s, v: r.v, t: 0 }); if (!busy) put.push(JSON.parse(r.s));      /* a change of this device that is waiting stays as it is */
+  });
+  srv.sales.forEach((e, i) => { if (!inside.has(i)) box.q.add(i); });
+  if (put.length) R.patch(put); box.mark = box.saved = head.mark; whole = true; if (box.q.size) boxSoon();
+})().catch(e => console.warn("Orders on this device", e));
+/* About how many documents this device has read today: Google counts a list again each time the connection comes back. Its day starts at midnight in California. Shown in the device check */
+const RDKEY = "indexpos-reads-v1", rdDay = () => new Date(Date.now() - 8 * 36e5).toISOString().slice(0, 10), rd = { d: "", n: 0, t: 0 }, sizes = new Map();
+try { Object.assign(rd, JSON.parse(LS.get(RDKEY) || "{}"), { t: 0 }); } catch (e) {}
+function reads(n) { const d = rdDay(); if (rd.d !== d) { rd.d = d; rd.n = 0; } if (n) { rd.n += n; if (!rd.t) rd.t = setTimeout(rdSave, 2000); } return rd.n; }
+function rdSave() { clearTimeout(rd.t); rd.t = 0; if (rd.d) LS.set(RDKEY, JSON.stringify({ d: rd.d, n: rd.n })); }
+addEventListener("pagehide", () => { boxSave(); if (rd.t) rdSave(); });
 
 /* Look at the list the app hands over and note every order that differs from what the server has. Nothing is ever deleted here. */
 function track(name, arr) {
@@ -16293,7 +16365,7 @@ window.__waitList = () => {
    SENDING while it no longer RECEIVED anything from the other devices until someone reloaded it. Now every listener error re-opens all listeners
    (4 s, 8 s, ... up to 1 min apart), and the status shows the problem until a fresh update arrives. */
 const SI = window.__syncInfo = { on: false, rx: 0, relisten: 0, broken: false, bad: 0, why: "", n: {}, uid: "", email: "" };
-let relT = 0, relMs = 4000;
+let relT = 0, relMs = 4000; SI.reads = () => reads(0);
 /* Drop 25 · only the listener that stopped is opened again. Before (Drop 24), one stopped listener re-opened ALL of them, and re-opening the
    orders listener reads every order ever saved on the server again. If one settings document kept being refused, that could happen once a
    minute and use up Firebase's free daily reads, which then stops syncing on every device until the next day. */
@@ -16301,26 +16373,26 @@ const bad = new Map();                                                    /* lis
 const retryBad = () => { [...bad.values()].forEach(f => { try { f(); } catch (e) {} }); };
 const gotRx = () => { SI.rx = Date.now(); SI.bad = bad.size; if (SI.broken && !bad.size) { SI.broken = false; SI.why = ""; relMs = 4000; okSync(); } };
 function relistenSoon(e) { if (e && String(e.code || "").replace("firestore/", "") === "permission-denied" && window.__ixDenied) window.__ixDenied(); SI.broken = true; if (e) R.status(isOffline(e) ? "offline" : "error", whyOf(e)); }
-const on = (ref, ok) => {
-  let off = null, t = 0, ms = 4000, dead = false;
+const on = (ref, ok, no, all) => {      /* no: what to do with an error of its own (true = it took care of it). all: tell it too when the server says that nothing changed. Without it, a list that is empty says nothing when the internet comes back. It gives back how to stop it */
+  let off = null, t = 0, ms = 4000, dead = false, n = 0;
   const key = {};
   const now = () => { clearTimeout(t); t = 0; if (dead || !link) return; if (off) { try { off(); } catch (e) {} off = null; } SI.relisten++; start(); };
   const start = () => {
-    off = T.onSnapshot(ref, s => {
-      if (!s.metadata || !s.metadata.fromCache) { ms = 4000; bad.delete(key); gotRx(); }
+    n = 0; off = T.onSnapshot(ref, { includeMetadataChanges: !!all }, s => {
+      if (!s.metadata || !s.metadata.fromCache) { ms = 4000; bad.delete(key); gotRx(); const k = s.docs ? Math.max(1, s.docs.length) : 1; reads(n && s.docs ? s.docChanges().length : k); n = k; sizes.set(key, k); }
       ok(s);
     }, e => {
-      console.warn("Listener stopped", e && e.code); off = null;
+      console.warn("Listener stopped", e && e.code); off = null; if (no && no(e)) return;
       SI.why = String((e && e.code) || "unknown").replace("firestore/", "");
       bad.set(key, now); SI.bad = bad.size; fail(e); relistenSoon(e);
       if (dead || !link) return;
       clearTimeout(t); t = setTimeout(now, ms); ms = Math.min(ms * 2, 60000);
     });
   };
-  start();
-  subs.push(() => { dead = true; clearTimeout(t); bad.delete(key); SI.bad = bad.size; if (off) { try { off(); } catch (e) {} off = null; } });
+  const stop = () => { dead = true; clearTimeout(t); bad.delete(key); sizes.delete(key); SI.bad = bad.size; const i = subs.indexOf(stop); if (i >= 0) subs.splice(i, 1); if (off) { try { off(); } catch (e) {} off = null; } };
+  start(); subs.push(stop); return stop;
 };
-const stamp = (d, v) => ({ ...d, version: v + 1, updatedAt: Date.now(), updatedBy: R.who() || "" });
+const stamp = (d, v) => ({ ...d, version: v + 1, updatedAt: nowS(), updatedBy: R.who() || "" });
 const clashMsg = (L, f) => "Order #" + (L.no || "?") + (f.includes("lines") ? " was edited on two devices at once. The items were combined. Please check the order." : " was also changed on another device. The changes were merged.");
 
 /* Work goes through one line per document (so two saves of the same order never overlap) and at most 6 saves at a time. */
@@ -16366,7 +16438,7 @@ async function writeDoc(name, id) {
       R.notice("Order #" + (L.no || "?") + " was removed on another device. Your last change to it was not saved.");
       return;
     }
-    srv[name].set(id, { s: stable(r.doc), v: r.doc.version || 0, t: Date.now() });
+    srv[name].set(id, { s: stable(r.doc), v: r.doc.version || 0, t: Date.now() }); if (name === "sales" && gone.has(id)) goneNote(id, 0);
     const now = R.get(name).find(x => String(x.id) === id);
     if (!now) done();
     else if (stable(clean(now)) === Ls) { done(); R.put(name, id, clean(r.doc)); }   /* nothing new typed meanwhile: show the saved/merged version */
@@ -16398,12 +16470,18 @@ async function delDoc(name, id) {
       tomb[name].delete(id); srv[name].set(id, { s: stable(r.doc), v: r.doc.version || 0, t: 0 }); saveOutboxLazy();
       R.put(name, id, clean(r.doc));
       R.notice("Order #" + (r.doc.no || "?") + " was changed on another device after it was paid here. It is back in Open Orders. Please check it.");
-    } else srv[name].delete(id);
+    } else { srv[name].delete(id); if (name === "sales") { tomb.sales.delete(id); let u = 0; try { u = +JSON.parse(e.b).updatedAt || 0; } catch (x) {} goneNote(id, Math.max(nowS(), u + 1)); } }
     delete lastErr["d:" + name + "/" + id];
   } catch (x) { noteErr("d:" + name + "/" + id, x); fail(x); }
 }
 
 const noted = new Set();
+/* the other device merged two edits of an order this device already knew: tell this device (item changes only) */
+function told(name, id, v, ver, ent) {
+  if (!(ent && ent.t === 0 && v.merged && v.merged.dev !== DEV && (v.merged.fields || []).includes("lines") && ver > ent.v)) return;
+  let oldTs = 0; try { oldTs = (JSON.parse(ent.s).merged || {}).ts || 0; } catch (e) {}
+  const nk = name + id + "|" + v.merged.ts; if (v.merged.ts > oldTs && !noted.has(nk)) { noted.add(nk); R.notice(clashMsg(v, v.merged.fields)); }
+}
 const watch = name => on(T.collection(T.db, name), snap => {
   /* An answer that comes from this device's own memory (no connection) says nothing about the server. Never act on it. */
   if (snap.metadata.fromCache && !snap.metadata.hasPendingWrites) return;
@@ -16412,12 +16490,7 @@ const watch = name => on(T.collection(T.db, name), snap => {
   snap.docs.forEach(d => {
     const v = d.data(), id = d.id, ver = v.version || 0, ent = m.get(id);
     seen.add(id);
-    /* the other device merged two edits of an order this device already knew: tell this device (item changes only) */
-    if (ent && ent.t === 0 && v.merged && v.merged.dev !== DEV && (v.merged.fields || []).includes("lines") && ver > ent.v) {
-      let oldTs = 0; try { oldTs = (JSON.parse(ent.s).merged || {}).ts || 0; } catch (e) {}
-      const nk = name + id + "|" + v.merged.ts;
-      if (v.merged.ts > oldTs && !noted.has(nk)) { noted.add(nk); R.notice(clashMsg(v, v.merged.fields)); }
-    }
+    told(name, id, v, ver, ent);
     if (!pend[name].has(id) && (!ent || ver >= ent.v)) m.set(id, { s: stable(v), v: ver, t: 0 });
     else if (pend[name].has(id) && ent && ver > ent.v) { /* someone else saved it while this device's change waits: keep the base, the merge happens when it is sent */ }
     list.push(ent && ent.v > ver && !pend[name].has(id) ? JSON.parse(ent.s) : v);                 /* snapshot is older than what this device just saved */
@@ -16446,9 +16519,80 @@ const watch = name => on(T.collection(T.db, name), snap => {
   ready[name] = true;
   if (ready.sales && ready.opens) LS.set(MIGKEY, "1");
   if (upload.length || tombChanged) saveOutbox();
-  R[name](out, snap.metadata.fromCache);
+  R[name](out, snap.metadata.fromCache); if (name === "sales" && !snap.metadata.fromCache) gotAll(snap);
   upload.forEach(id => enqueue(name, id, "w"));
-});
+}, null, true);
+/* Version 8.9.3 · the paid orders, without reading them all every time (see "the drawer").
+   - watchNew listens only to the orders changed after the mark, with two hours of margin (a slow save, a clock that is a bit off).
+   - meta/gone has the orders that were deleted for good, so every device takes them out at once.
+   - check asks Firebase how many paid orders there are and how much their versions add up to (1 read for every 1,000), when the POS opens and once an hour. If this
+     device's numbers aren't the same, the complete list is read again, as before. So whatever the reason, nothing stays missing or old. */
+const MARGIN = 2 * 36e5, WINDOW = 6 * 36e5, RECHECK = 20 * 6e4, chk = { t: 0, busy: false, ok: 0, after: false, off: false };
+let stopSales = null, winAt = 0, noWin = false, gone = new Map(), goneT = 0; const lately = e => !!e && e.t > 0 && Date.now() - e.t < 15000, when = e => { try { return +JSON.parse(e.s).updatedAt || 0; } catch (x) { return 0; } };
+const dead = (id, v) => { const g = goneQ.has(id) ? goneQ.get(id) : gone.get(id); return !!g && (+v.updatedAt || 0) <= g; };      /* deleted for good after this copy was saved */
+function watchSales() { if (stopSales) stopSales(); stopSales = null; winAt = Date.now(); if (whole && !noWin) watchNew(); else stopSales = watch("sales"); }
+/* the complete list just came: from here on, only what changes */
+function gotAll(snap) {
+  const m = srv.sales, on = new Set(), put = [];
+  snap.docs.forEach(d => { const v = d.data(), id = d.id, ver = v.version || 0, e = m.get(id); on.add(id); upTo(v); if (e && e.v > ver && !lately(e) && !pend.sales.has(id)) { m.set(id, { s: stable(v), v: ver, t: 0 }); if (!tomb.sales.has(id)) put.push(v); } });      /* a lower number than this device had: it was deleted and brought back from a backup */
+  [...m.keys()].forEach(id => { if (!on.has(id) && !lately(m.get(id)) && !pend.sales.has(id)) m.delete(id); });
+  if (put.length) R.patch(put); SI.n.sales = m.size; whole = true; if (noWin) return;
+  box.clear = true; m.forEach((e, id) => box.q.add(id)); boxSoon(); setTimeout(() => { if (link && whole) watchSales(); }, 0);
+}
+function watchNew() {
+  let here = null; const from = Math.max(0, box.mark - MARGIN);
+  stopSales = on(T.query(T.collection(T.db, "sales"), T.where("updatedAt", ">", from)), snap => {
+    if (snap.metadata.fromCache && !snap.metadata.hasPendingWrites) return; const m = srv.sales, now = new Set(), put = [];
+    snap.docs.forEach(d => {
+      const v = d.data(), id = d.id, ver = v.version || 0, ent = m.get(id); now.add(id); upTo(v);
+      if (pend.sales.has(id) || (ent && ent.v > ver && (lately(ent) || when(ent) >= (+v.updatedAt || 0))) || dead(id, v)) return;      /* a change of this device is waiting (they are put together when it is sent), or this copy is older than what this device has (a lower number that is newer was brought back from a backup), or the order was deleted */
+      const s = stable(v); if (ent && ent.v === ver && ent.s === s) return; told("sales", id, v, ver, ent); m.set(id, { s, v: ver, t: 0 }); if (!tomb.sales.has(id)) put.push(v);
+    });
+    const left = here ? [...here].filter(id => !now.has(id)) : [], first = !here; here = now; SI.n.sales = m.size; if (!ready.sales) { ready.sales = true; if (ready.opens) LS.set(MIGKEY, "1"); }
+    if (put.length) R.patch(put); okSync(); boxSoon(); if (left.length) setTimeout(leftOnes, 2500, left); if (first) { clearTimeout(chk.t); chk.t = setTimeout(check, 1500, chk.after); }
+  }, e => { if (!/failed-precondition|invalid-argument|unimplemented|not-found/.test(String((e && e.code) || ""))) return false; noWin = true; box.bad = 9; watchSales(); return true; }, true);      /* if the database can't answer this question, back to the complete list */
+}
+/* an order that left the list of the new ones: it was deleted, or a device with a wrong clock saved it. The server says which */
+const dropSales = ids => { ids.forEach(id => srv.sales.delete(id)); SI.n.sales = srv.sales.size; R.patch([], ids); };
+async function leftOnes(ids) {
+  for (const id of ids.slice(0, 40)) {
+    const e = srv.sales.get(id); if (!link || !e || pend.sales.has(id) || tomb.sales.has(id)) continue; if (lately(e)) { setTimeout(leftOnes, 15000, [id]); continue; }      /* this device saved it a moment ago: look again a little later */
+    try { const s = await tmo(T.getDoc(dref("sales", id))); reads(1); if (srv.sales.get(id) !== e) continue; if (!s.exists()) dropSales([id]); else { const v = s.data(); srv.sales.set(id, { s: stable(v), v: v.version || 0, t: 0 }); R.patch([v]); } } catch (x) { return; }
+  }
+  if (ids.length > 40) check(true);
+}
+function goneIn(s) {
+  if (s.metadata.fromCache && !s.metadata.hasPendingWrites) return; gone = new Map(Object.entries((s.exists() && s.data().list) || {})); const out = [];
+  gone.forEach((t, id) => { const e = srv.sales.get(id); if (e && !pend.sales.has(id) && !tomb.sales.has(id) && !goneQ.has(id) && when(e) <= t) out.push(id); }); if (out.length) dropSales(out);
+}
+/* a note of what this device deleted (or brought back from a backup: when = 0), for the other devices. The last 60 days, and 1,500 at the most */
+const goneNote = (id, when) => { goneQ.set(String(id), when); saveOutboxLazy(); clearTimeout(goneT); goneT = setTimeout(goneSave, 600); };
+async function goneSave() {
+  if (!link || !goneQ.size) return; const mine = [...goneQ];
+  try {
+    await tmo(T.runTransaction(T.db, async tx => {
+      const ref = T.doc(T.db, "meta", "gone"), s = await tx.get(ref), l = { ...((s.exists() && s.data().list) || {}) }, old = nowS() - 60 * 864e5; mine.forEach(([id, t]) => { if (t) l[id] = t; else delete l[id]; });
+      tx.set(ref, { list: Object.fromEntries(Object.entries(l).filter(x => x[1] > old).sort((a, b) => b[1] - a[1]).slice(0, 1500)), updatedAt: nowS() });
+    }));
+    mine.forEach(([id, t]) => { if (goneQ.get(id) !== t) return; goneQ.delete(id); if (t) gone.set(id, t); else gone.delete(id); }); saveOutboxLazy();
+  } catch (e) { clearTimeout(goneT); goneT = setTimeout(goneSave, 30000); }
+}
+async function check(ask) {
+  clearTimeout(chk.t); chk.t = setTimeout(check, 36e5);
+  if (!link || !whole || noWin || chk.busy || chk.off || !T.getCountFromServer || !T.sum || navigator.onLine === false || document.hidden || (!ask && Date.now() - chk.ok < RECHECK)) return;
+  chk.busy = true; let odd = 0;
+  try {
+    for (let i = 0; i < 6 && odd < 3; i++) {
+      if (i) await nap(i < 4 ? 2500 : 7000); if (!link || !whole) return; if (waitingCount()) continue;                      /* something of this device is still on its way */
+      const was = moved, q = T.collection(T.db, "sales"), [c, s] = await tmo(Promise.all([T.getCountFromServer(q), T.getAggregateFromServer(q, { v: T.sum("version") })])), n = c.data().count, v = s.data().v || 0; let mv = 0; srv.sales.forEach(e => { mv += e.v; }); reads(2 * Math.max(1, Math.ceil(n / 1000)));
+      if (n === srv.sales.size && v === mv) { chk.ok = Date.now(); chk.after = false; SI.odd = 0; if (Date.now() - winAt > WINDOW) watchSales(); return; }
+      if (was === moved) odd++; SI.odd = n - srv.sales.size || v - mv;
+    }
+    if (odd < 3) { clearTimeout(chk.t); chk.t = setTimeout(check, 3e5, true); return; }                                        /* it doesn't stop moving: look again in five minutes */
+    if (chk.after) { chk.off = true; chk.after = false; setTimeout(() => { chk.off = false; }, WINDOW); console.warn("The paid orders of this device and the server's still differ", SI.odd); return; }      /* they were just read again and still aren't the same: nothing more to win for some hours */
+    chk.after = true; whole = false; watchSales();
+  } catch (e) { console.warn("Orders check", e && e.code); } finally { chk.busy = false; }
+}
 
 /* Settings documents */
 const applyMeta = (id, d) => { if (id === "staff") R.staff(d.list); else if (id === "roles") R.roles(d.list); else if (id === "menu") R.menu(d); else if (id === "look") R.look(d.look); else if (id === "counts") R.counts(d.list); else if (id === "stock") R.stock(d); else if (id === "stockev") R.stockev(d.list); else if (id === "clock") R.clock(d.list); else if (id === "books") R.books(d); };
@@ -16534,7 +16678,7 @@ function flushAll() {
   if (!link) { connect(); return; }
   NAMES.forEach(n => { pend[n].forEach(id => enqueue(n, id, "w")); [...tomb[n].keys()].forEach(id => enqueue(n, id, "d")); });
   Object.keys(metaQ).forEach(id => { metaChain[id] = (metaChain[id] || Promise.resolve()).then(() => metaRun(id)).catch(fail); });
-  flushPins(); flushLock();
+  flushPins(); flushLock(); if (goneQ.size) goneSave();
 }
 
 /* ---- Refunds and voids. Two devices must never refund the same items, so the check and the write happen in ONE transaction:
@@ -16573,7 +16717,10 @@ window.__refund = refundRun;
 
 /* ---- Backups ---- */
 const BK_KEEP_AUTO = 14, BK_KEEP_MANUAL = 10, BK_EVERY = 3 * 3600 * 1000, BK_TICK = 10 * 60 * 1000;
-let bkList = [], bkReady = false, bkBusy = false, bkTimer = 0;
+let bkList = [], bkReady = false, bkBusy = false, bkTimer = 0, bkFull = 0;
+/* Version 8.9.3 · only the backups of the last three days are listened to. The whole list is asked for when there is none that new, when the screen that shows it opens, and before the oldest ones are tidied up */
+const bkGot = l => { bkList = l.filter(b => b.status === "done").sort((a, b) => b.createdAt - a.createdAt); bkReady = true; R.backups(bkList); };
+let bkAsk = null; const bkAll = () => bkAsk || (bkAsk = (async () => { const s = await tmo(T.getDocs(T.collection(T.db, "backupIndex"))); reads(Math.max(1, s.docs.length)); bkFull = Date.now(); bkGot(s.docs.map(d => ({ id: d.id, ...d.data() }))); return bkList; })().finally(() => { bkAsk = null; }));
 async function gz(str) {
   if (typeof CompressionStream === "undefined") return { enc: "raw", text: str };
   const out = new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
@@ -16624,6 +16771,7 @@ async function backupRun(manual) {
   } finally { bkBusy = false; }
 }
 async function bkPrune(latest) {
+  await bkAll();
   const all = [latest, ...bkList.filter(b => b.id !== latest.id)].filter(b => b.status === "done");
   for (const manual of [false, true]) {
     const mine = all.filter(b => !!b.manual === manual).sort((a, b) => b.createdAt - a.createdAt);
@@ -16652,7 +16800,7 @@ function bkTick() {
 function listenAll() {
   subs.splice(0).forEach(f => { try { f(); } catch (e) {} });
   ready.sales = ready.opens = false; bkReady = false;
-  watch("sales"); watch("opens");
+  stopSales = null; on(T.doc(T.db, "meta", "gone"), goneIn); watchSales(); watch("opens");
   METAS.forEach(watchMeta);
   on(T.doc(T.db, "meta", "lock"), s => { if (s.metadata.fromCache && !s.metadata.hasPendingWrites) return; if (lockQ) return; R.lock(s.exists() ? !!s.data().locked : false); });
   on(T.doc(T.db, "meta", "counter"), s => { if (s.exists()) R.counter(s.data()); });
@@ -16662,10 +16810,12 @@ function listenAll() {
     Object.entries(pinsQ).forEach(([id, h]) => { if (h) m[id] = h; else delete m[id]; });            /* a PIN changed here and not sent yet still counts */
     R.pins(m);
   });
-  on(T.collection(T.db, "backupIndex"), s => {
-    if (s.metadata.fromCache && !s.metadata.hasPendingWrites) return;
-    bkList = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.status === "done").sort((a, b) => b.createdAt - a.createdAt); bkReady = true; R.backups(bkList);
-  });
+  const bkFrom = nowS() - 3 * 864e5;
+  on(T.query(T.collection(T.db, "backupIndex"), T.where("createdAt", ">", bkFrom)), s => {
+    if (s.metadata.fromCache && !s.metadata.hasPendingWrites) return; const l = s.docs.map(d => ({ id: d.id, ...d.data() })), has = new Set(l.map(b => b.id));
+    if (!l.length && !bkFull) { bkAll().catch(() => { bkReady = true; }); return; }
+    bkGot([...l, ...bkList.filter(b => !has.has(b.id) && b.createdAt <= bkFrom)]);
+  }, null, true);
   pkListen();
   prqListen();
 }
@@ -16700,6 +16850,8 @@ async function kick() {
   /* Drop 25 · the connection is always switched back on. In Drop 24, if switching it off took too long, the POS skipped switching it back on,
      and that device then kept its changes waiting (and stopped receiving) until it was reloaded. */
   try { await tmo(T.disableNetwork(T.db), 8000); } catch (e) { console.warn("Reconnect (off)", e); }
+  try { if (link && T && whole && !noWin) watchSales(); } catch (e) { console.warn("Reconnect (orders)", e); }      /* Version 8.9.3 · while the connection is off: from here it only asks for what changed since the last time */
+  sizes.forEach(n => reads(n));
   try { await tmo(T.enableNetwork(T.db), 8000); } catch (e) { console.warn("Reconnect (on)", e); try { T.enableNetwork(T.db).catch(() => {}); } catch (e2) {} }
   finally { kickBusy = false; }
   /* 5.1 · back online: the "offline" event had marked the connection down, and nothing marked it up again until the app was reopened.
@@ -16708,7 +16860,7 @@ async function kick() {
   if (bad.size) retryBad();
   flushAll();
 }
-window.__resync = () => { if (!link) { connect(); return; } if (bad.size) retryBad(); kick(); };
+window.__resync = () => { if (!link) { connect(); return; } if (bad.size) retryBad(); chk.ok = 0; chk.off = false; kick(); };      /* and it checks again that nothing is missing */
 function startSync() {
   window.__prq = {
     add: (id, d) => T.setDoc(T.doc(T.db, "prq", id), { ...d, st: "new", at: T.serverTimestamp() }),
@@ -16739,7 +16891,7 @@ function startSync() {
       }
     }
   };
-  window.__bk = { list: () => bkList, now: () => backupRun(true), auto: () => backupRun(false), tick: bkTick, load: backupLoad };
+  window.__bk = { all: () => (Date.now() - bkFull > 3e5 ? bkAll().catch(() => {}) : null), list: () => bkList, now: () => backupRun(true), auto: () => backupRun(false), tick: bkTick, load: backupLoad };
   setTimeout(() => { if (R.pkPub) R.pkPub(); }, 20000);
   clearInterval(bkTimer); bkTimer = setInterval(bkTick, BK_TICK); setTimeout(bkTick, 45000);
   link = true; window.__linkUp = true; connFails = 0;
@@ -16747,7 +16899,7 @@ function startSync() {
   flushAll();
   if (R.linked) R.linked();
 }
-function stopSync() { bad.clear(); SI.bad = 0; link = false; window.__linkUp = false; window.__nextNo = null; window.__bk = null; window.__pk = null; window.__prq = null; prqSubs.splice(0).forEach(f => { try { f(); } catch (e) {} }); clearTimeout(prqT); subs.splice(0).forEach(f => { try { f(); } catch (e) {} }); pkSubs.splice(0).forEach(f => { try { f(); } catch (e) {} }); clearTimeout(pkT); clearTimeout(relT); relT = 0; SI.on = false; SI.broken = false; clearInterval(bkTimer); }
+function stopSync() { bad.clear(); SI.bad = 0; link = false; stopSales = null; clearTimeout(chk.t); clearTimeout(goneT); window.__linkUp = false; window.__nextNo = null; window.__bk = null; window.__pk = null; window.__prq = null; prqSubs.splice(0).forEach(f => { try { f(); } catch (e) {} }); clearTimeout(prqT); subs.splice(0).forEach(f => { try { f(); } catch (e) {} }); pkSubs.splice(0).forEach(f => { try { f(); } catch (e) {} }); clearTimeout(pkT); clearTimeout(relT); relT = 0; SI.on = false; SI.broken = false; clearInterval(bkTimer); }
 
 /* ===================================================================================================================================
    Madera POS · accounts and businesses
@@ -17482,7 +17634,7 @@ async function connect() {
     /* Every path the POS uses goes under this business: biz/<id>/sales, biz/<id>/meta/lock, ... */
     T = { db, doc: (d, ...p) => fs.doc(d, "biz", B, ...p), collection: (d, ...p) => fs.collection(d, "biz", B, ...p), setDoc: fs.setDoc, deleteDoc: fs.deleteDoc, getDoc: fs.getDoc, onSnapshot: fs.onSnapshot, runTransaction: fs.runTransaction,
       query: fs.query, where: fs.where, updateDoc: fs.updateDoc, getDocs: fs.getDocs, limit: fs.limit, Timestamp: fs.Timestamp, serverTimestamp: fs.serverTimestamp,   /* Version 5 · printing from a phone to the computer */
-      disableNetwork: fs.disableNetwork, enableNetwork: fs.enableNetwork };          /* Madera POS 1.2 · reopening the connection (TBT Drop 24) */
+      disableNetwork: fs.disableNetwork, enableNetwork: fs.enableNetwork, getCountFromServer: fs.getCountFromServer, getAggregateFromServer: fs.getAggregateFromServer, sum: fs.sum };          /* Madera POS 1.2 · reopening the connection (TBT Drop 24) */
     /* Version 8.6 · "Your account": nothing about it is handed over until the account's own password (or its Google or Apple) was checked again */
     const pvOf = u => ((u.providerData || []).find(x => x.providerId === "password") || (u.providerData || [])[0] || {}).providerId || "password";
     window.__acct = {
@@ -17519,6 +17671,7 @@ async function connect() {
       acSave(acList().filter(a => a.uid !== me.uid)); if (window.__paOff) await window.__paOff();
       try { await au.signOut(auth); } catch (e) { console.warn("Sign-out error", e); }
     };
+    await Promise.race([boxReady, nap(6000)]);
     startSync();
     ixCheckBiz();
     /* Madera POS 1.2 · watch this account's own membership, so a device the owner removes shows No access right away */
