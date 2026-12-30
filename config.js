@@ -18,7 +18,7 @@ window.INDEXPOS_CONFIG = {
   },
   demo: true,             /* shows "Try it on this device": a practice business that never leaves the device */
   operator: "Jan L. Ortiz, doing business as Madera POS",           /* who runs Madera POS: your full name or your company's name */
-  contactEmail: "actuallyindexpos@gmail.com",       /* where people write about help, privacy or deleting their data */
+  contactEmail: "supportmaderapos@gmail.com",       /* where people write about help, privacy or deleting their data */
   mailingAddress: "Carretera 132, intersección Avenida Albizu Campos, Guayanilla, PR 00656",     /* a postal address in Puerto Rico for legal notices */
   legalUpdated: "2026-12-28",
   /* Madera POS 1.1 · plans. Paste the Stripe links here (see SETUP-BILLING.md). Use the test-mode links first. */
