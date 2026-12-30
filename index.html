@@ -404,6 +404,7 @@ html.mo.mo .modal:not([hidden]), html.mo.mo .modal:not([hidden]) > .pcard, html.
   .moghost { display: block !important; position: fixed !important; margin: 0 !important; padding: 0 !important; border: 0 !important; max-height: none !important; overflow: visible !important; pointer-events: none; z-index: 4; will-change: transform, opacity; }
   .moedge { display: block; position: fixed; pointer-events: none; will-change: transform; }
   .mopic.mopic { display: contents; } .vwout { pointer-events: none; margin: 0 !important; will-change: opacity; }
+  ::view-transition { pointer-events: none; } .molang::view-transition-image-pair(root) { isolation: auto; } .molang::view-transition-new(root) { animation: none; mix-blend-mode: normal; } .molang::view-transition-old(root) { animation: 280ms ease-in-out both molgout; mix-blend-mode: normal; z-index: 1; } @keyframes molgout { to { opacity: 0; } }
   .spot { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
   .spot > i { position: absolute; left: -190px; top: -190px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 24%, transparent), transparent); will-change: transform; }
   .tile.main > .spot > i, .primaryb > .spot > i { background: radial-gradient(closest-side, rgba(255,255,255,.3), transparent); }
@@ -414,7 +415,7 @@ html.mo.mo .modal:not([hidden]), html.mo.mo .modal:not([hidden]) > .pcard, html.
 }
 /* a digit on its way: the real one is there, see-through, and a strip of digits goes by in its place (it is drawn by the style, so the text never says anything else) */
 #pay, .prow > b, .pgrid b { font-variant-numeric: tabular-nums; }
-.nr { white-space: nowrap; } .nr > b { font: inherit; display: inline-block; position: relative; padding: 0 .14em; margin: 0 -.14em; -webkit-text-fill-color: transparent; -webkit-mask-image: linear-gradient(transparent, #000 .14em, #000 calc(100% - .14em), transparent); mask-image: linear-gradient(transparent, #000 .14em, #000 calc(100% - .14em), transparent); }
+.nr { white-space: nowrap; pointer-events: none; } .nr > b { font: inherit; display: inline-block; position: relative; padding: 0 .14em; margin: 0 -.14em; -webkit-text-fill-color: transparent; -webkit-mask-image: linear-gradient(transparent, #000 .14em, #000 calc(100% - .14em), transparent); mask-image: linear-gradient(transparent, #000 .14em, #000 calc(100% - .14em), transparent); }
 .nr > b::before { content: attr(data-n); content: attr(data-n) / ""; position: absolute; left: 0; right: 0; top: calc(var(--k) * 100%); white-space: pre; text-align: center; -webkit-text-fill-color: currentColor; will-change: transform; }
 /* the time left to undo */
 .toast.hasundo { overflow: hidden; } @media (prefers-reduced-motion: no-preference) { html:not(.noanim) .toast.hasundo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--bg) 55%, transparent); transform-origin: 0 50%; animation: moLeft 6s linear both; } }
@@ -1770,7 +1771,7 @@ html:not(.noanim) .tiles.lediting > .tile:not(.ldrag), html:not(.noanim) .tiles.
 /* Version 7 · opening animation: "Madera" is typed, a cursor double-clicks it and pastes the wood logo over it, and POS joins it in green. Letters: Montserrat Black (SIL Open Font License), only the letters used here. */
 @font-face { font-family: "MaderaWood"; src: url("data:font/woff2;base64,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") format("woff2"); font-weight: 900; font-display: block; }
 html.ixbrown, html.ixbrown body { background: #230b00; }
-.splash-screen { background: #230b00; color: #fff6ea; animation-delay: 9s; }
+.splash-screen { background: #230b00; color: #fff6ea; animation-delay: 10s; }
 .splash-screen .logo-line { font-family: "MaderaWood", Montserrat, ui-sans-serif, system-ui, sans-serif; font-weight: 900; font-size: min(12.4vw, 5.6rem); letter-spacing: -.022em; line-height: 1.15; min-height: 1.15em; white-space: pre; text-align: left; justify-content: flex-start; -webkit-user-select: none; user-select: none; }
 .splash-screen .logo-line > span, #spA, #spB { position: relative; display: inline-block; }
 .splash-screen .cursor { position: absolute !important; left: calc(100% + 5px) !important; top: .12em; width: max(3px, .055em); height: .92em; background: #fff6ea; }
@@ -1821,6 +1822,7 @@ html.ixopen #tbar, html.ixopen .ixpill { display: none !important; }
 .ixbtn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; margin: 10px 0 0; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-weight: 600; }
 .ixbtn.ixmain { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .ixbtn[disabled] { opacity: .55; cursor: default; }
+#ixBizBody #whyT { margin-top: 6px; font-size: calc(20px * var(--fz, 1)); line-height: 1.25; } @media (min-width: 701px) { #ixBizModal:has(.whyq, .whyb) #ixBizClose { display: none; } } .whys { margin: 4px 0 0; } .whyq, .whyb { display: grid; gap: 0; } .whyq .ixbtn { justify-content: flex-start; text-align: left; padding: 10px 16px; } .ixbtn.whyno { margin-top: 18px; border-color: transparent; background: none; color: var(--muted); } .whyl { display: block; margin: 16px 0 8px !important; font-weight: 600; } #whyX { display: block; width: 100%; box-sizing: border-box; min-height: 84px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; resize: vertical; }
 .ixbtn.ixdanger { border-color: var(--danger); color: var(--danger); }
 .ixbtn.ixdanger:not([disabled]):hover { background: var(--danger); color: var(--on-solid, #fff); }
 .ixbtn svg { width: 20px; height: 20px; flex: none; }
@@ -2107,6 +2109,17 @@ html.noanim .stlist li.on .stdot::after { display: none; } @media (prefers-reduc
 /* "Your account" */
 .acctbar .acctgo { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; box-shadow: none; padding: 6px 4px 6px 2px; min-height: 36px; color: inherit; font: inherit; } .acctbar .acctgo svg, .aclock svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .acctbar .acctgo svg { width: 17px; height: 17px; flex: none; color: var(--accent); }
 @media (hover: hover) { .acctbar .acctgo:hover { color: var(--fg); text-decoration: underline; } }
+/* Version 9 · your profile */
+.pfav { display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; line-height: 1; letter-spacing: 0; } .pfav img, .pfpic img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.pfs { width: 28px; height: 28px; font-size: 11.5px; } .big .pfb { width: 72px; height: 72px; margin: 0 auto 10px; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 28%, transparent); }
+.homebar .signed .pfme { display: inline-flex; align-items: center; gap: 8px; width: auto; min-width: 0; min-height: 0; margin: -4px 0 -2px; padding: 4px 0 2px; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; line-height: inherit; text-align: left; position: relative; -webkit-tap-highlight-color: transparent; } .pfme::after { content: ""; position: absolute; inset: -5px -8px; } .pfme > span:last-child { min-width: 0; overflow-wrap: anywhere; } #pfMe { display: inline-flex; } .homebar .signed { align-items: center; } .homebar .signed .syncState { margin-top: 0; }
+@media (max-width: 700px) { .pfsi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }      /* on a phone the photo says it */
+  #homeView .acctbar .acctgo span { font-size: 0; } #homeView .acctbar .acctgo b { font-size: calc(14px * var(--fz, 1)); } }      /* and the three buttons fit in one line */ @media (hover: hover) { .pfme:hover b { text-decoration: underline; } .acctbar .pfgo:hover { border-color: var(--accent); color: var(--accent); } }
+.pfhead { display: flex; align-items: center; gap: 16px; margin: 4px 0 16px; } .pfhead > div { min-width: 0; } .pfhead b { display: block; font-size: calc(16px * var(--fz, 1)); } .pfbt { display: flex; flex-wrap: wrap; gap: 0 20px; } .pfcard .pfbt button { flex: none; width: auto; min-width: 0; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font-weight: 600; }
+.pfpic { position: relative; flex: none; display: grid; place-items: center; width: 92px; height: 92px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--accent-soft); color: var(--accent); box-shadow: none; font: inherit; font-size: 30px; font-weight: 700; } .pfcam { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--panel); color: var(--fg); border: 1px solid var(--line); } .pfcam svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pftwo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; } .pffld { display: block; margin: 0 0 12px; } .pffld > span { display: block; margin: 0 0 5px; color: var(--muted); font-size: calc(14px * var(--fz, 1)); font-weight: 600; } .pffld .sin { width: 100%; box-sizing: border-box; min-height: 50px; font-size: 17px; } .pffld .sin[aria-invalid] { border-color: var(--danger, #b3261e); }
+.pfcard .setlist { margin: 2px 0 12px; } .pfcard .pfgood { color: var(--accent); } @media (max-width: 350px) { .pftwo { grid-template-columns: 1fr; } }
+.stcard td .pfs { width: 38px; height: 38px; margin-right: 8px; vertical-align: middle; } .stcard td.pfcell { white-space: nowrap; } .stcard td.pfcell .sin { width: calc(100% - 46px); vertical-align: middle; } .pftel.ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; color: var(--fg); text-decoration: none; font-variant-numeric: tabular-nums; }
 .accard { width: min(100%, 460px); } .accard .aclock { display: grid; place-items: center; width: 62px; height: 62px; margin: 6px auto 12px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); } .aclock svg { width: 32px; height: 32px; }
 .accard .acp { margin: 0 0 14px; color: var(--fg); font-size: calc(16px * var(--fz, 1)); line-height: 1.45; text-align: center; } #acForm { display: block; margin: 0; } #acForm .sin { width: 100%; box-sizing: border-box; min-height: 50px; font-size: 17px; } .acun { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .accard .acmsg { min-height: 1.4em; margin: 10px 0; text-align: center; font-weight: 600; font-size: calc(15px * var(--fz, 1)); } .accard .acmsg:empty { min-height: 0; margin: 6px 0; } .accard .acgo { width: 100%; min-height: 50px; } .accard .aclink { width: 100%; min-height: 46px; margin: 4px 0 0; border: 0; background: none; color: var(--accent); font-weight: 600; }
@@ -2272,7 +2285,8 @@ window.addEventListener("load", function () {
    Version 8.9 · nobody taps for the sound. Where the device lets the app sound, it plays from the first moment.
    Version 8.9.1 · coming back to an app that was still open brings the logo with its sound.
    Version 8.9.2 · nothing comes after the PIN. Where the device keeps a page quiet until someone touches it (an iPhone, always), the opening is whole at the start, and the first touch brings its sound (ixOwe).
-   Version 8.9.4 · if that first touch comes while the opening is playing, it no longer skips it: the sound comes in and the opening goes on with it to the end. The next touch skips it. */
+   Version 8.9.4 · if that first touch comes while the opening is playing, it no longer skips it: the sound comes in and the opening goes on with it to the end. The next touch skips it.
+   Version 9 · the logo starts when the app has finished loading (calm), so the letters never stop halfway. */
 window.ixTune = function (c, vol, to) {
   var sr = c.sampleRate, G = c.createGain(), S = c.createGain(), L = c.createDynamicsCompressor(), R = c.createConvolver(), ir = c.createBuffer(2, Math.round(sr * .75), sr), N = c.createBuffer(1, Math.round(sr * .6), sr), i, j, d;
   for (j = 0; j < 2; j++) for (d = ir.getChannelData(j), i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3.4) * (i < sr * .012 ? i / (sr * .012) : 1);
@@ -2364,6 +2378,8 @@ window.ixTune = function (c, vol, to) {
     splash.addEventListener("transitionend", e => { if (e.target === splash) gone(); });
     setTimeout(gone, 600);   /* in case no transition runs (reduced motion) */
   }
+  /* Version 9 · loading the app stops everything else for a moment, most of all on an iPhone, and the letters used to stop with it. So the logo waits, with only its line blinking, until the app and its connection are loaded and the screen runs free: a few tenths of a second, and never past max (counted since the page was opened). A touch that comes meanwhile already brings the sound, from the first letter */
+  const calm = max => new Promise(ok => { let l = 0, n = 0; const up = () => { try { return typeof APP_VER === "string" && (!!window.ixNet || navigator.onLine === false || performance.now() > max * .5); } catch (e) { return false; } }, q = t => { n = l && t - l < 45 && up() ? n + 1 : 0; l = t; if (done || n > 3 || performance.now() > max) ok(); else requestAnimationFrame(q); }; requestAnimationFrame(q); });
   /* On a device that is still quiet, the first touch only brings the sound (wake) and the opening goes on. One touch is still enough to skip it with Reduce Motion, in the short one (coming back to work), and for whoever has no business on this device yet */
   const joins = e => !!e && e.type === "pointerdown" && waits && !asked && !still && !o.short && (!window.__ix || !!window.__ix.biz);
   /* a key that skips it does nothing else: Enter would press what is behind */
@@ -2372,7 +2388,7 @@ window.ixTune = function (c, vol, to) {
   let hush = false; window.ixEnd = () => { hush = true; finishSplash(); };
   addEventListener("pointerdown", skip, true);
   addEventListener("keydown", skip, true);
-  setTimeout(() => { ended = true; finishSplash(); }, 7500);   /* never longer than this. A slow device that gets here didn't skip it: the next touch is for the app */
+  setTimeout(() => { ended = true; finishSplash(); }, 8800);   /* never longer than this. A slow device that gets here didn't skip it: the next touch is for the app */
 
   async function runSplash() {
     const A = document.getElementById("spA"), B = document.getElementById("spB"), P = document.getElementById("spPtr"), R = document.getElementById("spRing"), MN = document.getElementById("spMenu");
@@ -2392,6 +2408,8 @@ window.ixTune = function (c, vol, to) {
     if (o.short) { room(wM + .012 + wP, 0); wood(false); await sleep(330); if (done) return; B.className = "green"; for (let i = 1; i <= 3; i++) { if (done) return; B.textContent = "POS".slice(0, i); snd("up", i - 1); await sleep(90); } await sleep(60); if (done) return; taglineEl.classList.add("is-visible"); snd("shine"); light(S.innerHTML, -25, 125, 950, "cubic-bezier(.42,.05,.45,1)"); await sleep(880); ended = true; finishSplash(); return; }
     const at = (el, fx, fy, ms) => { const l = line.getBoundingClientRect(), r = el.getBoundingClientRect(), x = r.left - l.left + r.width * fx, y = r.top - l.top + r.height * fy; P.style.setProperty("--pd", ms + "ms"); P.style.setProperty("--px", x + "px"); P.style.setProperty("--py", y + "px"); R.style.left = x + "px"; R.style.top = y + "px"; };
     const click = async () => { P.style.setProperty("--pd", "60ms"); P.style.setProperty("--ps", ".84"); R.classList.remove("go"); void R.offsetWidth; R.classList.add("go"); snd("click"); await sleep(65); P.style.setProperty("--ps", "1"); await sleep(65); };
+    /* while it waits, the wood is painted once where nobody sees it, so it doesn't have to be made ready in the middle */
+    if (o.first) { const w = document.createElement("span"); w.className = "wlogo"; w.style.cssText = "position:absolute;left:0;top:0;opacity:.01"; w.innerHTML = "<b>MADERA</b>"; line.appendChild(w); await calm(1700); w.remove(); if (done) return; }
     // 1. Type "Madera"
     for (let i = 1; i <= 6 && !done; i++) { A.textContent = "Madera".slice(0, i); snd("key", i - 1); await sleep(62); }
     // 2. A cursor comes in and double-clicks the word
@@ -2432,7 +2450,7 @@ window.ixTune = function (c, vol, to) {
 <main class="home" id="homeView" hidden>
   <h1 class="sr" id="homeH" tabindex="-1"></h1>
   <div class="homebar hb62">
-    <div class="hbinfo"><div class="clock"></div><div class="signed"><button type="button" class="syncState" data-s="wait" translate="no" aria-label="Connecting…"></button><span>Signed in as <b class="whoName"></b></span></div></div>
+    <div class="hbinfo"><div class="clock"></div><div class="signed"><button type="button" class="syncState" data-s="wait" translate="no" aria-label="Connecting…"></button><button type="button" class="pfme" data-prof="1"><span id="pfMe"></span><span><span class="pfsi">Signed in as </span><b class="whoName"></b></span></button></div></div>
     <button type="button" class="hbhelp" id="homeHelp" data-help="1" aria-haspopup="dialog" aria-label="Help and tours" title="Help and tours" translate="no">?</button>
     <div class="homeactions">
       <button type="button" class="ghost syncNow" translate="no">Sync now</button>
@@ -2474,7 +2492,7 @@ window.ixTune = function (c, vol, to) {
     <div class="laytools"><span class="laybtns" id="layAdd"><button type="button" class="ghost" id="layNote">+ Note</button><button type="button" class="ghost" id="layPic">+ Photo</button><input type="file" id="picFile" accept="image/*" hidden></span><span class="laysize" id="laySize"><span id="laySizeL">Per page</span><span class="hseg"><button type="button" data-hsz="4">4</button><button type="button" data-hsz="6">6</button><button type="button" data-hsz="9">9</button></span></span></div>
     <span class="laybtns" id="layBtns"><button type="button" class="ghost" id="layCancel">Cancel</button><button type="button" class="ghost" id="layReset">Reset</button><button type="button" class="savebtn" id="laySave">Save</button></span>
   </div>
-  <footer class="homefoot"><div translate="no"><span class="ft1"></span><small class="ft2">Madera POS · Puerto Rico</small><div class="tbt"><span class="wlogo" role="img" aria-label="Madera POS"><b>MADERA</b><span>POS</span></span></div></div><div class="acctbar" data-acct-box hidden><button type="button" class="acctgo" data-acct="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.3 10.5V7.6a3.7 3.7 0 0 1 7.4 0v2.9"/></svg><span>Account: <b class="acctUser" translate="no"></b></span></button><button type="button" data-ix-biz>Business</button><button type="button" data-device-signout>Sign out</button></div></footer>
+  <footer class="homefoot"><div translate="no"><span class="ft1"></span><small class="ft2">Madera POS · Puerto Rico</small><div class="tbt"><span class="wlogo" role="img" aria-label="Madera POS"><b>MADERA</b><span>POS</span></span></div></div><div class="acctbar" data-acct-box hidden><button type="button" class="acctgo" data-acct="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.3 10.5V7.6a3.7 3.7 0 0 1 7.4 0v2.9"/></svg><span>Account: <b class="acctUser" translate="no"></b></span></button><button type="button" data-prof="1" class="pfgo" translate="no"></button><button type="button" data-ix-biz>Business</button><button type="button" data-device-signout>Sign out</button></div></footer>
 </main>
 
 <div id="posView" hidden>
@@ -2719,6 +2737,12 @@ window.ixTune = function (c, vol, to) {
     <div class="rsbtns"><button type="button" class="ghost" id="colNo"></button><button type="button" class="savebtn" id="colOk"></button></div>
   </div>
 </div>
+<div class="modal" id="profModal" role="dialog" aria-modal="true" aria-labelledby="pfT" hidden>
+  <div class="pcard rcard accard pfcard" translate="no"><h3 id="pfT"></h3><div id="pfBody"></div>
+    <div class="rsbtns"><button type="button" class="ghost" id="pfNo"></button><button type="button" class="savebtn" id="pfOk"></button></div>
+  </div>
+</div>
+<input type="file" id="pfFile" accept="image/*" hidden tabindex="-1" aria-hidden="true">
 <div class="modal" id="acctModal" role="dialog" aria-modal="true" aria-labelledby="acT" hidden>
   <div class="pcard rcard accard" translate="no"><h3 id="acT"></h3><div id="acBody"></div>
     <div class="rsbtns"><button type="button" class="ghost" id="acNo"></button><button type="button" class="savebtn" id="acOk"></button></div>
@@ -2835,6 +2859,7 @@ const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español",
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
 const LXD = Object.create(null); LXD["Version 8.3 · A new screen, Settings, with everything that is not about looks: how the Main Menu and the bar are arranged, receipts, team, safety, this device, language and backups. It is a list: tap a line to open it. Personalization is now only for how the app looks and sounds: colors, letters, sounds and your text. The pages of the Main Menu arrange themselves like the ones of a phone: with 4, 6 or 9 buttons every page stays full, and what is under your sales card stays under it, whatever its size. To move a button, hold it a moment and drag it; a quick swipe turns the page. The colored circle opens its window with movement."] = ["Version 8.3 · Un nouvel écran, Réglages, avec tout ce qui ne concerne pas l’apparence : l’ordre du menu principal et de la barre, les reçus, l’équipe, la sécurité, cet appareil, la langue et les sauvegardes. C’est une liste : touchez une ligne pour l’ouvrir. Personnalisation sert maintenant seulement à l’apparence et aux sons de l’app : couleurs, police, sons et votre texte. Les pages du menu principal s’organisent toutes seules, comme celles d’un téléphone : avec 4, 6 ou 9 boutons, chaque page reste pleine, et ce qui est sous votre carte de ventes y reste, quelle que soit sa taille. Pour déplacer un bouton, maintenez-le un instant puis glissez-le ; un balayage rapide change de page. Le cercle de couleur ouvre sa fenêtre en mouvement.", "Versão 8.3 · Uma tela nova, Ajustes, com tudo o que não é aparência: a ordem do Menu Principal e da barra, recibos, equipe, segurança, este dispositivo, idioma e backups. É uma lista: toque em uma linha para abrir. Personalização agora é só para como o app aparece e soa: cores, letra, sons e seu texto. As páginas do Menu Principal se organizam sozinhas, como as de um celular: com 4, 6 ou 9 botões, cada página fica cheia, e o que está abaixo do seu cartão de vendas continua abaixo, seja qual for o tamanho. Para mover um botão, segure-o um momento e arraste; um deslize rápido troca de página. O círculo colorido abre sua janela com movimento."]; Object.assign(LXD, {"Text at the bottom": ["Texte du bas", "Texto de baixo"], "Two short lines shown at the bottom of the app for every device.": ["Deux lignes courtes au bas de l’app, sur tous les appareils.", "Duas linhas curtas no fim do app, em todos os dispositivos."], "Main Menu layout": ["Disposition du menu principal", "Layout do Menu Principal"], "Buttons on each page": ["Boutons sur chaque page", "Botões em cada página"], "Buttons per page": ["Boutons par page", "Botões por página"], "Bottom bar on phones": ["Barre du bas sur les téléphones", "Barra de baixo nos celulares"], "Movement and sounds": ["Mouvement et sons", "Movimento e sons"], "Tap a name below to read what its settings and buttons do. Reading this changes nothing. The Open this page button takes you there.": ["Touchez un nom ci-dessous pour lire ce que font ses réglages et ses boutons. Lire ne change rien. Le bouton Ouvrir cette page vous y amène.", "Toque em um nome abaixo para ler o que fazem seus ajustes e botões. Ler não muda nada. O botão Abrir esta página leva você até lá."]});
 LXD["Undo, while the white bar shows it"] = ["Annuler, tant que la barre blanche l’affiche", "Desfazer, enquanto aparece na barra branca"];
+LXD["Version 9 · Your own profile. Tap your name on the Main Menu, type your PIN, and change your name, your photo, your phone or your PIN. Your photo shows on “Who is working?”. Everything also changes softly now: from one screen to another, the language, without a jump, and the logo at the start, which waits until the app is ready."] = ["Version 9 · Votre propre profil. Touchez votre nom dans le Menu principal, saisissez votre code PIN et modifiez votre nom, votre photo, votre téléphone ou votre code PIN. Votre photo apparaît sur « Qui travaille ? ». Et tout change maintenant en douceur : d’un écran à l’autre, la langue, sans à-coup, et le logo de l’ouverture, qui attend que l’app soit prête.", "Versão 9 · Seu próprio perfil. Toque no seu nome no Menu principal, digite seu PIN e mude seu nome, sua foto, seu telefone ou seu PIN. Sua foto aparece em “Quem está trabalhando?”. Além disso, agora tudo muda com suavidade: de uma tela para outra, o idioma, sem pulos, e o logo da abertura, que espera o app estar pronto."];
 LXD["Version 8.9.4 · On an iPhone, your first touch no longer skips the opening. The sound comes in and the logo goes on to the end. Touch again to skip it. Where the device lets the app sound by itself, like an Android, nothing changes."] = ["Version 8.9.4 · Sur un iPhone, votre premier toucher ne passe plus l’ouverture. Le son arrive et le logo continue jusqu’à la fin. Touchez encore pour la passer. Là où l’appareil laisse l’app sonner toute seule, comme sur un Android, rien ne change.", "Versão 8.9.4 · No iPhone, seu primeiro toque não pula mais a abertura. O som entra e o logo continua até o fim. Toque de novo para pular. Onde o aparelho deixa o app tocar sozinho, como em um Android, nada muda."];
 LXD["Version 8.9.3 · Each device now keeps its own copy of every paid order and asks the internet only for what changed. Before, it read all of them every time it opened. It uses much less internet, no matter how many orders you have. When it opens, it also checks that no order is missing."] = ["Version 8.9.3 · Chaque appareil garde maintenant sa propre copie de toutes les commandes payées et ne demande à Internet que ce qui a changé. Avant, il les lisait toutes à chaque ouverture. Il utilise beaucoup moins Internet, quel que soit le nombre de commandes. À l’ouverture, il vérifie aussi qu’il ne manque aucune commande.", "Versão 8.9.3 · Agora cada aparelho guarda a própria cópia de todos os pedidos pagos e só pede à internet o que mudou. Antes, ele lia todos cada vez que abria. Usa muito menos internet, não importa quantos pedidos você tenha. Ao abrir, ele também confere se não falta nenhum pedido."];
 LXD["Version 8.9.2 · Your PIN takes you straight into the app, with nothing in between. The opening is back at the start. On an iPhone its sound comes with your first touch, because Apple keeps every web app quiet until then. If the app was still open, coming back to it shows the logo with its sound. It never covers an order you are writing or an open window."] = ["Version 8.9.2 · Votre PIN vous mène directement dans l’app, sans rien entre les deux. L’ouverture revient au démarrage. Sur un iPhone, le son vient avec votre premier toucher, car Apple garde muette toute app web jusque-là. Si l’app était encore ouverte, le logo revient avec le son. Il ne couvre jamais une commande en cours ni une fenêtre ouverte.", "Versão 8.9.2 · Seu PIN leva você direto ao app, sem nada no meio. A abertura volta para o início. No iPhone, o som vem no seu primeiro toque, porque a Apple deixa mudo todo app web até esse momento. Se o app ainda estava aberto, ao voltar aparece o logo com o som. Ele nunca cobre um pedido que você está escrevendo nem uma janela aberta."];
@@ -4603,7 +4628,7 @@ function renderHome() {
   sumDraw(); try { homeActs(); } catch (e) {}
 }
 function renderUsers() {
-  $("userBtns").innerHTML = staff.map(st => { const u = fullName(st); return `<button type="button" class="big${u === user ? " main" : ""}" data-user="${esc(u)}">${esc(u)}<small>${esc(trText(st.role))}${pinMap[st.id] ? "" : " · " + L4("create your PIN", "crea tu PIN", "créez votre PIN", "crie seu PIN")}</small></button>`; }).join("");
+  $("userBtns").innerHTML = staff.map(st => { const u = fullName(st); return `<button type="button" class="big${u === user ? " main" : ""}" data-user="${esc(u)}">${pfPic(st) ? pfAv(st, "pfb") : ""}${esc(u)}<small>${esc(trText(st.role))}${pinMap[st.id] ? "" : " · " + L4("create your PIN", "crea tu PIN", "créez votre PIN", "crie seu PIN")}</small></button>`; }).join("");
 }
 function setUser(name) {
   if (name === user) { go(startView()); return; }
@@ -6253,7 +6278,7 @@ $("simpleView").addEventListener("click", e => {
   if (b.dataset.ctab) { ctTap(b.dataset.ctab); return; }
   if (b.dataset.rule === "save") { saveRules(); return; }
   if (b.dataset.fontId) { look.font = b.dataset.fontId; saveLook(); applyLook(); renderCustom(); return; }
-  if (b.dataset.lang) { setLang(b.dataset.lang); return; }
+  if (b.dataset.lang) { moLang(b.dataset.lang); return; }
   if (b.dataset.look === "save") { look.f1 = $("lkF1").value.trim().slice(0, 80); look.f2 = $("lkF2").value.trim().slice(0, 80); saveLook(); applyLook(); toast("Footer saved"); return; }
   if (b.dataset.look === "rcptsave" || b.dataset.look === "rcpttest") {
     const pcts = $("rcTipPcts").value.split(",").map(x => parseFloat(x.trim())).filter(n => n > 0 && n <= 100).slice(0, 5);
@@ -6730,12 +6755,12 @@ const CT_LINK = v => v === "set" ? setRow('data-go="set"', CG_IC.gear, L4("Setti
 function setListHTML() {
   const pins = pinVis("set"), sec = (t, rows, x) => `<section class="setsec"><div class="seth"><h3>${esc(t)}</h3>${x || ""}</div><div class="setlist">${rows}</div></section>`;
   return (pins.length ? sec(L4("Pinned", "Fijados", "Épinglés", "Fixados"), pinEdit ? pinEditHTML(pins) : pins.map(p => setRow(`data-pinopen="${esc(p.k)}"`, pinSvg(p.i), pinName(p), "", pinFocus === p.k)).join(""), `<button type="button" class="setedit" data-pinedit="1" aria-pressed="${pinEdit}">${pinEdit ? L4("Done", "Listo", "Terminé", "Pronto") : L4("Edit", "Editar", "Modifier", "Editar")}</button>`) : "")
-    + setSecs().map(([t, l]) => sec(t, l.map(k => setRow(`data-ctab="${k}"`, CG_IC[SET_D[k][0]], fsTabName(k), SET_D[k][1](), !pinFocus && custTab === k)).join(""))).join("") + `<section class="setsec"><div class="setlist">${CT_LINK("custom")}${acRow()}</div></section><button type="button" class="setver" data-ver="1" translate="no"><b>Madera POS ${VER_S}</b> · ${L2("What is new?", "¿Qué hay de nuevo?")}</button>`;
+    + setSecs().map(([t, l]) => sec(t, l.map(k => setRow(`data-ctab="${k}"`, CG_IC[SET_D[k][0]], fsTabName(k), SET_D[k][1](), !pinFocus && custTab === k)).join(""))).join("") + `<section class="setsec"><div class="setlist">${CT_LINK("custom")}${pfRow()}${acRow()}</div></section><button type="button" class="setver" data-ver="1" translate="no"><b>Madera POS ${VER_S}</b> · ${L2("What is new?", "¿Qué hay de nuevo?")}</button>`;
 }
 /* the title on top: the name of the screen, or of the page that is open */
 function ctTitle() {
   const t = $("simpleTitle"), p = pinFocus && pinList().find(x => x.k === pinFocus), w = view !== "set" ? L4("Personalization", "Personalización", "Personnalisation", "Personalização") : custTab === "top" || setTwo() ? L4("Settings", "Ajustes", "Réglages", "Ajustes") : p ? pinName(p) : fsTabName(custTab);
-  t.setAttribute("translate", "no"); if (t.textContent !== w) t.textContent = w; t.classList.toggle("ctfit", isCt(view)); t.style.setProperty("--n", Math.max(12, w.length)); ctFit(); requestAnimationFrame(ctFit);
+  t.setAttribute("translate", "no"); if (t.textContent !== w) t.textContent = w; t.classList.toggle("ctfit", isCt(view)); t.style.setProperty("--n", Math.max(12, w.length)); const R = document.documentElement; R.classList.add("hdm"); ctFit(); void t.offsetWidth; R.classList.remove("hdm"); requestAnimationFrame(ctFit);
 }
 /* Version 8.8 · that title fits between Back and the "?" with any letters: on one line, or on two if it would get too small. It is measured, because each kind of letter has its own width */
 function ctFit() {
@@ -6748,7 +6773,7 @@ function ctFit() {
 const HD_T = 'section[id$="View"]:not(#posView) > .top .brand, #onlineView .onlhead h2';
 function hdOne(t, v) { t.style.removeProperty(v); const a = t.clientWidth; if (a > 20 && t.scrollWidth > a + 1) t.style.setProperty(v, Math.max(11, Math.floor(parseFloat(getComputedStyle(t).fontSize) * (a - 1) / t.scrollWidth * 10) / 10) + "px"); }
 function hdFit() {
-  const r = document.documentElement; if (innerWidth > 700 || !r.classList.contains("hastbar")) return; const t = [...document.querySelectorAll(HD_T)].find(e => e.offsetParent); if (!t) return;
+  const r = document.documentElement; if (innerWidth > 700 || !r.classList.contains("hastbar")) return; const t = [...document.querySelectorAll(HD_T)].find(e => e.offsetParent && !e.closest(".vwout")); if (!t) return;
   if (t.classList.contains("ctfit")) { ctFit(); return; } if (r.classList.contains("scrolled")) return; r.classList.add("hdm"); t.classList.add("hd1"); hdOne(t, "--fm"); if (parseFloat(getComputedStyle(t).fontSize) < 18) { t.classList.remove("hd1"); hdOne(t, "--fm"); } void t.offsetWidth; r.classList.remove("hdm");
 }
 try { const T = document.querySelectorAll(HD_T), ro = new ResizeObserver(() => hdFit()), mo = new MutationObserver(() => hdFit()); T.forEach(t => { ro.observe(t); mo.observe(t, { childList: true, characterData: true, subtree: true }); }); document.fonts.addEventListener("loadingdone", () => hdFit()); } catch (e) {}
@@ -7984,7 +8009,7 @@ function go(v, fromBack) {
     if (v === "home") navHistory = [];
     else navHistory.push(view);
   }
-  const moGo = moLeave(v, fromBack), moNew = view !== v;
+  const moGo = moHeld(() => moLeave(v, fromBack) || moTurn(v, fromBack)), moNew = view !== v;
   view = v; setTimeout(() => { try { tbarPaint(); } catch (e) {} }, 0); staffAsk = null; selOrd = null; askLn = mvLn = noteLn = null; if (ordPage) { ordPage = false; document.documentElement.classList.remove("ordpg"); }
   if (lay && v !== "home") { lay = null; layDrag = null; layRs = null; document.documentElement.classList.remove("layon"); }
   if (v !== "set") { regDraft = null; regDrag = null; }
@@ -8011,6 +8036,7 @@ function go(v, fromBack) {
   $("reportsView").hidden = v !== "reports";
   $("webView").hidden = !isWeb(v); if (!isWeb(v) && $("webBody").firstChild) setTimeout(() => { if (!isWeb(view)) $("webBody").textContent = ""; }, 700);
   document.querySelectorAll(".whoName").forEach(e => { e.textContent = user || ""; e.dataset.role = user ? trText(roleOf(user)) : ""; });
+  try { pfMine(); } catch (x) {}      /* (the first time, while the app is still loading, there is nobody yet) */
   if (v === "users") renderUsers();
   else if (v === "home") renderHome();
   else if (v === "staff") renderStaff();
@@ -8031,7 +8057,7 @@ function go(v, fromBack) {
   tick();
   devHooks();
   if (v === "home") try { homePages(); } catch (e) {}      /* the notices on top are in by now: the buttons get their height once, and keep it */
-  window.scrollTo({ top: 0 }); if (moNew) moFresh(); if (moGo) moGo();
+  window.scrollTo({ top: 0 }); if (moNew) moFresh(); if (moGo) moHeld(moGo);
 }
 
 document.addEventListener("click", e => {
@@ -8051,8 +8077,8 @@ document.addEventListener("click", e => {
   if (b.id === "logoutBtn") { signOutLocal(); go("users"); toast("Logged out"); return; }
   if (b.hasAttribute("data-device-signout")) { if (window.__deviceSignOut) window.__deviceSignOut(); return; }
   if (b.id === "shutBtn") { shutDown(); return; }
-  if (b.hasAttribute("data-lang-toggle")) { setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]); return; }
-  if (b.dataset.lang && b.closest(".langpair")) { if (b.dataset.lang !== lang) setLang(b.dataset.lang); return; }
+  if (b.hasAttribute("data-lang-toggle")) { moLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]); return; }
+  if (b.dataset.lang && b.closest(".langpair")) { moLang(b.dataset.lang); return; }
   if (b.id === "rsYes") { doRestore(); return; }
   if (b.id === "rsNo") { closeRestore(); return; }
   if (b.dataset.pold) { paidAll = true; renderList(); return; }
@@ -8309,7 +8335,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 8.9.4", APP_BUILD = "2026-12-29", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 9", APP_BUILD = "2026-12-29", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const VER_S = window.ixVer = "v" + APP_VER.replace(/^\D+/, ""); { const e = document.getElementById("spVer"); if (e) e.textContent = VER_S; }      /* Version 8.6 · v8.6, in the corner of the opening and at the bottom of the first screens */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
@@ -8447,8 +8473,8 @@ function devHooks() { try { wlSync(); } catch (e) {} try { sndPaint(); } catch (
 
 /* ===== Drop 11 · easy for everyone. A window takes the cursor when it opens, keeps Tab inside, closes with Esc (when it has a Cancel or Close) and hands the cursor back. Every screen has a title and a heading, changes are read out to a screen reader, and the kitchen can flash as well as chime. ===== */
 function announce(msg) { try { const l = $("srLive"); if (!l || !msg) return; l.textContent = ""; clearTimeout(announce.h); announce.h = setTimeout(() => { l.textContent = String(msg); }, 40); } catch (e) {} }
-const DLG_IDS = ["pinModal", "authModal", "lock", "sideModal", "dispModal", "custModal", "keysModal", "detailModal", "restoreModal", "refundModal", "discModal", "splitModal", "evenModal", "vdModal", "cdModal", "noteModal", "comboModal", "tblModal", "helpModal", "pkModal", "tourCard", "paidPop", "hedModal", "webModal", "combineModal", "ixBizModal", "colModal", "acctModal", "askModal"];
-const DLG_ESC = { hedModal: "hedOk", combineModal: "cmNo", askModal: "askNo", colModal: "colNo", acctModal: "acNo", sideModal: "sdCancel", splitModal: "spNo", evenModal: "evNo", vdModal: "vdNo", cdModal: "cdNo", noteModal: "ntNo", comboModal: "cbClose", tblModal: "tbClose", helpModal: "hpClose", tourCard: "trSkip", paidPop: "ppX" };   /* the others already close with Esc */
+const DLG_IDS = ["pinModal", "authModal", "lock", "sideModal", "dispModal", "custModal", "keysModal", "detailModal", "restoreModal", "refundModal", "discModal", "splitModal", "evenModal", "vdModal", "cdModal", "noteModal", "comboModal", "tblModal", "helpModal", "pkModal", "tourCard", "paidPop", "hedModal", "webModal", "combineModal", "ixBizModal", "colModal", "acctModal", "profModal", "askModal"];
+const DLG_ESC = { hedModal: "hedOk", combineModal: "cmNo", askModal: "askNo", colModal: "colNo", acctModal: "acNo", profModal: "pfNo", sideModal: "sdCancel", splitModal: "spNo", evenModal: "evNo", vdModal: "vdNo", cdModal: "cdNo", noteModal: "ntNo", comboModal: "cbClose", tblModal: "tbClose", helpModal: "hpClose", tourCard: "trSkip", paidPop: "ppX" };   /* the others already close with Esc */
 const DLG_FOCUSABLE = ["a[href]", "button", "input", "select", "textarea", "summary", "[tabindex]"].map(s => s + ':not([tabindex="-1"])').join(", ");
 const dlgBack = new Map(), dlgHints = new Map();
 function dlgHint(id) { const a = document.activeElement; if (a && a !== document.body) dlgHints.set(id, { el: a, k: KP.on ? kpKey(a) : null }); }   /* a window that takes the cursor off the page first says where it was */
@@ -10841,11 +10867,12 @@ function renderStaff() {
   let html = '<div class="logwrap stcard st1"><table><thead><tr><th>First name</th><th>Last name</th><th>Role</th><th>PIN</th><th></th></tr></thead><tbody>' + staff.map(st => {
     const mine = fullName(st) === user, can = adm || mine, id = st.id, ask = staffAsk && staffAsk.id === id ? staffAsk.t : "";
     let act = "";
-    if (mine) act = `<button type="button" class="ghost" data-sact="pinchange" data-sid="${id}">Change my PIN</button> <span class="osum">You</span>`;
+    if (mine) act = `<button type="button" class="ghost" data-prof="1" translate="no">${esc(pfName())}</button> <button type="button" class="ghost" data-sact="pinchange" data-sid="${id}">Change my PIN</button> <span class="osum">You</span>`;
     else if (adm) act = ask === "del" ? `<span>Remove ${esc(fullName(st))}?</span> <button type="button" class="dangerb" data-sact="delyes" data-sid="${id}">Yes, remove</button> <button type="button" class="ghost" data-sact="no" data-sid="${id}">Keep</button>`
       : ask === "reset" ? `<span>Reset ${esc(st.first)}'s PIN?</span> <button type="button" class="dangerb" data-sact="resetyes" data-sid="${id}">Yes, reset</button> <button type="button" class="ghost" data-sact="no" data-sid="${id}">Keep</button>`
       : (pinMap[id] ? `<button type="button" class="ghost" data-sact="reset" data-sid="${id}">Reset PIN</button> ` : "") + `<button type="button" class="ghost" data-sact="del" data-sid="${id}">Remove</button>`;
-    return `<tr><td><input class="sin" data-f="first" data-sid="${id}" value="${esc(st.first)}" maxlength="24" aria-label="First name" ${can ? "" : "disabled"}></td>
+    if (adm && !mine && !ask && pfTel(st)) act += ` <a class="ghost pftel" href="tel:+1${pfTel(st)}" translate="no">${phoneShow(pfTel(st))}</a>`;
+    return `<tr><td${pfPic(st) ? ' class="pfcell"' : ""}>${pfPic(st) ? pfAv(st, "pfs") : ""}<input class="sin" data-f="first" data-sid="${id}" value="${esc(st.first)}" maxlength="24" aria-label="First name" ${can ? "" : "disabled"}></td>
       <td><input class="sin" data-f="last" data-sid="${id}" value="${esc(st.last)}" maxlength="24" placeholder="Last name" aria-label="Last name" ${can ? "" : "disabled"}></td>
       <td><select class="sin" data-f="role" data-sid="${id}" aria-label="Role" ${adm ? "" : "disabled"}>${opt(st.role)}</select></td>
       <td>${pinMap[id] ? "Set" : "Not set"}</td><td>${act}</td></tr>`;
@@ -10906,16 +10933,18 @@ $("staffView").addEventListener("change", e => {
     if (isAdminRole(st.role) && !isAdminRole(t.value) && (adminCount() < 2 || !adminsWithPin().some(x => x.id !== st.id))) { toast("Keep at least one Admin with a PIN"); renderStaff(); return; }
     st.role = t.value; saveStaff(); go("staff"); return;
   }
-  const old = fullName(st), nxt = { ...st, [f]: v };
-  if (!nxt.first) { toast("First name can't be empty"); renderStaff(); return; }
-  if (staff.some(x => x.id !== st.id && fullName(x) === fullName(nxt))) { toast("That name is already in use"); renderStaff(); return; }
-  if (fullName(nxt) !== old && openShift(old)) { toast("Clock them out before changing the name"); renderStaff(); return; }
-  st[f] = v; saveStaff(); renameUser(old, fullName(st));
-  { const nw = fullName(st), W = wagesNow();   /* the pay rate follows the new name */
-    if (nw !== old && W && Object.prototype.hasOwnProperty.call(W, old) && !Object.prototype.hasOwnProperty.call(W, nw)) { W[nw] = W[old]; delete W[old]; if (bks.wagesEnc) wageSave(); else saveBks(); }
-    if (nw !== old) { try { schedRename(old, nw); } catch (e) {} } }
+  const old = fullName(st), nxt = { ...st, [f]: v }, bad = nameBad(st, nxt);
+  if (bad) { toast(bad); renderStaff(); return; }
+  st[f] = v; saveStaff(); nameDone(old, st);
   go("staff"); toast("Saved");
 });
+const nameBad = (st, nxt) => !nxt.first ? "First name can't be empty" : staff.some(x => x.id !== st.id && fullName(x) === fullName(nxt)) ? "That name is already in use" : fullName(nxt) !== fullName(st) && openShift(fullName(st)) ? "Clock them out before changing the name" : "";
+/* after a name is saved: the orders, the pay rate and the schedule follow it */
+function nameDone(old, st) {
+  const nw = fullName(st); renameUser(old, nw); if (nw === old) return; const W = wagesNow();
+  if (W && Object.prototype.hasOwnProperty.call(W, old) && !Object.prototype.hasOwnProperty.call(W, nw)) { W[nw] = W[old]; delete W[old]; if (bks.wagesEnc) wageSave(); else saveBks(); }
+  try { schedRename(old, nw); } catch (e) {}
+}
 $("staffView").addEventListener("click", async e => {
   const b = e.target.closest("button[data-sact]"); if (!b) return;
   const a = b.dataset.sact, id = +b.dataset.sid, st = staff.find(x => x.id === id);
@@ -11456,7 +11485,7 @@ function showLock() { try { tourEnd(); } catch (e) {} { const a = document.activ
 function hideLock() { $("app").classList.remove("locked"); $("app").inert = false; $("lock").hidden = true; }
 function signOutLocal() {
   if (user && order.length) saveOpen();
-  smAll = false; smOpen = false; try { tourEnd(); } catch (e) {}
+  smAll = false; smOpen = false; try { tourEnd(); } catch (e) {} try { pfShut(); } catch (e) {}
   setLbl(""); user = null; clip = null; try { localStorage.removeItem(CKEY); } catch (e) {}
   editingId = null; editingNo = null; resetPay(); hideReceipt(); $("log").hidden = true;
 }
@@ -13886,6 +13915,58 @@ async function acMail(b) {
 }
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-acct], [data-acmail], [data-acsave], #acNo"); if (!t) return; if (t.id === "acNo") acShut(); else if (t.dataset.acct) acOpen(); else if (t.dataset.acmail) acMail(t); else if (acData) axSave(new Blob(["\ufeff" + acName() + "\r\n\r\n" + acData.rows.map(r => r[0] + ": " + r[1]).join("\r\n") + "\r\n"], { type: "text/plain;charset=utf-8" }), "my-account-" + today() + ".txt"); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && acData) acShut(); });
+/* ===== Version 9 · your profile: everyone who works here changes their own name, photo, phone and PIN, after typing that PIN. The role is still changed only by an Admin, in Employees.
+   The photo (a small square made on this device) and the phone are kept with the person, in the list of the team: they go to the other devices and into the backups, and they leave when the person is removed ===== */
+const PF_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.9"/><path d="M4.6 20.2c.5-4 3.6-6.3 7.4-6.3s6.9 2.3 7.4 6.3"/></svg>', PF_CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg>';
+function pfName() { return L4("Your profile", "Tu perfil", "Votre profil", "Seu perfil"); }
+function pfTel(st) { const d = String((st && st.ph) || ""); return /^\d{10}$/.test(d) ? d : ""; }
+function pfPic(st) { return st && st.im && safePic(st.im) && st.im.length < 16000 ? st.im : ""; }
+function pfIni(st) { return ([...String(st.first || "?").trim()].slice(0, 1).concat([...String(st.last || "").trim()].slice(0, 1))).join("").toUpperCase() || "?"; }
+function pfAv(st, cls) { return `<span class="pfav ${cls}" aria-hidden="true">${pfPic(st) ? `<img src="${st.im}" alt="" draggable="false">` : esc(pfIni(st))}</span>`; }
+const pfRow = () => user ? setRow('data-prof="1"', PF_IC, pfName(), L4("Name, photo, phone and PIN", "Nombre, foto, teléfono y PIN", "Nom, photo, téléphone et PIN", "Nome, foto, telefone e PIN")) : "";
+/* your photo, or your initials, beside your name on the Main Menu */
+function pfMine() { const st = user && findStaff(user), e = $("pfMe"), h = st ? pfAv(st, "pfs") : ""; if (e && e.__h !== h) { e.__h = h; e.innerHTML = h; } document.querySelectorAll(".pfgo").forEach(b => { b.textContent = L4("Profile", "Perfil", "Profil", "Perfil"); }); const b = document.querySelector(".pfme"); if (b) b.title = pfName(); }
+let pf = null;
+async function pfOpen() {
+  const st = user && findStaff(user); if (!st) return; if (TRAIN) { toast(L2("That screen is closed in training mode", "Esa pantalla está cerrada en el modo de práctica")); return; }
+  if (!(pinMap[st.id] ? await verifyLoop(st, pfName(), L4("Enter your PIN", "Escribe tu PIN", "Saisissez votre PIN", "Digite o seu PIN")) : await createPin(st, true))) return;
+  const me = staff.find(x => x.id === st.id); if (!me || fullName(me) !== user) return; pf = { id: me.id, first: me.first, last: me.last, ph: phoneShow(pfTel(me)), im: pfPic(me) }; dlgHint("profModal"); pfShow();
+}
+const pfKeep = () => { if (pf && $("pfF")) Object.assign(pf, { first: $("pfF").value, last: $("pfL").value, ph: $("pfP").value }); };
+function pfShow(msg, good) {
+  const st = pf && staff.find(x => x.id === pf.id); if (!st) { pfShut(); return; } const no = $("pfNo"), ok = $("pfOk"), say = (t, x) => `<p class="${x || "acp"}">${esc(t)}</p>`, fld = (id, t, v, at) => `<label class="pffld"><span>${esc(t)}</span><input class="sin" id="${id}" value="${esc(v)}" ${at}></label>`, pic = pf.im ? L4("Change photo", "Cambiar foto", "Changer la photo", "Trocar foto") : L4("Add a photo", "Añadir foto", "Ajouter une photo", "Adicionar foto");
+  $("pfT").textContent = pfName(); [no, ok].forEach(b => b.classList.remove("shmoved")); no.textContent = L4("Cancel", "Cancelar", "Annuler", "Cancelar"); ok.textContent = L4("Save", "Guardar", "Enregistrer", "Salvar");
+  $("pfBody").innerHTML = `<div class="pfhead"><button type="button" class="pfpic" data-pf="pic" aria-label="${esc(pic)}">${pf.im ? `<img src="${pf.im}" alt="">` : esc(pfIni(pf))}<span class="pfcam" aria-hidden="true">${PF_CAM}</span></button><div><b>${esc(L4("Role", "Puesto", "Rôle", "Função") + ": " + trText(st.role))}</b><span class="pfbt"><button type="button" class="ghost" data-pf="pic">${esc(pic)}</button>${pf.im ? `<button type="button" class="ghost" data-pf="nopic">${esc(L4("Remove", "Quitar", "Retirer", "Remover"))}</button>` : ""}</span></div></div>`
+    + `<div class="pftwo">${fld("pfF", L4("Name", "Nombre", "Prénom", "Nome"), pf.first, 'maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done"')}${fld("pfL", L4("Last name", "Apellido", "Nom", "Sobrenome"), pf.last, 'maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done"')}</div>`
+    + fld("pfP", L4("Phone", "Teléfono", "Téléphone", "Telefone"), pf.ph, 'type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="787-555-1234" enterkeyhint="done"') + `<p class="acmsg${good ? " pfgood" : ""}" id="pfMsg" role="alert">${esc(msg || "")}</p>`
+    + `<div class="setlist">${setRow('data-pf="pin"', AC_LOCK, L4("Change my PIN", "Cambiar mi PIN", "Modifier mon code PIN", "Alterar meu PIN"), "")}</div>`
+    + say(L4("Everyone who works here sees your photo. Only you and the Admins see your phone. An Admin changes your role, in Employees.", "Tu foto la ven todos los que trabajan aquí. Tu teléfono solo lo ven tú y los Admin. Tu puesto lo cambia un Admin, en Empleados.", "Toute l’équipe voit votre photo. Seuls vous et les Admins voyez votre téléphone. Un Admin change votre rôle, dans Salariés.", "Todos que trabalham aqui veem sua foto. Só você e os Admins veem seu telefone. Um Admin muda sua função, em Funcionários."), "acp acsmall");
+  $("profModal").hidden = false;
+}
+function pfShut() { pf = null; const m = $("profModal"); if (!m.hidden) m.hidden = true; }
+async function pfMake(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode(); const W = im.naturalWidth, H = im.naturalHeight, z = Math.min(W, H); if (!z) return ""; const c = document.createElement("canvas"), n = c.width = c.height = Math.min(176, z), x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, n, n); x.imageSmoothingQuality = "high"; x.drawImage(im, (W - z) / 2, (H - z) * (H > W ? .35 : .5), z, z, 0, 0, n, n);      /* standing pictures: a little higher than the middle, where faces are */
+    for (const q of [.82, .7, .58, .45, .3]) for (const t of ["image/webp", "image/jpeg"]) { const d = c.toDataURL(t, q); if (d.startsWith("data:" + t) && d.length < 12000 && safePic(d)) return d; } return "";
+  } catch (e) { return ""; } finally { URL.revokeObjectURL(url); }
+}
+function pfSave() {
+  pfKeep(); const st = pf && staff.find(x => x.id === pf.id); if (!st) { pfShut(); return; }
+  const tidy = v => String(v || "").trim().replace(/\s+/g, " "), d = phoneDigits(pf.ph), nxt = { ...st, first: tidy(pf.first), last: tidy(pf.last) }, old = fullName(st), say = (id, t) => { $("pfMsg").classList.remove("pfgood"); $("pfMsg").textContent = t; const e = $(id); e.setAttribute("aria-invalid", "true"); e.focus(); };
+  if (!nxt.first) return say("pfF", L4("Write your name.", "Escribe tu nombre.", "Écrivez votre prénom.", "Escreva seu nome."));
+  if (d && d.length !== 10) return say("pfP", L4("The phone needs 10 numbers.", "El teléfono necesita 10 números.", "Le téléphone doit avoir 10 chiffres.", "O telefone precisa de 10 números."));
+  if (nameBad(st, nxt)) return say("pfF", openShift(old) && fullName(nxt) !== old && !staff.some(x => x.id !== st.id && fullName(x) === fullName(nxt)) ? L4("Clock out before changing your name.", "Poncha tu salida antes de cambiar tu nombre.", "Pointez votre sortie avant de changer de nom.", "Registre sua saída antes de mudar seu nome.") : L4("That name is already in use.", "Ese nombre ya está en uso.", "Ce nom est déjà utilisé.", "Esse nome já está em uso."));
+  if (pf.im && pf.im !== st.im && JSON.stringify(staff).length > 8e5) return say("pfF", L4("There is no more room for photos in this business.", "Ya no caben más fotos en este negocio.", "Il n’y a plus de place pour des photos dans ce commerce.", "Não cabem mais fotos neste negócio."));      /* the list of the team is one document, and it has a limit */
+  const was = JSON.stringify([st.first, st.last, st.ph || "", st.im || ""]); st.first = nxt.first; st.last = nxt.last; if (d) st.ph = d; else delete st.ph; if (pf.im) st.im = pf.im; else delete st.im;
+  if (JSON.stringify([st.first, st.last, st.ph || "", st.im || ""]) !== was) { saveStaff(); nameDone(old, st); } pfShut(); go(view); toast(L4("Profile saved", "Perfil guardado", "Profil enregistré", "Perfil salvo"));
+}
+async function pfPin() { pfKeep(); const st = pf && staff.find(x => x.id === pf.id); if (!st) { pfShut(); return; } $("profModal").hidden = true; const ok = await createPin(st, true, L4("New PIN", "PIN nuevo", "Nouveau PIN", "Novo PIN")); if (pf) pfShow(ok ? L4("Your PIN was changed.", "Tu PIN cambió.", "Votre PIN a été changé.", "Seu PIN foi alterado.") : "", ok); }
+$("pfFile").addEventListener("change", async () => { const f = $("pfFile").files[0]; if (!f || !pf) return; pfKeep(); const id = pf.id, im = await pfMake(f); if (!pf || pf.id !== id) return; pfKeep(); if (im) pf.im = im; pfShow(im ? "" : L4("That picture couldn’t be opened. Try another one.", "Esa imagen no se pudo abrir. Prueba con otra.", "Impossible d’ouvrir cette image. Essayez-en une autre.", "Não foi possível abrir essa imagem. Tente outra.")); });
+$("pfOk").onclick = () => pfSave(); $("pfNo").onclick = () => pfShut();
+$("profModal").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input") && !e.isComposing) { e.preventDefault(); pfSave(); } });
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-prof], [data-pf]"); if (!t) return; if (t.dataset.prof) { pfOpen(); return; } const k = t.dataset.pf; if (k === "pic") { $("pfFile").value = ""; $("pfFile").click(); } else if (k === "nopic") { pfKeep(); pf.im = ""; pfShow(); } else if (k === "pin") pfPin(); });
 /* ===== Version 8.6 · a search that understands what you say. It looks for what a thing does, not only for what it is called: "color changing feature" finds "Change the background color".
    FX is what the app can do, in the four languages: [where, icon, English, Spanish, French, Portuguese, more words]. where: a page of Settings or Personalization ("look=Colors": that heading, "look~#lkBg": that thing), a screen ("@cash~#mvAmt", "@reports/tax"),
    something on the Register ("!#splitChk": it is pointed at) or something to open ("*acct"). FS_IDX, the settings by their names, is searched too.
@@ -14048,6 +14129,7 @@ const FX = [
   ["!#regDisp", "sliders", "Color of each item: from its photo or from its category", "Color de cada artículo: de su foto o de su categoría", "Couleur de chaque article : de sa photo ou de sa catégorie", "Cor de cada item: da sua foto ou da categoria", "register line stripe raya franja caja ligne caisse faixa caixa"],
   ["!#regDisp", "gear", "Display: how the Register looks on this device", "Pantalla: cómo se ve la Caja en este dispositivo", "Affichage : l’apparence de la Caisse sur cet appareil", "Exibição: como o Caixa aparece neste aparelho", "photos items categories grid best sellers row fotos cuadricula mas vendidos fila grille grade"],
   ["!#splitBtn", "receipt", "Make the receipt bigger on the screen", "Ver el recibo más grande en la pantalla", "Agrandir le reçu à l’écran", "Ver o recibo maior na tela", "panel"],
+  ["*prof", "user", "Edit my profile: name, photo, phone and PIN", "Editar mi perfil: nombre, foto, teléfono y PIN", "Modifier mon profil : nom, photo, téléphone et PIN", "Editar meu perfil: nome, foto, telefone e PIN", "myprofile yo mi perfil profile picture selfie avatar cambiar nombre nom nome change my name change my pin clave"],
   ["*acct", "shield", "See the data of my account", "Ver los datos de mi cuenta", "Voir les données de mon compte", "Ver os dados da minha conta", "myaccount private only me who am i email correo privado yo profile"],
   ["*out", "door", "Sign this device out", "Sacar la cuenta de este dispositivo", "Déconnecter cet appareil", "Sair da conta neste dispositivo", "signout logout cerrar sesion salir deconnexion"],
   ["*new", "sparkles", "See what is new in this version", "Ver lo nuevo de esta versión", "Voir les nouveautés de cette version", "Ver o que há de novo nesta versão", "whatsnew update changes 8.6 actualizacion cambios"],
@@ -14249,7 +14331,7 @@ function smGo(id) {
   if (c === "*") {
     if (w === "*lay") { go("home"); if (view === "home") { layStart(); toast(L4("Hold and drag to move. Tap one to change its name, icon or size.", "Aguanta y arrastra para mover. Toca uno para cambiar su nombre, ícono o tamaño.", "Maintenez et glissez pour déplacer. Touchez-en un pour changer son nom, son icône ou sa taille.", "Segure e arraste para mover. Toque em um para mudar nome, ícone ou tamanho.")); } }
     else if (w === "*clk") { go("home"); if (view !== "home") return; layStart(); if (lay && lay.h.includes("clk")) layHide("clk", false); if (PG.at.clk !== undefined) pgGo(PG.at.clk, true); hedOpen("clk"); }
-    else if (w === "*acct") acOpen(); else if (w === "*new") whatsNew(); else if (w === "*help") openHelp(); else if (w === "*biz") { const b = document.querySelector("#homeView [data-ix-biz]"); if (b) b.click(); } else if (w === "*out") { go("home"); smLand(seq, () => smSee("#homeView [data-acct-box]"), null, name); } return;
+    else if (w === "*acct") acOpen(); else if (w === "*prof") pfOpen(); else if (w === "*new") whatsNew(); else if (w === "*help") openHelp(); else if (w === "*biz") { const b = document.querySelector("#homeView [data-ix-biz]"); if (b) b.click(); } else if (w === "*out") { go("home"); smLand(seq, () => smSee("#homeView [data-acct-box]"), null, name); } return;
   }
   if (c === "!") { go("pos"); setTimeout(() => { if (view === "pos" && seq === fsSeq) smShow(w.slice(1), name); }, 260); return; }
   if (c === "@") { const [v, sel] = w.slice(1).split("~"), [scr, t] = v.split("/"); if (t) rpTab = t; go(scr); if (sel) smLand(seq, () => smSee(sel), null, name); return; }
@@ -14623,7 +14705,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 const OKMSG = /\b(saved|guardad[oa]s?|enregistrée?s?|salv[oa]s?)\b/i, NOTOK = /not saved|wasn't|couldn't|nothing was|saved menu|no se |no pudo|\d|:/i;
 function okInPlace(msg) {
   const m = String(msg || "").trim(); if (m.length > 48 || !OKMSG.test(m) || NOTOK.test(m) || Date.now() - lastBtnAt > 2500 || !lastTag) return false;
-  const tag = lastTag, find = () => { const v = b => b && b.isConnected && b.offsetParent !== null; return v(lastBtn) ? lastBtn : [...document.querySelectorAll("button")].find(b => v(b) && b.cloneNode(false).outerHTML === tag); };
+  const tag = lastTag, find = () => { const v = b => b && b.isConnected && b.offsetParent !== null && !b.closest(".vwout"); return v(lastBtn) ? lastBtn : [...document.querySelectorAll("button")].find(b => v(b) && b.cloneNode(false).outerHTML === tag); };
   setTimeout(() => {
     const b = find(); if (!b) { toastRaw(m); return; }
     if (b.dataset.okfx == null) { const h = b.innerHTML; b.dataset.okfx = "1"; b.innerHTML = '<i class=ico-check aria-hidden=true></i> ' + esc(L4("Saved", "Guardado", "Enregistré", "Salvo")); b.classList.add("okfx"); moCheck(b.firstElementChild); setTimeout(() => { b.innerHTML = h; delete b.dataset.okfx; b.classList.remove("okfx"); }, 1400); }
@@ -14748,9 +14830,12 @@ if (MO_OK) document.documentElement.classList.add("mo");
 function moOn() { return !!MO_OK && !document.hidden && !document.documentElement.classList.contains("noanim") && !(MO.rm && MO.rm.matches); }
 /* plays on an element and leaves nothing behind: at the end the element is exactly as it was */
 function moPlay(el, kf, ms, o, end) {
-  const a = el.animate(kf, Object.assign({ duration: ms, easing: MO_E, fill: "both" }, o)), fin = () => { if (a.mo) return; a.mo = 1; clearTimeout(t); a.cancel(); if (end) end(); }, t = setTimeout(fin, ms + ((o && o.delay) || 0) + 500);
-  a.onfinish = fin; a.stop = () => { a.mo = 1; clearTimeout(t); a.onfinish = null; a.cancel(); }; return a;
+  const a = el.animate(kf, Object.assign({ duration: ms, easing: MO_E, fill: "both" }, o)), fin = () => { if (a.mo) return; a.mo = 1; clearTimeout(t); a.cancel(); if (end) end(); if (a.after) a.after(); }, t = setTimeout(fin, ms + ((o && o.delay) || 0) + 500);
+  a.onfinish = fin; a.stop = () => { a.mo = 1; clearTimeout(t); a.onfinish = null; a.cancel(); }; if (MO.hold) MO.hold.push(a); return a;
 }
+/* Version 9 · the first time a screen is drawn takes a moment, and a movement that had already begun lost its first half there, most of all on an iPhone. So the movements of a change of screen wait in their first position until the new screen is drawn: two frames. The screen itself doesn't wait: it already works */
+function moWait(A) { A.forEach(a => { a.wait = 1; a.pause(); }); requestAnimationFrame(() => requestAnimationFrame(() => A.forEach(a => { if (a.wait && a.playState === "paused") a.play(); a.wait = 0; }))); }
+function moHeld(f) { if (!MO_OK) return f(); const H = MO.hold = []; try { return f(); } finally { MO.hold = null; if (H.length) moWait(H); } }
 const moBox = r => ({ x: r.left, y: r.top, w: Math.max(1, r.width), h: Math.max(1, r.height) }), moAll = () => ({ x: 0, y: 0, w: innerWidth, h: innerHeight });
 const moFit = (a, b) => `translate(${(a.x - b.x).toFixed(1)}px, ${(a.y - b.y).toFixed(1)}px) scale(${(a.w / b.w).toFixed(4)}, ${(a.h / b.h).toFixed(4)})`;      /* how b has to be moved and sized to lie on a */
 const moIn = b => b.w > 5 && b.h > 5 && b.x + b.w > 0 && b.x < innerWidth && b.y + b.h > 0 && b.y < innerHeight;
@@ -14778,7 +14863,7 @@ function nrGo(el, was, st, ms) {
   });
   w.append(now.slice(at)); if (!Object.keys(S.cols).length) return null; w.normalize(); el.replaceChildren(w); el.__nr = S;
   Object.values(S.cols).forEach(c => { c.an = last = moPlay(c.d, [{ transform: `translateY(${((c.to - c.from) * 100 / c.len).toFixed(2)}%)`, opacity: c.fresh ? 0 : 1 }, { transform: "translateY(0%)", opacity: 1 }], ms, { pseudoElement: "::before", easing: "cubic-bezier(.16,1,.3,1)" }); });
-  const end = last.onfinish; last.onfinish = () => { end(); if (el.__nr !== S) return; el.__nr = null; if (w.parentNode === el) el.replaceChildren(node); }; return S;
+  last.after = () => { if (el.__nr !== S) return; el.__nr = null; if (w.parentNode === el) el.replaceChildren(node); }; return S;
 }
 /* the amounts that stay in place: the total, the bar on phones, Charge. (Nothing is measured here, so a tap costs nothing more: the browser keeps el.__see up to date) */
 function nrSee(el) {
@@ -14863,14 +14948,40 @@ function moScreen(el, b, bg, ink, z, on) {
   const back = () => { if (css == null) el.removeAttribute("style"); else el.setAttribute("style", css); if (!on) el.dispatchEvent(new Event("mogone")); };
   moPlay(el, on ? [{ transform: moTiny(b, all) }, { transform: "none" }] : [{ transform: "none" }, { transform: moTiny(b, all) }], ms, G, back); moPlay(el, on ? [{ opacity: 0 }, { opacity: .15, offset: .12 }, { opacity: 1, offset: .5 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0, offset: .5 }, { opacity: 0 }], ms, lin);
 }
+/* Version 9 · from any screen to any other one: the one that is left fades where it was, a little to one side, and the new one comes in from the other side: from the left when it is before the old one in the bar, or when going back. After the PIN it only fades in. The new one is already there and works from the first moment: this only shows it arriving.
+   16 px is less than the margin of the page, so nothing is ever wider than the screen and no scroll bar shows up for a moment */
+const moNow = () => [...$("app").children].filter(e => e.id !== "tabs" && !e.hidden && e.getClientRects().length);      /* the screen, and the notices over it */
+/* the screen that is left stays a moment, only as a picture, and fades. Gives back how to end it at once */
+function moPic(old, ms, x) {
+  if (old.__pic) old.__pic.end(); const r = old.getBoundingClientRect(), d = getComputedStyle(old).display, css = old.getAttribute("style"), q = old.style, off = () => { old.__pic = null; old.classList.remove("vwout"); if (css == null) old.removeAttribute("style"); else old.setAttribute("style", css); old.inert = false; };
+  old.classList.add("vwout"); q.setProperty("display", d, "important"); q.position = "fixed"; q.left = r.left + "px"; q.top = r.top + "px"; q.width = r.width + "px"; q.zIndex = 37; old.inert = true;
+  const a = moPlay(old, [{ opacity: +getComputedStyle(old).opacity, transform: "none" }, { opacity: 0, transform: x ? `translateX(${x}px)` : "none" }], ms, { easing: "linear" }, off); return old.__pic = { el: old, end: () => { a.stop(); off(); } };
+}
+function moBack() { const N = moNow(); N.forEach(e => { if (e.__pic) e.__pic.end(); }); return N; }      /* the screen that is open is never a picture, even if it was left a moment ago */
+function moSide(a, b) { const bar = $("tbar"), on = bar && bar.getClientRects().length, K = on ? [...bar.querySelectorAll("[data-tb]")].map(x => x.dataset.tb) : [...document.querySelectorAll("#tabs [data-go]")].map(x => x.dataset.go), i = K.indexOf(a), j = K.indexOf(b); return i >= 0 && j >= 0 && j < i ? -1 : 1; }
+function moCome(v, dir, P) {
+  const N = moBack(), same = P.map(p => p.el);
+  N.forEach(el => { if (same.includes(el)) { const c = el.querySelector(":scope > #listBody, :scope > #simpleBody"); if (c) moSwipe(c, dir || 1); return; }      /* the same page with another list in it: only the list moves */
+    if (dir) moPlay(el, [{ transform: `translateX(${dir * 16}px)` }, { transform: "none" }], 240, { easing: MO_G }); moPlay(el, [{ opacity: 0 }, { opacity: 0, offset: .1 }, { opacity: 1, offset: .75 }, { opacity: 1 }], 240, { easing: "linear" }); });
+  const bar = v === "pos" && $("bar"); if (bar && bar.getClientRects().length) moPlay(bar, [{ opacity: 0 }, { opacity: 0, offset: .66 }, { opacity: 1 }], 370, { easing: "linear" });      /* pinned to the screen: it waits until the page is still */
+}
+function moTurn(v, back) {
+  if (!moOn() || !view || view === v) return null; const O = moNow(); if (!O.length) return null; const dir = v === "users" || view === "users" ? 0 : back || v === "home" ? -1 : view === "home" ? 1 : moSide(view, v), P = O.map(e => moPic(e, 90, e.contains($("bar")) && $("bar").getClientRects().length ? 0 : -8 * dir));      /* (a screen that moves lets go of what is pinned to the bottom) */
+  return () => moCome(v, dir, P);
+}
+/* the words of the old language fade over the new ones. The change is made in one go, behind a picture of the screen, and only that picture moves */
+function moLang(l) {
+  const go = () => { const y = scrollY; setLang(l); if (y) scrollTo({ top: y, behavior: "instant" }); }, R = document.documentElement,      /* and the page stays where it was */
+     wait = (l === "fr" || l === "pt") && !lxReady; if (l === lang) return; if (!moOn() || !document.startViewTransition) return go();
+  const soft = () => { R.classList.add("molang"); const v = document.startViewTransition(go), end = () => R.classList.remove("molang"); v.finished.then(end, end); v.ready.then(() => { moWait(document.getAnimations().filter(a => /^::view-tr/.test((a.effect && a.effect.pseudoElement) || ""))); }).catch(() => {}); };
+  if (!wait) return soft(); let on = false; const once = () => { if (!on) { on = true; soft(); } }; lxLoad().then(once, once); setTimeout(once, 1500);      /* French and Portuguese arrive first, so the screen changes only once */
+}
 function moLeave(v, back) {
   if (!moOn() || !user || view === v || !view || v === "users" || view === "users") return null;
   const now = () => document.querySelector('[id$="View"]:not([hidden])'), old = now(), was = view, seek = v === "search" || was === "search", out = v === "search" || (was === "home" && !seek), s = out ? moSrc() : null; if (!old || !(seek || was === "home" || v === "home") || (out ? !(s && s.el.matches(seek ? ".tbs" : ".tile")) : !back)) return null;
-  /* the screen that is left stays a moment, only as a picture, and fades */
-  const r = old.getBoundingClientRect(), d = getComputedStyle(old).display, bg = getComputedStyle(document.body).backgroundColor, css = old.getAttribute("style"), q = old.style, off = () => { old.classList.remove("vwout"); if (css == null) old.removeAttribute("style"); else old.setAttribute("style", css); old.inert = false; };
-  old.classList.add("vwout"); q.setProperty("display", d, "important"); q.position = "fixed"; q.left = r.left + "px"; q.top = r.top + "px"; q.width = r.width + "px"; q.zIndex = 37; old.inert = true; moPlay(old, [{ opacity: 1 }, { opacity: 0 }], s ? 140 : 110, { easing: "linear" }, off);
-  return () => {
-    let b = s && s.b, ink = s && s.ink; if (!s) { const t = document.querySelector(seek ? "#tbar .tbs" : `#homeView .tile[data-go="${was}"]`); if (!moSee(t)) return; b = moBox(t.getBoundingClientRect()); ink = moInk(t); }
+  const bg = getComputedStyle(document.body).backgroundColor, P = moNow().map(e => moPic(e, s ? 140 : 110));
+  return () => { moBack();
+    let b = s && s.b, ink = s && s.ink; if (!s) { const t = document.querySelector(seek ? "#tbar .tbs" : `#homeView .tile[data-go="${was}"]`); if (!moSee(t)) { moCome(v, -1, P); return; } b = moBox(t.getBoundingClientRect()); ink = moInk(t); }
     moScreen(s ? now() : null, b, bg, ink, s ? -1 : 36, !!s); const bar = s && v === "pos" && $("bar"); if (bar && bar.getClientRects().length) moPlay(bar, [{ opacity: 0 }, { opacity: 0, offset: .72 }, { opacity: 1 }], 480, { easing: "linear" });
   };
 }
@@ -14936,7 +15047,7 @@ function moGhost(o, box, out, delay, v) {
 }
 
 /* a swipe to the next category or page: a second one before it ends goes on from where the first one is */
-function moSwipe(el, dir) { const c = getComputedStyle(el), on = el.__sw && !el.__sw.mo, x = on ? new DOMMatrix(c.transform).m41 : 0, o = on ? Math.max(.3, +c.opacity) : 0; if (el.__sw) el.__sw.stop(); el.__sw = moPlay(el, [{ transform: `translateX(${(dir * 28 + x).toFixed(1)}px)`, opacity: o }, { transform: "none", opacity: 1 }], 220); }
+function moSwipe(el, dir) { const c = getComputedStyle(el), on = el.__sw && !el.__sw.mo, x = on ? new DOMMatrix(c.transform).m41 : 0, o = on ? Math.max(.3, +c.opacity) : 0; if (el.__sw) el.__sw.stop(); el.__sw = moPlay(el, [{ transform: `translateX(${Math.max(-16, Math.min(16, dir * 16 + x)).toFixed(1)}px)`, opacity: o }, { transform: "none", opacity: 1 }], 220); moWait([el.__sw]); }
 
 /* ---- symbols ---- */
 /* on the bar of phones, the symbol of the button you go to fills with ink, and the one you leave empties */
@@ -15275,7 +15386,7 @@ function ferrOff(root) { (root || document).querySelectorAll(".ferr").forEach(x 
 function errInline(msg) {
   const m = String(msg || "").trim(), b0 = lastBtn; if (!m || m.length > 130 || !ERRQ.test(m) || view === "pos" && !(b0 && b0.closest(".modal")) || Date.now() - lastBtnAt > 2500 || !b0 || b0.closest("#tbar, #tabs, .pmenu")) return false;
   const tag = lastTag; setTimeout(() => {
-    const vis = x => x && x.isConnected && x.offsetParent !== null, b1 = b0.classList.contains("shmoved") ? b0.closest(".pcard").querySelector(".shok") : b0, b = vis(b1) ? b1 : [...document.querySelectorAll("button")].find(x => vis(x) && x.cloneNode(false).outerHTML === tag);
+    const vis = x => x && x.isConnected && x.offsetParent !== null && !x.closest(".vwout"), b1 = b0.classList.contains("shmoved") ? b0.closest(".pcard").querySelector(".shok") : b0, b = vis(b1) ? b1 : [...document.querySelectorAll("button")].find(x => vis(x) && x.cloneNode(false).outerHTML === tag);
     if (!b) { toastRaw(m); return; }
     const Q = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="search"]):not([type="color"]):not([type="file"]), textarea, select'; let box = b.parentElement, fs = [];
     for (let i = 0; box && i < 7; i++, box = box.parentElement) { fs = [...box.querySelectorAll(Q)].filter(x => vis(x) && !x.disabled && !x.readOnly); if (fs.length || box.matches(".pcard, .skpanel, section, #simpleBody")) break; }
@@ -15457,7 +15568,7 @@ function tbFly() {
   put(); for (let i = 0; i < 90 && tbTick(s, 1 / 60, false); i++) put(); Object.assign(s, { x: s.tx, y: s.ty, w: s.tw, h: s.th, vx: 0, vw: 0, lift: s.drag ? 1 : 0 }); put();
   const end = P[P.length - 1], ms = (P.length - 1) * 1000 / 60; if (P.length < 4) { tbSnap(); return; }
   tbPut(end, W, H); const an = [l.animate(P.map(p => ({ transform: p.l })), ms)]; map.forEach((o, j) => { const i = o.b.firstElementChild; if (i && P.some(p => p.g[j] > .004)) an.push(i.animate(P.map(p => ({ transform: tbIcon(p.g[j]) })), ms)); });
-  if (P.some(p => p.m > .3)) l.style.setProperty("--lift", 1); if (bar) bar.classList.add("tbmv");
+  moWait(an); if (P.some(p => p.m > .3)) l.style.setProperty("--lift", 1); if (bar) bar.classList.add("tbmv");
   G.fly = { to, b0, S, an, lo: setTimeout(() => l.style.setProperty("--lift", end.m.toFixed(3)), ms * .42) }; an[0].onfinish = () => { if (G.fly && G.fly.an === an) tbSnap(); };
 }
 function tbSnap() { const G = TBG; if (G.fly) { clearTimeout(G.fly.lo); G.fly.an.forEach(x => { x.onfinish = null; x.cancel(); }); G.fly = null; } cancelAnimationFrame(G.raf); G.raf = 0; G.x = G.tx; G.y = G.ty; G.w = G.tw; G.h = G.th; G.vx = G.vw = 0; G.lift = G.drag && (G.drag.moved || !tbStill()) ? 1 : 0; tbDraw(); const n = document.getElementById("tbar"); if (n) n.classList.remove("tbmv"); }
@@ -15514,7 +15625,7 @@ function tbarPaint() {
   document.documentElement.classList.toggle("ontab", keys.includes(cur));
   const h = '<div class="tbcap">' + keys.map((k, n) => { const o = TB_OPTS.find(x => x[0] === k); return `<button type="button" data-tb="${k}"${cur === k || (!keys.includes(cur) && !n) ? " class=tbkeep" : ""}${cur === k ? ' aria-current="page"' : ""}><b class=tbic aria-hidden=true><i class=ico-${o[1]} aria-hidden=true></i></b><span>${esc(tbName(k))}</span>${k === "online" && nw ? `<b class="tbdot">${nw}</b>` : ""}</button>`; }).join("") + `</div>`;
   if (TBG.drag) { TBG.again = true; return; }      /* a finger is on the bar: draw it when it lets go */
-  if (TBG.html !== h) { const ink = moBar(nb); TBG.html = h; TBG.hot = null; nb.firstChild.innerHTML = h; if (ink) ink(); } tbGlass();
+  if (TBG.html !== h) { const ink = moBar(nb); TBG.html = h; TBG.hot = null; nb.firstChild.innerHTML = h; if (ink) moHeld(ink); } tbGlass();
 }
 function tbarClick(e) { const b = e.target.closest("[data-tb]"); if (!b || Date.now() < TBG.skip) return; const k = b.dataset.tb; if (document.documentElement.classList.contains("barmin")) { barMin(false); return; } tbGoKey(k); }
 if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tbarPaint(); } catch (e) {} });
@@ -15522,6 +15633,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 9 · Your own profile. Tap your name on the Main Menu, type your PIN, and change your name, your photo, your phone or your PIN. Your photo shows on “Who is working?”. Everything also changes softly now: from one screen to another, the language, without a jump, and the logo at the start, which waits until the app is ready.", "Versión 9 · Tu propio perfil. Toca tu nombre en el Menú Principal, escribe tu PIN y cambia tu nombre, tu foto, tu teléfono o tu PIN. Tu foto sale en “¿Quién está trabajando?”. Además, ahora todo cambia con suavidad: de una pantalla a otra, el idioma, sin saltos, y el logo del inicio, que espera a que la app esté lista."),
     L2("Version 8.9.4 · On an iPhone, your first touch no longer skips the opening. The sound comes in and the logo goes on to the end. Touch again to skip it. Where the device lets the app sound by itself, like an Android, nothing changes.", "Versión 8.9.4 · En un iPhone, tu primer toque ya no salta el inicio. Entra el sonido y el logo sigue hasta el final. Toca otra vez para saltarlo. Donde el dispositivo deja sonar la app sola, como en un Android, nada cambia."),
     L2("Version 8.9.3 · Each device now keeps its own copy of every paid order and asks the internet only for what changed. Before, it read all of them every time it opened. It uses much less internet, no matter how many orders you have. When it opens, it also checks that no order is missing.", "Versión 8.9.3 · Cada equipo guarda su propia copia de todas las órdenes pagadas y le pide a internet solo lo que cambió. Antes las leía todas cada vez que abría. Usa mucho menos internet, sin importar cuántas órdenes tengas. Al abrir, también revisa que no falte ninguna orden."),
     L2("Version 8.9.2 · Your PIN takes you straight into the app, with nothing in between. The opening is back at the start. On an iPhone its sound comes with your first touch, because Apple keeps every web app quiet until then. If the app was still open, coming back to it shows the logo with its sound. It never covers an order you are writing or an open window.", "Versión 8.9.2 · Tu PIN te lleva directo a la app, sin nada en el medio. El inicio vuelve a salir al abrir. En un iPhone su sonido sale con tu primer toque, porque Apple deja callada toda app web hasta ese momento. Si la app seguía abierta, al volver sale el logo con su sonido. Nunca tapa una orden que estás escribiendo ni una ventana abierta."),
@@ -17619,6 +17731,7 @@ window.__ixDenied = () => { const n = Date.now(); if (n - (window.__ixDenied.at 
 /* ---- Connecting. Loading Firebase needs the internet; if it isn't there, try again later (and when the connection comes back). ---- */
 async function connect() {
   if (link || connecting || signInOpen) return;
+  if (IX.demo || !IX_READY) window.ixNet = 1;
   if (IX.demo) { if (!connect.demo) { connect.demo = true; R.mode("local"); if (R.acctEmail) R.acctEmail("Demo"); window.__deviceSignOut = () => ixBizOpen(); } return; }
   if (!IX_READY) {
     if (IX.biz) { R.status("offline"); clearTimeout(connTimer); connTimer = setTimeout(connect, 15000); return; }   /* settings file not reached (offline): keep working from this device */
@@ -17629,7 +17742,7 @@ async function connect() {
   connecting = true; clearTimeout(connTimer);
   try {
     const base = "https://www.gstatic.com/firebasejs/10.12.2/";
-    const [ap, fs, au] = await tmo(Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")]), 30000);
+    const [ap, fs, au] = await tmo(Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")]), 30000); window.ixNet = 1;      /* the logo waits for this (calm) */
     const fbApp = AC_NOW ? ap.initializeApp(FB, AC_NOW) : ap.initializeApp(FB), db = fs.getFirestore(fbApp), auth = au.getAuth(fbApp), B = IX.biz; window.__idTok = () => (auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve(null));   /* Version 6.4 · POS alerts */
     if (IXC.emulator) {                            /* for testing on a computer with the Firebase emulators; leave it out in real use */
       const h = IXC.emulator.host || "127.0.0.1";
@@ -18160,11 +18273,73 @@ function bilSection(owner, memberCount) {
     ${canManage ? `<button type="button" class="ixbtn" id="ixBilManage">${tx("Manage billing (change plan, card or cancel)", "Administrar el pago (cambiar plan, tarjeta o cancelar)")}</button>` : ""}
     ${link ? `<button type="button" class="ixmini" id="ixBilCheck" style="margin-top:10px">${tx("Check again", "Revisar otra vez")}</button>` : ""}`;
 }
-const bilOpen = u => { const w = window.open(u, "_blank", "noopener"); if (!w) location.assign(u); };
+/* ===== Version 9 · what stopped them. Someone who goes to pay and comes back without paying, or who cancels the plan, is asked why: once, with quick answers, and Skip is always there. Nothing depends on the answer.
+   One tap is an answer; where a few words help there is a box after it. They stay with the business (why, the last 12), and whoever runs Madera POS reads them in operator.html.
+   whyPage only draws: whoever calls it says where (show), what to do with the answer (save) and what comes next (close, plans, retry, check). paid: true adds "I did pay" ===== */
+const W4 = (en, es, fr, pt) => ({ es, fr, pt })[ixLang()] || en;
+const WHY = { price: () => W4("It costs too much", "Cuesta mucho", "C’est trop cher", "É caro demais"), later: () => W4("It’s not the moment yet", "Todavía no es el momento", "Ce n’est pas encore le moment", "Ainda não é o momento"), miss: () => W4("It’s missing something I need", "Le falta algo que necesito", "Il manque quelque chose dont j’ai besoin", "Falta algo de que preciso"),
+  how: () => W4("I want to pay another way", "Quiero pagar de otra forma", "Je veux payer autrement", "Quero pagar de outra forma"), fail: () => W4("The payment didn’t work", "El pago no funcionó", "Le paiement n’a pas marché", "O pagamento não funcionou"), use: () => W4("I don’t use it much", "Casi no lo uso", "Je ne l’utilise presque pas", "Quase não uso"),
+  pause: () => W4("I’m closing or taking a break", "Voy a cerrar o a hacer una pausa", "Je ferme ou je fais une pause", "Vou fechar ou fazer uma pausa"), other: () => W4("Something else", "Otra razón", "Autre chose", "Outro motivo") };
+const WHY_PAID = () => W4("I did pay", "Sí pagué", "J’ai bien payé", "Eu paguei sim");
+const WHY_ASK = { miss: () => W4("What is it missing?", "¿Qué le falta?", "Que manque-t-il ?", "O que falta?"), how: () => W4("How would you like to pay?", "¿Cómo te gustaría pagar?", "Comment aimeriez-vous payer ?", "Como você gostaria de pagar?"), fail: () => W4("What did you see?", "¿Qué te salió?", "Qu’avez-vous vu ?", "O que apareceu?"), other: () => W4("Tell us in a few words", "Cuéntanos en pocas palabras", "Dites-le en quelques mots", "Conte em poucas palavras") };
+function whyPage(o) {
+  const end = o.ev === "end", L = end ? ["price", "use", "miss", "pause", "other"] : ["price", "later", "miss", "how", "fail", "other"], id = o.id || "whyT", H = o.head || "h4", a = { ev: o.ev, pl: o.plan, r: "", x: "", t: 0 }; let typed = "";
+  const tip = () => {
+    if (a.r === "paid") return W4("A payment can take a minute to show here.", "Un pago puede tardar un minuto en salir aquí.", "Un paiement peut mettre une minute à apparaître ici.", "Um pagamento pode levar um minuto para aparecer aqui.") + (o.mail ? W4(" If it doesn’t, write to us: ", " Si no sale, escríbenos: ", " Sinon, écrivez-nous : ", " Se não aparecer, escreva para nós: ") + o.mail : "");
+    if (a.r === "price" && o.plan === "completo") return W4("Esencial costs $" + bilPrice("esencial") + " a month, for up to " + bilDevices() + " devices.", "Esencial cuesta $" + bilPrice("esencial") + " al mes, para hasta " + bilDevices() + " equipos.", "Esencial coûte $" + bilPrice("esencial") + " par mois, pour " + bilDevices() + " appareils au plus.", "O Esencial custa $" + bilPrice("esencial") + " por mês, para até " + bilDevices() + " dispositivos.");
+    if (end) return o.till ? W4("Your plan works until " + o.till + ", and your data stays saved.", "Tu plan funciona hasta el " + o.till + ", y tus datos se quedan guardados.", "Votre forfait fonctionne jusqu’au " + o.till + ", et vos données restent enregistrées.", "Seu plano funciona até " + o.till + ", e seus dados continuam salvos.") : "";
+    if (a.r === "later") return o.till ? W4("Nothing changes. It’s free until " + o.till + ".", "Nada cambia. Es gratis hasta el " + o.till + ".", "Rien ne change. C’est gratuit jusqu’au " + o.till + ".", "Nada muda. É grátis até " + o.till + ".") : W4("Nothing changes. The plans stay here for when you want one.", "Nada cambia. Los planes se quedan aquí para cuando quieras uno.", "Rien ne change. Les forfaits restent ici pour quand vous en voudrez un.", "Nada muda. Os planos ficam aqui para quando você quiser.");
+    if ((a.r === "how" || a.r === "fail") && o.mail) return W4("You can also write to us: ", "También puedes escribirnos: ", "Vous pouvez aussi nous écrire : ", "Você também pode nos escrever: ") + o.mail; return "";
+  };
+  const go = () => { o.show(p); const h = document.getElementById(id); if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} } };
+  const p = {
+    html: () => !a.r ? `<${H} id="${id}">${end ? W4("What made you cancel?", "¿Por qué cancelaste?", "Pourquoi avez-vous annulé ?", "Por que você cancelou?") : W4("What stopped you?", "¿Qué te detuvo?", "Qu’est-ce qui vous a arrêté ?", "O que fez você parar?")}</${H}><p class="whys">${end ? W4("Your plan is already canceled. One tap helps us make it better.", "Tu plan ya está cancelado. Un toque nos ayuda a mejorar.", "Votre forfait est déjà annulé. Un seul toucher nous aide à nous améliorer.", "Seu plano já está cancelado. Um toque nos ajuda a melhorar.") : W4("We didn’t get a payment. One tap helps us make it better.", "No nos llegó un pago. Un toque nos ayuda a mejorar.", "Nous n’avons pas reçu de paiement. Un seul toucher nous aide à nous améliorer.", "Não recebemos um pagamento. Um toque nos ajuda a melhorar.")}</p>
+      <div class="whyq" role="group" aria-labelledby="${id}">${L.map(k => `<button type="button" class="ixbtn" data-why="${k}">${WHY[k]()}</button>`).join("")}</div>${o.paid ? `<button type="button" class="ixlink" data-why="paid">${WHY_PAID()}</button>` : ""}<button type="button" class="ixbtn whyno" data-why="skip">${W4("Skip", "Saltar", "Passer", "Pular")}</button>`
+      : `<${H} id="${id}">${W4("Thank you", "Gracias", "Merci", "Obrigado")}</${H}>${tip() ? `<p class="whys">${ixE(tip())}</p>` : ""}${WHY_ASK[a.r] ? `<label class="whyl" for="whyX">${WHY_ASK[a.r]()}</label><textarea id="whyX" rows="3" maxlength="240">${ixE(typed)}</textarea>` : ""}${o.note ? o.note(a) : ""}
+      <div class="whyb">${a.r === "paid" ? `<button type="button" class="ixbtn ixmain" data-why="check">${W4("Check again", "Revisar otra vez", "Vérifier de nouveau", "Verificar de novo")}</button>` : ""}<button type="button" class="ixbtn${a.r === "paid" ? "" : " ixmain"}" data-nosh="1" data-why="done">${WHY_ASK[a.r] ? W4("Send", "Enviar", "Envoyer", "Enviar") : W4("Done", "Listo", "Terminé", "Pronto")}</button>${a.r === "price" && o.plan === "completo" && o.plans ? `<button type="button" class="ixbtn" data-why="plans">${W4("See the plans", "Ver los planes", "Voir les forfaits", "Ver os planos")}</button>` : a.r === "fail" && o.retry ? `<button type="button" class="ixbtn" data-why="retry">${W4("Try again", "Tratar otra vez", "Réessayer", "Tentar de novo")}</button>` : ""}</div>`,
+    bind: root => { const w = root.querySelector("#whyX"); if (w) w.oninput = () => { typed = w.value; }; root.querySelectorAll("[data-why]").forEach(b => { b.onclick = () => {
+      const k = b.dataset.why, x = root.querySelector("#whyX"), words = () => { if (x && x.value.trim() && a.x !== x.value.trim()) { a.x = x.value.trim().replace(/\s+/g, " ").slice(0, 240); o.save({ ...a }); } };
+      if (WHY[k] || k === "paid") { a.r = k; a.t = Date.now(); o.save({ ...a }); go(); } else if (k === "skip") o.close(); else { words(); if (k === "plans") o.plans(); else if (k === "retry") o.retry(); else if (k === "check") { b.disabled = true; o.check(); } else o.close(a); } }; }); },
+    show: go };
+  return p;
+}
+/* the live part. It remembers that someone went to Stripe's page, and asks once they are back and nothing was paid.
+   Being back isn't the same everywhere: in the iPhone's Home Screen app, Stripe's page opens on top of this one, which goes on as if it were being looked at, so there only a touch counts. The news of a payment can take a moment, so it looks four times before asking, and goes on looking while the question is there.
+   It asks where they left (the plan, in the Business window) or on the Main Menu, only the person who went, never over an order or another window, and at most once a week */
+const WKEY = "indexpos-why-v1"; let whyTm = 0, whyBusy = false, whyIn = false;
+const whyGet = () => { try { return JSON.parse(LS.get(WKEY) || "null") || {}; } catch (e) { return {}; } }, whySet = w => LS.set(WKEY, JSON.stringify(w)), whyDrop = () => { clearInterval(whyTm); whyTm = 0; if (whyGet().go) whySet({ ...whyGet(), go: null }); };
+const whyPaid = n => ["active", "trialing"].includes(n.status), whySeen = q => !!document.querySelector("#ixBizModal:not([hidden]) " + q), whyWait = ms => new Promise(r => setTimeout(r, ms));
+const whyFree = w => bizOpen ? whySeen("[data-ix-pay]") || whySeen("#ixBilManage") : !!user && user === w.u && isAdmin(user) && view === "home" && !order.length && !document.querySelector(".modal:not([hidden])");
+function whyLook() { clearInterval(whyTm); whyTm = whyGet().go ? setInterval(whyBack, 1000) : 0; }
+function whyGo(ev, plan) { if (!IX.biz || IX.demo) return; const n = bilNow(); whyIn = false; whySet({ ...whyGet(), go: { ev, plan, at: Date.now(), u: user || "", st: n.status || "", c: n.cancelAtEnd ? 1 : 0 } }); whyLook(); }
+["visibilitychange", "focus", "pageshow", "pointerdown", "keydown"].forEach(t => addEventListener(t, e => {
+  if (document.hidden) whyIn = false; if (!whyTm || whyIn || document.hidden || (t === "focus" && e.target !== window)) return; const w = whyGet().go, hand = t === "pointerdown" || t === "keydown"; whyIn = !!w && Date.now() - w.at > 1500 && (hand || !navigator.standalone); }, true));
+async function whyBack() {
+  const w = whyGet().go; if (!w || Date.now() - w.at > DAY) return whyDrop();
+  if (whyBusy || !whyIn || document.hidden || !link || !IXF || !whyFree(w)) return;
+  whyBusy = true;
+  try {
+    let n, ok = false; for (let i = 0; i < 4 && !ok; i++) { if (i) await whyWait(2500); await ixCheckBiz(); n = bilNow(); ok = w.ev === "pay" ? whyPaid(n) : (n.cancelAtEnd && !w.c) || (n.status === "canceled" && w.st !== "canceled"); }
+    const all = whyGet(), pay = w.ev === "pay"; if (!link || !IX.biz || !all.go || all.go.at !== w.at || (!ok && !(whyIn && whyFree(w)))) return;
+    whyDrop(); if (pay && ok) { if (bizOpen && whyFree(w)) await bizReopen(); return; }
+    if (pay ? Date.now() - (+all.last || 0) < 7 * DAY : !ok || !whyFree(w)) return;
+    if (pay) whySet({ ...whyGet(), last: Date.now() }); if (!bizOpen) bizLast = document.activeElement; const free = n.plan === "pilot" || n.plan === "trial";
+    whyPage({ ev: w.ev, plan: w.plan, till: n.end && (free || !pay) ? dayFmt(n.end) : "", mail: IXC.contactEmail || "", paid: pay, save: whySave, close: () => bizClose(), plans: () => bizReopen(), check: async () => { await ixCheckBiz(); await bizReopen(); },
+      retry: () => { const u = payUrl(w.plan); bizClose(); if (u) { whyGo("pay", w.plan); bilOpen(u); } }, show: q => bizShow(q.html(), () => q.bind(ixId("ixBizBody"))) }).show(); if (pay) whyWatch();
+  } catch (e) { console.warn("why", e); } finally { whyBusy = false; }
+}
+/* the payment arrived while it was asking: the plan takes the question's place */
+async function whyWatch() { for (let i = 0; i < 12; i++) { await whyWait(5000); if (!whySeen(".whyq") && !whySeen('[data-why="check"]')) return; if (document.hidden || !link) continue; await ixCheckBiz(); if (whyPaid(bilNow())) { if (whySeen(".whyq") || whySeen('[data-why="check"]')) await bizReopen(); return; } } }
+async function whySave(a) {
+  try { const { fs, db } = IXF, L = ((IX.server && IX.server.why) || []).filter(x => x && x.t !== a.t).slice(-11).concat([{ ...a, l: ixLang() }]); IX.server = { ...(IX.server || {}), why: L }; await fs.updateDoc(fs.doc(db, "biz", IX.biz), { why: L }); } catch (e) { console.warn("why", e); }
+}
+whyIn = true; whyLook();   /* the app was just opened, so whoever is here is back */
+/* Stripe's page opens in a tab of its own and this one stays as it is (until Version 9 this one went there too: with "noopener", window.open always answers null) */
+const bilOpen = u => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); };
 function bilBind() {
   const body = ixId("ixBizBody"); if (!body) return;
-  body.querySelectorAll("[data-ix-pay]").forEach(b => b.onclick = () => { const u = payUrl(b.dataset.ixPay); if (u) bilOpen(u); });
-  const m = ixId("ixBilManage"); if (m) m.onclick = () => bilOpen(portalUrl());
+  body.querySelectorAll("[data-ix-pay]").forEach(b => b.onclick = () => { const u = payUrl(b.dataset.ixPay); if (u) { whyGo("pay", b.dataset.ixPay); bilOpen(u); } });
+  const m = ixId("ixBilManage"); if (m) m.onclick = () => { whyGo("end", bilNow().plan); bilOpen(portalUrl()); };
   const c = ixId("ixBilCheck"); if (c) c.onclick = async () => { busy(c, true); await ixCheckBiz(); await bizReopen(); };
 }
 /* Esencial: no new codes once the business has as many accounts as its plan allows. */
@@ -18179,6 +18354,7 @@ function bilCodeBlock(memberCount) {
   let back = false;
   try { const q = new URLSearchParams(location.search); if (q.has("paid")) { back = true; q.delete("paid"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } } catch (e) {}
   if (back) {
+    whyDrop();   /* paid: nothing to ask */
     setTimeout(() => toastIx(tx("Thank you. Your payment is being confirmed, and the plan updates here in a minute.", "Gracias. Tu pago se está confirmando, y el plan se actualiza aquí en un minuto.")), 2500);
     [8, 30, 90, 240].forEach(s => setTimeout(() => { if (link && IXF) ixCheckBiz(); }, s * 1000));
   }

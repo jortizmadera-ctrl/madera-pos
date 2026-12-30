@@ -5,8 +5,8 @@ let x = await enter(b, site, { w: 402, cloud: world() }), { pg } = x; const txt 
 
 /* ---- the version ---- */
 await S.test("the version is at the bottom of the Main Menu, and a tap opens what is new", async () => {
-  assert.equal(await pg.evaluate(() => APP_VER), "Version 8.9.4"); await x.go("home"); assert.equal(await txt("#verHome"), "v8.9.4"); await pg.locator("#verHome").click(); await until(() => pg.evaluate(() => { const d = document.querySelector("#hpBody [data-new]"); return d && d.open && /Version 8\.8/.test(d.textContent); }));
-  await pg.evaluate(() => document.querySelectorAll(".modal:not([hidden])").forEach(m => m.hidden = true)); await x.go("set"); assert.match(await txt(".setver"), /POS v8\.9\.4/); assert.equal(await pg.evaluate(() => document.getElementById("verUser").textContent), "v8.9.4");
+  assert.equal(await pg.evaluate(() => APP_VER), "Version 9"); await x.go("home"); assert.equal(await txt("#verHome"), "v9"); await pg.locator("#verHome").click(); await until(() => pg.evaluate(() => { const d = document.querySelector("#hpBody [data-new]"); return d && d.open && /Version 8\.8/.test(d.textContent); }));
+  await pg.evaluate(() => document.querySelectorAll(".modal:not([hidden])").forEach(m => m.hidden = true)); await x.go("set"); assert.match(await txt(".setver"), /POS v9\b/); assert.equal(await pg.evaluate(() => document.getElementById("verUser").textContent), "v9");
 });
 
 /* ---- the search ---- */

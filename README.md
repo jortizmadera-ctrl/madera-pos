@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 8.9.4 (2026-12-29) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 9 (2026-12-29) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -22,6 +22,7 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 - **Offline first:** orders are saved on the device and sync when the connection returns.
 - **Backups:** automatic cloud copies about every 3 hours, one-tap **Test restore** (changes nothing), and a restore that only adds missing orders.
 - **Device check:** a screen that shows connection, backup age and recent errors, with a copy button for support.
+- **Your own profile:** each person changes their own name, photo, phone and PIN, after typing that PIN.
 - **Online orders (Madera Pickup):** each business gets its own ordering link. Orders land in the POS, the customer's phone gets an alert when the order is accepted and ready, and a limit stops fake orders.
 - **Phone alerts** for the staff devices that turn them on: paid orders and new online orders. Whoever runs the apps also gets one if something stops working.
 - **Multi-business:** many businesses on one install, kept apart by database security rules. Staff join with single-use invite codes.
@@ -67,6 +68,10 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | `ROLLBACK.md` | How to go back to the last good version in one step |
 | `TEST-CHECKLIST.md` | Checks to run before relying on it in a real shop |
 | `SECURITY.md`, `CONTRIBUTING.md` | Reporting problems and contributing |
+
+## When someone doesn't pay
+
+Payments are off until the Stripe links are in `config.js`. From then on, an owner who opens Stripe's page and comes back without paying is asked what stopped them, and so is one who cancels: one tap, a few words if they want, and **Skip** is always there. It comes at most once a week, never over an order, and never to someone who paid. The answers stay with the business (`why` in its record) and whoever runs the app reads them in `operator.html`.
 
 ## Tests
 

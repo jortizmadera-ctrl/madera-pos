@@ -113,9 +113,16 @@ function draw() {
       <td class="ph-${ph}">${E(ph)}<br><small>${end ? (ph === "ok" || ph === "soon" ? "until " : "since ") + day(end) : ""}</small></td>
       <td${r.plan === "esencial" && r.members > (+((BIL.plans || {}).esencial || {}).devices || 2) ? ' class="ph-late"' : ""}>${E(r.members)}</td>
       <td><button type="button" data-i="${i}">Change</button></td></tr>`; }).join("")}
-    </tbody></table></div><div id="ed"></div>`;
+    </tbody></table></div><div id="ed"></div>${whyCard()}`;
   $("re").onclick = load;
   main.querySelectorAll("[data-i]").forEach(b => b.onclick = () => edit(rows[+b.dataset.i]));
+}
+
+/* What stopped them: what owners answered after they left the payment, or canceled */
+const WHY = { price: "It costs too much", later: "It's not the moment yet", miss: "It's missing something", how: "Wants to pay another way", fail: "The payment didn't work", use: "Doesn't use it much", pause: "Closing or taking a break", other: "Something else", paid: "Says they did pay: check this one" };
+function whyCard() {
+  const L = rows.flatMap(r => (Array.isArray(r.why) ? r.why : []).filter(w => w && WHY[w.r]).map(w => ({ ...w, n: r.name }))).sort((a, b) => b.t - a.t), n = {}; L.forEach(w => { n[w.r] = (n[w.r] || 0) + 1; });
+  return `<div class="card" id="why"><h3 style="margin-top:0">What stopped them</h3>${L.length ? `<p class="muted">${Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k, c]) => E(WHY[k]) + ": <b>" + c + "</b>").join(" · ")}</p><div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Business</th><th>What happened</th><th>Why</th></tr></thead><tbody>${L.slice(0, 60).map(w => `<tr><td>${day(w.t)}</td><td>${E(w.n)}</td><td>${w.ev === "end" ? "Canceled" : "Didn't pay"} · ${E(w.pl)}</td><td>${E(WHY[w.r])}${w.x ? `<br><small>“${E(w.x)}”</small>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Nobody has answered yet. When an owner leaves the payment without paying, or cancels, Madera POS asks why, and the answer shows here.</p>`}</div>`;
 }
 
 function edit(r) {

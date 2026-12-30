@@ -172,7 +172,8 @@ footer button{border:0;background:none;color:var(--mut);text-decoration:underlin
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(10,12,8,.5);opacity:0;transition:opacity .25s}
 .scrim.on{opacity:1}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .32s var(--ease)}
-.sheet.on{transform:none}
+.sheet.on{transform:none;z-index:42}
+@media (max-width:699px){.sheet::after{content:"";position:absolute;left:0;right:0;top:100%;height:70vh;background:var(--card)}}
 @media (min-width:700px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:560px;max-height:86vh;border-radius:24px;transform:translate(-50%,-46%) scale(.97);opacity:0;transition:transform .28s var(--ease),opacity .2s}.sheet.on{transform:translate(-50%,-50%);opacity:1}}
 .sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0;flex:none}
 @media (min-width:700px){.sheet .grab{display:none}}
@@ -280,6 +281,10 @@ footer button{border:0;background:none;color:var(--mut);text-decoration:underlin
 .who{display:flex;align-items:center;gap:12px;margin:4px 0 4px}
 .who .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--acc-fg);display:grid;place-items:center;font-weight:800;font-size:20px}
 .who b{display:block;font-size:17px}
+/* the photo of the account: it is a button with a small camera */
+.who button.av{width:72px;height:72px;font-size:28px;border:0;padding:0;position:relative;cursor:pointer}.av img,.me img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.me.pic{border:0;overflow:hidden}
+.avc{position:absolute;right:-3px;bottom:-3px;width:28px;height:28px;border-radius:50%;background:var(--card);color:var(--fg);border:1.5px solid var(--line);display:grid;place-items:center}.avc svg{width:15px;height:15px}
+.avl{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:2px}.avl .lnk{min-height:44px;padding:0}.sh:has(p:empty){align-items:center}
 .who small{display:block;color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis}
 .signin{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg2);font-size:14.5px}
 .signin span{flex:1}
@@ -345,6 +350,8 @@ html.kbopen .sheet{bottom:var(--kb,0px);max-height:calc(var(--vvh,92dvh) - 10px)
 <style>
 /* ===== Version 3 · start animation, the same as INDEXPOS's: types TBT PICKUP, deletes UP, types -UP in green, then the tagline.
    Once per launch (a reload in the same tab skips it). A tap or a key skips it. Reduced motion shows it still. It hides itself after 6 s no matter what. ===== */
+/* the old words, over the new ones while they fade */
+.tw{display:inline-block;font:inherit}.wold{position:absolute!important;left:0;top:0;margin:0!important;pointer-events:none}main,#list,#foot,.note{position:relative}
 .splash-screen{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:#0f172a;color:#f8fafc;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;transition:opacity 450ms ease,visibility 450ms ease;animation:splashFailsafe 1ms linear 6s forwards;-webkit-user-select:none;user-select:none}
 .splash-screen.is-done{opacity:0;visibility:hidden;pointer-events:none}
 .splash-brand{display:inline-flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
@@ -453,6 +460,8 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
   addEventListener("pointerdown", skip, true); addEventListener("keydown", skip, true);
   setTimeout(finishSplash, 7500);   /* never longer than this */
 
+  /* The logo starts when the page has finished loading: loading stops everything else for a moment, and the letters used to stop with it. Until then only its line blinks: a few tenths of a second, never past max (counted since the page was opened) */
+  const calm = max => new Promise(ok => { let l = 0, n = 0; const up = () => { return !!window.pkUp || performance.now() > max * .6; }, q = t => { n = l && t - l < 45 && up() ? n + 1 : 0; l = t; if (done || n > 3 || performance.now() > max) ok(); else requestAnimationFrame(q); }; requestAnimationFrame(q); });
   async function runSplash() {
     const A = document.getElementById("spA"), B = document.getElementById("spB"), P = document.getElementById("spPtr"), R = document.getElementById("spRing"), MN = document.getElementById("spMenu"), S = document.getElementById("spS"), line = document.querySelector("#splash .logo-line");
     /* Version 7.8 · one pass of light over the letters, from f% to t% of the word */
@@ -468,6 +477,8 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
     const at = (el, fx, fy, ms) => { const l = line.getBoundingClientRect(), r = el.getBoundingClientRect(), x = r.left - l.left + r.width * fx, y = r.top - l.top + r.height * fy; P.style.setProperty("--pd", ms * k + "ms"); P.style.setProperty("--px", x + "px"); P.style.setProperty("--py", y + "px"); R.style.left = x + "px"; R.style.top = y + "px"; };
     const click = async () => { P.style.setProperty("--pd", 60 * k + "ms"); P.style.setProperty("--ps", ".84"); R.classList.remove("spgo"); void R.offsetWidth; R.classList.add("spgo"); await sleep(65); P.style.setProperty("--ps", "1"); await sleep(65); };
     const type = async (el, s, from, to, total) => { const n = Math.abs(to - from) + (from ? 0 : -1) + 1; for (let i = from; from < to ? i <= to : i >= to; i += from < to ? 1 : -1) { if (done) return; el.textContent = s.slice(0, i); await sleep(total / n); } };
+    /* while it waits, the wood is painted once where nobody sees it, so it doesn't have to be made ready in the middle */
+    A.style.cssText = "position:absolute;opacity:.01;animation:none"; A.className = "wood"; A.textContent = WOOD; await calm(1100); A.className = A.textContent = A.style.cssText = ""; if (done) return;
     // 1. Type the name
     await type(A, NAME, 1, NAME.length, 372); if (done) return;
     // 2. A cursor comes in and double-clicks the word
@@ -533,7 +544,7 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
   <div class="sb" id="inBody"></div>
 </section>
 
-<section class="sheet" id="acSheet" role="dialog" aria-modal="true" aria-labelledby="acT" hidden>
+<section class="sheet" id="acSheet" role="dialog" aria-modal="true" aria-labelledby="acT" hidden><input type="file" id="acFile" accept="image/*" hidden aria-hidden="true" tabindex="-1">
   <div class="grab" aria-hidden="true"></div>
   <div class="sh"><div style="flex:1;min-width:0"><h2 id="acT"></h2><p id="acP"></p></div><button type="button" class="x" id="acX" aria-label="Cerrar / Close" data-first><i class=ico-x aria-hidden=true></i></button></div>
   <div class="sb" id="acBody"></div>
@@ -561,7 +572,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 8.9";
+const APP_VER = "Madera Pickup · Version 9";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -745,17 +756,18 @@ function showSheet(id) {
   if (openSheet && openSheet !== id) hideSheet(true);
   lastFocus = document.activeElement; lastKey = kp.on ? kpKey(lastFocus) : null; openSheet = id;
   const s = $(id), sc = $("scrim");
-  sc.hidden = false; s.hidden = false; $("app").inert = true;
-  requestAnimationFrame(() => { sc.classList.add("on"); s.classList.add("on"); });
+  sc.hidden = false; s.hidden = false; s.inert = false; $("app").inert = true; void s.offsetHeight;
+  const up = () => { if (openSheet === id) { sc.classList.add("on"); s.classList.add("on"); } }; if (reduceMotion()) up(); else requestAnimationFrame(() => requestAnimationFrame(up));      /* it starts to move once it is drawn, so its first half is never lost */
   setTimeout(() => { const f = s.querySelector("[data-first]") || s.querySelector("button"); if (f) f.focus({ preventScroll: true }); }, 60);
 }
 function hideSheet(quick) {
   if (!openSheet) return;
   if (openSheet === "idSheet" && typeof camStop === "function") camStop();
   const s = $(openSheet), sc = $("scrim"); openSheet = null;
-  s.classList.remove("on"); sc.classList.remove("on"); $("app").inert = false;
-  const done = () => { if (!s.classList.contains("on")) s.hidden = true; if (!document.querySelector(".sheet.on")) sc.hidden = true; };
-  if (quick || reduceMotion()) done(); else setTimeout(done, 300);
+  s.classList.remove("on"); s.inert = true; $("app").inert = false;
+  /* quick: another window comes right after it. This one slides away under the new one, and the dark behind them stays */
+  const dim = () => { if (!openSheet) sc.classList.remove("on"); }, done = () => { if (openSheet !== s.id) s.hidden = true; if (!openSheet) sc.hidden = true; };
+  if (reduceMotion()) { if (quick) setTimeout(() => { dim(); done(); }, 0); else { dim(); done(); } } else { if (quick) setTimeout(dim, 0); else dim(); setTimeout(done, 340); }
   if (kp.on && !kpOk(lastFocus)) { const a = document.activeElement; if (a && a !== document.body) a.blur(); kpGo(lastKey, true); }      /* Version 8.8 · the button that opened it was drawn again, or it is gone */
   else if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -771,8 +783,24 @@ document.addEventListener("keydown", e => {
 
 /* ---------- language switch ---------- */
 function demoTxt() { if (DEMO) $("demoBar").textContent = T("Demo: nada se envía al restaurante. Todo se queda en este teléfono.", "Demo: nothing is sent to the restaurant. Everything stays on this phone.", "Démo : rien n’est envoyé au restaurant. Tout reste sur ce téléphone.", "Demonstração: nada é enviado ao restaurante. Tudo fica neste celular."); }
+/* the words that are on the screen change softly: each old one stays a moment in its place, fading, while the new one comes in. The cards, the prices and the pictures stay still. Only positions and transparency of small pieces move, so it is light on any phone and in Low Power Mode. With Reduce Motion it changes at once */
+let langN = 0;
+const langWords = () => [...document.querySelectorAll("#openTxt,#heroT,#heroP,#app .tw,#closedNote,.sec h2,.alcNote,.item .tx,#foot>*,#statusView .st>*,#cartBar .l")];
 function setLang(l) {
-  lang = l; LS.set("mdp-lang", l); document.documentElement.lang = l; demoTxt();
+  const was = lang, n = ++langN; lang = l; LS.set("mdp-lang", l); if (l === was || boss || reduceMotion() || !document.body.animate) langDraw(l); else setTimeout(() => { if (n === langN) langSoft(l); }, 80);
+}
+function langSoft(l) {
+  const D = { duration: 280, easing: "ease-in-out" }, box = e => e.getBoundingClientRect(), seen = r => r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; document.querySelectorAll(".wold").forEach(c => c.remove());
+  /* where one language needs one more line than the other, what is beside it and below it glides to its new place instead of jumping */
+  const parts = openSheet ? [] : [...$("top").querySelectorAll(".mark,.me,.lang"), ...(scrollY > 1 ? [] : active ? [document.querySelector("main")] : $("menuView").children)], y0 = parts.map(e => box(e).top);
+  const old = langWords().map(e => { const r = box(e); if (!seen(r)) return null; const c = e.cloneNode(true), y = getComputedStyle(e), o = y.opacity; for (const k of ["whiteSpace", "overflow", "overflowWrap", "textOverflow"]) c.style[k] = y[k]; c.style.width = r.width + .1 + "px"; c.classList.add("wold"); c.removeAttribute("id"); c.setAttribute("aria-hidden", "true"); c.inert = true; return { c, r, o }; });
+  langDraw(l); const dy = parts.map((e, i) => box(e).height ? y0[i] - box(e).top : 0); const now = langWords(), show = now.filter(e => seen(box(e)));
+  if (now.length === old.length) { old.forEach((x, i) => { if (x) now[i].before(x.c); }); const on = old.filter(Boolean), at = on.map(x => box(x.c)); on.forEach(({ c, r, o }, i) => { c.style.left = r.left - at[i].left + "px"; c.style.top = r.top - at[i].top - (dy[parts.findIndex(e => e.contains(c))] || 0) + "px"; const f = c.animate({ opacity: [o, 0] }, { ...D, fill: "forwards" }); f.onfinish = f.oncancel = () => c.remove(); }); }
+  show.map(e => [e, getComputedStyle(e).opacity]).forEach(([e, o]) => e.animate({ opacity: [0, o] }, D));
+  parts.forEach((e, i) => { if (Math.abs(dy[i]) >= .5) e.animate({ transform: [`translateY(${dy[i]}px)`, "none"] }, D); });
+}
+function langDraw(l) {
+  document.documentElement.lang = l; demoTxt();
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l))); { const s = $("langSel"); if (s) { if (s.value !== l) s.value = l; s.parentElement.dataset.l = l.toUpperCase(); } }
   document.title = T("Ordena para recoger · ", "Order for pickup · ") + ((menu && menu.shop && menu.shop.name) || "Madera Pickup");
   renderAll();
@@ -823,7 +851,7 @@ function renderTop() {
   $("openDot").className = "dot" + (st && st.open ? " on" : "");
   const mb = $("meBtn"), nm = (prof && prof.name) || (user && user.name) || "";
   mb.hidden = !authReady; mb.classList.toggle("in", !!user);
-  mb.innerHTML = user ? esc((nm.trim()[0] || (user.email || "?")[0] || "?").toUpperCase()) : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
+  const im = user && prof && prof.img; mb.classList.toggle("pic", !!im); mb.innerHTML = im ? `<img src="${im}" alt="">` : user ? esc((nm.trim()[0] || (user.email || "?")[0] || "?").toUpperCase()) : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
   mb.setAttribute("aria-label", user ? T("Tu cuenta: ", "Your account: ") + (nm || user.email || "") : T("Entrar o crear cuenta", "Sign in or create an account"));
   $("openTxt").textContent = !menu ? (menuErr ? T("Sin conexión", "No connection", "Pas de connexion", "Sem conexão") : T("Cargando…", "Loading…")) : st.open ? T("Recogido abierto · ~" + prep() + " min", "Pickup open · ~" + prep() + " min", "Retrait ouvert · ~" + prep() + " min", "Retirada aberta · ~" + prep() + " min") : T("Recogido cerrado ahora", "Pickup closed now");
 }
@@ -843,7 +871,7 @@ function renderMenu() {
     const vis = cats.filter(c => catShown(k, c) && ((c[2] || []).length || boss));
     if (!vis.length) return "";
     return `<section class="sec"><h2>${esc(k === "food" ? T("Comida", "Food") : T("Bebidas", "Drinks"))}</h2>${vis.map((c, ci) => `
-      <div class="cat${blocked(c[0]) ? " alc" : ""}${boss && hid(c[0]) ? " hid" : ""}" id="cat-${k}-${ci}" data-cat="${esc(c[0])}"><h3${ped("c|" + c[0])}${boss ? ' role="button" tabindex="0"' : ""}><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i>${esc(dc(c[0]))}${boss ? PEN : ""}</h3>${blocked(c[0]) ? `<p class="alcNote"><i class=ico-id aria-hidden=true></i> ${T("Las bebidas con alcohol se piden en el restaurante, con tu ID.", "Alcoholic drinks are ordered at the restaurant, with your ID.")}</p>` : ""}
+      <div class="cat${blocked(c[0]) ? " alc" : ""}${boss && hid(c[0]) ? " hid" : ""}" id="cat-${k}-${ci}" data-cat="${esc(c[0])}"><h3${ped("c|" + c[0])}${boss ? ' role="button" tabindex="0"' : ""}><i style="background:${/^#[0-9a-f]{3,8}$/i.test(c[1] || "") ? c[1] : "#888"}"></i><b class="tw">${esc(dc(c[0]))}</b>${boss ? PEN : ""}</h3>${blocked(c[0]) ? `<p class="alcNote"><i class=ico-id aria-hidden=true></i> ${T("Las bebidas con alcohol se piden en el restaurante, con tu ID.", "Alcoholic drinks are ordered at the restaurant, with your ID.")}</p>` : ""}
       <div class="items">${(c[2] || []).map(it => {
         const al = blocked(c[0]), so = al || sold(c[0], it[0], it[1]), dsc = descOf(c[0], it[0]), sz = it[1] && !(dsc && !isSize(it[1])), hd = boss && hid(c[0], it[0], it[1]), n = inCart[c[0] + "|" + it[0] + "|" + (it[1] || "")], ph = picTag(c[0], it[0]);
         return `<button type="button" class="item${hd ? " hid" : ""}${ph ? " hasp" : ""}"${ped("i|" + c[0] + "|" + it[0] + "|" + (it[1] || ""))} data-add="${esc(JSON.stringify([c[0], it[0], it[1] || ""]))}"${so ? ' aria-disabled="true"' : ""} aria-label="${esc([dn(it[0]), sz ? ds(it[1]) : "", dsc, hd ? T("Oculto", "Hidden", "Masqué", "Oculto") : "", al ? T("Solo en el restaurante", "At the restaurant only") : so ? T("Agotado hoy", "Sold out today") : it[3] ? T("IVU incluido", "IVU included") : "", money(cents(it[2]))].filter(Boolean).join(", "))}">
@@ -852,8 +880,8 @@ function renderMenu() {
       }).join("")}</div>${boss ? `<button type="button" class="add"${ped("+|" + c[0])}>+ ${adName()}</button>` : ""}</div>`).join("")}${boss ? `<button type="button" class="add"${ped("n|" + (k === "food" ? "Food" : "Drinks"))}>+ ${adCat()}</button>` : ""}</section>`;
   }).join("");
   putList(secs);
-  $("cats").innerHTML = `<span class="catfix"><button type="button" class="catall" data-allcats="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>${T("Menú", "Menu")}</button></span>`
-    + mains().map(([k, cats]) => cats.map((c, ci) => catShown(k, c) && (c[2] || []).length ? `<button type="button" data-jump="cat-${k}-${ci}">${esc(dc(c[0]))}</button>` : "").join("")).join("")
+  $("cats").innerHTML = `<span class="catfix"><button type="button" class="catall" data-allcats="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><b class="tw">${T("Menú", "Menu")}</b></button></span>`
+    + mains().map(([k, cats]) => cats.map((c, ci) => catShown(k, c) && (c[2] || []).length ? `<button type="button" data-jump="cat-${k}-${ci}"><b class="tw">${esc(dc(c[0]))}</b></button>` : "").join("")).join("")
     + `<span class="catfixr"><button type="button" class="catnext" data-catnext="1" aria-label="${T("Más categorías", "More categories")}" tabindex="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span>`;
   $("foot").innerHTML = `<p>${esc(T("Los precios no incluyen IVU (" + (Math.round((menu.tax || 0) * 10000) / 100) + "%), menos donde dice incluido.", "Prices don't include IVU tax (" + (Math.round((menu.tax || 0) * 10000) / 100) + "%) unless marked included.", "Les prix n'incluent pas l'IVU (" + (Math.round((menu.tax || 0) * 10000) / 100) + " %), sauf mention « inclus ».", "Os preços não incluem o IVU (" + (Math.round((menu.tax || 0) * 10000) / 100) + "%), exceto quando indicado como incluído."))}${alcOK() ? " " + esc(T("Para bebidas con alcohol debes tener 18 años o más y mostrar tu ID al recoger.", "For alcoholic drinks you must be 18 or older and show your ID at pickup.")) : ""}</p><button type="button" id="privBtn">${T("Privacidad", "Privacy")}</button> · <span>${esc(APP_VER)}</span>`;
   spy();
@@ -868,11 +896,20 @@ function renderCartBar() {
 function bumpCart() { const b = $("cartBar"); if (reduceMotion()) return; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
 function renderAll() {
   renderTop();
-  $("menuView").hidden = !!active; $("statusView").hidden = !active;
+  const seen = viewSoft(!!active); $("menuView").hidden = !!active; $("statusView").hidden = !active;
   if (!menu) { $("heroT").textContent = T("Ordena y recoge", "Order ahead, pick up"); $("list").innerHTML = menuErr ? noMenuHTML() : `<div class="load"><div class="spin"></div>${T("Cargando el menú…", "Loading the menu…")}</div>`; }
   else renderMenu();
   if (active) renderStatus();
-  renderCartBar();
+  renderCartBar(); seen(); if (menu || menuErr) window.pkUp = 1;      /* the opening waits for this (calm) */
+}
+/* from the menu to the order and back: what is left fades where it was, only as a picture, and the new one comes in from its side. The new one works from the first moment; the movement waits until it is drawn (two frames) */
+const softly = A => { A.forEach(a => { a.wait = 1; a.pause(); }); requestAnimationFrame(() => requestAnimationFrame(() => A.forEach(a => { if (a.wait && a.playState === "paused") a.play(); a.wait = 0; }))); };
+let drawn = false;
+function viewSoft(on) {
+  const M = $("menuView"), V = $("statusView"), old = on ? M : V, el = on ? V : M, first = !drawn; drawn = true; if (first || old.hidden || boss || reduceMotion() || !old.animate || document.getElementById("splash")) return () => {};
+  if (el.__off) el.__off(); const r = old.getBoundingClientRect(), css = old.getAttribute("style"), q = old.style, A = [], k = on ? 1 : -1, D = { fill: "both", easing: "linear" }; q.setProperty("display", "block", "important"); q.position = "fixed"; q.left = r.left + "px"; q.top = r.top + "px"; q.width = r.width + "px"; q.margin = "0"; q.zIndex = 1; q.pointerEvents = "none"; old.inert = true;
+  const a = old.animate({ opacity: [1, 0] }, { ...D, duration: 110 }); A.push(a); const t = setTimeout(() => old.__off && old.__off(), 700); old.__off = () => { old.__off = null; clearTimeout(t); a.onfinish = null; a.cancel(); if (css == null) old.removeAttribute("style"); else old.setAttribute("style", css); old.inert = false; }; a.onfinish = old.__off;
+  return () => { A.push(el.animate({ transform: [`translateX(${k * 14}px)`, "none"] }, { duration: 260, easing: "cubic-bezier(.3,.3,.05,1)", fill: "backwards" }), el.animate({ opacity: [0, 0, 1, 1], offset: [0, .12, .8, 1] }, { ...D, duration: 260, fill: "backwards" })); softly(A); };
 }
 /* highlight the category being read */
 let spyObs = null;
@@ -1188,7 +1225,7 @@ async function send() {
   sending = false;
   /* If it didn't go through, the order is kept on this phone (and Firebase keeps trying in the background). The status screen offers Try again. */
   cart = []; saveCart(); when = "asap"; hideSheet(); if (ok) chime("add"); else toast(active.many ? T("Ahora mismo no entran más órdenes en línea. Espera unos minutos.", "No more online orders fit right now. Wait a few minutes.", "Pas d’autres commandes en ligne pour le moment. Attendez quelques minutes.", "No momento não cabem mais pedidos online. Aguarde alguns minutos.") : T("Todavía no se envió. Revisa tu conexión.", "Not sent yet. Check your connection."));
-  scrollTo(0, 0); follow(); renderAll();
+  follow(); renderAll(); scrollTo(0, 0);
   if (ok) setTimeout(a2hsShow, 2500); if (ok) posNewPing(); if (ok) { haptic(); alertAuto(alertAsk); }   /* Version 6.2 */
 }
 async function orderTicket(id) {
@@ -1412,16 +1449,27 @@ function srSay(m) { let r = document.getElementById("srLive"); if (!r) { r = doc
   const end = () => { if (!st) return; const { sh, x, dy, h0 } = st; st = null; if (dy > 90) { clean(sh); x.click(); return; } sh.style.transition = "transform .32s " + EZ + ", height .32s " + EZ; sh.style.transform = ""; if (sh.style.height) sh.style.height = h0 + "px"; setTimeout(() => { if (!st) clean(sh); }, 340); };
   document.querySelectorAll("section.sheet").forEach(sh => sh.addEventListener("touchmove", move, { passive: false })); document.addEventListener("touchend", end, { passive: true }); document.addEventListener("touchcancel", end, { passive: true });
 })();
-function endActive() { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } active = null; live = null; LS.del(K("active")); scrollTo(0, 0); renderAll(); }
+function endActive() { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } active = null; live = null; LS.del(K("active")); renderAll(); scrollTo(0, 0); }
 
 /* ---------- customer accounts (Drop 2) ----------
    Optional: guests still order with name and phone. Signed-in customers keep their name, phone and last 10 order codes
    in customers/{uid}, which only they can read or change. Their orders carry uid so the rules can check it's theirs. */
 const ID_OK = x => typeof x === "string" && /^[A-Za-z0-9]{20}$/.test(x);
+/* the photo: a small square, made on this phone from the picture the customer picks. It goes with the profile, and a copy stays here: that way it shows at once, and it is not lost if the restaurant's Firebase rules don't know about photos yet */
+const PIC_OK = x => typeof x === "string" && x.length < 30000 && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(x), picHere = () => { const l = LS.get("mdp-pic", null); return l && user && l.u === user.uid && PIC_OK(l.d) ? l : null; };
+let picNo = 0;
+async function avMake(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode(); const W = im.naturalWidth, H = im.naturalHeight, z = Math.min(W, H); if (!z) return ""; const c = document.createElement("canvas"), n = c.width = c.height = Math.min(192, z), x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, n, n); x.imageSmoothingQuality = "high"; x.drawImage(im, (W - z) / 2, (H - z) * (H > W ? .35 : .5), z, z, 0, 0, n, n);      /* standing pictures: a little higher than the middle, where faces are */
+    for (const q of [.85, .75, .62, .5, .35]) { const d = c.toDataURL("image/jpeg", q); if (d.length < 24000 && PIC_OK(d)) return d; } return "";
+  } catch (e) { return ""; } finally { URL.revokeObjectURL(url); }
+}
 function cleanProf(p) {
   p = p || {};
   const ph = phoneDigits(p.phone);
-  return { name: String(p.name || "").replace(/\s+/g, " ").trim().slice(0, 40), phone: ph.length === 10 ? ph : "", lang: LANGS4.includes(p.lang) ? p.lang : "es", recent: (Array.isArray(p.recent) ? p.recent : []).filter(ID_OK).filter((x, i, a) => a.indexOf(x) === i).slice(0, 10) };
+  return { name: String(p.name || "").replace(/\s+/g, " ").trim().slice(0, 40), phone: ph.length === 10 ? ph : "", lang: LANGS4.includes(p.lang) ? p.lang : "es", recent: (Array.isArray(p.recent) ? p.recent : []).filter(ID_OK).filter((x, i, a) => a.indexOf(x) === i).slice(0, 10), ...(PIC_OK(p.img) ? { img: p.img } : {}) };
 }
 function myDetails() {
   if (user && prof) return { n: prof.name || user.name || "", p: prof.phone ? phoneShow(prof.phone) : "" };
@@ -1430,8 +1478,10 @@ function myDetails() {
 async function saveProf(patch) {
   if (!user) return;
   const next = cleanProf({ ...(prof || {}), ...patch, lang });
-  prof = next; renderTop();
-  await ensureApi(); await api.setProf(user.uid, next);
+  prof = next; renderTop(); const u = user.uid, keep = up => { if (next.img) LS.set("mdp-pic", { u, d: next.img, up }); else LS.del("mdp-pic"); }; if (!next.img || !picHere() || picHere().d !== next.img) keep(false);
+  await ensureApi();
+  if (next.img && Date.now() - picNo > 36e5) try { await api.setProf(u, next); keep(true); return; } catch (e) { if (!e || e.code !== "permission-denied") throw e; picNo = Date.now(); }      /* the rules don't take photos yet: the photo stays on this phone and the rest is saved */
+  const { img, ...rest } = next; await api.setProf(u, rest);
 }
 async function onUser(u) {
   user = u; prof = null;
@@ -1440,8 +1490,8 @@ async function onUser(u) {
     try {
       let p = await api.getProf(u.uid);
       if (!p) { p = cleanProf({ name: pendingName || u.name || guest.n || "", phone: guest.p || "", lang, recent: [] }); await api.setProf(u.uid, p); }
-      prof = cleanProf(p);
-    } catch (e) { console.warn("Profile", e); prof = cleanProf({ name: pendingName || u.name || "", lang }); }
+      prof = cleanProf(p); { const l = picHere(); if (l && l.up && prof.img !== l.d) LS.del("mdp-pic"); else if (l && !l.up && !prof.img) prof.img = l.d; }      /* changed or removed on another phone: that one counts */
+    } catch (e) { console.warn("Profile", e); prof = cleanProf({ name: pendingName || u.name || "", lang, img: (picHere() || {}).d }); }
     pendingName = null;
     if (openSheet === "acSheet" && acMode !== "del") acMode = "me";
   } else if (acMode === "me" || acMode === "del") acMode = "in";
@@ -1480,12 +1530,18 @@ const QUIET = ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "aut
 const G_ICON = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>`;
 const STL = s => ({ new: T("Enviada", "Sent"), acc: T("Aceptada", "Accepted"), rdy: T("Lista", "Ready"), done: T("Recogida", "Picked up"), dec: T("No aceptada", "Not accepted"), cxl: T("Cancelada", "Cancelled") })[s] || "";
 function shortDate(ms) { const d = prD(ms), a = d.getUTCDate(), m = d.getUTCMonth() + 1; return lang === "en" ? m + "/" + a : a + "/" + m; }
+/* one page of the account window takes the place of another: the window glides to its new height, and what is in it comes in softly */
+let acAt = "";
 function drawAccount() {
+  const k = !user ? acMode : acMode === "del" ? "del" : "me", s = $("acSheet"), go = openSheet === "acSheet" && k !== acAt && !reduceMotion() && !!s.animate, h = go ? s.offsetHeight : 0; acAt = k; acDraw(); if (!go) return;
+  const d = s.offsetHeight - h, A = [...s.children].filter(e => !e.classList.contains("grab")).map(e => e.animate({ opacity: [0, 1] }, { duration: 220, easing: "ease-out", fill: "backwards" })); if (d && innerWidth < 700) A.push(s.animate({ transform: [`translateY(${d}px)`, "none"] }, { duration: 280, easing: "cubic-bezier(.3,.3,.05,1)" })); softly(A);
+}
+function acDraw() {
   const B = $("acBody"), msg = acMsg ? `<div class="msg ${acMsg[0]}" role="alert">${esc(acMsg[1])}</div>` : "";
   if (user && acMode === "del") {
     const pw = user.prov === "password";
     $("acT").textContent = T("Borrar tu cuenta", "Delete your account"); $("acP").textContent = user.email || "";
-    B.innerHTML = `<p>${T("Esto borra tu cuenta y los datos guardados en ella (nombre, teléfono y la lista de órdenes recientes), y lo que este teléfono recuerda de ti. Las órdenes que ya enviaste se quedan en el restaurante, como cualquier orden.", "This deletes your account and the details saved in it (name, phone and your recent orders list), and what this phone remembers of you. Orders you already sent stay at the restaurant, like any order.", "Cela supprime votre compte et les données qu’il contient (nom, téléphone et la liste de vos commandes récentes), et ce que ce téléphone retient de vous. Les commandes déjà envoyées restent au restaurant, comme toute commande.", "Isso apaga sua conta e os dados salvos nela (nome, telefone e a lista de pedidos recentes), e o que este celular lembra de você. Os pedidos já enviados ficam no restaurante, como qualquer pedido.")}</p>
+    B.innerHTML = `<p>${T("Esto borra tu cuenta y los datos guardados en ella (nombre, teléfono, foto y la lista de órdenes recientes), y lo que este teléfono recuerda de ti. Las órdenes que ya enviaste se quedan en el restaurante, como cualquier orden.", "This deletes your account and the details saved in it (name, phone, photo and your recent orders list), and what this phone remembers of you. Orders you already sent stay at the restaurant, like any order.", "Cela supprime votre compte et les données qu’il contient (nom, téléphone, photo et la liste de vos commandes récentes), et ce que ce téléphone retient de vous. Les commandes déjà envoyées restent au restaurant, comme toute commande.", "Isso apaga sua conta e os dados salvos nela (nome, telefone, foto e a lista de pedidos recentes), e o que este celular lembra de você. Os pedidos já enviados ficam no restaurante, como qualquer pedido.")}</p>
       ${pw ? `<div class="fld"><label for="acDelPw">${T("Escribe tu contraseña para confirmar", "Type your password to confirm")}</label><input id="acDelPw" type="password" autocomplete="current-password"></div>` : `<p class="sub" style="color:var(--mut)">${T("Google te pedirá confirmar que eres tú.", "Google will ask you to confirm it's you.")}</p>`}
       ${msg}<div class="acts"><button type="button" class="ghost" id="acDelNo">${T("No, volver", "No, go back")}</button><button type="button" class="go" style="background:var(--bad);color:#fff" id="acDelYes"${acBusy ? " disabled" : ""}>${T("Borrar mi cuenta", "Delete my account")}</button></div>`;
     return;
@@ -1493,7 +1549,7 @@ function drawAccount() {
   if (user) {
     const p = prof || cleanProf({ name: user.name }), nm = p.name || user.name || "";
     $("acT").textContent = T("Tu cuenta", "Your account"); $("acP").textContent = "";
-    B.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((nm.trim()[0] || (user.email || "?")[0]).toUpperCase())}</span><div style="min-width:0"><b>${esc(nm || T("Sin nombre", "No name yet"))}</b><small>${esc(user.email || "")}</small></div></div>
+    B.innerHTML = `<div class="who"><button type="button" class="av" id="acPic" aria-label="${p.img ? T("Cambiar foto", "Change photo", "Changer la photo", "Trocar foto") : T("Añadir foto", "Add a photo", "Ajouter une photo", "Adicionar foto")}">${p.img ? `<img src="${p.img}" alt="">` : esc((nm.trim()[0] || (user.email || "?")[0]).toUpperCase())}<span class="avc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span></button><div style="min-width:0"><b>${esc(nm || T("Sin nombre", "No name yet"))}</b><small>${esc(user.email || "")}</small><span class="avl"><button type="button" class="lnk" id="acPicT">${p.img ? T("Cambiar foto", "Change photo", "Changer la photo", "Trocar foto") : T("Añadir foto", "Add a photo", "Ajouter une photo", "Adicionar foto")}</button>${p.img ? `<button type="button" class="lnk" id="acPicX">${T("Quitar", "Remove", "Retirer", "Remover")}</button>` : ""}</span></div></div>
       ${!p.phone ? `<div class="msg ok">${T("Añade tu teléfono y no tendrás que escribirlo en cada orden.", "Add your phone so you don't have to type it on every order.")}</div>` : ""}
       <div class="fld"><label for="acName">${T("Tu nombre", "Your name")}</label><input id="acName" autocomplete="name" maxlength="40" value="${esc(nm)}"><div class="err" id="acNameE" hidden></div></div>
       <div class="fld"><label for="acPhone">${T("Tu teléfono", "Your phone")}</label><input id="acPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="787-555-1234" value="${esc(p.phone ? phoneShow(p.phone) : "")}"><div class="hint">${T("Se llenan solos cuando ordenas.", "These fill in by themselves when you order.")}</div><div class="err" id="acPhoneE" hidden></div></div>
@@ -1533,6 +1589,12 @@ async function loadRecent() {
     : `<p style="color:var(--mut);margin:4px 0">${T("No pudimos cargar tus órdenes ahora.", "We couldn't load your orders right now.")}</p>`;
   loadRecent.rows = rows;
 }
+$("acFile").addEventListener("change", async () => {
+  const f = $("acFile").files[0], tell = (k, t) => { acMsg = [k, t]; const keep = ["acName", "acPhone"].map(i => [i, $(i) && $(i).value]); drawAccount(); keep.forEach(([i, v]) => { if (v != null && $(i)) $(i).value = v; }); }; if (!f || !user || acBusy) return; acBusy = true;
+  try { const d = await avMake(f); if (!d) { acBusy = false; tell("bad", T("Esa imagen no se pudo abrir. Prueba con otra.", "That picture couldn't be opened. Try another one.", "Impossible d’ouvrir cette image. Essayez-en une autre.", "Não foi possível abrir essa imagem. Tente outra.")); return; }
+    await saveProf({ img: d }); acBusy = false; tell("ok", (picHere() || {}).up ? T("Foto guardada.", "Photo saved.", "Photo enregistrée.", "Foto salva.") : T("Foto guardada en este teléfono.", "Photo saved on this phone.", "Photo enregistrée sur ce téléphone.", "Foto salva neste celular.")); }
+  catch (e) { acBusy = false; tell("bad", T("No se pudo guardar. Revisa tu conexión.", "Couldn't save. Check your connection.")); }
+});
 $("meBtn").addEventListener("click", () => { acMode = user ? "me" : "in"; acMsg = null; drawAccount(); showSheet("acSheet"); });
 $("acSheet").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -1566,14 +1628,16 @@ $("acSheet").addEventListener("click", async e => {
     try { await saveProf({ name: nm, phone: ph }); say("ok", T("Guardado.", "Saved.")); }
     catch (x) { say("bad", T("No se pudo guardar. Revisa tu conexión.", "Couldn't save. Check your connection.")); }
   });
-  if (b.id === "acOut") { try { await ensureApi(); await api.out(); } catch (x) {} hideSheet(); toast(T("Saliste de tu cuenta", "You signed out")); return; }
+  if (b.id === "acPic" || b.id === "acPicT") { $("acFile").value = ""; $("acFile").click(); return; }
+  if (b.id === "acPicX") return busy(async () => { try { await saveProf({ img: "" }); say("ok", T("Foto quitada.", "Photo removed.", "Photo retirée.", "Foto removida.")); } catch (x) { say("bad", T("No se pudo guardar. Revisa tu conexión.", "Couldn't save. Check your connection.")); } });
+  if (b.id === "acOut") { try { await ensureApi(); const l = picHere(); await api.out(); if (l && l.up) LS.del("mdp-pic"); } catch (x) {} hideSheet(); toast(T("Saliste de tu cuenta", "You signed out")); return; }
   if (b.id === "acDelAsk") { acMode = "del"; say(); return; }
   if (b.id === "acDelNo") { acMode = "me"; say(); return; }
   if (b.id === "acDelYes") return busy(async () => {
     const pw = $("acDelPw") ? $("acDelPw").value : null;
     if (pw !== null && !pw) { say("bad", T("Escribe tu contraseña.", "Type your password.")); return; }
     b.disabled = true;
-    try { await ensureApi(); await api.del(pw); ["mdp-me", "mdp-id"].forEach(k => LS.del(k)); hideSheet();      /* Version 8.8 · and what this phone remembered: the name, the phone and the ID */ toast(T("Tu cuenta se borró", "Your account was deleted")); }
+    try { await ensureApi(); await api.del(pw); ["mdp-me", "mdp-id", "mdp-pic"].forEach(k => LS.del(k)); hideSheet();      /* Version 8.8 · and what this phone remembered: the name, the phone and the ID */ toast(T("Tu cuenta se borró", "Your account was deleted")); }
     catch (x) { if (QUIET.includes(x && x.code)) say(); else say("bad", authErr(x)); }
   });
   if (b.dataset.again) {
@@ -1593,7 +1657,7 @@ function drawInfo() {
   $("inBody").innerHTML = `<div class="prose"><p>${T("Usamos tu nombre y teléfono solo para preparar tu orden y llamarte si hace falta. No los vendemos ni los usamos para anuncios.", "We use your name and phone only to prepare your order and call you if needed. We don't sell them or use them for ads.")}</p>
   <h3>${T("En este teléfono", "On this phone")}</h3><p>${T("Tu orden en progreso, tu idioma y, si lo marcas, tu nombre y teléfono se guardan solo en este teléfono. Puedes borrarlos abajo.", "Your order in progress, your language and, if you tick the box, your name and phone are kept only on this phone. You can erase them below.")}</p>
   <h3>${T("En el restaurante", "At the restaurant")}</h3><p>${T("El restaurante guarda la orden (artículos, nombre y teléfono) en su sistema de ventas, como cualquier orden.", "The restaurant keeps the order (items, name and phone) in its sales system, like any other order.")}</p>
-  <h3>${T("Si creas una cuenta", "If you create an account")}</h3><p>${T("Guardamos tu nombre, teléfono, email y la lista de tus últimas 10 órdenes, para llenar tus datos solos. Solo tú puedes verlos desde la app. Puedes cambiarlos o borrar tu cuenta cuando quieras en Tu cuenta. Si entras con Google, Google nos da tu nombre y email.", "We keep your name, phone, email and a list of your last 10 orders, so your details fill in by themselves. Only you can see them in the app. You can change them or delete your account any time in Your account. If you sign in with Google, Google gives us your name and email.")}</p>
+  <h3>${T("Si creas una cuenta", "If you create an account")}</h3><p>${T("Guardamos tu nombre, teléfono, email y la lista de tus últimas 10 órdenes, para llenar tus datos solos, y tu foto si pones una. Solo tú puedes verlos desde la app. Puedes cambiarlos o borrar tu cuenta cuando quieras en Tu cuenta. Si entras con Google, Google nos da tu nombre y email.", "We keep your name, phone, email and a list of your last 10 orders, so your details fill in by themselves, and your photo if you add one. Only you can see them in the app. You can change them or delete your account any time in Your account. If you sign in with Google, Google gives us your name and email.", "Nous gardons votre nom, votre téléphone, votre e-mail et la liste de vos 10 dernières commandes, pour remplir vos informations automatiquement, et votre photo si vous en ajoutez une. Vous seul pouvez les voir dans l’app. Vous pouvez les modifier ou supprimer votre compte à tout moment dans Votre compte. Si vous vous connectez avec Google, Google nous donne votre nom et votre e-mail.", "Guardamos seu nome, telefone, e-mail e a lista dos seus últimos 10 pedidos, para preencher seus dados automaticamente, e sua foto se você adicionar uma. Só você pode vê-los no app. Você pode alterá-los ou apagar sua conta quando quiser em Sua conta. Se você entrar com o Google, o Google nos dá seu nome e e-mail.")}</p>
   <h3>${T("Si escaneas tu ID", "If you scan your ID")}</h3><p>${T("Para bebidas con alcohol, la app lee el código de barras de tu licencia o ID en este teléfono. Solo toma tu nombre y fecha de nacimiento, y revisa que tengas 18 años o más y que no esté vencida. La foto no se guarda ni se envía a nadie. Tu nombre y fecha se quedan solo en este teléfono, y el restaurante solo ve tu primer nombre y el año, por ejemplo FULANO ****, **/***/1960. Puedes borrarlo cuando quieras.", "For alcoholic drinks, the app reads the barcode on your license or ID on this phone. It only takes your name and date of birth, and checks that you're 18 or older and that it isn't expired. The photo is never kept or sent to anyone. Your name and date stay only on this phone, and the restaurant only sees your first name and the year, for example FULANO ****, **/***/1960. You can erase it any time.")}</p>
   <h3>${T("Alertas, límite y errores", "Alerts, limit and errors", "Alertes, limite et erreurs", "Alertas, limite e erros")}</h3><p>${T("Si activas las alertas, guardamos la dirección de notificaciones de este teléfono hasta 2 días. Para frenar órdenes falsas, guardamos por 1 día un código que no dice quién eres ni dónde estás. Si algo falla en esta página, se envía qué falló y el tipo de teléfono, nunca tu nombre, tu teléfono ni tu orden.", "If you turn on alerts, we keep this phone's notification address for up to 2 days. To stop fake orders, we keep a code for 1 day that doesn't say who or where you are. If something fails on this page, what failed and the kind of phone are sent, never your name, phone or order.", "Si vous activez les alertes, nous gardons l’adresse de notification de ce téléphone jusqu’à 2 jours. Pour empêcher les fausses commandes, nous gardons pendant 1 jour un code qui ne dit ni qui ni où vous êtes. Si quelque chose échoue sur cette page, ce qui a échoué et le type de téléphone sont envoyés, jamais votre nom, votre téléphone ni votre commande.", "Se você ativar os alertas, guardamos o endereço de notificações deste celular por até 2 dias. Para impedir pedidos falsos, guardamos por 1 dia um código que não diz quem você é nem onde está. Se algo falhar nesta página, enviamos o que falhou e o tipo de celular, nunca seu nome, telefone ou pedido.")}</p>
   <h3>${T("Quién más recibe algo", "Who else gets something", "Qui d’autre reçoit quelque chose", "Quem mais recebe algo")}</h3><p>${T("Google Firebase guarda tu orden y, si la creas, tu cuenta. Cloudflare publica esta página, y guarda la dirección de las alertas, el código contra órdenes falsas y los errores. Para llegar a tu teléfono, cada alerta pasa cifrada por Apple, Google, Mozilla o Microsoft. Google Maps se abre solo si tocas la dirección. Nadie más: aquí no hay anuncios ni analíticas. El sistema es de Madera POS.", "Google Firebase keeps your order and, if you create one, your account. Cloudflare serves this page, and keeps the alerts’ address, the code against fake orders and the errors. To reach your phone, each alert travels encrypted through Apple, Google, Mozilla or Microsoft. Google Maps only opens if you tap the address. Nobody else: there are no ads or analytics here. The system is made by Madera POS.", "Google Firebase garde votre commande et, si vous en créez un, votre compte. Cloudflare publie cette page et garde l’adresse des alertes, le code contre les fausses commandes et les erreurs. Pour arriver sur votre téléphone, chaque alerte passe chiffrée par Apple, Google, Mozilla ou Microsoft. Google Maps ne s’ouvre que si vous touchez l’adresse. Personne d’autre : ici, ni publicité ni mesure d’audience. Le système est de Madera POS.", "O Google Firebase guarda seu pedido e, se você criar uma, sua conta. A Cloudflare publica esta página e guarda o endereço dos alertas, o código contra pedidos falsos e os erros. Para chegar ao seu celular, cada alerta passa criptografado pela Apple, Google, Mozilla ou Microsoft. O Google Maps só abre se você tocar no endereço. Mais ninguém: aqui não há anúncios nem análises. O sistema é do Madera POS.")} <a href="/privacy">${T("Su política de privacidad", "Its privacy policy", "Sa politique de confidentialité", "Sua política de privacidade")}</a>${""}</p>
@@ -1613,7 +1677,7 @@ document.addEventListener("click", e => {
   if (b.dataset.add) { const [c, n, s] = JSON.parse(b.dataset.add); if (b.getAttribute("aria-disabled") === "true") { toast(blocked(c) ? T("Pídelas en el restaurante", "Ask at the restaurant") : T("Agotado por hoy", "Sold out for today")); return; } startItem(c, n, s); return; }
   if (b.id === "privBtn") { drawInfo(); showSheet("infoSheet"); return; }
   if (b.id === "inX") { hideSheet(); return; }
-  if (b.id === "inErase") { if (active && !["done", "dec", "cxl"].includes(live && live.status)) { toast(T("Espera a recoger tu orden primero", "Wait until you pick up your order first")); return; } ["mdp-me", K("cart"), K("active"), K("menu"), "mdp-lang", "mdp-id"].forEach(k => LS.del(k)); cart = []; active = null; live = null; hideSheet(); renderAll(); toast(T("Listo, se borró", "Done, erased")); return; }
+  if (b.id === "inErase") { if (active && !["done", "dec", "cxl"].includes(live && live.status)) { toast(T("Espera a recoger tu orden primero", "Wait until you pick up your order first")); return; } ["mdp-pic", "mdp-me", K("cart"), K("active"), K("menu"), "mdp-lang", "mdp-id"].forEach(k => LS.del(k)); cart = []; active = null; live = null; hideSheet(); renderAll(); toast(T("Listo, se borró", "Done, erased")); return; }
 });
 $("scrim").addEventListener("click", () => hideSheet());
 
@@ -1669,7 +1733,7 @@ async function fbApi() {
     reset: (e, l) => { needAuth(); auth.languageCode = l; return au.sendPasswordResetEmail(auth, e); },
     out: async () => { if (auth) await au.signOut(auth); },
     getProf: async uid => { const s = await fs.getDoc(fs.doc(db, "customers", uid)); return s.exists() ? s.data() : null; },
-    setProf: (uid, p) => fs.setDoc(fs.doc(db, "customers", uid), { name: p.name, phone: p.phone, lang: p.lang, recent: p.recent, up: fs.serverTimestamp() }),
+    setProf: (uid, p) => fs.setDoc(fs.doc(db, "customers", uid), { name: p.name, phone: p.phone, lang: p.lang, recent: p.recent, up: fs.serverTimestamp(), ...(p.img ? { img: p.img } : {}) }),
     del: async pw => {
       const u = auth && auth.currentUser; if (!u) return;
       if (pw != null) await au.reauthenticateWithCredential(u, au.EmailAuthProvider.credential(u.email, pw));
