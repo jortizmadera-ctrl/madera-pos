@@ -33,7 +33,7 @@ export function suite(name) {
   console.log("\n# " + name); return s;
 }
 export const until = async (f, ms = 12000, what = "") => { const t = Date.now(); for (;;) { const v = await f(); if (v) return v; if (Date.now() - t > ms) throw new Error("Waited too long " + what); await new Promise(r => setTimeout(r, 80)); } };
-export const typePin = async pg => { await pg.getByRole("button", { name: "1", exact: true }).first().waitFor({ state: "visible", timeout: 20000 }); for (const d of "1234") { await pg.getByRole("button", { name: d, exact: true }).first().click(); await pg.waitForTimeout(50); } await pg.waitForTimeout(500); };
+export const typePin = async pg => { await pg.waitForFunction(() => !document.querySelector(".vwout"), null, { timeout: 20000 }); await pg.getByRole("button", { name: "1", exact: true }).first().waitFor({ state: "visible", timeout: 20000 }); for (const d of "1234") { await pg.getByRole("button", { name: d, exact: true }).first().click(); await pg.waitForTimeout(50); } await pg.waitForTimeout(500); };
 /* the real Firebase rules, when this project has them (they are private, so only the private project does) */
 export async function realRules() { const f = join(here, "..", "rules", cfg.app === "madera" ? "madera.rules" : "taburete.rules"); if (!existsSync(f)) return null; const { loadRules } = await import("./rules.mjs"); return loadRules((await readFile(f, "utf8")).replaceAll("{{TICKET_WORD}}", "test-word")); }
 const now = Date.now(), DAY = 864e5;
