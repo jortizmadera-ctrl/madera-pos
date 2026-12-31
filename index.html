@@ -2307,6 +2307,7 @@ window.ixTune = function (c, vol, to) {
   return {
     key: function (n, t) { t = at(t); var k = [0, 2, -1, 3, 1, -2, 2, 0][n % 8]; hiss(t, 2700 + k * 260, 1.1, .52, .022); hiss(t, 5200, .8, .15, .008); tone(t, 205 + k * 7, .26, .034, { to: 140 }); },
     del: function (n, t) { t = at(t); hiss(t, 1650 - n * 90, 1.1, .4, .02); tone(t, 168, .17, .03, { to: 120 }); },
+    pin: function (n, t) { t = at(t); hiss(t, 2900, 1.1, .5, .022); hiss(t, 5200, .8, .15, .008); bar(t + .003, [392, 440, 523.25, 587.33, 659.25, 783.99][n % 6], .34, .2); },
     click: function (t) { t = at(t); hiss(t, 3600, 1.5, .62, .008); tone(t, 1500, .12, .011); hiss(t + .062, 4400, 1.5, .36, .007); },
     menu: function (t) { t = at(t); tone(t, 620, .08, .05, { to: 930 }); },
     wood: function (t) { t = at(t); tone(t, 176, .62, .19, { to: 84, g: .12, r: .5 }); hiss(t, 900, .7, .55, .034, { r: .7 }); hiss(t, 3000, .8, .16, .012); tone(t, 412, .26, .08, { w: "triangle", r: .6 }); tone(t, 868, .17, .05, { r: .7 }); bar(t + .004, 146.83, .34, .62); bar(t + .012, 220, .2, .5); hiss(t + .05, 3800, .7, .028, .55, { a: .2, to: 7600, r: .8 }); },
@@ -2865,6 +2866,7 @@ const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español",
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
 const LXD = Object.create(null); LXD["Version 8.3 · A new screen, Settings, with everything that is not about looks: how the Main Menu and the bar are arranged, receipts, team, safety, this device, language and backups. It is a list: tap a line to open it. Personalization is now only for how the app looks and sounds: colors, letters, sounds and your text. The pages of the Main Menu arrange themselves like the ones of a phone: with 4, 6 or 9 buttons every page stays full, and what is under your sales card stays under it, whatever its size. To move a button, hold it a moment and drag it; a quick swipe turns the page. The colored circle opens its window with movement."] = ["Version 8.3 · Un nouvel écran, Réglages, avec tout ce qui ne concerne pas l’apparence : l’ordre du menu principal et de la barre, les reçus, l’équipe, la sécurité, cet appareil, la langue et les sauvegardes. C’est une liste : touchez une ligne pour l’ouvrir. Personnalisation sert maintenant seulement à l’apparence et aux sons de l’app : couleurs, police, sons et votre texte. Les pages du menu principal s’organisent toutes seules, comme celles d’un téléphone : avec 4, 6 ou 9 boutons, chaque page reste pleine, et ce qui est sous votre carte de ventes y reste, quelle que soit sa taille. Pour déplacer un bouton, maintenez-le un instant puis glissez-le ; un balayage rapide change de page. Le cercle de couleur ouvre sa fenêtre en mouvement.", "Versão 8.3 · Uma tela nova, Ajustes, com tudo o que não é aparência: a ordem do Menu Principal e da barra, recibos, equipe, segurança, este dispositivo, idioma e backups. É uma lista: toque em uma linha para abrir. Personalização agora é só para como o app aparece e soa: cores, letra, sons e seu texto. As páginas do Menu Principal se organizam sozinhas, como as de um celular: com 4, 6 ou 9 botões, cada página fica cheia, e o que está abaixo do seu cartão de vendas continua abaixo, seja qual for o tamanho. Para mover um botão, segure-o um momento e arraste; um deslize rápido troca de página. O círculo colorido abre sua janela com movimento."]; Object.assign(LXD, {"Text at the bottom": ["Texte du bas", "Texto de baixo"], "Two short lines shown at the bottom of the app for every device.": ["Deux lignes courtes au bas de l’app, sur tous les appareils.", "Duas linhas curtas no fim do app, em todos os dispositivos."], "Main Menu layout": ["Disposition du menu principal", "Layout do Menu Principal"], "Buttons on each page": ["Boutons sur chaque page", "Botões em cada página"], "Buttons per page": ["Boutons par page", "Botões por página"], "Bottom bar on phones": ["Barre du bas sur les téléphones", "Barra de baixo nos celulares"], "Movement and sounds": ["Mouvement et sons", "Movimento e sons"], "Tap a name below to read what its settings and buttons do. Reading this changes nothing. The Open this page button takes you there.": ["Touchez un nom ci-dessous pour lire ce que font ses réglages et ses boutons. Lire ne change rien. Le bouton Ouvrir cette page vous y amène.", "Toque em um nome abaixo para ler o que fazem seus ajustes e botões. Ler não muda nada. O botão Abrir esta página leva você até lá."]});
 LXD["Undo, while the white bar shows it"] = ["Annuler, tant que la barre blanche l’affiche", "Desfazer, enquanto aparece na barra branca"];
+LXD["Version 9.1.1 · The number of an order no longer changes while you make it, and the numbers go one after the other on all your devices. The sounds are the same on every phone, tablet and computer: an Admin changes them once in Personalization, Sounds. The PIN keys sound everywhere too. With a discount, the Register shows the subtotal before it, so the column adds up. Refunding something that was a comp no longer gives money back for it."] = ["Version 9.1.1 · Le numéro d’une commande ne change plus pendant que vous la faites, et les numéros se suivent sur tous vos appareils. Les sons sont les mêmes sur chaque téléphone, tablette et ordinateur : un Admin les change une seule fois dans Personnalisation, Sons. Les touches du PIN sonnent partout aussi. Avec une remise, la caisse montre le sous-total avant remise, pour que le compte soit juste. Rembourser un article offert ne rend plus d’argent.", "Versão 9.1.1 · O número de um pedido não muda mais enquanto você o faz, e os números seguem um após o outro em todos os seus dispositivos. Os sons são iguais em todos os celulares, tablets e computadores: um Admin muda uma vez em Personalização, Sons. As teclas do PIN também soam em todos. Com um desconto, o Registro mostra o subtotal antes dele, para a conta fechar. Reembolsar algo que foi cortesia não devolve mais dinheiro por isso."];
 LXD["Version 9.1 · Long lists and searches are much faster. What you delete can come back with Undo. If one order is charged on two devices, an Admin is told. A strange amount is asked before it counts. Empty screens say what to do, and errors speak plainly."] = ["Version 9.1 · Les longues listes et les recherches sont bien plus rapides. Ce que vous supprimez peut revenir avec Annuler. Si une commande est encaissée sur deux appareils, un Admin est prévenu. Un montant étrange est vérifié avant de compter. Les écrans vides disent quoi faire, et les erreurs parlent clairement.", "Versão 9.1 · As listas longas e as buscas estão muito mais rápidas. O que você exclui pode voltar com Desfazer. Se um pedido é cobrado em dois aparelhos, um Admin é avisado. Um valor estranho é perguntado antes de contar. As telas vazias dizem o que fazer, e os erros falam claro."];
 LXD["Version 9 · Your own profile. Tap your name on the Main Menu, type your PIN, and change your name, your photo, your phone or your PIN. Your photo shows on “Who is working?”. Everything also changes softly now: from one screen to another, the language, without a jump, and the logo at the start, which waits until the app is ready."] = ["Version 9 · Votre propre profil. Touchez votre nom dans le Menu principal, saisissez votre code PIN et modifiez votre nom, votre photo, votre téléphone ou votre code PIN. Votre photo apparaît sur « Qui travaille ? ». Et tout change maintenant en douceur : d’un écran à l’autre, la langue, sans à-coup, et le logo de l’ouverture, qui attend que l’app soit prête.", "Versão 9 · Seu próprio perfil. Toque no seu nome no Menu principal, digite seu PIN e mude seu nome, sua foto, seu telefone ou seu PIN. Sua foto aparece em “Quem está trabalhando?”. Além disso, agora tudo muda com suavidade: de uma tela para outra, o idioma, sem pulos, e o logo da abertura, que espera o app estar pronto."];
 LXD["Version 8.9.4 · On an iPhone, your first touch no longer skips the opening. The sound comes in and the logo goes on to the end. Touch again to skip it. Where the device lets the app sound by itself, like an Android, nothing changes."] = ["Version 8.9.4 · Sur un iPhone, votre premier toucher ne passe plus l’ouverture. Le son arrive et le logo continue jusqu’à la fin. Touchez encore pour la passer. Là où l’appareil laisse l’app sonner toute seule, comme sur un Android, rien ne change.", "Versão 8.9.4 · No iPhone, seu primeiro toque não pula mais a abertura. O som entra e o logo continua até o fim. Toque de novo para pular. Onde o aparelho deixa o app tocar sozinho, como em um Android, nada muda."];
@@ -3330,17 +3332,17 @@ function renderOrder() {
     if (el && fx.anim) { el.classList.add("flash"); requestAnimationFrame(() => { try { const box = $("lines"), r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.bottom > b.bottom) box.scrollBy({ top: r.bottom - b.bottom, behavior: "smooth" }); else if (r.top < b.top) box.scrollBy({ top: r.top - b.top, behavior: "smooth" }); } catch (e) {} }); }
   }
   { const tt = money(t.grand); if (lastTot !== null && tt !== lastTot && !moOn()) { bumpEl($("tot")); bumpEl($("barTot")); } lastTot = tt; }
-  $("sub").textContent = money(t.sub);
+  $("sub").textContent = money(t.sub0);      /* before the discount, which goes right under it: that way the column adds up, like on the receipt */
   $("tax").textContent = money(t.tax);
   $("tipAmt").textContent = money(t.tip);
   $("discL").hidden = $("discAmt").hidden = !t.dsc; $("discAmt").textContent = money(-t.dsc);
-  $("discBtn").textContent = disc ? (disc.kind === "comp" ? L2("Comp: ", "Cortesía: ") + discLabel(disc).replace(/^[^·]*· /, "") : "Discount: " + discLabel(disc)) + L2(" · tap to change", " · toca para cambiar") : L2("Discount, promo or comp", "Descuento, promo o cortesía"); $("discBtn").classList.toggle("on", !!disc);
+  $("discBtn").textContent = disc ? (disc.kind === "comp" ? L2("Comp: ", "Cortesía: ") + discLabel(disc).replace(/^[^·]*· /, "") : L4("Discount: ", "Descuento: ", "Réduction : ", "Desconto: ") + discLabel(disc)) + L2(" · tap to change", " · toca para cambiar") : L2("Discount, promo or comp", "Descuento, promo o cortesía"); $("discBtn").classList.toggle("on", !!disc);
   $("tot").textContent = money(t.grand);
   $("barTot").textContent = wl ? (t.n ? t.n + (t.n === 1 ? L2(" item", " artículo") : L2(" items", " artículos")) : "—") : money(t.grand);
   $("barLbl").textContent = wl ? L2("Order", "Orden") : "Total";
   $("count").textContent = t.n ? t.n + (t.n === 1 ? " item" : " items") : "";
   if (order.length && !editingNo) holdNo();
-  $("ordNo").textContent = "#" + (editingNo || peekNo());
+  $("ordNo").textContent = noTxt();
   const eo = editingId && opens.find(o => o.id === editingId);
   $("editBar").hidden = !eo;
   if (eo) $("editBar").textContent = "Editing Order #" + eo.no + " · " + byTxt({ ...eo, kind: "open" }, true) + " · " + L2("you are ", "eres ") + user;
@@ -4533,61 +4535,71 @@ const rl = (n, on) => { const r = on && roleOf(n); return r ? n + " (" + r + ")"
 const byTxt = (it, roles) => { const cr = it.createdBy || it.user; const e = (it.edits || []).filter(n => n !== cr); return "Created by " + rl(cr, roles) + (e.length ? " · Edited by " + e.map(n => rl(n, roles)).join(", ") : "") + (it.kind === "paid" ? " · Paid by " + rl(it.user, roles) : "") + (it.restored ? " · Restored by " + rl(it.restored.by, roles) : ""); };
 let opens = recList(readJSON(OKEY, [])), clip = readJSON(CKEY, null), editingId = null, editingNo = null, view = "home";
 
-/* Order numbers. While online, the number comes from one shared counter in Firebase (a transaction), so two devices can never get the same one.
-   It is picked up ("held") as soon as an order has its first item, so saving or charging stays instant. If the counter can't be reached
-   (offline), this device falls back to counting from the highest number it has seen. */
-let shared = { day: "", n: 0 }, held = null, holding = false, holdRetry = 0;
+/* Order numbers. One shared counter in Firebase (a transaction) gives them, so they go one after the other on every device and two devices never get the same one.
+   The number on the screen is the one the order gets: it asks for it when the order has its first item, and until then it shows the one that comes next. Nothing is set aside, so none is skipped.
+   Without internet nobody can ask, so each device uses numbers of its own, that no other device has: from 1101, 1201, 1301... on. An order that started with one keeps it.
+   (Before, each device kept a few spare ones. The screen showed the first spare, and the number changed a second after the first item.) */
+let shared = { day: "", n: 0, ok: false, been: false, at: 0 }, asking = 0, askN = 0, askRetry = 0; const bootAt = Date.now(), OFF_NO = 1100;
+const NOKEY = "indexpos-next-v1", SLOTKEY = "indexpos-slot-v1"; try { localStorage.removeItem("indexpos-spare-v1"); } catch (e) {}
+const noSolo = () => { try { return curSt === "local" || !!(window.__ix && window.__ix.demo); } catch (e) { return false; } };      /* only this device: there is nobody to ask */
+/* the highest number of today that came from the counter */
 function seq() {
-  const s = readJSON(SKEY, {});
-  let n = s.day === today() ? (s.n || 0) : 0;
-  sales.filter(x => x.day === today()).forEach(x => { if (x.no > n) n = x.no; });
-  opens.forEach(x => { if (x.day === today() && x.no > n) n = x.no; });
-  if (shared.day === today() && shared.n > n) n = shared.n;
+  const d = today(), s = readJSON(SKEY, {}), top = noSolo() ? Infinity : OFF_NO; let n = s.day === d ? (s.n || 0) : 0;
+  const see = x => { if (x.day === d && x.no > n && x.no < top) n = x.no; }; sales.forEach(see); opens.forEach(see);
+  if (shared.day === d && shared.n > n) n = shared.n;
   return n;
 }
-const heldOk = () => !!held && held.day === today();
-/* Spare numbers: a few extra numbers this device reserved from the shared counter while it was online. If the shared counter can't be reached
-   (no connection, or too slow), the next order uses one of these instead of guessing, so two devices never hand out the same number.
-   Set POOL_SIZE to 0 to turn this off. When the spare numbers run out, the device counts from the highest number it has seen. */
-const POOL_SIZE = 4, POOLKEY = "indexpos-spare-v1";
-function poolGet() { const p = readJSON(POOLKEY, null); return p && p.day === today() && Array.isArray(p.nums) ? p : { day: today(), nums: [] }; }
-function poolPut(p) { try { localStorage.setItem(POOLKEY, JSON.stringify(p)); } catch (e) {} }
-function poolAdd(day, nums) { if (!nums || !nums.length || day !== today()) return; const p = poolGet(); p.nums = [...new Set([...p.nums, ...nums])].sort((a, b) => a - b); poolPut(p); }
-function poolTake() { const p = poolGet(), n = p.nums.shift(); if (n) poolPut(p); return n || 0; }
-function peekNo() { if (TRAIN) return trainSeq; return heldOk() ? held.n : (poolGet().nums[0] || seq() + 1); }
-/* 5.1 · as soon as the shared counter can be reached, keep a few spare numbers ready on this device, so an order charged before
-   its own number comes back (the first order of the day, a quick sale) still gets a number from the counter instead of a guess.
-   Only when the spare list is empty, so reopening the app doesn't use up numbers. */
-async function warmNo() {
-  if (TRAIN || !POOL_SIZE || holding || poolGet().nums.length || !window.__nextNo || navigator.onLine === false) return;
-  holding = true;
-  try {
-    const day = today(), r = await window.__nextNo(day, seq(), POOL_SIZE - 1), s0 = seq();
-    poolAdd(day, [r.n, ...(r.spare || [])].filter(x => x > s0));
-    if (view === "pos" && !editingNo && !heldOk()) $("ordNo").textContent = "#" + peekNo();
-  } catch (e) {}
-  holding = false;
+const noUsed = n => { const d = today(), f = x => x.no === n && x.day === d; return sales.some(f) || opens.some(f); };
+/* the number this device has for the order it is making. own: one of those of this device, for when there is no internet */
+function mineGet() { const p = readJSON(NOKEY, null); return p && p.day === today() && p.n > 0 && !noUsed(p.n) ? p : null; }
+function minePut(n, own) { try { if (n) localStorage.setItem(NOKEY, JSON.stringify({ day: today(), n, ...(own ? { own: 1 } : {}) })); else localStorage.removeItem(NOKEY); } catch (e) {} }
+/* can the counter be asked? 1: yes · 0: the app is still connecting, or it is a short cut · -1: no */
+function noLink() {
+  if (navigator.onLine === false || Date.now() < askRetry || (asking && Date.now() - asking > 2500)) return -1; if (window.__nextNo && shared.ok) return 1;
+  return Date.now() - (shared.at || bootAt) < (shared.been ? 4000 : 9000) ? 0 : -1;
 }
+/* without internet: the next one of this device. Its place (slot) comes from the counter the first time it connects */
+function offNo() {
+  let k = +readJSON(SLOTKEY, 0) || 0; if (!(k >= 1 && k < 80)) { k = 40 + Math.floor(Math.random() * 40); try { localStorage.setItem(SLOTKEY, String(k)); } catch (e) {} }
+  const d = today(), used = new Set(); [sales, opens].forEach(l => l.forEach(x => { if (x.day === d) used.add(x.no); })); let n = 1000 + k * 100 + 1; while (used.has(n)) n++; return n;
+}
+function peekNo() {      /* 0: not known yet */
+  if (TRAIN) return trainSeq; if (noSolo()) return seq() + 1; let m = mineGet(); const k = noLink();
+  if (m && !order.length && k > 0 && (m.own || (shared.day === today() && shared.n - m.n > 3))) { minePut(0); m = null; }      /* nobody used it, and the internet is back or the others went on */
+  return m ? m.n : asking && k >= 0 ? askN : k > 0 || (!k && shared.been) ? seq() + 1 : k ? offNo() : 0;      /* asking: the server may already say that it was taken, and it was this device */
+}
+const noTxt = () => "#" + (editingNo || peekNo() || "…"), noPaint = () => { const e = $("ordNo"), t = noTxt(); if (view === "pos" && e && e.textContent !== t) e.textContent = t; };
+async function askNo() {
+  if (TRAIN || noSolo() || asking || mineGet() || noLink() < 1) return; askN = seq() + 1; asking = Date.now();
+  try {
+    for (let i = 0; i < 6; i++) {
+      const d = today(), k = +readJSON(SLOTKEY, 0) || 0, r = await window.__nextNo(d, seq(), !(k >= 1 && k < 40)); if (r.k) try { localStorage.setItem(SLOTKEY, String(r.k)); } catch (e) {}
+      if (d !== today()) continue; if (!noUsed(r.n)) { if (!mineGet()) minePut(r.n); break; } if (!order.length || editingNo) break;      /* the order was already saved with it */
+    }
+  } catch (e) { askRetry = Date.now() + 15000; }
+  asking = 0; noPaint();
+}
+/* the order on the Register has something: its number is asked for. Without internet it takes one of this device, and keeps it */
+function holdNo() {
+  if (TRAIN || noSolo() || editingNo || !order.length || mineGet()) return; const k = noLink(); if (k > 0) askNo(); else if (k) minePut(offNo(), 1);
+}
+/* the number of an order that is being saved. If the counter hasn't answered yet, it is the one that comes next, and the counter is told */
 function nextNo() {
-  if (TRAIN) return trainSeq++;
-  let n;
-  if (heldOk()) { n = held.n; held = null; } else { n = poolTake(); if (!n) { n = seq() + 1; if (!(window.__ix && window.__ix.demo) && (!window.__nextNo || navigator.onLine === false)) setTimeout(() => toast("Could not reach the shared order counter, and no spare order numbers were left. Another device may use the same number. Check numbers after reconnecting."), 400);   /* 5.1 · only when the counter really is out of reach */ } }
-  const last = readJSON(SKEY, {}); writeJSON(SKEY, { day: today(), n: Math.max(n, last.day === today() ? last.n || 0 : 0) }); return n;
+  if (TRAIN) return trainSeq++; const d = today(), k = noSolo() ? 1 : noLink(), m = mineGet(); let n = m ? m.n : 0, own = !!(m && m.own);
+  if (!n) { if (k > 0 || (!k && shared.been)) { n = asking ? askN : seq() + 1; if (!noSolo() && !asking && window.__nextNo) { askN = n + 1; asking = Date.now(); window.__nextNo(d, n - 1).catch(() => {}).then(() => { asking = 0; noPaint(); }); } } else { n = offNo(); own = true; } }
+  minePut(0); if (!own) { const s = readJSON(SKEY, {}); writeJSON(SKEY, { day: d, n: Math.max(n, s.day === d ? s.n || 0 : 0) }); }
+  else if (readJSON("indexpos-offsay-v1", "") !== d) { try { localStorage.setItem("indexpos-offsay-v1", JSON.stringify(d)); } catch (e) {} setTimeout(() => toast(L4("Without internet this device numbers its orders from #" + (Math.floor(n / 100) * 100 + 1) + " on, so two devices never share a number.", "Sin internet, este dispositivo numera sus órdenes desde #" + (Math.floor(n / 100) * 100 + 1) + ", para que dos dispositivos nunca repitan un número.", "Sans internet, cet appareil numérote ses commandes à partir de #" + (Math.floor(n / 100) * 100 + 1) + " : deux appareils n’ont jamais le même numéro.", "Sem internet, este dispositivo numera os pedidos a partir de #" + (Math.floor(n / 100) * 100 + 1) + ", para dois dispositivos nunca repetirem um número.")), 400); }
+  return n;
 }
-async function holdNo() {
-  if (TRAIN) return;
-  if (heldOk() || holding || editingNo || !window.__nextNo || navigator.onLine === false || Date.now() < holdRetry) return;
-  holding = true;
-  try {
-    const day = today(), need = Math.max(0, POOL_SIZE - poolGet().nums.length);
-    const r = await window.__nextNo(day, seq(), need), s0 = seq();
-    /* if this device already numbered orders from its own count while the request was on its way, those numbers are taken here: never hand them out again */
-    poolAdd(day, (r.spare || []).filter(x => x > s0));
-    if (r.n > s0) { if (!heldOk()) held = { day, n: r.n }; else poolAdd(day, [r.n]); }
-    if (view === "pos" && !editingNo) $("ordNo").textContent = "#" + peekNo();
-  } catch (e) { holdRetry = Date.now() + 15000; }
-  holding = false;
+/* for an order that isn't the one on the Register, like an online order that is accepted: the number on the screen stays */
+async function freshNo() {
+  if (TRAIN || noSolo()) return nextNo(); if ((!order.length || editingNo) && mineGet()) return nextNo();
+  if (noLink() > 0) try { for (let i = 0; i < 6; i++) { const r = await window.__nextNo(today(), seq()); if (!noUsed(r.n)) return r.n; } } catch (e) {}
+  return offNo();
 }
+/* the counter changed on the server (far: there is no connection, so it may not be the last one) */
+function noCounter(c, far) { shared = { day: c.day || "", n: c.n || 0, ok: !far, been: shared.been || !far, at: far ? (shared.ok || !shared.at ? Date.now() : shared.at) : 0 }; holdNo(); noPaint(); }
+setInterval(() => { if (view === "pos" && !editingNo && !TRAIN) { holdNo(); noPaint(); } }, 1000);      /* the internet comes and goes without telling */
 
 function calcLines(lines, d) {
   const r = rate(); let excl = 0, incl = 0, n = 0;
@@ -4596,10 +4608,18 @@ function calcLines(lines, d) {
   const sub0 = excl + net, tax0 = Math.round(excl * r) + (incl - net), dd = applyDisc(sub0, tax0, d, discBase(lines, r), lines);
   return { sub0, dsc: dd.amt, sub: dd.sub, tax: dd.tax, total: dd.sub + dd.tax, n };
 }
-/* ---- Smooth feel: animations and sound effects. Per device, never synced. Sounds are made with the browser's audio (no files), so they work offline. ---- */
+/* ---- Smooth feel: animations and sound effects. Sounds are made with the browser's audio (no files), so they work offline.
+   The sounds are the same on every device: an Admin changes them once (look.snd) and each device keeps its copy in fx, so the opening knows it before anybody signs in.
+   fx.quiet: this device stays silent, and only this one. The animations and the shine are of each device ---- */
 const FXKEY = "indexpos-fx-v1";
-const fx = { anim: true, sfx: true, vol: 2, shine: true, shineLvl: 2, shineC: "gold", key: true, swipe: true, op: true, opv: 60, opb: true };      /* Version 8.6 · op, opv: the sound of the opening and its volume · Version 8.7 · opb: also when coming back to the app */
-try { const s = JSON.parse(localStorage.getItem(FXKEY) || "{}"); if (typeof s.op === "boolean") fx.op = s.op; if (typeof s.opb === "boolean") fx.opb = s.opb; if (Number.isInteger(s.opv) && s.opv >= 0 && s.opv <= 100) fx.opv = s.opv; if (typeof s.anim === "boolean") fx.anim = s.anim; if (typeof s.sfx === "boolean") fx.sfx = s.sfx; if ([1, 2, 3].includes(s.vol)) fx.vol = s.vol; if (typeof s.shine === "boolean") fx.shine = s.shine; if ([1, 2, 3].includes(s.shineLvl)) fx.shineLvl = s.shineLvl; if (["gold", "green", "blue"].includes(s.shineC)) fx.shineC = s.shineC; if (typeof s.key === "boolean") fx.key = s.key; if (typeof s.swipe === "boolean") fx.swipe = s.swipe; } catch (e) {}
+const fx = { anim: true, sfx: true, vol: 2, shine: true, shineLvl: 2, shineC: "gold", key: true, swipe: true, op: true, opv: 60, opb: true, pin: true, quiet: false };      /* Version 8.6 · op, opv: the sound of the opening and its volume · Version 8.7 · opb: also when coming back to the app */
+try { const s = JSON.parse(localStorage.getItem(FXKEY) || "{}"); if (typeof s.op === "boolean") fx.op = s.op; if (typeof s.opb === "boolean") fx.opb = s.opb; if (Number.isInteger(s.opv) && s.opv >= 0 && s.opv <= 100) fx.opv = s.opv; if (typeof s.anim === "boolean") fx.anim = s.anim; if (typeof s.sfx === "boolean") fx.sfx = s.sfx; if ([1, 2, 3].includes(s.vol)) fx.vol = s.vol; if (typeof s.shine === "boolean") fx.shine = s.shine; if ([1, 2, 3].includes(s.shineLvl)) fx.shineLvl = s.shineLvl; if (["gold", "green", "blue"].includes(s.shineC)) fx.shineC = s.shineC; if (typeof s.key === "boolean") fx.key = s.key; if (typeof s.pin === "boolean") fx.pin = s.pin; if (typeof s.swipe === "boolean") fx.swipe = s.swipe; fx.quiet = typeof s.quiet === "boolean" ? s.quiet : s.sfx === false && s.op === false; } catch (e) {}      /* a device that had everything off before stays quiet */
+const SND0 = { sfx: true, vol: 2, key: true, pin: true, op: true, opv: 60, opb: true };
+function sndCfg() { const s = look && isObj(look.snd) ? look.snd : {}, o = { ...SND0 }; Object.keys(o).forEach(k => { if (typeof s[k] === typeof o[k]) o[k] = s[k]; }); if (![1, 2, 3].includes(o.vol)) o.vol = 2; o.opv = Math.max(0, Math.min(100, Math.round(o.opv) || 0)); return o; }
+/* what every device shares goes into this one. With no settings yet (nobody is signed in), it keeps what it had */
+function sndPull() { const was = JSON.stringify(fx); if (look && Object.keys(look).length) Object.assign(fx, sndCfg()); if (fx.quiet) fx.sfx = fx.op = false; if (JSON.stringify(fx) !== was) saveFx(); }
+function sndSet(p) { if (!user || !isAdmin(user)) return; look.snd = { ...sndCfg(), ...p }; saveLook(); sndPull(); }
+function sndQuiet(v) { fx.quiet = !!v; if (!v) Object.assign(fx, sndCfg()); sndPull(); saveFx(); }
 const SHC = { gold: "255, 205, 80", green: "120, 200, 100", blue: "100, 175, 255" }, SHA = [0, .4, .65, .95], SHG = [0, 6, 10, 16];
 function applyFx() {
   const r = document.documentElement; r.classList.toggle("noanim", !fx.anim);
@@ -4630,6 +4650,10 @@ function sfx(name, hz) {
     g.gain.setValueAtTime(0.0001, t0 + st); g.gain.exponentialRampToValueAtTime(g0, t0 + st + .008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + st + len + .06); o.start(t0 + st); o.stop(t0 + st + len + .08); } catch (e) {} });
   if ((name === "paid" || name === "no") && navigator.vibrate) { try { navigator.vibrate(name === "paid" ? 25 : [40, 40, 40]); } catch (e) {} }
 }
+/* the keys of the PIN, with the instrument of the opening. Each one sounds a little higher than the one before: it goes by how many there are, never by which key it is, so nobody can hear a PIN */
+let uiT = null;
+function uiTune() { const c = audioCtx(); if (!c || !window.ixTune) return null; const v = [0, 45, 68, 95][fx.vol]; if (!uiT || uiT.c !== c || uiT.v !== v) { if (uiT) uiT.t.off(300); uiT = { c, v, t: window.ixTune(c, v) }; } return uiT.t; }
+function padFeel(n, k) { if (!sndCfg().pin) return; haptic(); if (!fx.sfx) return; try { const t = uiTune(); if (t) t[k === "Del" ? "del" : "pin"](n); } catch (e) {} }
 function bumpEl(el) { if (!el || !fx.anim) return; const a = el.classList.contains("bump"); el.classList.remove("bump", "bump2"); el.classList.add(a ? "bump2" : "bump"); }   /* two names for the same motion, so it restarts without a forced re-measure */
 let flashKey = null, lastTot = null, qnLast = "";
 function toast(msg) { if (!okInPlace(msg) && !errInline(msg)) toastRaw(msg); }
@@ -5600,10 +5624,12 @@ function refundsHTML(it) {
 }
 /* How much to give back for the chosen items. Taking back everything that is left returns exactly what is left (so the pennies always add up);
    a partial refund is the chosen items' share of the order's total, tax included, after any discount. Tips are only returned with the last items. */
+/* what was free (a comp), by line: nobody paid that part, so it isn't given back */
+function rfFree(s) { const o = {}, d = s.disc, at = k => s.lines.findIndex(l => l.key === k); if (d && d.kind === "comp") (d.items || []).forEach(c => { const i = at(c.key); if (i >= 0) o[i] = cents(s.lines[i].price) * Math.min(+c.qty || 0, s.lines[i].qty); }); return o; }
 function refundCalc(e, sel, inclTip) {
-  const s = e.sale, r = s.rate || 0, wOf = l => cents(l.price) * (l.inc ? 1 : 1 + r);
+  const s = e.sale, r = s.rate || 0, fr = rfFree(s), wOf = (l, i) => (cents(l.price) - (fr[i] || 0) / l.qty) * (l.inc ? 1 : 1 + r);
   let left = 0, selN = 0, W = 0, SW = 0;
-  s.lines.forEach((l, i) => { const rem = l.qty - (e.units[i] || 0); W += wOf(l) * l.qty; if (rem <= 0) return; left += rem; const q = Math.max(0, Math.min(rem, sel[i] || 0)); selN += q; SW += wOf(l) * q; });
+  s.lines.forEach((l, i) => { const rem = l.qty - (e.units[i] || 0); W += wOf(l, i) * l.qty; if (rem <= 0) return; left += rem; const q = Math.max(0, Math.min(rem, sel[i] || 0)); selN += q; SW += wOf(l, i) * q; });
   const finalRef = selN > 0 && selN === left, noTip = s.sub + s.tax, remain = noTip - (e.sub + e.tax);
   let sub = 0, tax = 0, tip = 0;
   if (finalRef) { sub = s.sub - e.sub; tax = s.tax - e.tax; tip = inclTip ? Math.max(0, (s.tip || 0) - e.tip) : 0; }
@@ -5623,14 +5649,14 @@ function openRefund(id, mode) {
 }
 function renderRefund() {
   const t = rfTarget; if (!t) return; const e = refMap().get(t.id); if (!e) { closeRefund(); return; }
-  const s = e.sale, c = refundCalc(e, t.sel, t.tip), void_ = t.mode === "void"; t.shown = c.total;
+  const s = e.sale, fr = rfFree(s), c = refundCalc(e, t.sel, t.tip), void_ = t.mode === "void"; t.shown = c.total;
   $("rfT").textContent = (void_ ? L4("Void order #", "Anular orden #", "Annuler la commande nº ", "Anular pedido nº ") : L4("Refund order #", "Reembolsar orden #", "Rembourser la commande nº ", "Reembolsar pedido nº ")) + s.no;
   { const y = $("rfYes"); y.textContent = (void_ ? L4("Void", "Anular", "Annuler la vente", "Anular") : L4("Refund", "Reembolsar", "Rembourser", "Reembolsar")) + " " + money(c.total); y.dataset.nosh = "1"; }
   $("rfYes").disabled = !c.selN || !t.why;
   const rows = s.lines.map((l, i) => {
     const rem = l.qty - (e.units[i] || 0); if (rem <= 0) return "";
     const q = Math.min(rem, t.sel[i] || 0);
-    return `<div class="rfline"><div>${esc(dn(l.name))}${l.size ? " (" + esc(ds(l.size)) + ")" : ""}<small style="display:block;color:var(--muted)">${rem} of ${l.qty} left · ${money(cents(l.price))} each</small></div>` +
+    return `<div class="rfline"><div>${esc(dn(l.name))}${l.size ? " (" + esc(ds(l.size)) + ")" : ""}<small style="display:block;color:var(--muted)">${rem} of ${l.qty} left · ${money(cents(l.price))} each${fr[i] ? " · " + money(-fr[i]) + " " + L4("comp", "cortesía", "offert", "cortesia") : ""}</small></div>` +
       (void_ ? `<b>${q}</b>` : `<div class="st"><button type="button" data-rf="-1" data-i="${i}" aria-label="One less">−</button><b>${q}</b><button type="button" data-rf="1" data-i="${i}" aria-label="One more">+</button></div>`) + "</div>";
   }).join("");
   const isG = s.method === "Gift card", how = isG ? L2("Gift card: the money goes back on the card " + gcMask(s.gift) + ". Nothing comes out of the drawer.", "Tarjeta de regalo: el dinero vuelve a la tarjeta " + gcMask(s.gift) + ". No sale nada de la caja.") : t.credit ? L2("Store credit: the money stays in the business and goes on a gift card. You will get a code to give the customer. Nothing comes out of the drawer.", "Crédito de tienda: el dinero se queda en el negocio y va a una tarjeta de regalo. Recibirás un código para darle al cliente. No sale nada de la caja.") : s.method === "Cash" ? "Cash: give it back from the drawer. It is counted in the drawer total." : "Card / ATH: send the money back on the card terminal or ATH Móvil, then type its reference below.";
@@ -6732,7 +6758,7 @@ function guideData() { return [
   ...(window.__ix ? [{ k: "biz", p: L2("The details of your business, and the people and devices that can open it.", "Los datos de tu negocio, y las personas y equipos que pueden abrirlo."), it: [[L2("Your business", "Tu negocio"), L2("Shows the address, town, phone and owner. They go on receipts, at the top of the Register and on your online ordering page.", "Muestra la dirección, el pueblo, el teléfono y el dueño. Salen en los recibos, arriba en el Registro y en tu página para ordenar en línea.")]], bt: [[L2("Change the details", "Cambiar los datos"), L2("Opens the form to add or change them. It asks for an Admin's PIN, and only the account that owns the business can save.", "Abre el formulario para añadirlos o cambiarlos. Pide el PIN de un Admin, y solo la cuenta dueña del negocio puede guardar.")], [L2("People, devices and plan", "Personas, equipos y plan"), L2("Opens the Business window: who can open this business, codes for new devices, and the plan.", "Abre la ventana Negocio: quién puede abrir este negocio, códigos para equipos nuevos y el plan.")]] }] : []),
   { k: "look", p: L4("The colors of every screen.", "Los colores de todas las pantallas.", "Les couleurs de tous les écrans.", "As cores de todas as telas."), it: [[L2("Colors", "Colores"), L4("Pick a theme, or tap a circle to choose your own background and buttons: Done saves the color. The rest of the colors is worked out from those, so everything can be read. Invert changes light for dark.", "Escoge un tema, o toca un círculo para escoger tu propio fondo y tus botones: Listo guarda el color. Los demás colores salen de esos, para que todo se pueda leer. Invertir cambia claro por oscuro.", "Choisissez un thème, ou touchez un cercle pour choisir votre fond et vos boutons : Terminé enregistre la couleur. Les autres couleurs en découlent, pour que tout reste lisible. Inverser passe du clair au sombre.", "Escolha um tema, ou toque em um círculo para escolher seu fundo e seus botões: Concluído salva a cor. As outras cores saem dessas, para que tudo possa ser lido. Inverter troca claro por escuro.")], [L2("Contrast", "Contraste"), L2("Raises the contrast so text is easier to read.", "Sube el contraste para leer mejor.")], [L2("Accent color", "Color de acento"), L2("Changes the highlight color (green, blue, purple, red or gold).", "Cambia el color de resalte (verde, azul, morado, rojo o dorado).")]], bt: [] },
   { k: "font", p: L4("The letters, and how big everything is.", "La letra, y qué tan grande se ve todo.", "La police, et la taille de tout.", "A letra, e o tamanho de tudo."), it: [[L2("Letters", "Letra"), L2("Picks the letters used on every screen. All of them are easy to read.", "Escoge la letra que se usa en todas las pantallas. Todas son fáciles de leer.")], [L2("Text size", "Tamaño del texto"), L2("Makes the letters bigger or smaller on this device only.", "Hace las letras más grandes o más pequeñas solo en este dispositivo.")], [L2("Tap size", "Tamaño al tocar"), L2("Makes buttons and fields bigger, easier to tap.", "Hace los botones y campos más grandes, más fáciles de tocar.")], [L2("Easy read", "Lectura fácil"), L2("Extra spacing between letters and lines to make reading easier.", "Más espacio entre letras y líneas para leer con más facilidad.")]], bt: [] },
-  { k: "feel", p: L4("What you hear and what moves on this device.", "Lo que suena y lo que se mueve en este dispositivo.", "Ce que vous entendez et ce qui bouge sur cet appareil.", "O que toca e o que se move neste dispositivo."), it: [[L2("Opening sound", "Sonido del inicio"), L4("The sounds of the logo when the app opens, on this device.", "Los sonidos del logo cuando abre la app, en este dispositivo.", "Les sons du logo à l’ouverture de l’app, sur cet appareil.", "Os sons do logo quando o app abre, neste dispositivo.")], [L2("Smooth animations", "Animaciones suaves"), L2("Turns the small movements (things sliding or fading in) on or off. Off is a little faster on old phones and tablets.", "Enciende o apaga los movimientos pequeños (cosas que se deslizan o aparecen). Apagado va un poco más rápido en teléfonos y tabletas viejos.")], [L2("Sound effects and vibration", "Efectos de sonido y vibración"), L2("Plays a small sound (and a light buzz on phones) when you tap. The Low / Medium / High buttons set the volume. This only affects this device.", "Suena un sonido corto (y vibra un poco en teléfonos) al tocar. Los botones Baja / Media / Alta cambian el volumen. Solo afecta este dispositivo.")], [L2("Search shine", "Brillo de la búsqueda"), L2("Highlights the letters you type inside the menu search so you can see the match.", "Resalta las letras que escribes en la búsqueda del menú para que veas la coincidencia.")]], bt: [] },
+  { k: "feel", p: L4("What you hear, the same on every device, and what moves on this one.", "Lo que suena, igual en todos los dispositivos, y lo que se mueve en este.", "Ce que vous entendez, pareil sur tous les appareils, et ce qui bouge sur celui-ci.", "O que toca, igual em todos os dispositivos, e o que se move neste."), it: [[L2("Opening sound", "Sonido del inicio"), L4("The sounds of the logo when the app opens, on every device.", "Los sonidos del logo cuando abre la app, en todos los dispositivos.", "Les sons du logo à l’ouverture de l’app, sur tous les appareils.", "Os sons do logo quando o app abre, em todos os dispositivos.")], [L4("PIN keys", "Teclas del PIN", "Touches du PIN", "Teclas do PIN"), L4("They sound and vibrate a little when you press them. Each one is a bit higher than the one before, and it says nothing about which key it is.", "Suenan y vibran un poco al tocarlas. Cada una suena un poco más alta que la anterior, y no dice nada de cuál tecla es.", "Elles sonnent et vibrent un peu quand on les touche. Chacune est un peu plus aiguë que la précédente, sans rien dire de la touche.", "Soam e vibram um pouco ao tocar. Cada uma é um pouco mais aguda que a anterior, e não diz nada sobre qual tecla é.")], [L2("Smooth animations", "Animaciones suaves"), L2("Turns the small movements (things sliding or fading in) on or off. Off is a little faster on old phones and tablets.", "Enciende o apaga los movimientos pequeños (cosas que se deslizan o aparecen). Apagado va un poco más rápido en teléfonos y tabletas viejos.")], [L2("Sound effects and vibration", "Efectos de sonido y vibración"), L2("Plays a small sound (and a light buzz on phones) when you tap. The Low / Medium / High buttons set the volume. It is the same on every device, and one switch keeps only this one quiet.", "Suena un sonido corto (y vibra un poco en teléfonos) al tocar. Los botones Baja / Media / Alta cambian el volumen. Es igual en todos los dispositivos, y un botón deja callado solo este.")], [L2("Search shine", "Brillo de la búsqueda"), L2("Highlights the letters you type inside the menu search so you can see the match.", "Resalta las letras que escribes en la búsqueda del menú para que veas la coincidencia.")]], bt: [] },
   { k: "footer", p: L4("Two lines at the bottom of the app. Only Admins can change them.", "Dos líneas al pie de la app. Solo los Admin pueden cambiarlas.", "Deux lignes au bas de l’app. Seuls les Admins peuvent les changer.", "Duas linhas no fim do app. Só os Admins podem mudar."), it: [[L2("Text at the bottom", "Texto de abajo"), L2("Two short lines shown at the bottom of the app for every device.", "Dos líneas cortas que se ven al pie de la app en todos los dispositivos.")]], bt: [[L2("Save footer", "Guardar pie de página"), L2("Keeps the two lines.", "Guarda las dos líneas.")]] },
   { k: "hlay", p: L4("Where each button of the Main Menu goes. Only Admins can change it.", "Dónde va cada botón del Menú Principal. Solo los Admin pueden cambiarlo.", "Où va chaque bouton du menu principal. Seuls les Admins peuvent le changer.", "Onde fica cada botão do Menu Principal. Só os Admins podem mudar."), it: [[L2("Main Menu layout", "Diseño del Menú Principal"), L4("Opens the Main Menu ready to be arranged: drag to move, swipe to change page, pull a corner to stretch. You can also press and hold any button of the Main Menu.", "Abre el Menú Principal listo para acomodarlo: arrastra para mover, desliza para cambiar de página, hala una esquina para agrandar. También puedes dejar presionado cualquier botón del Menú Principal.", "Ouvre le menu principal prêt à être arrangé : glissez pour déplacer, balayez pour changer de page, tirez un coin pour agrandir. Vous pouvez aussi maintenir le doigt sur un bouton du menu principal.", "Abre o Menu Principal pronto para arrumar: arraste para mover, deslize para trocar de página, puxe um canto para aumentar. Você também pode segurar qualquer botão do Menu Principal.")], [L2("Buttons on each page", "Botones en cada página"), L4("How many fit on each page of the Main Menu, on this device.", "Cuántos caben en cada página del Menú Principal, en este dispositivo.", "Combien tiennent sur chaque page du menu principal, sur cet appareil.", "Quantos cabem em cada página do Menu Principal, neste dispositivo.")]], bt: [] },
   { k: "tbar", p: L4("The bar at the bottom of phones. Only Admins can change it.", "La barra de abajo de los teléfonos. Solo los Admin pueden cambiarla.", "La barre du bas des téléphones. Seuls les Admins peuvent la changer.", "A barra de baixo dos celulares. Só os Admins podem mudar."), it: [], bt: [] },
@@ -6744,7 +6770,7 @@ function guideData() { return [
   { k: "d4", p: L2("Settings that make selling faster and give you control. Only Admins can change it.", "Ajustes para vender más rápido y tener más control. Solo los Admin pueden cambiarlo."), it: [[L2("Order type buttons", "Botones de tipo de orden"), L2("Shows Dine-in / Bar / To-go buttons on the Register. The type shows on tickets, receipts, the orders list and the close.", "Muestra los botones Comer aquí / Bar / Para llevar en el Registro. El tipo aparece en tickets, recibos, la lista de órdenes y el cierre.")],[L2("Top sellers row", "Fila de más vendidos"), L2("Shows a row above the items with what sells best. Choose how many items and how many days to look back.", "Muestra arriba de los artículos una fila con lo que más se vende. Elige cuántos artículos y cuántos días mirar atrás.")],[L2("Quick notes", "Notas rápidas"), L2("The short phrases (like no onions) cashiers can tap to add a note to an item. Edit the list, or add the usual ones.", "Las frases cortas (como sin cebolla) que se tocan para añadir una nota a un artículo. Edita la lista o agrega las más comunes.")],[L2("Auto-lock", "Bloqueo automático"), L2("Logs the person out after nobody uses the register for the minutes you choose. A half-built order is saved first. The Kitchen screen never locks.", "Cierra la sesión si nadie usa el registro durante los minutos que elijas. Una orden a medias se guarda primero. La pantalla de Cocina nunca se bloquea.")],[L2("Comps", "Cortesías"), L2("Lets staff give free items with a reason. Set how much a cashier can comp per order; above that an Admin's PIN is needed.", "Deja dar artículos gratis con una razón. Define cuánto puede regalar un cajero por orden; más de eso pide el PIN de un Admin.")],[L2("Paid pop-up", "Ventana de pagado"), L2("The window that appears after a sale with the change due. Choose how many seconds before it closes by itself (0 = stays until tapped), and Try it to preview.", "La ventana que sale después de una venta con el cambio. Elige cuántos segundos tarda en cerrarse sola (0 = se queda hasta tocarla) y Probar para verla.")],[L2("Low-stock alerts", "Alertas de poca existencia"), L2("Warns on the Register, and optionally with a pop-up, when a watched ingredient runs low.", "Avisa en el Registro, y opcionalmente con una ventana, cuando un ingrediente vigilado se está acabando.")],[L2("Supplies and ordering", "Suministros y pedidos"), L2("Things that aren't food (cups, boxes, napkins). Sets the order message and how often to remind you to count.", "Cosas que no son comida (vasos, cajas, servilletas). Define el mensaje del pedido y cada cuánto te recuerda contar.")],[L2("Daily specials", "Especiales del día"), L2("Special items with their own price that appear on the days you choose.", "Artículos especiales con su propio precio que aparecen en los días que elijas.")],[L2("Training mode", "Modo de práctica"), L2("For new employees: the register works as usual on this device but nothing is saved, sent or counted. Tap Exit training to go back.", "Para empleados nuevos: el registro funciona normal en este dispositivo pero nada se guarda, se envía ni se cuenta. Toca Salir de práctica para volver.")],[L2("Table QR menu", "Menú por QR en la mesa"), L2("Makes a QR code and a printable card that opens your menu on a customer's phone.", "Crea un código QR y una tarjeta para imprimir que abre tu menú en el teléfono del cliente.")],[L2("Owner alerts", "Alertas del dueño"), L2("Alerts for the owner about big voids or refunds, late openings, and a drawer that is short or over.", "Alertas para el dueño sobre anulaciones o reembolsos grandes, aperturas tardías y una caja con faltante o sobrante.")]], bt: [[L2("Save all", "Guardar todo"), L2("Keeps every panel on this tab at once, for all devices.", "Guarda todos los paneles de esta pestaña a la vez, para todos los dispositivos.")]] },
   { k: "team", p: L2("Your staff: goals, tips, hours, breaks and the schedule. Only Admins can change it.", "Tu personal: metas, propinas, horas, descansos y el horario. Solo los Admin pueden cambiarlo."), it: [[L2("Simple mode", "Modo simple"), L2("A calmer screen for new or occasional staff. The Main Menu shows only the everyday screens (a “More screens” button shows the rest) and extra Register buttons move under “More options”. Pick which roles get it. It is not a lock: roles and PINs still decide who can do what.", "Una pantalla más tranquila para personal nuevo u ocasional. El Menú principal muestra solo las pantallas de todos los días (un botón “Más pantallas” muestra el resto) y botones extra del Registro pasan a “Más opciones”. Eliges qué roles la usan. No es un candado: los roles y los PIN siguen decidiendo quién puede qué.")],[L2("Short tours for new screens", "Recorridos cortos para pantallas nuevas"), L2("Short guided tours that appear the first time someone opens a screen.", "Recorridos cortos que aparecen la primera vez que alguien abre una pantalla.")],[L2("Waiter mode", "Modo mesero"), L2("While taking an order, servers see only the item list with Save order and Send to kitchen. Amounts, tip, discount and payment stay out of the way. Pick which roles get it. Not a lock: roles and PINs still apply.", "Al tomar una orden, los meseros ven solo la lista de artículos con Guardar orden y Enviar a cocina. Los montos, propina, descuento y pago quedan fuera de vista. Eliges qué roles lo usan. No es un candado: los roles y PIN siguen aplicando.")],[L2("Show prices in Waiter mode", "Mostrar precios en modo mesero"), L2("Chooses whether servers see the price of each line while taking the order.", "Elige si los meseros ven el precio de cada línea mientras toman la orden.")],[L2("Staff alerts", "Alertas de personal"), L2("Admins see alerts at the top of the Main Menu when someone has been clocked in too long or an order has been open too long. Type 0 to turn one off.", "Los Admin ven avisos arriba en el Menú principal cuando alguien lleva demasiado tiempo con la entrada marcada o una orden lleva demasiado tiempo abierta. Escribe 0 para apagar uno.")],[L2("Sales goal", "Meta de ventas"), L2("Shows a progress bar at the top of the Main Menu: today's sales against your goal. You can set a different goal for each day, choose how sales are counted, and choose who sees the bar. Empty or 0 means no goal.", "Muestra una barra arriba en el Menú principal: las ventas de hoy contra tu meta. Puedes poner una meta distinta por día, elegir cómo se cuentan las ventas y quién ve la barra. Vacío o 0 significa sin meta.")],[L2("Time clock rules", "Reglas del reloj de horas"), L2("Rules that change how hours and pay are counted: breaks, overtime, pay periods, forgotten clock-outs and the schedule. Check them with your accountant, because Puerto Rico has its own rules.", "Reglas que cambian cómo se cuentan las horas y la paga: descansos, sobretiempo, períodos de pago, salidas olvidadas y el horario. Revísalas con tu contador, porque Puerto Rico tiene sus propias reglas.")],[L2("Breaks", "Descansos"), L2("Whether breaks are paid. Unpaid break time is taken out of the hours.", "Si los descansos se pagan. El tiempo de descanso sin paga se resta de las horas.")],[L2("Overtime", "Horas extra"), L2("Sets when overtime starts and how it is counted. A shift counts for the day it started.", "Define cuándo empieza el sobretiempo y cómo se cuenta. Un turno cuenta para el día en que empezó.")],[L2("Pay periods and week start", "Períodos de pago e inicio de semana"), L2("Whether you pay weekly, every two weeks or twice a month, and which day the week starts.", "Si pagas cada semana, cada dos semanas o dos veces al mes, y qué día empieza la semana.")],[L2("Forgotten clock-outs and hand changes", "Salidas olvidadas y cambios a mano"), L2("What happens when someone forgets to clock out, and requiring a reason when a shift is edited by hand.", "Qué pasa cuando alguien olvida marcar la salida, y exigir una razón cuando se edita un turno a mano.")],[L2("Schedule", "Horario"), L2("Who works which shifts during the week.", "Quién trabaja qué turnos durante la semana.")],[L2("Late arrival alert", "Aviso de llegada tarde"), L2("Shows an alert on the Main Menu when someone is late for their shift.", "Muestra un aviso en el Menú principal cuando alguien llega tarde a su turno.")]], bt: [[L2("Save … (each panel)", "Guardar … (cada panel)"), L2("Every panel here has its own Save button that keeps only that panel.", "Cada panel tiene su propio botón Guardar que guarda solo ese panel.")]] },
   { k: "modes", p: L2("Saved setups, the settings lock, a settings file and the history of changes. Only Admins can change it.", "Configuraciones guardadas, el candado de ajustes, un archivo de ajustes y el historial de cambios. Solo los Admin pueden cambiarlo."), it: [[L2("Saved modes", "Modos guardados"), L2("Remembers some of your settings under a name (like Weekend or Slow Monday) so you can switch them all with two taps. You choose which sections a mode controls. Admins see the modes on the Main Menu.", "Recuerda algunos de tus ajustes con un nombre (como Fin de semana o Lunes lento) para cambiarlos todos con dos toques. Tú eliges qué secciones controla el modo. Los Admin ven los modos en el Menú principal.")],[L2("Settings lock", "Bloqueo de Ajustes"), L2("Asks an Admin for their PIN to open Settings and Personalization, so a register left signed in can't change prices, promos or layout. Only Admins are asked.", "Pide el PIN de un Admin para abrir Ajustes y Personalización, para que un registro que quedó abierto no pueda cambiar precios, promociones o diseño. Solo se le pide a los Admin.")],[L2("PIN length", "Largo del PIN"), L2("Chooses how many digits PINs have (4 or 6).", "Elige cuántos dígitos tienen los PIN (4 o 6).")],[L2("Settings file", "Archivo de ajustes"), L2("Download settings saves a copy of your settings. Bring in the selected sections loads a file from another device or business, only the parts you tick.", "Descargar ajustes guarda una copia de tus ajustes. Traer las secciones elegidas carga un archivo de otro dispositivo o negocio, solo las partes que marques.")],[L2("Change log", "Registro de cambios"), L2("Opens the Activity log, which shows who changed what and when.", "Abre el Registro de actividad, que muestra quién cambió qué y cuándo.")]], bt: [[L2("Save mode", "Guardar modo"), L2("Stores the current settings as a mode.", "Guarda los ajustes actuales como un modo.")],[L2("Undo it", "Deshacerlo"), L2("Reverses the last mode you switched to.", "Deshace el último modo al que cambiaste.")],[L2("Save lock / Save PIN length", "Guardar candado / Guardar largo del PIN"), L2("Keeps that setting.", "Guardan ese ajuste.")]] },
-  { k: "device", p: L2("Options that only change this phone, tablet or computer.", "Opciones que solo cambian este teléfono, tableta o computadora."), it: [[L2("PIN key feedback", "Respuesta de las teclas del PIN"), L2("Vibration or sound when you press keys on the PIN pad.", "Vibración o sonido al tocar las teclas del PIN.")],[L2("Keep the screen on", "Mantener la pantalla encendida"), L2("Stops this device from going to sleep while the POS is open.", "Evita que este dispositivo se duerma mientras el POS está abierto.")],[L2("Kitchen alert sound and flash", "Alerta de cocina: sonido y destello"), L2("A chime and a screen flash when a new ticket arrives in the Kitchen.", "Un sonido y un destello de pantalla cuando llega un ticket nuevo a la Cocina.")],[L2("Device check", "Revisión del dispositivo"), L2("Shows version, browser and recent errors. Useful when you ask for help.", "Muestra la versión, el navegador y los errores recientes. Sirve cuando pides ayuda.")],[L2("Install the POS as an app", "Instalar el POS como app"), L2("Adds the POS to the home screen so it opens like an app.", "Agrega el POS a la pantalla de inicio para que abra como una app.")],[L2("Tip buttons", "Botones de propina"), L2("The tip percentages shown at payment on this device.", "Los porcentajes de propina que se ven al cobrar en este dispositivo.")],[L2("Quick-cash buttons", "Botones de efectivo rápido"), L2("The dollar buttons for quick cash payments.", "Los botones de dólares para cobrar rápido en efectivo.")],[L2("Start screen after sign-in", "Pantalla de inicio al entrar"), L2("Which screen opens first after someone signs in on this device.", "Qué pantalla abre primero cuando alguien entra en este dispositivo.")],[L2("How new orders start", "Cómo empiezan las órdenes nuevas"), L2("The order type (dine-in, bar, to-go) chosen by default for new orders.", "El tipo de orden (comer aquí, bar, para llevar) que se escoge por defecto en las órdenes nuevas.")],[L2("How payment starts", "Cómo empieza el pago"), L2("The payment method chosen first, such as cash or card.", "El método de pago que sale primero, como efectivo o tarjeta.")],[L2("Waiter mode on this device", "Modo mesero en este dispositivo"), L2("Turns Waiter mode on for this device only.", "Activa el modo Mesero solo en este dispositivo.")],[L2("Simple mode on this device", "Modo simple en este dispositivo"), L2("Turns Simple mode on for this device only.", "Activa el modo Simple solo en este dispositivo.")],[L2("Short tours on this device", "Recorridos cortos en este dispositivo"), L2("Turns the short tours on or off for this device.", "Enciende o apaga los recorridos cortos en este dispositivo.")],[L2("Hide tiles and tabs on this device", "Ocultar mosaicos y pestañas"), L2("Hides Main Menu tiles and tabs you don't use here.", "Oculta los mosaicos y pestañas del Menú principal que no usas aquí.")],[L2("Print on its own", "Imprimir solo"), L2("Prints receipts or kitchen tickets automatically, without tapping Print. Useful for a kiosk or a kitchen printer.", "Imprime recibos o tickets de cocina automáticamente, sin tocar Imprimir. Sirve para un kiosco o una impresora de cocina.")]], bt: [[L2("Print a test receipt", "Imprimir un recibo de prueba"), L2("Prints a sample to check the printer.", "Imprime un ejemplo para probar la impresora.")],[L4("Back to standard", "Volver a lo estándar", "Revenir au standard", "Voltar ao padrão"), L4("Puts the PIN keys, the screen and the kitchen alert back to normal.", "Devuelve las teclas del PIN, la pantalla y la alerta de cocina a lo normal.", "Remet les touches du PIN, l’écran et l’alerte de cuisine comme avant.", "Volta as teclas do PIN, a tela e o alerta da cozinha ao normal.")],[L2("Save options", "Guardar opciones"), L2("Keeps the choices on this device.", "Guarda las opciones en este dispositivo.")],[L2("Back to standard", "Volver a lo estándar"), L2("Resets this tab to the original choices (tap twice).", "Restablece esta pestaña a lo original (tocar dos veces).")]] },
+  { k: "device", p: L2("Options that only change this phone, tablet or computer.", "Opciones que solo cambian este teléfono, tableta o computadora."), it: [[L2("Keep the screen on", "Mantener la pantalla encendida"), L2("Stops this device from going to sleep while the POS is open.", "Evita que este dispositivo se duerma mientras el POS está abierto.")],[L2("Kitchen alert sound and flash", "Alerta de cocina: sonido y destello"), L2("A chime and a screen flash when a new ticket arrives in the Kitchen.", "Un sonido y un destello de pantalla cuando llega un ticket nuevo a la Cocina.")],[L2("Device check", "Revisión del dispositivo"), L2("Shows version, browser and recent errors. Useful when you ask for help.", "Muestra la versión, el navegador y los errores recientes. Sirve cuando pides ayuda.")],[L2("Install the POS as an app", "Instalar el POS como app"), L2("Adds the POS to the home screen so it opens like an app.", "Agrega el POS a la pantalla de inicio para que abra como una app.")],[L2("Tip buttons", "Botones de propina"), L2("The tip percentages shown at payment on this device.", "Los porcentajes de propina que se ven al cobrar en este dispositivo.")],[L2("Quick-cash buttons", "Botones de efectivo rápido"), L2("The dollar buttons for quick cash payments.", "Los botones de dólares para cobrar rápido en efectivo.")],[L2("Start screen after sign-in", "Pantalla de inicio al entrar"), L2("Which screen opens first after someone signs in on this device.", "Qué pantalla abre primero cuando alguien entra en este dispositivo.")],[L2("How new orders start", "Cómo empiezan las órdenes nuevas"), L2("The order type (dine-in, bar, to-go) chosen by default for new orders.", "El tipo de orden (comer aquí, bar, para llevar) que se escoge por defecto en las órdenes nuevas.")],[L2("How payment starts", "Cómo empieza el pago"), L2("The payment method chosen first, such as cash or card.", "El método de pago que sale primero, como efectivo o tarjeta.")],[L2("Waiter mode on this device", "Modo mesero en este dispositivo"), L2("Turns Waiter mode on for this device only.", "Activa el modo Mesero solo en este dispositivo.")],[L2("Simple mode on this device", "Modo simple en este dispositivo"), L2("Turns Simple mode on for this device only.", "Activa el modo Simple solo en este dispositivo.")],[L2("Short tours on this device", "Recorridos cortos en este dispositivo"), L2("Turns the short tours on or off for this device.", "Enciende o apaga los recorridos cortos en este dispositivo.")],[L2("Hide tiles and tabs on this device", "Ocultar mosaicos y pestañas"), L2("Hides Main Menu tiles and tabs you don't use here.", "Oculta los mosaicos y pestañas del Menú principal que no usas aquí.")],[L2("Print on its own", "Imprimir solo"), L2("Prints receipts or kitchen tickets automatically, without tapping Print. Useful for a kiosk or a kitchen printer.", "Imprime recibos o tickets de cocina automáticamente, sin tocar Imprimir. Sirve para un kiosco o una impresora de cocina.")]], bt: [[L2("Print a test receipt", "Imprimir un recibo de prueba"), L2("Prints a sample to check the printer.", "Imprime un ejemplo para probar la impresora.")],[L4("Back to standard", "Volver a lo estándar", "Revenir au standard", "Voltar ao padrão"), L4("Puts the PIN keys, the screen and the kitchen alert back to normal.", "Devuelve las teclas del PIN, la pantalla y la alerta de cocina a lo normal.", "Remet les touches du PIN, l’écran et l’alerte de cuisine comme avant.", "Volta as teclas do PIN, a tela e o alerta da cozinha ao normal.")],[L2("Save options", "Guardar opciones"), L2("Keeps the choices on this device.", "Guarda las opciones en este dispositivo.")],[L2("Back to standard", "Volver a lo estándar"), L2("Resets this tab to the original choices (tap twice).", "Restablece esta pestaña a lo original (tocar dos veces).")]] },
   { k: "shop", p: L2("A checklist to see if the business is ready to open. Only Admins can use it.", "Una lista para ver si el negocio está listo para abrir. Solo los Admin pueden usarla."), it: [[L2("Shop check", "Revisión del negocio"), L2("Checks your setup (menu, staff, receipts and more) and lists what still needs attention.", "Revisa tu configuración (menú, personal, recibos y más) y lista lo que todavía necesita atención.")]], bt: [[L2("Fix", "Arreglar"), L2("Takes you straight to the place where that item can be fixed.", "Te lleva directo al lugar donde se arregla ese punto.")],[L2("Check again", "Revisar otra vez"), L2("Runs the check again after you fix things.", "Vuelve a revisar después de que arregles cosas.")]] },
   { k: "@", p: L2("Settings and actions that live on other screens of the app.", "Ajustes y acciones que están en otras pantallas de la app."), it: [[L2("Your ordering page", "Tu página para ordenar"), L2("On the Main Menu, Madera Pickup opens your page with a pencil on everything you can change: items, prices, what each one has, categories, the message and the days you'll be closed.", "En el Menú principal, Madera Pickup abre tu página con un lápiz en todo lo que puedes cambiar: artículos, precios, qué trae cada uno, categorías, el mensaje y los días que vas a cerrar.")], [L2("Employees, PINs and roles", "Empleados, PIN y roles"), L2("On the Employees screen you add people, set or reset a PIN, choose a role and remove someone.", "En la pantalla Empleados añades personas, pones o reinicias un PIN, eliges un rol y quitas a alguien.")],[L2("Back up now", "Respaldar ahora"), L2("Saves a safe copy of your data that you can bring back later if something goes wrong.", "Guarda una copia segura de tus datos que puedes recuperar después si algo sale mal.")],[L2("Tables and automatic tip", "Mesas y propina automática"), L2("On the Tables screen you set up tables and sections, and an automatic tip for big parties.", "En la pantalla Mesas configuras las mesas y secciones, y una propina automática para grupos grandes.")],[L2("Stock and supplies", "Existencias y suministros"), L2("On the Stock screen you count ingredients, record what arrived or was wasted, and see what to order.", "En la pantalla Existencias cuentas ingredientes, anotas lo que llegó o se desperdició, y ves qué pedir.")],[L2("Time Clock and hours", "Reloj de horas"), L2("Clock in and out, see the hours worked and correct a shift.", "Marca entrada y salida, ve las horas trabajadas y corrige un turno.")],[L2("Cash drawer count", "Conteo de caja"), L2("Open and close the drawer: the starting cash and the count at the end.", "Abre y cierra la caja: el efectivo inicial y el conteo al final.")],[L2("Menu prices and items", "Precios y artículos del menú"), L2("On the Inventory screen you change prices and add or remove menu items.", "En la pantalla Inventario cambias precios y añades o quitas artículos del menú.")],[L2("Reports", "Reportes"), L2("Sales, profit, payroll, tax (IVU) and the nightly close.", "Ventas, ganancias, nómina, impuesto (IVU) y el cierre de la noche.")],[L2("Accountant package", "Paquete del contador"), L2("Files you can download and hand to your accountant, by month, quarter or year.", "Archivos que puedes descargar y entregar a tu contador, por mes, trimestre o año.")],[L2("Owner view", "Vista del dueño"), L2("A phone-friendly summary of today, yesterday and last week, who is working and low stock.", "Un resumen para el teléfono de hoy, ayer y la semana pasada, quién trabaja y el inventario bajo.")]], bt: [] }
 ]; }
@@ -6974,18 +7000,15 @@ function renderCustom() {
   } else {
     h += `<div class="skpanel"><h3 class="dayh" style="margin-top:0">${L2("Movement and sounds", "Movimiento y sonidos")}</h3>
       <label class="ordname"><input type="checkbox" id="fxAnim" ${fx.anim ? "checked" : ""}> Smooth animations</label>
-      <label class="ordname"><input type="checkbox" id="fxSfx" ${fx.sfx ? "checked" : ""}> Sound effects (and a light vibration on phones)</label>
-      <div class="tiplabel">Volume</div><div class="chips pf">${[[1, "Low"], [2, "Medium"], [3, "High"]].map(([v, l]) => `<button type="button" data-fxv="${v}" aria-pressed="${fx.vol === v}">${l}</button>`).join("")}</div>
       <label class="ordname"><input type="checkbox" id="fxSwipe" ${fx.swipe ? "checked" : ""}> Swipe left or right to change pages (touch screens)</label>
-      <div class="confirm"><button type="button" class="ghost" data-fxtest="1">Play sample sounds</button></div>
-      <p class="pinnote">These switches only change this device.</p></div>
+      <p class="pinnote">These switches only change this device.</p>
+      ${sndHTML()}</div>
     ${opSndHTML()}
     <div class="skpanel"><h3 class="dayh" style="margin-top:0">Search shine</h3>
       <label class="ordname"><input type="checkbox" id="fxShine" ${fx.shine ? "checked" : ""}> Letters shine as I type in the search bar</label>
       <p class="pinnote">${L4("Only on this device.", "Solo en este dispositivo.", "Uniquement sur cet appareil.", "Só neste dispositivo.")}</p>
       <div class="tiplabel">Brightness</div><div class="chips pf">${[[1, "Soft"], [2, "Medium"], [3, "Bright"]].map(([v, l]) => `<button type="button" data-fxs="${v}" aria-pressed="${fx.shineLvl === v}">${l}</button>`).join("")}</div>
       <div class="tiplabel">Glow color</div><div class="chips pf">${[["gold", "Gold"], ["green", "Green"], ["blue", "Blue"]].map(([v, l]) => `<button type="button" data-fxc="${v}" aria-pressed="${fx.shineC === v}">${l}</button>`).join("")}</div>
-      <label class="ordname"><input type="checkbox" id="fxKey" ${fx.key ? "checked" : ""}> Soft click for each letter (needs sound effects on)</label>
       <label class="ordname" style="margin-top:8px"><input class="cashin" id="fxTry" type="text" autocomplete="off" aria-label="${L2("Type here to try it", "Escribe aquí para probarlo")}" placeholder="${L2("Type here to try it", "Escribe aquí para probarlo")}"></label>
       <div class="shineprev" id="fxPrev" translate="no"></div></div>`;
   }
@@ -7001,20 +7024,35 @@ function renderCustom() {
 const baseKey = k => String(k || "").replace(/\|#.*$/s, "");
 $("simpleBody").addEventListener("change", e => {
   const t = e.target; if (t.id === "fxAnim") { fx.anim = t.checked; saveFx(); if (fx.anim) toast("Animations on"); }
-  else if (t.id === "fxSfx") { fx.sfx = t.checked; saveFx(); if (fx.sfx) sfx("ok"); }
+  else if (t.id === "fxSfx") { sndSet({ sfx: t.checked }); if (fx.sfx) sfx("ok"); }
+  else if (t.id === "fxPin") { sndSet({ pin: t.checked }); if (t.checked) padFeel(2); }
+  else if (t.id === "fxQuiet") { sndQuiet(t.checked); if (fx.sfx) sfx("ok"); }
   else if (t.id === "fxSwipe") { fx.swipe = t.checked; saveFx(); }
   else if (t.id === "fxShine") { fx.shine = t.checked; saveFx(); fxTryRender(false); renderItems(); renderCats(); }
-  else if (t.id === "fxKey") { fx.key = t.checked; saveFx(); keyClick("a"); }
+  else if (t.id === "fxKey") { sndSet({ key: t.checked }); keyClick("a"); }
 });
-/* Version 8.6 · the sound of the opening: on or off, its volume, and a button that plays the opening again. Only on this device */
+/* the sounds that every device shares, and the switch that silences only this one */
+function sndHTML() {
+  const s = sndCfg(), adm = isAdmin(user), no = adm ? "" : " disabled";
+  return `<div class="sidegrp">${L4("Sounds, the same on every device", "Sonidos, iguales en todos los dispositivos", "Sons, les mêmes sur tous les appareils", "Sons, iguais em todos os dispositivos")}</div>
+      <label class="ordname"><input type="checkbox" id="fxSfx" ${s.sfx ? "checked" : ""}${no}> Sound effects (and a light vibration on phones)</label>
+      <div class="tiplabel">Volume</div><div class="chips pf">${[[1, "Low"], [2, "Medium"], [3, "High"]].map(([v, l]) => `<button type="button" data-fxv="${v}" aria-pressed="${s.vol === v}"${no}>${l}</button>`).join("")}</div>
+      <label class="ordname"><input type="checkbox" id="fxPin" ${s.pin ? "checked" : ""}${no}> ${L4("The PIN keys sound and vibrate", "Las teclas del PIN suenan y vibran", "Les touches du PIN sonnent et vibrent", "As teclas do PIN soam e vibram")}</label>
+      <label class="ordname"><input type="checkbox" id="fxKey" ${s.key ? "checked" : ""}${no}> Soft click for each letter (needs sound effects on)</label>
+      <div class="confirm"><button type="button" class="ghost" data-fxtest="1">Play sample sounds</button></div>
+      <p class="pinnote">${adm ? L4("Change them here once and every phone, tablet and computer sounds the same.", "Cámbialos aquí una vez y todos los teléfonos, tabletas y computadoras suenan igual.", "Changez-les ici une fois : tous les téléphones, tablettes et ordinateurs sonnent pareil.", "Mude aqui uma vez e todos os celulares, tablets e computadores soam igual.") : L4("Only an Admin changes these.", "Solo un Admin cambia estos.", "Seul un Admin peut les modifier.", "Só um Admin muda estes.")}</p>
+      <label class="ordname"><input type="checkbox" id="fxQuiet" ${fx.quiet ? "checked" : ""}> ${L4("Keep only this device quiet", "Dejar callado solo este dispositivo", "Garder seulement cet appareil silencieux", "Deixar só este dispositivo em silêncio")}</label>`;
+}
+/* Version 8.6 · the sound of the opening: on or off, its volume, and a button that plays the opening again */
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const opSndT = () => L4("Opening sound", "Sonido del inicio", "Son de l’ouverture", "Som da abertura");
-const opSndN = () => fx.op && fx.opv > 0 ? fx.opv + "%" : L4("Off", "Apagado", "Coupé", "Desligado");
+const opSndN = v => { const s = sndCfg(); if (v != null) s.opv = v; return s.op && s.opv > 0 ? s.opv + "%" : L4("Off", "Apagado", "Coupé", "Desligado"); };
 function opSndHTML() {
+  const s = sndCfg(), no = isAdmin(user) ? "" : " disabled";
   return `<div class="skpanel" id="opSnd"><h3 class="dayh" style="margin-top:0">${opSndT()}</h3>
-      <label class="ordname"><input type="checkbox" id="fxOp" ${fx.op ? "checked" : ""}> ${L4("Sound while the logo is made, when the app opens", "Sonido mientras se hace el logo, al abrir la app", "Son pendant que le logo se fait, à l’ouverture", "Som enquanto o logo se faz, ao abrir o app")}</label>
-      <div class="volrow${fx.op ? "" : " off"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/></svg><input type="range" id="fxOpv" min="0" max="100" step="5" value="${fx.opv}"${fx.op ? "" : " disabled"} aria-label="${esc(L4("Volume of the opening", "Volumen del inicio", "Volume de l’ouverture", "Volume da abertura"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.2a4 4 0 0 1 0 5.6M18 6.7a7.5 7.5 0 0 1 0 10.6"/></svg><output for="fxOpv" id="fxOpN">${opSndN()}</output></div>
-      ${touchDev() ? `<label class="ordname"><input type="checkbox" id="fxOpb" ${fx.opb ? "checked" : ""}${fx.op ? "" : " disabled"}> ${L4("Also when I come back to the app", "También cuando vuelvo a la app", "Aussi quand je reviens dans l’app", "Também quando volto ao app")}</label>` : ""}
+      <label class="ordname"><input type="checkbox" id="fxOp" ${s.op ? "checked" : ""}${no}> ${L4("Sound while the logo is made, when the app opens", "Sonido mientras se hace el logo, al abrir la app", "Son pendant que le logo se fait, à l’ouverture", "Som enquanto o logo se faz, ao abrir o app")}</label>
+      <div class="volrow${s.op ? "" : " off"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/></svg><input type="range" id="fxOpv" min="0" max="100" step="5" value="${s.opv}"${s.op && !no ? "" : " disabled"} aria-label="${esc(L4("Volume of the opening", "Volumen del inicio", "Volume de l’ouverture", "Volume da abertura"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.2a4 4 0 0 1 0 5.6M18 6.7a7.5 7.5 0 0 1 0 10.6"/></svg><output for="fxOpv" id="fxOpN">${opSndN()}</output></div>
+      ${touchDev() ? `<label class="ordname"><input type="checkbox" id="fxOpb" ${s.opb ? "checked" : ""}${s.op && !no ? "" : " disabled"}> ${L4("Also when I come back to the app", "También cuando vuelvo a la app", "Aussi quand je reviens dans l’app", "Também quando volto ao app")}</label>` : ""}
       <div class="confirm"><button type="button" class="ghost" data-fxop="1">${L4("Play the opening", "Ver y oír el inicio", "Rejouer l’ouverture", "Ver e ouvir a abertura")}</button></div>
       <p class="pinnote">${isIOS ? L4("It comes with your first touch, because Apple keeps every web app quiet until someone touches the screen. Touch once while the logo plays and the sound comes in. Touch again to skip it.", "Sale con tu primer toque, porque Apple deja callada toda app web hasta que alguien toca la pantalla. Toca una vez mientras sale el logo y entra el sonido. Toca otra vez para saltarlo.", "Le son vient avec votre premier toucher, car Apple garde muette toute app web tant que personne ne touche l’écran. Touchez une fois pendant le logo et le son arrive. Touchez encore pour le passer.", "O som vem no seu primeiro toque, porque a Apple deixa mudo todo app web até alguém tocar na tela. Toque uma vez enquanto o logo aparece e o som entra. Toque de novo para pular.") : L4("It plays as soon as the app opens, if this device lets it: an app installed from Chrome or Edge can. If not, it comes with your first touch or click.", "Sale al abrir la app, si este dispositivo lo permite: una app instalada desde Chrome o Edge puede. Si no, sale con tu primer toque o clic.", "Le son se joue dès l’ouverture de l’app, si cet appareil le permet : une app installée depuis Chrome ou Edge peut le faire. Sinon, il vient avec votre premier toucher ou clic.", "Toca assim que o app abre, se este dispositivo deixar: um app instalado pelo Chrome ou Edge pode. Se não, vem no seu primeiro toque ou clique.")}${touchDev() ? " " + L4("When you come back to the app it plays again by itself: a short one, or the whole one after ten minutes away. With an order or a window open, it stays out of the way.", "Cuando vuelves a la app sale otra vez por sí solo: uno corto, o el completo si pasaron diez minutos. Con una orden o una ventana abierta, no interrumpe.", "Quand vous revenez dans l’app, l’ouverture se rejoue toute seule : en version courte, ou en entier après dix minutes d’absence. Avec une commande ou une fenêtre ouverte, elle ne dérange pas.", "Quando você volta ao app, a abertura toca de novo sozinha: uma versão curta, ou a completa depois de dez minutos fora. Com um pedido ou uma janela aberta, ela não atrapalha.") : ""}</p></div>`;
 }
@@ -7046,8 +7084,8 @@ function opReady(ms) {
 }
 /* a taste of the volume: the wood, and P-O-S */
 function opSndTry() { try { const c = fx.op && fx.opv > 0 && audioCtx(); if (!c) return; clearTimeout(opSndTry.h); if (opSndTry.t) opSndTry.t.off(40); const t = opSndTry.t = ixTune(c, fx.opv), a = c.currentTime + .03; t.wood(a); [0, 1, 2].forEach(i => t.up(i, a + .34 + i * .09)); opSndTry.h = setTimeout(() => { t.off(60); opSndTry.t = null; }, 1700); } catch (e) {} }
-$("simpleBody").addEventListener("input", e => { if (e.target.id === "fxOpv") { fx.opv = +e.target.value; const n = $("fxOpN"); if (n) n.textContent = opSndN(); } });
-$("simpleBody").addEventListener("change", e => { const t = e.target; if (t.id === "fxOpv") { fx.opv = +t.value; saveFx(); opSndTry(); } else if (t.id === "fxOp") { fx.op = t.checked; if (fx.op && !fx.opv) fx.opv = 60; saveFx(); renderCustom(); const b = $("fxOp"); if (b) b.focus({ preventScroll: true }); opSndTry(); } else if (t.id === "fxOpb") { fx.opb = t.checked; saveFx(); if (fx.opb) opSndTry(); } });
+$("simpleBody").addEventListener("input", e => { if (e.target.id === "fxOpv") { const n = $("fxOpN"); if (n) n.textContent = opSndN(+e.target.value); } });
+$("simpleBody").addEventListener("change", e => { const t = e.target; if (t.id === "fxOpv") { sndSet({ opv: +t.value }); opSndTry(); } else if (t.id === "fxOp") { sndSet({ op: t.checked, ...(t.checked && !sndCfg().opv ? { opv: 60 } : {}) }); renderCustom(); const b = $("fxOp"); if (b) b.focus({ preventScroll: true }); opSndTry(); } else if (t.id === "fxOpb") { sndSet({ opb: t.checked }); if (t.checked) opSndTry(); } });
 $("simpleBody").addEventListener("click", e => { const b = e.target.closest("[data-fxop]"); if (!b || !window.ixOpening) return; if (fx.op && fx.opv > 0) audioCtx(); if (opSndTry.t) opSndTry.t.off(20); ixOpening(); });
 /* the sample box in Settings: type and see how the letters shine */
 function fxTryRender(grew) {
@@ -7058,10 +7096,10 @@ function fxTryRender(grew) {
 $("simpleBody").addEventListener("input", e => { if (e.target.id === "fxTry") { const v = e.target.value, grew = v.length > (fxTryRender.n || 0); fxTryRender.n = v.length; fxTryRender(grew); keyClick(e.inputType && e.inputType.startsWith("delete") ? "" : (e.data || v.slice(-1))); } });
 $("simpleBody").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.fxv) { fx.vol = +b.dataset.fxv; saveFx(); renderCustom(); sfx("ok"); }
+  if (b.dataset.fxv) { sndSet({ vol: +b.dataset.fxv }); renderCustom(); sfx("ok"); }
   else if (b.dataset.fxs) { fx.shineLvl = +b.dataset.fxs; saveFx(); renderCustom(); fxTryRender(true); }
   else if (b.dataset.fxc) { fx.shineC = b.dataset.fxc; saveFx(); renderCustom(); fxTryRender(true); }
-  else if (b.dataset.fxtest) { if (!fx.sfx) { toast("Turn on sound effects first"); return; } ["tap", "add", "send", "ready", "new", "paid", "no"].forEach((n, i) => setTimeout(() => sfx(n), i * 650)); }
+  else if (b.dataset.fxtest) { if (fx.quiet) { toast(L4("This device is quiet. Turn that off first.", "Este dispositivo está callado. Quita eso primero.", "Cet appareil est silencieux. Désactivez cela d’abord.", "Este dispositivo está em silêncio. Desligue isso primeiro.")); return; } if (!fx.sfx) { toast("Turn on sound effects first"); return; } [0, 1, 2, 3].forEach(i => setTimeout(() => padFeel(i), i * 190)); ["tap", "add", "send", "ready", "new", "paid", "no"].forEach((n, i) => setTimeout(() => sfx(n), 1100 + i * 650)); }
 });
 document.addEventListener("change", e => {
   const t = e.target; if (!t || t.dataset.ln === undefined) return;
@@ -8220,12 +8258,12 @@ const CFG_S = [
   ["atip", ["autoTip"], "Automatic tip", "Propina automática"], ["tip", ["tip"], "Tip-out", "Reparto de propinas"], ["quick", ["quick"], "Top sellers", "Más vendidos"],
   ["lock", ["lock"], "Auto-lock", "Bloqueo automático"], ["comp", ["comp"], "Comps", "Cortesías"], ["paid", ["paid"], "Paid screen", "Pantalla de pagado"],
   ["stk", ["stkAlert"], "Low-stock alerts", "Alertas de inventario bajo"], ["otype", ["otype"], "Order types", "Tipos de orden"], ["wtr", ["wtr"], "Waiter mode", "Modo mesero"], ["smp", ["smp"], "Simple mode", "Modo simple"], ["sal", ["staffAl"], "Staff alerts", "Alertas de personal"], ["goal", ["goal"], "Sales goal", "Meta de ventas"], ["sumx", ["sumx"], "Summary options", "Opciones del resumen"], ["sup", ["sup"], "Supplies and ordering", "Suministros y pedidos"], ["clk", ["clk"], "Time clock rules", "Reglas del reloj"], ["sched", ["sched"], "Schedule", "Horario"], ["qn", ["qn"], "Quick notes", "Notas rápidas"], ["mg", ["mg"], "Required choices", "Opciones obligatorias"], ["qr", ["qr"], "Table QR menu", "Menú por QR en la mesa"], ["own", ["own"], "Owner alerts", "Alertas del dueño"] /*D9S*/];
-const CFG_X = [["cpin", ["custPin"], "Settings lock", "Bloqueo de Ajustes"], ["plen", ["pinLen"], "PIN length", "Largo del PIN"]];          /* logged, but never exported or saved in a mode */
+const CFG_X = [["cpin", ["custPin"], "Settings lock", "Bloqueo de Ajustes"], ["plen", ["pinLen"], "PIN length", "Largo del PIN"], ["snd", ["snd"], "Sounds", "Sonidos"]];          /* logged, but never exported or saved in a mode */
 const inT = k => Object.prototype.hasOwnProperty.call(CFG_T, k);
 const cfgJ = v => JSON.stringify(v);
 const cfgSect = k => CFG_S.concat(CFG_X).find(x => x[1].includes(k));
 const cfgName = id => { const x = CFG_S.concat(CFG_X).find(y => y[0] === id); return x ? L2(x[2], x[3]) : id; };
-const cfgSig = () => { const o = {}; Object.keys(CFG_T).concat("custPin", "pinLen").forEach(k => { o[k] = look && look[k] !== undefined ? cfgJ(look[k]) : ""; }); return o; };
+const cfgSig = () => { const o = {}; Object.keys(CFG_T).concat("custPin", "pinLen", "snd").forEach(k => { o[k] = look && look[k] !== undefined ? cfgJ(look[k]) : ""; }); return o; };
 let cfgBase = cfgSig(), cfgNote = "";
 function logCfg() {                                               /* called by saveLook: writes one entry saying which sections changed (not the values) */
   const now = cfgSig(), ch = Object.keys(now).filter(k => now[k] !== cfgBase[k]), note = cfgNote; cfgBase = now; cfgNote = "";
@@ -8239,7 +8277,7 @@ const saveLook = () => { try { logCfg(); } catch (e) {} writeJSON(LOOKKEY, look)
 
 /* ===== Drop 8 · this device's own options. Saved only on this device, never synced: tip buttons, quick cash, start screen, hidden tiles, defaults, and comfort (text size, tap size, contrast, accent). ===== */
 const DVCKEY = "indexpos-dvc-v1";
-const DVC_DEF = { tips: [10, 15, 18, 20], qc: [5, 10, 20, 50, 100], qcN: 4, start: "home", hide: [], ot: "", pm: "", fz: 0, tp: 0, hc: false, ac: "green", wm: "auto", pk: "off", wl: "auto", er: false, sv: "off", sm: "auto", tr: "auto", ap: "off", ps: "off", pw: 72, hs: 6, pcs: "on", icl: "pic" };
+const DVC_DEF = { tips: [10, 15, 18, 20], qc: [5, 10, 20, 50, 100], qcN: 4, start: "home", hide: [], ot: "", pm: "", fz: 0, tp: 0, hc: false, ac: "green", wm: "auto", wl: "auto", er: false, sv: "off", sm: "auto", tr: "auto", ap: "off", ps: "off", pw: 72, hs: 6, pcs: "on", icl: "pic" };
 const DVC_START = ["home", "pos", "open", "tables", "tabs", "kds"], DVC_PM = ["Cash", "Card", "ATH Móvil"], DVC_AC = ["green", "blue", "teal", "gold", "red", "purple"];
 const DVC_TILES = ["open", "paid", "staff", "inv", "deleted", "cash", "tables", "tabs", "cust", "gift", "kds", "stock", "clock", "reports", "wpickup"];
 function dvcSan(s) {                                              /* anything odd falls back to the standard value */
@@ -8257,7 +8295,6 @@ function dvcSan(s) {                                              /* anything od
   if (typeof s.hc === "boolean") o.hc = s.hc;
   if (DVC_AC.includes(s.ac)) o.ac = s.ac;
   if (["auto", "on", "off"].includes(s.wm)) o.wm = s.wm;
-  if (["off", "buzz", "click"].includes(s.pk)) o.pk = s.pk;
   if (["auto", "on", "off"].includes(s.wl)) o.wl = s.wl;
   if (typeof s.er === "boolean") o.er = s.er;
   if (["off", "flash", "only"].includes(s.sv)) o.sv = s.sv;
@@ -8386,7 +8423,7 @@ function applyDvc() {                                             /* adds this d
   try { applySimple(); } catch (e) {}
 }
 function saveDvc() { try { localStorage.setItem(DVCKEY, JSON.stringify(dvc)); } catch (e) {} applyLook(); try { wlSync(); } catch (e) {} }
-function applyLook() { applyLookBase(); try { applyDvc(); hdFit(); } catch (e) {} }          /* what applyLookBase sets, plus this device's own overrides */
+function applyLook() { applyLookBase(); try { applyDvc(); hdFit(); } catch (e) {} try { sndPull(); } catch (e) {} }          /* what applyLookBase sets, plus this device's own overrides */
 try { applyDvc(); } catch (e) {}
 try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { try { applyLook(); } catch (e) {} }); } catch (e) {}
 /* ===== Drop 10 · every device: the keyboard, taps, and what the screen can show ===== */
@@ -8417,7 +8454,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 9.1", APP_BUILD = "2026-12-30", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 9.1.1", APP_BUILD = "2026-12-31", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const VER_S = window.ixVer = "v" + APP_VER.replace(/^\D+/, ""); { const e = document.getElementById("spVer"); if (e) e.textContent = VER_S; }      /* Version 8.6 · v8.6, in the corner of the opening and at the bottom of the first screens */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
@@ -10779,11 +10816,6 @@ const pinLenOf = id => pinSplit(pinMap[id]).n;
 const newPinLen = () => look && +look.pinLen === 6 ? 6 : 4;
 const adminLens = () => [...new Set(adminsWithPin().map(a => pinLenOf(a.id)))];
 const lensFor = st => { const ls = st ? [pinLenOf(st.id)] : adminLens(); return [Math.max(4, ...ls), ls.length > 1]; };
-function padFeel() {
-  const m = dvc && dvc.pk;
-  if (m === "buzz") { try { if (navigator.vibrate) navigator.vibrate(9); } catch (e) {} }
-  else if (m === "click") { try { sfx("key", 780); } catch (e) {} }
-}
 function makePad(box, onDone) {
   let val = "", busy = false, len = 4, flex = false, hinted = false;
   box.innerHTML = '<div class="dots" aria-hidden="true"></div><div class="padmsg" role="alert"></div><div class="padct sr" role="status" aria-live="polite"></div><div class="keys">' +
@@ -10798,7 +10830,7 @@ function makePad(box, onDone) {
   const submit = () => { if (busy || val.length < 4) return; busy = true; const v = val; setTimeout(() => onDone(v), 120); };
   const enter = () => {
     if (busy || !val.length) return;
-    if (val.length >= 4 && (flex || val.length === len)) { padFeel(); submit(); }
+    if (val.length >= 4 && (flex || val.length === len)) { padFeel(val.length); submit(); }
     else hint(flex ? L2("A PIN has 4 to " + len + " digits", "Un PIN tiene de 4 a " + len + " dígitos") : L2("Enter all " + len + " digits", "Escribe los " + len + " dígitos"));
   };
   const press = k => {
@@ -10806,7 +10838,7 @@ function makePad(box, onDone) {
     if (hinted) { msg.textContent = ""; hinted = false; }
     if (k === "ok") { enter(); return; }
     if (k === "Del") val = val.slice(0, -1); else if (/^\d$/.test(k) && val.length < len) val += k; else return;
-    padFeel(); draw(); if (val.length === len) submit();
+    padFeel(k === "Del" ? val.length : val.length - 1, k); draw(); if (val.length === len) submit();
   };
   box.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) { press(b.dataset.k); if (e.detail > 0) b.blur(); } });
   setLen(4, false);
@@ -11734,7 +11766,7 @@ window.__remote = {
   backups(list) { bkRows = list; if (view === "staff" && !typing()) renderStaff(); },
   get: n => n === "sales" ? sales : opens,
   who: () => user, notice: m => toast(m),
-  linked() { try { warmNo(); } catch (e) {} },   /* 5.1 · the shared counter is reachable again */
+  linked() { try { holdNo(); noPaint(); } catch (e) {} },   /* 5.1 · the shared counter is reachable again */
   now: () => Date.now() - (skewBad() ? skew.off : 0),      /* Version 8.9.3 · the time, corrected when this device's clock is wrong */
   room() { const cut = Date.now() - 30 * 864e5; try { localStorage.setItem(KEY, JSON.stringify(sales.filter(x => x.id >= cut || (window.__isPending && window.__isPending("sales", x.id))))); } catch (e) {} },      /* the small storage is full and something has to be saved: only the last 30 days stay in it */
   patch(list, out) {                                        /* Version 8.9.3 · only the paid orders that changed, or that were deleted for good */
@@ -11744,7 +11776,7 @@ window.__remote = {
     if (add.size) sales = [...sales, ...add.values()].sort((a, b) => a.id - b.id);
     if (ch) { salesGen++; cacheSoon(KEY); refreshSoon(); }
   },
-  counter(c) { shared = { day: c.day || "", n: c.n || 0 }; if (view === "pos" && !editingNo && !heldOk()) $("ordNo").textContent = "#" + peekNo(); },
+  counter(c, far) { noCounter(c, far); },
   put(name, id, obj) {
     const arr = name === "sales" ? sales : opens, i = arr.findIndex(x => String(x.id) === String(id));
     if (obj) { obj = recFix(obj); if (!obj) return; if (i >= 0) arr[i] = obj; else { arr.push(obj); arr.sort((a, b) => a.id - b.id); } } else if (i >= 0) arr.splice(i, 1);
@@ -12153,8 +12185,6 @@ function devTabHTML() {
   const sel = (id, lbl, opts, cur) => `<div class="fld"><label for="${id}">${lbl}</label><select id="${id}">${opts.map(([v, l]) => `<option value="${esc(String(v))}"${String(v) === String(cur) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`;
   let h = `<div class="skpanel"><b>${L4("Screen and printing", "Pantalla e impresión", "Écran et impression sur cet appareil", "Tela e impressão neste dispositivo")}</b>
     <p class="pinnote">${L4("Saved only on this device. Anyone can change them. The size of the text, the contrast and the accent color are in Personalization.", "Se guardan solo en este dispositivo. Cualquiera puede cambiarlos. El tamaño del texto, el contraste y el color de acento están en Personalización.", "Enregistrés seulement sur cet appareil. Tout le monde peut les changer. La taille du texte, le contraste et la couleur d’accent sont dans Personnalisation.", "Salvos só neste dispositivo. Qualquer pessoa pode mudar. O tamanho do texto, o contraste e a cor de destaque estão em Personalização.")}</p>
-    <div class="sidegrp">${L2("Feedback when you press a PIN key", "Respuesta al presionar una tecla del PIN")}</div>${chips("pk", [["off", L2("Off", "Apagado")], ["buzz", L2("Vibrate", "Vibrar")], ["click", L2("Click", "Clic")]], c.pk)}
-    <p class="pinnote">${navigator.vibrate ? L2("Vibrate is a short buzz on each key. Click is a soft sound (it follows the sounds in Personalization).", "Vibrar es un zumbido corto en cada tecla. Clic es un sonido suave (sigue los sonidos de Personalización).") : L2("This device cannot vibrate from a web page (iPhone and iPad cannot), so use Click. It is a soft sound and follows the sounds in Personalization.", "Este dispositivo no puede vibrar desde una página web (el iPhone y el iPad no pueden), así que usa Clic. Es un sonido suave y sigue los sonidos de Personalización.")}</p>
     <div class="sidegrp">${L2("Keep the screen on", "Mantener la pantalla encendida")}</div>${chips("wl", [["auto", L2("Kitchen screen only", "Solo en Cocina")], ["on", L2("Always", "Siempre")], ["off", L2("Never", "Nunca")]], c.wl)}
     <div class="sidegrp">${L2("Print by itself", "Imprimir por sí solo")}</div>${chips("ap", [["off", L2("Off", "Apagado")], ["rcpt", L2("Receipt after payment", "Recibo al pagar")], ["kit", L2("Kitchen ticket after Send", "Ticket de cocina al enviar")], ["both", L2("Both", "Ambos")]], c.ap)}
      <p class="pinnote">${L2("The print window opens by itself each time. To print with no window at all, start Chrome with --kiosk-printing on the computer that has the printer. Training mode never prints.", "La ventana de impresión se abre sola cada vez. Para imprimir sin ventana, inicia Chrome con --kiosk-printing en la computadora que tiene la impresora. El modo de práctica nunca imprime.")}</p>
@@ -12194,7 +12224,6 @@ document.addEventListener("click", e => {
   const redraw = () => { try { applySimple(); renderOrder(); renderTabs(); applyHome(); } catch (er) {} if (isCt(view)) renderCustom(); };
   if (g === "fz" || g === "tp") { dvc[g] = +v; saveDvc(); redraw(); return; }
   if (g === "hc") { dvc.hc = v === "1"; saveDvc(); redraw(); return; }
-  if (g === "pk") { if (["off", "buzz", "click"].includes(v)) { dvc.pk = v; saveDvc(); redraw(); padFeel(); } return; }
   if (g === "wl") { if (["auto", "on", "off"].includes(v)) { dvc.wl = v; saveDvc(); redraw(); } return; }
   if (g === "er") { dvc.er = v === "1"; saveDvc(); redraw(); return; }
   if (g === "ap") { if (["off", "rcpt", "kit", "both"].includes(v)) { dvc.ap = v; saveDvc(); redraw(); } return; }
@@ -12205,11 +12234,11 @@ document.addEventListener("click", e => {
   if (g === "sv") { if (["off", "flash", "only"].includes(v)) { dvc.sv = v; saveDvc(); redraw(); if (v !== "off") vFlash("new"); } return; }
   if (g === "ac") { if (DVC_AC.includes(v)) { dvc.ac = v; saveDvc(); redraw(); } return; }
   if (g === "looks0") { dvc.fz = 0; dvc.tp = 0; dvc.er = false; saveDvc(); redraw(); toast(L4("The size is back to normal", "El tamaño volvió a lo normal", "La taille est revenue à la normale", "O tamanho voltou ao normal")); return; }
-  if (g === "comfort0") { dvc.pk = "off"; dvc.wl = "auto"; dvc.sv = "off"; saveDvc(); redraw(); toast(L2("Comfort is back to standard", "La comodidad volvió a lo estándar")); return; }
+  if (g === "comfort0") { dvc.wl = "auto"; dvc.sv = "off"; saveDvc(); redraw(); toast(L2("Comfort is back to standard", "La comodidad volvió a lo estándar")); return; }
   if (!isAdmin(user)) return;
   if (g === "std") {
     if (!dvStd) { dvStd = true; setTimeout(() => { if (dvStd) { dvStd = false; if (isCt(view)) renderCustom(); } }, 4000); renderCustom(); return; }
-    dvStd = false; dvc = dvcSan({ fz: dvc.fz, tp: dvc.tp, hc: dvc.hc, ac: dvc.ac, pk: dvc.pk, wl: dvc.wl, er: dvc.er, sv: dvc.sv, ps: dvc.ps, pw: dvc.pw }); if (!dvc.pm) method = "Cash"; saveDvc(); redraw(); toast(L2("This device is back to the standard options", "Este dispositivo volvió a las opciones estándar")); return;
+    dvStd = false; dvc = dvcSan({ fz: dvc.fz, tp: dvc.tp, hc: dvc.hc, ac: dvc.ac, wl: dvc.wl, er: dvc.er, sv: dvc.sv, ps: dvc.ps, pw: dvc.pw }); if (!dvc.pm) method = "Cash"; saveDvc(); redraw(); toast(L2("This device is back to the standard options", "Este dispositivo volvió a las opciones estándar")); return;
   }
   if (g === "save") {
     const tips = dvList($("dvTips").value, 1, 100, 5), qc = dvList($("dvQc").value, 1, 1000, 6);
@@ -12224,13 +12253,13 @@ document.addEventListener("click", e => {
 const dspPick = d => ({ reg: d.reg, ord: d.ord, sort: d.sort, dir: d.dir, qk: d.qk, ks: d.ks });
 function dspSan(s) { s = s && typeof s === "object" && !Array.isArray(s) ? s : {}; const o = { reg: "both", ord: "tabs", sort: "placed", dir: "new", qk: true, ks: true };
   if (["both", "cats", "items"].includes(s.reg)) o.reg = s.reg; if (["tabs", "none"].includes(s.ord)) o.ord = s.ord; if (["placed", "fulfil"].includes(s.sort)) o.sort = s.sort; if (["new", "old"].includes(s.dir)) o.dir = s.dir; if (typeof s.qk === "boolean") o.qk = s.qk; if (typeof s.ks === "boolean") o.ks = s.ks; return o; }
-function fxSan(s) { s = s && typeof s === "object" && !Array.isArray(s) ? s : {}; const o = { anim: true, sfx: true, vol: 2, shine: true, shineLvl: 2, shineC: "gold", key: true, swipe: true, op: true, opv: 60, opb: true };
-  ["anim", "sfx", "shine", "key", "swipe"].forEach(k => { if (typeof s[k] === "boolean") o[k] = s[k]; }); if ([1, 2, 3].includes(s.vol)) o.vol = s.vol; if ([1, 2, 3].includes(s.shineLvl)) o.shineLvl = s.shineLvl; if (Object.prototype.hasOwnProperty.call(SHC, s.shineC)) o.shineC = s.shineC; if (typeof s.op === "boolean") o.op = s.op; if (typeof s.opb === "boolean") o.opb = s.opb; if (Number.isInteger(s.opv) && s.opv >= 0 && s.opv <= 100) o.opv = s.opv; return o; }
+function fxSan(s) { s = s && typeof s === "object" && !Array.isArray(s) ? s : {}; const o = { anim: true, sfx: true, vol: 2, shine: true, shineLvl: 2, shineC: "gold", key: true, swipe: true, op: true, opv: 60, opb: true, pin: true, quiet: false };
+  ["anim", "sfx", "shine", "key", "swipe", "pin", "quiet"].forEach(k => { if (typeof s[k] === "boolean") o[k] = s[k]; }); if ([1, 2, 3].includes(s.vol)) o.vol = s.vol; if ([1, 2, 3].includes(s.shineLvl)) o.shineLvl = s.shineLvl; if (Object.prototype.hasOwnProperty.call(SHC, s.shineC)) o.shineC = s.shineC; if (typeof s.op === "boolean") o.op = s.op; if (typeof s.opb === "boolean") o.opb = s.opb; if (Number.isInteger(s.opv) && s.opv >= 0 && s.opv <= 100) o.opv = s.opv; return o; }
 const devNow = () => ({ dvc: cfgClone(dvc), dsp: dspPick(dsp), fx: cfgClone(fx) });
 function devClean(d) { if (!d || typeof d !== "object" || Array.isArray(d)) return null; const o = {}; if (d.dvc && typeof d.dvc === "object") o.dvc = dvcSan(d.dvc); if (d.dsp && typeof d.dsp === "object") o.dsp = dspSan(d.dsp); if (d.fx && typeof d.fx === "object") o.fx = fxSan(d.fx); return Object.keys(o).length ? o : null; }
 const devAfter = d => ({ dvc: d.dvc || dvc, dsp: d.dsp || dspPick(dsp), fx: d.fx || fx });
 function devPut(d) {
-  if (d.dvc) dvc = dvcSan(d.dvc); if (d.dsp) Object.assign(dsp, dspSan(d.dsp)); if (d.fx) Object.assign(fx, fxSan(d.fx));
+  if (d.dvc) dvc = dvcSan(d.dvc); if (d.dsp) Object.assign(dsp, dspSan(d.dsp)); if (d.fx) { Object.assign(fx, fxSan(d.fx)); sndPull(); }
   if (dvc.pm) method = dvc.pm; saveDsp(); saveFx(); saveDvc();
   try { renderOrder(); renderTabs(); applyHome(); renderItems(); } catch (er) {}
 }
@@ -12321,8 +12350,7 @@ function doSplit(lbl) {
   const byStation = {};
   moved.forEach(l => { const f = Math.max(0, Math.min(l.qty, (fired[l.key] || 0) - (keepQ[l.key] || 0))); if (f > 0) { const st = stationOf(l.key); (byStation[st] = byStation[st] || []).push({ key: l.key, name: l.name, size: l.size || "", sides: l.sides || [], qty: f }); } });
   const tix = Object.keys(byStation).map((st, i) => ({ id: Date.now() * 100 + i, n: 0, st, at: Date.now(), by: user, s: "served", sat: Date.now(), moved: true, items: byStation[st] }));
-  let no = poolTake(); if (!no) no = seq() + 1;
-  const last = readJSON(SKEY, {}); writeJSON(SKEY, { day: today(), n: Math.max(no, last.day === today() ? last.n || 0 : 0) });
+  const no = nextNo();
   const negTix = Object.keys(byStation).map((st, i) => ({ id: Date.now() * 100 + 50 + i, n: 0, st, at: Date.now(), by: user, s: "served", sat: Date.now(), moved: true, items: byStation[st].map(x => ({ ...x, qty: -x.qty })) }));
   if (negTix.length) cur.tix = tixOf(cur).concat(negTix);   /* the moved items are no longer "already sent" on this check */
   opens.push({ id: evId(), no, label: ((cur.label || "") + " " + (lbl || "split")).trim().slice(0, 40), day: today(), user: cur.user, edits: user !== cur.user ? [user] : [], lines: moved, ts: Date.now(), ...(cur.table ? { table: cur.table } : {}), ...(tix.length ? { tix } : {}) });
@@ -13803,6 +13831,7 @@ const FS_IDX = [          /* [where, title, título, more words (both languages,
   ["feel", "Opening sound", "Sonido del inicio", "startup start logo intro volume sound sonido volumen inicio entrada", "Opening sound", "Sonido del inicio"],
   ["feel", "Smooth animations", "Animaciones suaves", "animation motion transitions slow fast swipe pages animacion transicion deslizar paginas", "Movement and sounds", "Movimiento y sonidos"],
   ["feel", "Sound effects and vibration", "Efectos de sonido y vibración", "sound volume beep click sonido volumen vibracion", "Movement and sounds", "Movimiento y sonidos"],
+  ["feel", "Sound of the PIN keys", "Sonido de las teclas del PIN", "vibrate click buzz haptic vibrar clic sonido", "Movement and sounds", "Movimiento y sonidos"],
   ["feel", "Search shine", "Brillo de la búsqueda", "glow highlight letters typing brillo resaltar letras buscar", "Search shine", "Brillo de la búsqueda"],
   ["look", "Colors", "Colores", "background theme dark light invert black white contrast buttons fondo tema oscuro claro invertir blanco negro contraste botones", "Colors", "Colores"],
   ["font", "Letters", "Letra", "font typeface text style readable fuente tipo estilo legible", "Letters", "Letra"],
@@ -13871,7 +13900,6 @@ const FS_IDX = [          /* [where, title, título, more words (both languages,
   ["font", "Tap size", "Tamaño al tocar", "buttons fields bigger touch botones campos grande", "Tap size (buttons and fields)", "Tamaño al tocar (botones y campos)"],
   ["look", "Contrast", "Contraste", "high contrast dark light contraste alto", "Contrast", "Contraste"],
   ["look", "Accent color", "Color de acento", "color green blue purple red gold verde azul rojo morado", "Accent color", "Color de acento"],
-  ["device", "PIN key feedback", "Respuesta de las teclas del PIN", "vibrate click buzz haptic vibrar clic sonido", "Feedback when you press a PIN key", "Respuesta al presionar una tecla del PIN"],
   ["device", "Keep the screen on", "Mantener la pantalla encendida", "sleep awake screen timeout dormir pantalla apagar", "Keep the screen on", "Mantener la pantalla encendida"],
   ["font", "Easy read", "Lectura fácil", "dyslexia spacing lectura espaciado", "Easy read", "Lectura fácil"],
   ["device", "Kitchen alert sound and flash", "Alerta de cocina: sonido y destello", "kitchen chime flash new ticket cocina sonido destello", "Kitchen alert on this device", "Alerta de cocina en este dispositivo"],
@@ -14085,6 +14113,8 @@ const FX = [
   ["feel~#fxOpb", "", "Hear the startup sound every time I come back to the app", "Oír el sonido del inicio cada vez que vuelvo a la app", "Entendre le son du démarrage à chaque retour dans l’app", "Ouvir o som da abertura cada vez que volto ao app", "opening open always again reopen return abrir siempre otra vez ouvrir toujours abrir sempre"],
   ["feel~#fxOpv", "", "Change the volume of the opening", "Cambiar el volumen del inicio", "Changer le volume de l’ouverture", "Mudar o volume da abertura", "startup start launch logo intro animation splash"],
   ["feel~#fxSfx", "", "Turn the sounds on or off", "Poner o quitar los sonidos", "Activer ou couper les sons", "Ligar ou desligar os sons", "mute silence beep effects annoying molesta click vibration vibrar vibracion"],
+  ["feel~#fxPin", "", "Make the PIN keys sound and vibrate", "Que las teclas del PIN suenen y vibren", "Faire sonner et vibrer les touches du PIN", "Fazer as teclas do PIN soarem e vibrarem", "haptic buzz click code clave"],
+  ["feel~#fxQuiet", "", "Keep only this device quiet", "Dejar callado solo este dispositivo", "Garder seulement cet appareil silencieux", "Deixar só este dispositivo em silêncio", "mute silent silence silencio mudo"],
   ["feel~[data-fxv]", "", "Change the volume of the sounds", "Cambiar el volumen de los sonidos", "Changer le volume des sons", "Mudar o volume dos sons", "louder quieter loud high low"],
   ["feel~#fxAnim", "", "Turn the animations on or off", "Poner o quitar las animaciones", "Activer ou couper les animations", "Ligar ou desligar as animações", "movement motion moving slow lag battery movimiento lento bateria mouvement movimento"],
   ["feel~#fxSwipe", "", "Swipe to change pages", "Deslizar para cambiar de página", "Balayer pour changer de page", "Deslizar para trocar de página", "finger gesture dedo gesto slide"],
@@ -14159,7 +14189,6 @@ const FX = [
   ["device=Start screen after sign-in", "", "Choose which screen opens first", "Escoger qué pantalla abre primero", "Choisir l’écran qui s’ouvre en premier", "Escolher qual tela abre primeiro", "start inicio after sign in entrar"],
   ["device=How payment starts", "", "Choose how payments start: cash or card", "Escoger cómo empieza el pago: efectivo o tarjeta", "Choisir comment commence le paiement", "Escolher como começa o pagamento", "default athmovil"],
   ["device=Device check", "", "Check this device: version, internet, errors", "Revisar este dispositivo: versión, internet, errores", "Vérifier cet appareil : version, Internet, erreurs", "Verificar este dispositivo: versão, internet, erros", "problem not working broken no funciona dañado frozen slow stuck lento trabado offline connection wifi conexion"],
-  ["device=PIN key feedback", "", "Make the PIN keys vibrate or click", "Que las teclas del PIN vibren o suenen", "Faire vibrer ou sonner les touches du PIN", "Fazer as teclas do PIN vibrarem ou soarem", "haptic"],
   ["device=Hide tiles and tabs on this device", "", "Hide screens on this device", "Esconder pantallas en este dispositivo", "Masquer des écrans sur cet appareil", "Ocultar telas neste dispositivo", "tabs tiles"],
   ["lang=Language", "", "Change the language", "Cambiar el idioma", "Changer la langue", "Mudar o idioma", "english spanish french portuguese espanol ingles frances portugues translate traducir"],
   ["@staff~[data-sact=\"add\"]", "adduser", "Add an employee", "Añadir un empleado", "Ajouter un employé", "Adicionar um funcionário", "hire contratar embaucher invite invitar manager gerente"],
@@ -15753,6 +15782,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 9.1.1 · The number of an order no longer changes while you make it, and the numbers go one after the other on all your devices. The sounds are the same on every phone, tablet and computer: an Admin changes them once in Personalization, Sounds. The PIN keys sound everywhere too. With a discount, the Register shows the subtotal before it, so the column adds up. Refunding something that was a comp no longer gives money back for it.", "Versión 9.1.1 · El número de una orden ya no cambia mientras la haces, y los números van uno detrás del otro en todos tus dispositivos. Los sonidos son iguales en todos los teléfonos, tabletas y computadoras: un Admin los cambia una vez en Personalización, Sonidos. Las teclas del PIN también suenan en todos. Con un descuento, el Registro muestra el subtotal antes de quitarlo, para que la cuenta cuadre. Reembolsar algo que fue cortesía ya no devuelve dinero por eso."),
     L2("Version 9.1 · Long lists and searches are much faster. What you delete can come back with Undo. If one order is charged on two devices, an Admin is told. A strange amount is asked before it counts. Empty screens say what to do, and errors speak plainly.", "Versión 9.1 · Las listas largas y las búsquedas son mucho más rápidas. Lo que borras puede volver con Deshacer. Si una orden se cobra en dos dispositivos, se le avisa a un Admin. Una cantidad rara se pregunta antes de contar. Las pantallas vacías dicen qué hacer, y los errores hablan claro."),
     L2("Version 9 · Your own profile. Tap your name on the Main Menu, type your PIN, and change your name, your photo, your phone or your PIN. Your photo shows on “Who is working?”. Everything also changes softly now: from one screen to another, the language, without a jump, and the logo at the start, which waits until the app is ready.", "Versión 9 · Tu propio perfil. Toca tu nombre en el Menú Principal, escribe tu PIN y cambia tu nombre, tu foto, tu teléfono o tu PIN. Tu foto sale en “¿Quién está trabajando?”. Además, ahora todo cambia con suavidad: de una pantalla a otra, el idioma, sin saltos, y el logo del inicio, que espera a que la app esté lista."),
     L2("Version 8.9.4 · On an iPhone, your first touch no longer skips the opening. The sound comes in and the logo goes on to the end. Touch again to skip it. Where the device lets the app sound by itself, like an Android, nothing changes.", "Versión 8.9.4 · En un iPhone, tu primer toque ya no salta el inicio. Entra el sonido y el logo sigue hasta el final. Toca otra vez para saltarlo. Donde el dispositivo deja sonar la app sola, como en un Android, nada cambia."),
@@ -16029,7 +16059,8 @@ async function pkAccept(id, mins) {
   if (!user) { toast(L2("Sign in first", "Entra primero")); return; }
   if (opens.some(o => o.pk && o.pk.id === id)) { toast(L2("This online order is already open", "Esta orden en línea ya está abierta")); return; }
   const b = pkBuild(d); if (!b.lines.length) { toast(L2("Nothing in this order can be made now. Decline it.", "Nada de esta orden se puede hacer ahora. Recházala.")); return; }
-  const no = nextNo(), eta = Math.max(Date.now() + mins * 6e4, typeof d.when === "number" ? d.when : 0);
+  pkBusy.add(id); let no = 0; try { no = await freshNo(); } finally { pkBusy.delete(id); }
+  const eta = Math.max(Date.now() + mins * 6e4, typeof d.when === "number" ? d.when : 0);
   const ok = await pkSet(id, { status: "acc", no, eta, tot: b.tot, miss: b.miss.slice(0, 40), accAt: Date.now(), by: String(user).slice(0, 40) });
   if (!ok) return;
   const label = (L2("ONLINE", "EN LÍNEA") + " · " + pkCode(id) + (typeof d.when === "number" ? " · " + pkClock(d.when) : "") + " · " + d.name).slice(0, 60);
@@ -17046,7 +17077,7 @@ function listenAll() {
   stopSales = null; on(T.doc(T.db, "meta", "gone"), goneIn); watchSales(); watch("opens");
   METAS.forEach(watchMeta);
   on(T.doc(T.db, "meta", "lock"), s => { if (s.metadata.fromCache && !s.metadata.hasPendingWrites) return; if (lockQ) return; R.lock(s.exists() ? !!s.data().locked : false); });
-  on(T.doc(T.db, "meta", "counter"), s => { if (s.exists()) R.counter(s.data()); });
+  on(T.doc(T.db, "meta", "counter"), s => R.counter(s.exists() ? s.data() : {}, !!s.metadata.fromCache), null, true);      /* true: it also says when the connection goes and comes back */
   on(T.collection(T.db, "pins"), s => {
     if (s.metadata.fromCache && !s.metadata.hasPendingWrites) return;
     const m = {}; s.docs.forEach(d => { m[d.id] = d.data().h; });
@@ -17117,16 +17148,15 @@ function startSync() {
   window.__pk = (window.__ix && window.__ix.demo) ? null : { pubH: null, set: (id, patch) => T.updateDoc(T.doc(T.db, "pickup", String(id)), patch), pub: d => T.setDoc(T.doc(T.db, "pub", "menu"), { ...d, at: T.serverTimestamp() }), del: id => T.deleteDoc(T.doc(T.db, "pickup", String(id))), old: () => T.getDocs(T.query(T.collection(T.db, "pickup"), T.where("clr", ">", 0), T.limit(60))).then(s => s.docs.map(d => { const x = d.data(); return { ...x, id: d.id, at: x.at && x.at.toMillis ? x.at.toMillis() : 0 }; })) };   /* Version 6.6 · old: cleared orders to tidy up */   /* Version 6.5 · del: Clear finished orders */ /* Version 6.3 · error report: each device's recent errors, kept in meta/err_<device> */ window.__errUp = (window.__ix && window.__ix.demo) ? null : { put: (id, d) => T.setDoc(T.doc(T.db, "meta", id), d), del: id => T.deleteDoc(T.doc(T.db, "meta", id)), all: () => new Promise(res => { let last = null, done = false, un = null; const fin = v => { if (done) return; done = true; setTimeout(() => { try { un && un(); } catch (e) {} }, 0); res(v); }; un = T.onSnapshot(T.query(T.collection(T.db, "meta"), T.where("kind", "==", "errlog")), { includeMetadataChanges: true }, s => { last = s.docs.map(d => ({ id: d.id, ...d.data() })); if (!s.metadata.fromCache) fin(last); }, () => fin(last)); if (done) { try { un(); } catch (e) {} } setTimeout(() => fin(last), 8000); }) };   /* Version 6 · Madera Pickup: online orders for every business (never for the practice business) */
   link = true; SI.on = true; SI.broken = false; clearTimeout(relT); relT = 0; relMs = 4000;
   listenAll();
-  /* Next order number for today, plus "extra" spare numbers reserved for this device. The counter never goes below the highest number this device has seen (floor). */
-  window.__nextNo = async (day, floor, extra = 0) => {
-    extra = Math.max(0, Math.min(extra | 0, 10));
+  /* Next order number for today. The counter never goes below the highest number this device has seen (floor). slot: this device doesn't have its place yet, the one for the numbers it uses without internet (k) */
+  window.__nextNo = async (day, floor, slot) => {
     for (let i = 0; ; i++) {
       try {
         return await tmo(T.runTransaction(T.db, async tx => {
           const ref = T.doc(T.db, "meta", "counter"), s = await tx.get(ref), c = s.exists() ? s.data() : {};
-          const n = Math.max(c.day === day ? (c.n || 0) : 0, floor || 0) + 1;
-          tx.set(ref, { day, n: n + extra, version: (c.version || 0) + 1, updatedAt: Date.now() });
-          return { n, spare: Array.from({ length: extra }, (_, k) => n + 1 + k) };
+          const n = Math.max(c.day === day ? (c.n || 0) : 0, floor || 0) + 1, k = slot ? (+c.k || 0) % 39 + 1 : 0;
+          tx.set(ref, { day, n, version: (c.version || 0) + 1, updatedAt: Date.now(), ...(k || c.k ? { k: k || c.k } : {}) });
+          return { n, ...(k ? { k } : {}) };
         }), 15000);
       } catch (e) {
         if (i >= 3 || !(e && (e.code === "aborted" || e.code === "failed-precondition"))) throw e;

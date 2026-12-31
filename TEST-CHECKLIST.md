@@ -37,7 +37,7 @@ Plain steps. Do these once before opening to real customers, and again after big
 - [ ] In **Settings**, write "color changing" in the box at the top. It asks **Did you mean: Change the background color**. Tap it.
 - [ ] Tap the circle of the background, move the color and tap **Cancel**: nothing changed. Try again with **Done**: it is saved.
 - [ ] At the bottom of the Main Menu, tap **Account** and type the password of the account. It shows its data. Nobody else can open it without that password.
-- [ ] The version, like **v9.1**, is at the bottom of the Main Menu. Tap it to see what is new.
+- [ ] The version, like **v9.1.1**, is at the bottom of the Main Menu. Tap it to see what is new.
 
 ## F. Version 8.7 (3 minutes)
 - [ ] In the Register, the items with a photo have its main color: a gold label, a gold button. **Display** (top right) has **Color of each item** to go back to the one of the category.
@@ -104,6 +104,12 @@ The tests check most of these by themselves (`tests/v89.test.mjs`). With your ow
 - [ ] In **Transactions**, write part of a name without its accent. It finds it.
 - [ ] Open an empty screen, like **Bar tabs** or **Gift cards**. It says what it is for and what to tap.
 - [ ] In **Settings > This device > Alerts**, "If something stops working" is still on, for whoever runs the apps.
+
+## O. Version 9.1.1 (3 minutes)
+- [ ] On the **Register**, look at the number of the order and add an item. The number stays the same until you charge it, and the next order has the next number.
+- [ ] Do the same on two devices at once: they never show the same number once both orders have an item.
+- [ ] Sign out and type your PIN on a phone, on a tablet and on a computer: the keys sound on all of them.
+- [ ] In **Personalization**, **Sounds**, change the volume on one device: the others change too. Tick **Keep only this device quiet**: only that one goes silent.
 
 ## If anything fails
 Write down what you tapped and what you saw, take a photo of the screen, and send it to Claude. Do not guess or retry in the middle of a rush.
