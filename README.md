@@ -4,7 +4,7 @@
 
 An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**. It runs in any modern browser, installs like an app on phones, tablets and laptops, keeps working when the internet drops, and speaks English, Spanish, French and Portuguese. It comes with **Madera Pickup**, a page where a business's customers order ahead from their phones.
 
-**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 9 (2026-12-29) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
+**Live app:** https://maderapos.pages.dev &nbsp;·&nbsp; **Version:** 9.1 (2026-12-30) &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; **Built in:** Guayanilla, Puerto Rico
 
 > Try it without an account: open the live app and tap **"Try it on this device first"**. The practice business never leaves your device.
 
@@ -28,7 +28,8 @@ An open-source **point-of-sale web app for bars and restaurants in Puerto Rico**
 - **Multi-business:** many businesses on one install, kept apart by database security rules. Staff join with single-use invite codes.
 - **Sign-in:** Google or email and password, with email confirmation and password reset. A device can keep several accounts and open each one with one tap. People can delete their own account.
 - **Four languages:** English, Spanish, French and Portuguese, at any time.
-- **Error report:** what failed on any device or on a customer's phone, inside Help.
+- **Error report:** what failed on any device or on a customer's phone, inside Help. The first time that something fails, whoever runs the apps gets an alert.
+- **Mistakes can be undone:** what is deleted comes back with one tap, a strange amount is asked before it counts, and an order charged on two devices is noticed.
 
 ## How it works
 
@@ -49,6 +50,7 @@ The Firebase settings in `config.js` are **not secrets**. They identify a projec
 | --- | --- |
 | `index.html` | Madera POS, the whole application |
 | `pickup.html`, `pickup-sw.js`, `pickup.webmanifest`, `pickup-*` | Madera Pickup, the customers' ordering page (`/order/<business>`) |
+| `zxing.min.js` | Reads the barcode of an ID on the ordering page (ZXing, Apache 2.0). It loads only when a business sells alcohol online |
 | `lang-frpt.json` | French and Portuguese, loaded only when used |
 | `show.js` | The slides that play by themselves on someone's first visit, and from the button at the bottom of the first page. Only that page loads it |
 | `config.js` | The one file you edit to run your own copy (Firebase project, who runs it, contact email) |

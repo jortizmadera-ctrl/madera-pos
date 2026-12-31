@@ -92,6 +92,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Madera POS">
 <meta name="theme-color" content="#eceee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111510" media="(prefers-color-scheme: dark)">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0;font:14px system-ui,sans-serif} img{max-width:100%} [hidden]{display:none!important}
+/* Version 9.1 · no empty screens, and lists page by page */
+#askB [data-dupok] { width: 100%; min-height: 48px; margin: 4px 0 12px; } .dupl { margin: 0 0 8px !important; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); }
+.empty.noneb { display: grid; justify-items: center; align-content: center; gap: 6px; padding: clamp(26px, 9vh, 96px) 16px 28px; max-width: 430px; margin: 0 auto; text-align: center; color: var(--muted); } .skpanel > .empty.noneb { padding: 18px 8px 10px; }
+.noneb .nb-i { width: 104px; height: 104px; margin-bottom: 10px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 44px; line-height: 1; } .noneb > b { color: var(--fg); font-size: calc(19px * var(--fz, 1)); line-height: 1.25; text-wrap: balance; } .noneb > p { margin: 0; line-height: 1.45; text-wrap: pretty; } .noneb > button { margin-top: 14px; min-height: 48px; padding-inline: 22px; }
+.morerow { display: flex; justify-content: center; padding: 14px 0 6px; } .morerow button { min-height: 44px; } .morerow small { color: var(--muted); font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) { html:not(.noanim) .noneb .nb-i { animation: nbIn .42s cubic-bezier(.2,.9,.25,1.25) both; } html:not(.noanim) .noneb .nb-i > i { animation: nbTilt .9s .3s ease-in-out both; } } @keyframes nbIn { from { opacity: 0; transform: scale(.6); } } @keyframes nbTilt { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 60% { transform: rotate(9deg); } }
 /* Drop 23 · online orders (TBT Pickup) */
 .pkpill { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; min-height: 48px; border-radius: 999px; border: 1px solid var(--accent); background: var(--panel); color: var(--fg); font: inherit; font-weight: 700; box-shadow: 0 6px 22px rgba(0,0,0,.22); cursor: pointer; }
 .pkpill .pkn { min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); display: inline-grid; place-items: center; font-size: 13px; }
@@ -2859,6 +2865,7 @@ const LANGS = ["en", "es", "fr", "pt"], LNAME = { en: "English", es: "Español",
 /* French and Portuguese: the English text is the key, [French, Portuguese] the value. Anything missing stays in English. */
 const LXD = Object.create(null); LXD["Version 8.3 · A new screen, Settings, with everything that is not about looks: how the Main Menu and the bar are arranged, receipts, team, safety, this device, language and backups. It is a list: tap a line to open it. Personalization is now only for how the app looks and sounds: colors, letters, sounds and your text. The pages of the Main Menu arrange themselves like the ones of a phone: with 4, 6 or 9 buttons every page stays full, and what is under your sales card stays under it, whatever its size. To move a button, hold it a moment and drag it; a quick swipe turns the page. The colored circle opens its window with movement."] = ["Version 8.3 · Un nouvel écran, Réglages, avec tout ce qui ne concerne pas l’apparence : l’ordre du menu principal et de la barre, les reçus, l’équipe, la sécurité, cet appareil, la langue et les sauvegardes. C’est une liste : touchez une ligne pour l’ouvrir. Personnalisation sert maintenant seulement à l’apparence et aux sons de l’app : couleurs, police, sons et votre texte. Les pages du menu principal s’organisent toutes seules, comme celles d’un téléphone : avec 4, 6 ou 9 boutons, chaque page reste pleine, et ce qui est sous votre carte de ventes y reste, quelle que soit sa taille. Pour déplacer un bouton, maintenez-le un instant puis glissez-le ; un balayage rapide change de page. Le cercle de couleur ouvre sa fenêtre en mouvement.", "Versão 8.3 · Uma tela nova, Ajustes, com tudo o que não é aparência: a ordem do Menu Principal e da barra, recibos, equipe, segurança, este dispositivo, idioma e backups. É uma lista: toque em uma linha para abrir. Personalização agora é só para como o app aparece e soa: cores, letra, sons e seu texto. As páginas do Menu Principal se organizam sozinhas, como as de um celular: com 4, 6 ou 9 botões, cada página fica cheia, e o que está abaixo do seu cartão de vendas continua abaixo, seja qual for o tamanho. Para mover um botão, segure-o um momento e arraste; um deslize rápido troca de página. O círculo colorido abre sua janela com movimento."]; Object.assign(LXD, {"Text at the bottom": ["Texte du bas", "Texto de baixo"], "Two short lines shown at the bottom of the app for every device.": ["Deux lignes courtes au bas de l’app, sur tous les appareils.", "Duas linhas curtas no fim do app, em todos os dispositivos."], "Main Menu layout": ["Disposition du menu principal", "Layout do Menu Principal"], "Buttons on each page": ["Boutons sur chaque page", "Botões em cada página"], "Buttons per page": ["Boutons par page", "Botões por página"], "Bottom bar on phones": ["Barre du bas sur les téléphones", "Barra de baixo nos celulares"], "Movement and sounds": ["Mouvement et sons", "Movimento e sons"], "Tap a name below to read what its settings and buttons do. Reading this changes nothing. The Open this page button takes you there.": ["Touchez un nom ci-dessous pour lire ce que font ses réglages et ses boutons. Lire ne change rien. Le bouton Ouvrir cette page vous y amène.", "Toque em um nome abaixo para ler o que fazem seus ajustes e botões. Ler não muda nada. O botão Abrir esta página leva você até lá."]});
 LXD["Undo, while the white bar shows it"] = ["Annuler, tant que la barre blanche l’affiche", "Desfazer, enquanto aparece na barra branca"];
+LXD["Version 9.1 · Long lists and searches are much faster. What you delete can come back with Undo. If one order is charged on two devices, an Admin is told. A strange amount is asked before it counts. Empty screens say what to do, and errors speak plainly."] = ["Version 9.1 · Les longues listes et les recherches sont bien plus rapides. Ce que vous supprimez peut revenir avec Annuler. Si une commande est encaissée sur deux appareils, un Admin est prévenu. Un montant étrange est vérifié avant de compter. Les écrans vides disent quoi faire, et les erreurs parlent clairement.", "Versão 9.1 · As listas longas e as buscas estão muito mais rápidas. O que você exclui pode voltar com Desfazer. Se um pedido é cobrado em dois aparelhos, um Admin é avisado. Um valor estranho é perguntado antes de contar. As telas vazias dizem o que fazer, e os erros falam claro."];
 LXD["Version 9 · Your own profile. Tap your name on the Main Menu, type your PIN, and change your name, your photo, your phone or your PIN. Your photo shows on “Who is working?”. Everything also changes softly now: from one screen to another, the language, without a jump, and the logo at the start, which waits until the app is ready."] = ["Version 9 · Votre propre profil. Touchez votre nom dans le Menu principal, saisissez votre code PIN et modifiez votre nom, votre photo, votre téléphone ou votre code PIN. Votre photo apparaît sur « Qui travaille ? ». Et tout change maintenant en douceur : d’un écran à l’autre, la langue, sans à-coup, et le logo de l’ouverture, qui attend que l’app soit prête.", "Versão 9 · Seu próprio perfil. Toque no seu nome no Menu principal, digite seu PIN e mude seu nome, sua foto, seu telefone ou seu PIN. Sua foto aparece em “Quem está trabalhando?”. Além disso, agora tudo muda com suavidade: de uma tela para outra, o idioma, sem pulos, e o logo da abertura, que espera o app estar pronto."];
 LXD["Version 8.9.4 · On an iPhone, your first touch no longer skips the opening. The sound comes in and the logo goes on to the end. Touch again to skip it. Where the device lets the app sound by itself, like an Android, nothing changes."] = ["Version 8.9.4 · Sur un iPhone, votre premier toucher ne passe plus l’ouverture. Le son arrive et le logo continue jusqu’à la fin. Touchez encore pour la passer. Là où l’appareil laisse l’app sonner toute seule, comme sur un Android, rien ne change.", "Versão 8.9.4 · No iPhone, seu primeiro toque não pula mais a abertura. O som entra e o logo continua até o fim. Toque de novo para pular. Onde o aparelho deixa o app tocar sozinho, como em um Android, nada muda."];
 LXD["Version 8.9.3 · Each device now keeps its own copy of every paid order and asks the internet only for what changed. Before, it read all of them every time it opened. It uses much less internet, no matter how many orders you have. When it opens, it also checks that no order is missing."] = ["Version 8.9.3 · Chaque appareil garde maintenant sa propre copie de toutes les commandes payées et ne demande à Internet que ce qui a changé. Avant, il les lisait toutes à chaque ouverture. Il utilise beaucoup moins Internet, quel que soit le nombre de commandes. À l’ouverture, il vérifie aussi qu’il ne manque aucune commande.", "Versão 8.9.3 · Agora cada aparelho guarda a própria cópia de todos os pedidos pagos e só pede à internet o que mudou. Antes, ele lia todos cada vez que abria. Usa muito menos internet, não importa quantos pedidos você tenha. Ao abrir, ele também confere se não falta nenhum pedido."];
@@ -3119,6 +3126,45 @@ let regDrill = false;                                   /* "Categories" view: fa
 const LISTV = ["open", "all", "paid", "deleted"], isListView = v => LISTV.includes(v);
 let txPayOnly = false, pkClrArm = false;
 const ofl = { pay: "all", emp: "all", type: "all", ot: "all" };    /* order filters (kept in memory; Reset clears them). The tender filter is payFilter. */
+/* ===== Version 9.1 · page by page, and wait before searching =====
+   A long list draws 60 lines, and the next 60 when you get near its end. A search starts when whoever is typing stops for a moment: the list is drawn once, not once for each letter */
+const PGS = 60, pgn = {}, SOON = {};
+const pgOf = k => pgn[k] || (k === "cash" ? 30 : PGS);
+function soon(k, f, ms) { const p = SOON[k]; if (p) clearTimeout(p.t); const x = SOON[k] = { f, t: setTimeout(() => { if (SOON[k] === x) SOON[k] = null; f(); }, ms || 170) }; }
+/* what was waiting is done now */
+function soonNow(k) { const p = SOON[k]; if (!p) return; clearTimeout(p.t); SOON[k] = null; p.f(); }
+const soonOr = (now, k, f, ms) => { soon(k, f, ms); if (now) soonNow(k); };
+/* a list with a search box inside is drawn again: the cursor stays where it was */
+function soonBox(id, draw) { const a = $(id), on = !!a && document.activeElement === a, p = on ? a.selectionStart : 0; draw(); const i = $(id); if (on && i) { i.focus(); try { i.setSelectionRange(p, p); } catch (e) {} } }
+const moreHTML = (k, left) => left > 0 ? `<div class="morerow"><button type="button" class="ghost" data-more="${k}">${L4("Show more", "Ver más", "Voir plus", "Ver mais")} <small>(${left})</small></button></div>` : "";
+let moreIO = null, listK = "", LP = null;      /* LP: how to draw the lines of the list of orders from one to another */
+function moreGo(k) {
+  if (k === "list") { listGrow(); return; }
+  const y = scrollY; pgn[k] = pgOf(k) + PGS; ({ cust: () => soonBox("cuSq", renderCust), gift: renderGift, cash: renderCash, act: renderReports })[k](); if (Math.abs(scrollY - y) > 1) scrollTo(0, y); moreWatch();
+}
+function listGrow() {
+  const b = document.querySelector('#listBody [data-more="list"]'); if (!LP || !b) return;
+  const row = b.closest(".morerow"), had = document.activeElement === b, last = row.previousElementSibling, from = pgOf("list"), to = pgn.list = from + PGS;
+  row.insertAdjacentHTML("beforebegin", LP.rows(from, to)); if (LP.n > to) b.querySelector("small").textContent = "(" + (LP.n - to) + ")"; else row.remove();
+  if (had) { let n = last && last.nextElementSibling; while (n && !n.matches("[data-pick]")) n = n.nextElementSibling; if (n) n.focus({ preventScroll: true }); } moreWatch();
+}
+/* near the end of the list, the next lines come by themselves */
+function moreWatch() {
+  if (!window.IntersectionObserver) return;
+  if (!moreIO) moreIO = new IntersectionObserver(l => l.forEach(e => { const b = e.target; if (!e.isIntersecting || !b.isConnected || b.closest(".vwout, [hidden]")) return; moreIO.unobserve(b); moreGo(b.dataset.more); }), { rootMargin: "500px 0px" });
+  moreIO.disconnect(); document.querySelectorAll('[data-more="list"], [data-more="cust"]').forEach(b => moreIO.observe(b));
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-more]"); if (b) moreGo(b.dataset.more); });
+/* Version 9.1 · nothing here yet: a drawing, what this screen is for, and the button to start */
+const noneHTML = (ic, t, p, btn) => `<div class="empty noneb"><span class="nb-i" aria-hidden="true"><i class="ico-${ic}"></i></span><b>${t}</b>${p ? `<p>${p}</p>` : ""}${btn || ""}</div>`;
+const noneGo = () => `<button type="button" class="savebtn" data-go="pos">${L4("Start an order", "Empezar una orden", "Commencer une commande", "Começar um pedido")}</button>`;
+/* the words of each order ready to search, without accents: made once, and again only if the order changes */
+const plain = t => String(t == null ? "" : t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), HAY = new Map();
+function listHay(it) {
+  const k = it.kind + it.id, sg = [it.version || 0, it.user, it.createdBy, it.label, it.table, it.method, it.card, it.gift, it.shares, it.refundOf, it.type, lang, it.lines.map(l => l.name).join("~")].join("|"), h = HAY.get(k); if (h && h[0] === sg) return h[1];
+  const t = plain([txId(it), empOf(it), it.label || "", it.table ? "table mesa " + it.table : "", it.kind === "open" ? "open abierta" : payLabel(it), it.refundOf ? txName(it) : ""].concat(it.lines.map(l => l.name + " " + dn(l.name))).join(" "));
+  if (HAY.size > 20000) HAY.clear(); HAY.set(k, [sg, t]); return t;
+}
 let listQ = "", listStat = null;
 const regTiles = () => dsp.reg === "cats" && !regDrill && !qToks().length;
 function applyRegView() { const b = $("regBody"); if (!b) return; b.classList.toggle("rv-cats", dsp.reg === "cats"); b.classList.toggle("rv-items", dsp.reg === "items"); }
@@ -3253,12 +3299,9 @@ if (window.ResizeObserver) { let lw = -1; new ResizeObserver(() => { const w = $
 function keyClick(ch) { if (!fx.sfx || !fx.key) return; sfx("key", ch ? 900 + (String(ch).toLowerCase().charCodeAt(0) % 9) * 55 : 620); }
 function onSearch(e) {
   const q = $("q"), v = q.value, grew = v.length > qLen; qLen = v.length;
-  shineNew = grew;
-  renderMains(); renderCats(); renderItems();
-  shineNew = false;
+  soonOr(!e || !v, "q", () => { shineNew = grew; renderMains(); renderCats(); renderItems(); shineNew = false; $("items").scrollTop = 0; }, 110);
   if (fx.shine && fx.anim && v) { q.classList.remove("typed"); void q.offsetWidth; q.classList.add("typed"); }
   if (e && e.inputType) keyClick(e.inputType.startsWith("delete") ? "" : (e.data || v.slice(-1)));
-  $("items").scrollTop = 0;
 }
 function findItem(catName, n, s) {
   for (const k of ["Food", "Drinks"]) for (const c of M[k]) if (c[0] === catName) { const it = c[2].find(i => i[0] === n && i[1] === s); if (it) return it; }
@@ -3446,6 +3489,11 @@ function charge() {
   let gft = null;
   if (method === "Gift card") { gft = giftState(t); if (!gft.ok) { toast(gft.msg); return; } }
   const got = method === "Cash" ? cents(parseFloat($("tend").value) || 0) : 0;
+  if (!charge.sure) {
+    const base = t.sub + t.tax, q = t.tip > 2000 && t.tip > base ? L4("The tip is " + money(t.tip) + ", more than the order itself (" + money(base) + "). Is it right?", "La propina es " + money(t.tip) + ", más que la orden (" + money(base) + "). ¿Está bien?", "Le pourboire est de " + money(t.tip) + ", plus que la commande (" + money(base) + "). C’est bien ça ?", "A gorjeta é de " + money(t.tip) + ", mais que o pedido (" + money(base) + "). Está certo?")
+      : got && got - t.grand > 10000 ? L4("You typed " + money(got) + " in cash, so the change is " + money(got - t.grand) + ". Is it right?", "Escribiste " + money(got) + " en efectivo, así que el cambio es " + money(got - t.grand) + ". ¿Está bien?", "Vous avez saisi " + money(got) + " en espèces : la monnaie est de " + money(got - t.grand) + ". C’est bien ça ?", "Você digitou " + money(got) + " em dinheiro, então o troco é " + money(got - t.grand) + ". Está certo?") : "";
+    if (q) { const was = sig(order) + method + got + "|" + t.grand; ask(q, { ok: L4("Yes, charge", "Sí, cobrar", "Oui, encaisser", "Sim, cobrar"), cancel: L4("Fix it", "Corregir", "Corriger", "Corrigir") }).then(y => { if (!y || sig(order) + method + (method === "Cash" ? cents(parseFloat($("tend").value) || 0) : 0) + "|" + calc().grand !== was) return; charge.sure = true; try { charge(); } finally { charge.sure = false; } }); return; }
+  }
   const sale = { id: evId(), ts: Date.now(), day: today(), user, time: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), no: editingNo || nextNo(),
     lines: order.map(l => ({ key: l.key, name: l.name, size: l.size, sides: l.sides || [], price: l.price, qty: l.qty, inc: l.inc, ...(l.note ? { note: l.note } : {}), ...(l.hh ? { hh: l.hh } : {}), ...(l.combo ? { combo: l.combo } : {}) })), sub: t.sub, tax: t.tax, tip: t.tip, total: t.grand,
     ...(t.dsc ? { sub0: t.sub0, disc: { ...disc, amount: t.dsc } } : {}), pref: method === "Cash" ? "" : $("payRef").value.trim().slice(0, 30),
@@ -3455,6 +3503,7 @@ function charge() {
   if (getGst()) sale.guests = getGst();
   if (getTyp()) sale.ot = getTyp();
   if (curCust) sale.cust = { ...curCust };
+  if (orig) sale.oid = orig.id;      /* Version 9.1 · which open order it was: if another device charges the same one, it is noticed */
   try { if (orig) sale.opened = orig.ts || orig.id; if (sale.table) { const ti = tsvInfo(sale.table); if (ti.occ) { sale.seated = ti.start; if (ti.srv) sale.srv = ti.srv; } } } catch (e) {}      /* Drop 13 · for the Table service report */
   if (gft) { sale.gift = gft.code; sale.card = ""; sale.pref = ""; sale.tendered = t.grand; sale.change = 0; if (gft.short) sale.gtop = { m: gcTop, amt: gft.short }; }
   if (t.auto) sale.autoTip = t.auto; else if (t.autoAmt && t.tip < t.autoAmt) sale.tipWaived = { pct: autoPct(), lost: t.autoAmt - t.tip, by: tipOkBy || user };
@@ -3474,6 +3523,26 @@ function charge() {
   order = []; setLbl(""); resetPay(); renderOrder(); showReceipt(sale); sfx("paid");
   try { if (apMode() !== "off") setTimeout(() => apAfterPay(sale, Date.now() - 5000), 150); } catch (e) {}
 }
+
+/* ===== Version 9.1 · charge once =====
+   A second tap on Charge does nothing, and an order that another device already charged can't be charged again. Only one thing was left: two devices charging the same open order
+   at the same moment, or one of them without internet. Then both payments are kept, and an Admin is asked which one is real */
+function dupPaid() {
+  const m = new Map(), from = Date.now() - 3 * 864e5; sales.forEach(x => { if (!x.oid || x.refundOf || x.deleted || x.dupOk || tsOf(x) < from) return; const k = String(x.oid); if (!m.has(k)) m.set(k, []); m.get(k).push(x); });
+  return [...m.values()].filter(l => l.length > 1).map(l => l.filter(x => !sales.some(r => r.refundOf === x.id && !r.deleted))).filter(l => l.length > 1);
+}
+let dupAt = 0;
+function dupCheck() {
+  if (!user || TRAIN || Date.now() < dupAt || document.hidden || document.querySelector(".modal:not([hidden]):not(.wnout)")) return; const d = dupPaid()[0]; if (!d) return;
+  if (!isAdmin(user)) { dupAt = Date.now() + 6e5; toast(L4("Order #" + d[0].no + " was charged on two devices. Tell an Admin.", "La orden #" + d[0].no + " se cobró en dos dispositivos. Avísale a un Admin.", "La commande n°" + d[0].no + " a été encaissée sur deux appareils. Prévenez un Admin.", "O pedido nº " + d[0].no + " foi cobrado em dois aparelhos. Avise um Admin.")); return; }
+  dupAt = Date.now() + 3e5;
+  ask(L4("If they paid only once, open them and delete the one that isn't real.", "Si pagaron una sola vez, ábrelas y borra la que no es real.", "S’ils n’ont payé qu’une fois, ouvrez-les et supprimez celle qui n’est pas réelle.", "Se pagaram só uma vez, abra e exclua a que não é real."), {
+    title: L4("Order #" + d[0].no + " was charged twice", "La orden #" + d[0].no + " se cobró dos veces", "La commande n°" + d[0].no + " a été encaissée deux fois", "O pedido nº " + d[0].no + " foi cobrado duas vezes"),
+    html: d.map(x => `<p class="dupl"><b>${money(x.total)}</b> ${esc(payLabel(x))} · ${esc(empOf(x))} · ${esc(timeLabel(tsOf(x)))}</p>`).join("") + `<button type="button" class="ghost" data-dupok="${esc(d[0].oid)}">${L4("They did pay twice", "Sí pagaron dos veces", "Ils ont bien payé deux fois", "Pagaram mesmo duas vezes")}</button>`, ok: L4("See both", "Ver las dos", "Voir les deux", "Ver os dois"), cancel: L4("Later", "Después", "Plus tard", "Depois")
+  }).then(y => { if (y) { go("paid"); listQ = String(d[0].no); paidAll = true; renderList(); } else dupAt = Date.now() + 18e5; });
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-dupok]"); if (!b) return; sales.forEach(x => { if (String(x.oid) === b.dataset.dupok && !x.refundOf) x.dupOk = 1; }); saveSales(sales); $("askNo").click(); });
+setInterval(() => { try { dupCheck(); } catch (e) { console.warn("Charged twice?", e); } }, 5000);
 
 /* ---- Batch 5A · tables and the kitchen. Tickets live inside the order they belong to (field tix), so they sync, merge and back up like the order itself. ---- */
 /* Version 8.6 · a table that is already called "Table 4" or "Mesa 4" isn't called Table twice */
@@ -3925,7 +3994,7 @@ const tsvResvFor = t => resvList().filter(r => r.type === "res" && r.st === "wai
 function renderTables() {
   const list = tables(), lo = liveOpens(), adm = isAdmin(user), C = tsvCfg();
   let top = adm ? `<div class="listtools"><button type="button" class="ghost" data-tb="cfg">${tblSetupOpen ? "Hide setup" : "Configure tables & kitchen"}</button></div>${tblSetupOpen ? tablesSetupHTML() : ""}` : "";
-  if (!list.length) { $("tablesBody").innerHTML = top + resvHTML() + '<p class="pinnote">No tables yet. Tap Configure tables &amp; kitchen above to add your tables.</p>'; return; }
+  if (!list.length) { $("tablesBody").innerHTML = top + resvHTML() + noneHTML("table", L4("No tables yet", "Todavía no hay mesas", "Aucune table pour l’instant", "Nenhuma mesa ainda"), isAdmin(user) ? L4("Add your tables and see which ones are free, who has each one and for how long.", "Añade tus mesas y ve cuáles están libres, quién tiene cada una y por cuánto tiempo.", "Ajoutez vos tables pour voir lesquelles sont libres, qui s’en occupe et depuis combien de temps.", "Adicione suas mesas e veja quais estão livres, quem cuida de cada uma e há quanto tempo.") : L4("An Admin can add them in Settings.", "Un Admin puede añadirlas en Ajustes.", "Un Admin peut les ajouter dans les réglages.", "Um Admin pode adicioná-las nos ajustes."), isAdmin(user) && !tblSetupOpen ? `<button type="button" class="savebtn" data-tb="cfg">${L4("Add my tables", "Añadir mis mesas", "Ajouter mes tables", "Adicionar minhas mesas")}</button>` : ""); return; }
   const rsv = resvList().filter(r => r.type === "res" && r.st === "wait" && r.table && r.at - Date.now() < 90 * 60000 && Date.now() - r.at < 45 * 60000);
   const idx = tsvIdx(), infos = new Map(list.map(t => [t, tsvInfo(t, idx, lo)])), vals = [...infos.values()], nMine = vals.filter(tsvMine).length, nAtt = vals.filter(tsvAtt).length;
   const show = t => { const x = infos.get(t); return tsvFlt === "all" || (tsvFlt === "mine" ? tsvMine(x) : tsvAtt(x)); };
@@ -4245,7 +4314,8 @@ function renderKds() {
       return `<div class="tk ${cls}${fresh.has(t.id) ? " newtk" : ""}"><div class="tkh"><b>#${o.no}</b><span>${esc(lblOf(o) || "")}</span>${kind === "open" && tsvMovedTxt(o) ? `<span class="badge mvbadge">${esc(tsvMovedTxt(o))}</span>` : ""}<span class="badge">${t.st ? stName(t.st) : ""}${t.n > 1 ? " · " + t.n : ""}</span>${t.fr ? `<span class="badge firebadge">${L2("FIRE", "SALE YA")}</span>` : ""}${t.pin ? `<span class="badge pinbadge">${L2("PINNED", "FIJADO")}</span>` : ""}${gone || srvd || rdy || m < TH(t).late ? "" : `<span class="badge latebadge">${L2("LATE", "TARDE")}</span>`}${gone ? "" : topBadge}</div>` +
         `<div class="tkb">${t.items.map(i => `<div><b>${i.qty} ×</b> ${esc(dn(i.name))}${i.size ? " (" + esc(ds(i.size)) + ")" : ""}${sideTxt(i)}${seatSpan(i.key)}</div>`).join("")}</div>` + (kind === "open" && o.table && tnotes(o.table).length ? `<div class="tknote"><i class=ico-edit aria-hidden=true></i> ${esc(tbNm(o.table) + ": " + tnotes(o.table).join(" · "))}</div>` : "") +
         `<div class="tkf">${srv ? `<span class="badge srvbadge">Server: ${esc(srv)}</span>` : ""}${btns}</div>${row2}${tkWhenHTML(t, o)}</div>`;
-    }).join("") + "</div>" : `<div class="empty">${kdsSt === "served" ? "No served orders yet today." : kdsSt === "deleted" ? L2("No deleted tickets.", "No hay tickets eliminados.") : "No orders waiting."}</div>`);
+    }).join("") + "</div>" : kdsSt === "served" ? noneHTML("check", L4("Nothing served yet today", "Todavía no se ha servido nada hoy", "Rien de servi pour l’instant aujourd’hui", "Nada servido ainda hoje"), L4("What you mark as Served moves here.", "Lo que marques como Servido pasa aquí.", "Ce que vous marquez comme servi passe ici.", "O que você marcar como servido vem para cá."))
+      : kdsSt === "deleted" ? `<div class="empty">${L2("No deleted tickets.", "No hay tickets eliminados.")}</div>` : noneHTML("flame", L4("No orders waiting", "No hay órdenes esperando", "Aucune commande en attente", "Nenhum pedido esperando"), L4("They show up here by themselves, with a sound, when an order is sent.", "Salen aquí solas, con un sonido, cuando se envía una orden.", "Elles apparaissent ici toutes seules, avec un son, quand une commande est envoyée.", "Eles aparecem aqui sozinhos, com um som, quando um pedido é enviado.")));
   { const cn = noteNew.length; $("homeKds").textContent = L2(nNew + " to prepare" + (cn ? " · " + cn + (cn === 1 ? " cancel" : " cancels") : ""), nNew + " por preparar" + (cn ? " · " + cn + (cn === 1 ? " cancelación" : " cancelaciones") : "")); }
 }
 setInterval(() => { if (!user) return; if (view === "kds" && !typing()) renderKds(); else if (view === "tables" && !typing()) renderTables(); }, 20000);
@@ -4874,9 +4944,9 @@ function passFilters(it) {
   return true;
 }
 function listHit(it, q) {
-  const toks = q.trim().toLowerCase().replace(/#/g, "").split(/\s+/).filter(Boolean); if (!toks.length) return true;
-  const hay = [txId(it), empOf(it), it.label || "", it.table ? "table mesa " + it.table : "", it.kind === "open" ? "open abierta" : payLabel(it), it.refundOf ? txName(it) : ""].concat(it.lines.map(l => l.name + " " + dn(l.name))).join(" ").toLowerCase(), amt = (it.total / 100).toFixed(2);
-  return toks.every(t => /^\d+$/.test(t) ? (String(it.no) === t || (t.length >= 4 && String(it.id).includes(t))) : /^\$?\d*\.\d+$/.test(t) ? amt.includes(t.replace("$", "")) : hay.includes(t));
+  const toks = plain(q).replace(/#/g, "").split(/\s+/).filter(Boolean); if (!toks.length) return true;
+  const hay = toks.some(t => !/^\$?[\d.]+$/.test(t)) ? listHay(it) : "", amt = (it.total / 100).toFixed(2);
+  return toks.every(t => /^\d+$/.test(t) ? (String(it.no) === t || (String(it.label || "") + " " + (it.table || "")).split(/\D+/).includes(t) || (t.length >= 4 && (String(it.id).includes(t) || (it.cust && String(it.cust.p || "").includes(t))))) : /^\$?\d*\.\d+$/.test(t) ? amt.includes(t.replace("$", "")) : (hay || listHay(it)).includes(t));
 }
 /* fulfillment: an order still needs fulfilling while any of its kitchen/bar tickets is not served (an open order nobody has sent yet counts too). After a day it no longer counts. */
 function fulOf(it) {
@@ -4979,6 +5049,7 @@ function renderList() {
   const pr = (v, l) => `<button type="button" class="ghost" data-go="${v}" aria-pressed="${view === v}">${l}</button>`;
   const tools = `<div class="listtools">${pr("all", L2("All", "Todas"))}${dsp.ord === "tabs" ? pr("open", L2("Open", "Abiertas") + " (" + nOpen + ")") : ""}${pr("paid", L2("Transactions", "Transacciones"))}${pr("deleted", L2("Deleted", "Eliminadas") + " (" + nDel + ")")}${tx ? `<button type="button" class="ghost" data-act="txpayonly" aria-pressed="${txPayOnly}">${L2("Payments only", "Solo pagos")}</button>` : ""}<button type="button" class="ghost" data-go="cash">${L2("Cash count", "Conteo de caja")}</button></div>${dv && nDel && isAdmin(user) ? `<button type="button" class="purgeall" data-act="purgedel"><i class=ico-trash aria-hidden=true></i> ${(k => k === 1 ? L4("Delete it forever", "Eliminarla para siempre", "La supprimer définitivement", "Excluir para sempre") : L4("Delete all " + k + " forever", "Eliminar las " + k + " para siempre", "Supprimer les " + k + " définitivement", "Excluir os " + k + " para sempre"))(delIts(...delAll()).length)}</button>` : ""}`;
   const src = listSource(), cutAt = Date.now() - 7 * 864e5, q = listQ.trim();
+  { const k = [view, q, payFilter, paidAll, txPayOnly, ofl.pay, ofl.emp, ofl.type, ofl.ot, dsp.sort, dsp.dir].join("|"); if (k !== listK) { listK = k; pgn.list = 0; } LP = null; }      /* another list starts from its first page */
   let list = src.filter(x => passFilters(x) && listHit(x, q) && !(tx && txPayOnly && x.refundOf)), olderN = 0;
   if ((tx || all) && !paidAll && !q) { olderN = list.filter(x => x.kind === "paid" && x.ts < cutAt).length; list = list.filter(x => !(x.kind === "paid" && x.ts < cutAt)); }
   const fulfil = dsp.sort === "fulfil" && !dv; let groups;
@@ -4997,8 +5068,12 @@ function renderList() {
   const olderBtn = olderN ? `<div class="confirm"><button type="button" class="ghost" data-pold="1">${L2("Show", "Mostrar")} ${olderN} ${L2("older", "más viejas")} ${olderN === 1 ? (tx ? L2("transaction", "transacción") : L2("order", "orden")) : (tx ? L2("transactions", "transacciones") : L2("orders", "órdenes"))}</button></div>` : "";
   if (!items.length) {
     selOrd = null; if (ordPage) { ordPage = false; document.documentElement.classList.remove("ordpg"); }
-    const filt = act.length > 0, msg = dv ? L2("No deleted orders.", "No hay órdenes eliminadas.") : filt ? L2("Nothing matches. Change the search or tap Reset.", "No hay coincidencias. Cambia la búsqueda o toca Restablecer.") : tx ? L2("No transactions yet.", "Todavía no hay transacciones.") : view === "open" ? L2("No open orders. Build an order in Register Order and tap Save order to keep it here.", "No hay órdenes abiertas. Arma una orden en Registro y toca Guardar orden para tenerla aquí.") : L2("No orders yet.", "Todavía no hay órdenes.");
-    $("listBody").innerHTML = tools + note + olderBtn + `<div class="empty">${msg}</div>`; return;
+    const filt = act.length > 0;
+    $("listBody").innerHTML = tools + note + olderBtn + (dv && !filt ? noneHTML("trash", L4("No deleted orders", "No hay órdenes eliminadas", "Aucune commande supprimée", "Nenhum pedido excluído"), L4("The orders you delete wait here, in case you need one back.", "Las órdenes que borres esperan aquí, por si necesitas alguna.", "Les commandes supprimées attendent ici, au cas où vous en auriez besoin.", "Os pedidos excluídos esperam aqui, caso você precise de algum."))
+      : filt ? noneHTML("search", L4("Nothing matches", "No hay coincidencias", "Aucun résultat", "Nada encontrado"), L4("Change the search, or see everything again.", "Cambia la búsqueda, o vuelve a ver todo.", "Modifiez la recherche, ou revoyez tout.", "Mude a busca ou veja tudo de novo."), `<button type="button" class="ghost" data-dpset="reset">${L4("See everything", "Ver todo", "Tout voir", "Ver tudo")}</button>`)
+      : tx ? noneHTML("receipt", L4("No transactions yet", "Todavía no hay transacciones", "Aucune transaction pour l’instant", "Nenhuma transação ainda"), L4("Every payment, refund and void shows up here.", "Aquí sale cada pago, reembolso y anulación.", "Chaque paiement, remboursement et annulation apparaît ici.", "Cada pagamento, reembolso e anulação aparece aqui."), noneGo())
+      : view === "open" ? noneHTML("receipt", L4("No open orders", "No hay órdenes abiertas", "Aucune commande ouverte", "Nenhum pedido aberto"), L4("Make an order and tap “Save order” to keep it here until they pay.", "Arma una orden y toca “Guardar orden” para tenerla aquí hasta que paguen.", "Préparez une commande et touchez « Enregistrer la commande » pour la garder ici jusqu’au paiement.", "Monte um pedido e toque em “Salvar pedido” para deixá-lo aqui até pagarem."), noneGo())
+      : noneHTML("receipt", L4("No orders yet", "Todavía no hay órdenes", "Aucune commande pour l’instant", "Nenhum pedido ainda"), L4("The ones you take show up here, open and paid.", "Las que tomes salen aquí, abiertas y pagadas.", "Celles que vous prenez apparaissent ici, ouvertes et payées.", "Os que você anotar aparecem aqui, abertos e pagos."), noneGo())); return;
   }
   let sel = ordFind(selOrd);
   if (!sel) { selOrd = null; if (ordPage) { ordPage = false; document.documentElement.classList.remove("ordpg"); } if (ordWide()) { sel = items[0]; selOrd = { kind: sel.kind, id: sel.id }; } }
@@ -5008,18 +5083,21 @@ function renderList() {
     const days = {};
     items.forEach(it => { const k = dstr(new Date(it.ts)); const d = days[k] = days[k] || { n: 0, t: 0 }; if (!it.refundOf) d.n++; d.t += it.total; });
     let curDay = "", curHour = "";
-    items.forEach(it => {
+    const rows = (from, to) => { let html = ""; items.slice(from, to).forEach(it => {
       const d = new Date(it.ts), dk = dstr(d), hk = dk + "-" + d.getHours();
       if (dk !== curDay) { curDay = dk; curHour = ""; html += `<h3 class="dayh">${dayLabel(it.ts)}<span>${days[dk].n} ${days[dk].n === 1 ? L2("order", "orden") : L2("orders", "órdenes")} · ${money(days[dk].t)}</span></h3>`; }
       if (!tx && hk !== curHour) { curHour = hk; html += `<div class="hourh">${hourLabel(it.ts)}</div>`; }
       html += rowFn(it);
-    });
+    }); return html; };
+    const at = sel ? items.indexOf(sel) : -1; if (at >= pgOf("list")) pgn.list = Math.ceil((at + 1) / PGS) * PGS;      /* the order that is open is always in the list */
+    const n = pgOf("list"); html += rows(0, n) + moreHTML("list", items.length - n); LP = { n: items.length, rows };
   }
   const old = $("ordDetail"), keep = old ? old.scrollTop : 0;
   $("listBody").innerHTML = tools + note + `<div class="ordsplit${tx ? " txw" : ""}${ordPage ? " page" : ""}"><div class="ordlist">` + html + olderBtn + `</div><aside class="orddetail" id="ordDetail" aria-label="${L2("Order details", "Detalles de la orden")}">${ordDetailHTML(sel)}</aside></div>`;
   if (old && sel) $("ordDetail").scrollTop = keep;
+  if (LP && LP.n > pgOf("list")) setTimeout(moreWatch, 0);
 }
-document.addEventListener("input", e => { if (e.target && e.target.id === "listQ") { listQ = e.target.value; renderList(); } });
+document.addEventListener("input", e => { if (e.target && e.target.id === "listQ") { listQ = e.target.value; soonOr(!listQ, "list", () => { if (isListView(view)) renderList(); }); } });
 
 /* ---- Line controls on an open order: change the amount, add a note, edit sides, move a line to another order, or remove it. Paid orders are never changed this way (that is what Refund is for). ---- */
 function regFree(ids) { if (editingId && ids.includes(editingId) && order.length) saveOpen(); }   /* the register may hold an unsaved copy: save it first so nothing is lost */
@@ -5698,7 +5776,7 @@ function renderGift() {
     const all = [...G.values()].sort((a, b) => b.last - a.last), shownL = v.all ? all : all.filter(c => c.bal !== 0), owed = all.reduce((a, c) => a + Math.max(0, c.bal), 0), over = all.filter(c => c.bal < 0).length;
     h += `<div class="skpanel"><b>${L2("All gift cards", "Todas las tarjetas de regalo")}</b><div class="sum"><div><small>${L2("Cards with money", "Tarjetas con dinero")}</small><b>${all.filter(c => c.bal > 0).length}</b></div><div><small>${L2("You owe customers", "Les debes a los clientes")}</small><b>${money(owed)}</b></div>${over ? `<div><small>${L2("Overdrawn", "Sobregiradas")}</small><b>${over}</b></div>` : ""}</div>
       <div class="chips pf"><button type="button" data-gc="filt" data-v="0" aria-pressed="${!v.all}">${L2("With a balance", "Con saldo")}</button><button type="button" data-gc="filt" data-v="1" aria-pressed="${v.all}">${L2("All", "Todas")}</button></div>` +
-      (shownL.length ? `<div class="logwrap"><table><thead><tr><th>${L2("Card", "Tarjeta")}</th><th>${L2("Name", "Nombre")}</th><th class="r">${L2("Balance", "Saldo")}</th><th>${L2("Last used", "Último uso")}</th></tr></thead><tbody>${shownL.slice(0, 200).map(c => `<tr class="gcrow" data-gc="open" data-v="${esc(c.code)}"><td><button type="button" class="gclink" data-gc="open" data-v="${esc(c.code)}">${esc(gcShow(c.code))}</button>${c.bal < 0 ? `<span class="gcflag">${L2("OVERDRAWN", "SOBREGIRADA")}</span>` : ""}</td><td>${esc(c.name)}</td><td class="r">${money(c.bal)}</td><td>${esc(fullDate(c.last))}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">${L2("No gift cards yet.", "Todavía no hay tarjetas de regalo.")}</div>`) +
+      (shownL.length ? `<div class="logwrap"><table><thead><tr><th>${L2("Card", "Tarjeta")}</th><th>${L2("Name", "Nombre")}</th><th class="r">${L2("Balance", "Saldo")}</th><th>${L2("Last used", "Último uso")}</th></tr></thead><tbody>${shownL.slice(0, pgOf("gift")).map(c => `<tr class="gcrow" data-gc="open" data-v="${esc(c.code)}"><td><button type="button" class="gclink" data-gc="open" data-v="${esc(c.code)}">${esc(gcShow(c.code))}</button>${c.bal < 0 ? `<span class="gcflag">${L2("OVERDRAWN", "SOBREGIRADA")}</span>` : ""}</td><td>${esc(c.name)}</td><td class="r">${money(c.bal)}</td><td>${esc(fullDate(c.last))}</td></tr>`).join("")}</tbody></table></div>${moreHTML("gift", shownL.length - pgOf("gift"))}` : `<div class="empty">${L2("No gift cards yet.", "Todavía no hay tarjetas de regalo.")}</div>`) +
       `<p class="pinnote">${L2("Shared records size: ", "Tamaño de los registros compartidos: ")}${Math.round(JSON.stringify(counts).length / 1024)} KB ${L2("of about 1,000 KB. Gift cards, cash counts and the activity log all live there.", "de unos 1,000 KB. Aquí viven las tarjetas de regalo, los conteos de caja y el registro de actividad.")}</p></div>`;
   }
   $("giftBody").innerHTML = h;
@@ -5891,9 +5969,9 @@ function renderCash() {
    <label class="ordname" style="margin-top:10px">Note <input class="cashin" id="cashNote" type="text" maxlength="80" placeholder="Optional" value="${esc(cashDraft.note)}"></label>
    <div class="confirm">${op ? '<button type="button" class="savebtn" id="cashClose">Close drawer</button>' : '<button type="button" class="savebtn" id="cashSave">Save count</button>'}<button type="button" class="ghost" id="cashNoSales">${L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas")}</button><button type="button" class="ghost" data-cp="now">${L2("Print count", "Imprimir conteo")}</button></div>
    <p class="pinnote">${L4("No sales: nothing was sold in cash, so the drawer has what it should (the starting cash, less what was taken out). It saves the count as even without counting the coins.", "Sin ventas: no se vendió nada en efectivo, así que la caja tiene lo que debe (el fondo, menos lo que se sacó). Guarda el conteo cuadrado sin contar las monedas.", "Aucune vente : rien n’a été vendu en espèces, donc la caisse a ce qu’elle doit (le fond, moins ce qui a été sorti). Le comptage est enregistré juste sans compter les pièces.", "Sem vendas: nada foi vendido em dinheiro, então o caixa tem o que deve (o fundo, menos o que foi retirado). Salva a contagem certa sem contar as moedas.")}</p>
-   <h3 class="dayh" id="cashPast">Past counts</h3>` + (all.length ? all.slice(0, 30).map(c => `<div class="orow"><div class="ohead"><b>${esc(fullDate(tsOf(c)))}</b>${c.kind === "close" ? '<span class="badge">Drawer closed</span>' : ""}${c.noSales ? '<span class="badge">' + L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas") + '</span>' : ""}<span class="pm">${esc(c.by)}</span><b class="oamt">${money(c.counted)}</b></div>${c.kind === "close" && counts.find(x => x.kind === "open" && x.id === c.openId) ? `<div class="osum">${L2("Opened", "Abierto")} ${esc(fullDate(tsOf(counts.find(x => x.kind === "open" && x.id === c.openId))))} · ${L2("closed", "cerrado")} ${esc(fullDate(tsOf(c)))}</div>` : ""}<div class="osum">${L2("Starting cash", "Fondo")} ${money(c.float)} · ${L2("cash sales", "ventas en efectivo")} ${money(c.sales)}${c.paid ? " · " + L2("paid in/out", "entradas/salidas") + " " + money(c.paid) : ""} · ${L2("should be", "debía haber")} ${money(c.expected)} · <b>${diffTxt(c.diff)}</b>${c.note ? " · " + esc(c.note) : ""}</div>` +
+   <h3 class="dayh" id="cashPast">Past counts</h3>` + (all.length ? all.slice(0, pgOf("cash")).map(c => `<div class="orow"><div class="ohead"><b>${esc(fullDate(tsOf(c)))}</b>${c.kind === "close" ? '<span class="badge">Drawer closed</span>' : ""}${c.noSales ? '<span class="badge">' + L4("No sales", "Sin ventas", "Aucune vente", "Sem vendas") + '</span>' : ""}<span class="pm">${esc(c.by)}</span><b class="oamt">${money(c.counted)}</b></div>${c.kind === "close" && counts.find(x => x.kind === "open" && x.id === c.openId) ? `<div class="osum">${L2("Opened", "Abierto")} ${esc(fullDate(tsOf(counts.find(x => x.kind === "open" && x.id === c.openId))))} · ${L2("closed", "cerrado")} ${esc(fullDate(tsOf(c)))}</div>` : ""}<div class="osum">${L2("Starting cash", "Fondo")} ${money(c.float)} · ${L2("cash sales", "ventas en efectivo")} ${money(c.sales)}${c.paid ? " · " + L2("paid in/out", "entradas/salidas") + " " + money(c.paid) : ""} · ${L2("should be", "debía haber")} ${money(c.expected)} · <b>${diffTxt(c.diff)}</b>${c.note ? " · " + esc(c.note) : ""}</div>` +
      (cashDetOpen.has(c.id) ? `<div class="cashbox cashdet">${cashPastHTML(c)}${cnsRow(c)}</div>` : "") +
-     `<div class="confirm" style="margin-top:6px"><button type="button" class="ghost" data-cp="det" data-cid="${c.id}" aria-expanded="${cashDetOpen.has(c.id)}">${cashDetOpen.has(c.id) ? L2("Hide details", "Ocultar detalles") : L2("Details", "Detalles")}</button><button type="button" class="ghost" data-cp="print" data-cid="${c.id}">${L2("Print", "Imprimir")}</button>${isAdmin(user) ? `<button type="button" class="ghost dangerline" data-cp="del" data-cid="${c.id}" aria-haspopup="dialog"><i class=ico-trash aria-hidden=true></i> ${L4("Delete", "Eliminar", "Supprimer", "Excluir")}</button>` : ""}</div></div>`).join("") : '<div class="empty">No counts saved yet.</div>') + cdGone();
+     `<div class="confirm" style="margin-top:6px"><button type="button" class="ghost" data-cp="det" data-cid="${c.id}" aria-expanded="${cashDetOpen.has(c.id)}">${cashDetOpen.has(c.id) ? L2("Hide details", "Ocultar detalles") : L2("Details", "Detalles")}</button><button type="button" class="ghost" data-cp="print" data-cid="${c.id}">${L2("Print", "Imprimir")}</button>${isAdmin(user) ? `<button type="button" class="ghost dangerline" data-cp="del" data-cid="${c.id}" aria-haspopup="dialog"><i class=ico-trash aria-hidden=true></i> ${L4("Delete", "Eliminar", "Supprimer", "Excluir")}</button>` : ""}</div></div>`).join("") + moreHTML("cash", all.length - pgOf("cash")) : '<div class="empty">No counts saved yet.</div>') + cdGone();
 }
 $("cashView").addEventListener("input", e => {
   const t = e.target;
@@ -6099,6 +6177,8 @@ function commitMenu(msg) {
   invAsk = null; renderInventory(); renderCats(); renderItems(); if (msg) toast(msg);
 }
 const money2 = n => Math.round(n * 100) / 100;
+/* Version 9.1 · 1295 instead of 12.95 */
+const oddPrice = (p, was) => p >= 100 && p > 5 * (was || 20) ? L4("The price is $" + money2(p).toFixed(2) + (was ? ", and it was $" + (+was).toFixed(2) : "") + ". Is it right?", "El precio es $" + money2(p).toFixed(2) + (was ? ", y era $" + (+was).toFixed(2) : "") + ". ¿Está bien?", "Le prix est de $" + money2(p).toFixed(2) + (was ? ", et c’était $" + (+was).toFixed(2) : "") + ". C’est bien ça ?", "O preço é $" + money2(p).toFixed(2) + (was ? ", e era $" + (+was).toFixed(2) : "") + ". Está certo?") : "";
 /* ---- Menu editor page (TBT Menu Editor). "Copy menu for the editor" copies the menu; the page gives back a changes code.
    Each change is checked against the menu as it is now, shown first, and applied through the same steps as the Inventory screen,
    so renames keep their links (happy hour, promos, sold out, recipes, layout) and price changes go in the audit log. ---- */
@@ -6303,7 +6383,7 @@ $("simpleView").addEventListener("click", e => {
     if (b.dataset.look === "rcpttest") { doPrint(sampleReceiptItem()); return; }
     toast("Receipt settings saved"); return;
   }
-  if (b.dataset.look === "rcptreset") { delete look.rcpt; saveLook(); renderCustom(); toast("Receipt reset to default"); return; }
+  if (b.dataset.look === "rcptreset") { const put = lookKeep("rcpt"); delete look.rcpt; saveLook(); renderCustom(); goneUndo(trMsg("Receipt reset to default"), put, reCustom); return; }
   if (b.dataset.look === "tables") {
     const seen = new Set(), tl = [];
     $("lkTables").value.split(",").map(x => x.trim().slice(0, 12)).forEach(x => { const k = x.toLowerCase(); if (x && !seen.has(k) && tl.length < 40) { seen.add(k); tl.push(x); } });
@@ -6313,7 +6393,7 @@ $("simpleView").addEventListener("click", e => {
     look.tables = tl; look.stations = st; look.autoK = $("lkAutoK").checked; look.late = lt; look.autoTip = at; saveLook(); tblSig = ""; toast("Tables and kitchen saved"); renderCustom(); return;
   }
   if (b.dataset.look === "d4save") { d4Save(); return; }
-  if (b.dataset.look === "reset") { delete look.bg; delete look.col; delete look.font; saveLook(); applyLook(); renderCustom(); toast("Look reset to original"); return; }
+  if (b.dataset.look === "reset") { const put = lookKeep("bg", "col", "font"); delete look.bg; delete look.col; delete look.font; saveLook(); applyLook(); renderCustom(); goneUndo(trMsg("Look reset to original"), () => { put(); applyLook(); }, reCustom); return; }
   if (b.dataset.invx) { invImpClick(b.dataset.invx); return; }
   const a = b.dataset.invAct; if (!a || !isAdmin(user)) return;
   const c = M[invMain].find(x => x[0] === invCat);
@@ -6328,9 +6408,9 @@ $("simpleView").addEventListener("click", e => {
     if (PROTECT.includes(c[0])) { toast("This category can’t be deleted"); return; }
     if (M[invMain].length < 2) { toast("Keep at least one category"); return; }
     invAsk = { t: "delcat" }; renderInventory();
-  } else if (a === "delcatyes") { M[invMain] = M[invMain].filter(x => x !== c); invCat = null; commitMenu("Category deleted"); }
+  } else if (a === "delcatyes") { const S = webSnap(), nm = c[0]; M[invMain] = M[invMain].filter(x => x !== c); invCat = null; commitMenu(); undoToast(goneT(dc(nm)), () => { webUndo(S); if (view === "inv") { invCat = nm; renderInventory(); } }); }
   else if (a === "delitem") { invAsk = { t: "item", k: b.dataset.k }; renderInventory(); }
-  else if (a === "delitemyes") { const di = c[2].findIndex(x => itemKey(x) === b.dataset.k); if (di < 0) { invAsk = null; renderInventory(); return; } c[2].splice(di, 1); commitMenu("Item deleted"); }
+  else if (a === "delitemyes") { const di = c[2].findIndex(x => itemKey(x) === b.dataset.k); if (di < 0) { invAsk = null; renderInventory(); return; } const S = webSnap(), nm = c[2][di][0]; c[2].splice(di, 1); commitMenu(); undoToast(goneT(dn(nm)), () => webUndo(S)); }
   else if (a === "additem") {
     const nm = $("niN").value.trim().replace(/\s+/g, " ").replace(/\|/g, ""), sz = $("niS").value.trim().replace(/\s+/g, " ").replace(/\|/g, ""), p = parseFloat($("niP").value);
     if (!nm) { toast("Type the item name"); return; }
@@ -6338,7 +6418,7 @@ $("simpleView").addEventListener("click", e => {
     if (dupItem(c, nm, sz, -1)) { toast("That item is already in this category"); return; }
     c[2].push($("niT").checked ? [nm, sz, money2(p), 1] : [nm, sz, money2(p)]); commitMenu(nm + " added");
   } else if (a === "reset") { invAsk = { t: "reset" }; renderInventory(); }
-  else if (a === "resetyes") { loadMenuDoc(DEFAULT_MENU); invCat = null; commitMenu("Menu reset to original"); }
+  else if (a === "resetyes") { const S = webSnap(); loadMenuDoc(DEFAULT_MENU); invCat = null; commitMenu(); undoToast(trMsg("Menu reset to original"), () => { webUndo(S); invCat = null; if (view === "inv") renderInventory(); }); }
 });
 $("simpleView").addEventListener("input", e => {
   const t = e.target;
@@ -6388,6 +6468,7 @@ $("simpleView").addEventListener("change", e => {
     regRenameItem(c[0], itemKey(it), c[0], nm + "|" + sz); it[f === "name" ? 0 : 1] = v; commitMenu("Saved");
   } else if (f === "price") {
     const p = parseFloat(t.value); if (!(p >= 0)) { toast("Type a price like 12.95"); renderInventory(); return; }
+    if (oddPrice(p, it[2]) && t.dataset.sure !== String(p)) { t.dataset.sure = String(p); ask(oddPrice(p, it[2]), { ok: L4("Yes, save it", "Sí, guardarlo", "Oui, enregistrer", "Sim, salvar"), cancel: L4("Fix it", "Corregir", "Corriger", "Corrigir") }).then(y => { if (!t.isConnected) return; if (y) t.dispatchEvent(new Event("change", { bubbles: true })); else { delete t.dataset.sure; t.value = it[2].toFixed(2); t.focus(); } }); return; }
     { const was = it[2]; it[2] = money2(p); if (cents(was) !== cents(it[2])) audit("price", { item: it[0], size: it[1] || "", from: cents(was), to: cents(it[2]) }); }
     commitMenu("Price saved · $" + money2(p).toFixed(2));
   } else if (f === "inc") { if (t.checked) it[3] = 1; else it.splice(3); commitMenu("Saved"); }
@@ -7320,7 +7401,7 @@ function icBox(cur, at, first) {
 /* the window is drawn again after each tap: the icons and their groups stay where they were */
 function icKeep(f) { const g = document.querySelector(".icall"), r = document.querySelector(".icgr"), y = g ? g.scrollTop : -1, x = r ? r.scrollLeft : 0; f(); const n = document.querySelector(".icall"), m = document.querySelector(".icgr"); if (n && y >= 0) n.scrollTop = y; else if (n) { const s = n.querySelector('[aria-pressed="true"]'); if (s) n.scrollTop = Math.max(0, s.offsetTop - n.offsetTop - n.clientHeight / 2 + 24); } if (m) m.scrollLeft = x; }
 function icDraw() { const g = document.querySelector(".icall"); if (!g || !icAt) return; g.innerHTML = icGrid(icAt.cur, icAt.at); g.scrollTop = 0; document.querySelectorAll("[data-icg]").forEach(b => b.setAttribute("aria-pressed", String(!icQ && b.dataset.icg === icG))); }
-document.addEventListener("input", e => { if (e.target.matches && e.target.matches(".icq")) { icQ = e.target.value.slice(0, 30); icDraw(); } });
+document.addEventListener("input", e => { if (e.target.matches && e.target.matches(".icq")) { icQ = e.target.value.slice(0, 30); soonOr(!icQ, "ic", icDraw, 120); } });
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-icg]"); if (!b) return; icG = b.dataset.icg; icQ = ""; const q = document.querySelector(".icq"); if (q) q.value = ""; icDraw(); try { b.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion() ? "auto" : "smooth" }); } catch (x) {} });
 const MAX_PICS = 4, PIC_CHARS = 80000, PIC_SIDE = 768;
 const safePic = v => typeof v === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
@@ -8010,6 +8091,7 @@ function go(v, fromBack) {
     else navHistory.push(view);
   }
   const moGo = moHeld(() => moLeave(v, fromBack) || moTurn(v, fromBack)), moNew = view !== v;
+  if (moNew) { Object.keys(pgn).forEach(k => { pgn[k] = 0; }); listK = ""; }
   view = v; setTimeout(() => { try { tbarPaint(); } catch (e) {} }, 0); staffAsk = null; selOrd = null; askLn = mvLn = noteLn = null; if (ordPage) { ordPage = false; document.documentElement.classList.remove("ordpg"); }
   if (lay && v !== "home") { lay = null; layDrag = null; layRs = null; document.documentElement.classList.remove("layon"); }
   if (v !== "set") { regDraft = null; regDrag = null; }
@@ -8335,7 +8417,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 9", APP_BUILD = "2026-12-29", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 9.1", APP_BUILD = "2026-12-30", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const VER_S = window.ixVer = "v" + APP_VER.replace(/^\D+/, ""); { const e = document.getElementById("spVer"); if (e) e.textContent = VER_S; }      /* Version 8.6 · v8.6, in the corner of the opening and at the bottom of the first screens */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
@@ -8383,12 +8465,14 @@ function sndPaint() {
 }
 ["click", "touchend", "keydown"].forEach(ev => addEventListener(ev, () => { if (fx.sfx && (!actx || actx.state !== "running")) { unlockAudio(); setTimeout(() => { try { sndPaint(); } catch (e) {} }, 80); } }, { capture: true, passive: true }));
 
+/* Version 9.1 · a call to the internet that nobody answers is let go, so what waits for it can say it and go on */
+function tfetch(u, o, ms) { if (typeof AbortController === "undefined") return fetch(u, o); const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 15000); return fetch(u, { ...(o || {}), signal: c.signal }).catch(e => { clearTimeout(t); throw e; }); }      /* the whole answer has to come in that time, not only its first part */
 /* the clock: compared with the server's clock, and the time zone with Puerto Rico's */
 let skew = { off: null, at: 0 }, persistOk = null, skewUrlOK = /^https?:/.test(location.protocol);
 async function skewCheck() {
   try {
     if (!skewUrlOK || navigator.onLine === false) throw new Error("not now");   /* a page opened from a file, or no internet: nothing to ask (and no error in the console) */
-    const t0 = Date.now(), r = await fetch(location.pathname + "?_c=" + t0, { method: "HEAD", cache: "no-store" }), t1 = Date.now(), d = r.headers.get("date"), srv = d ? new Date(d).getTime() : NaN;
+    const t0 = Date.now(), r = await tfetch(location.pathname + "?_c=" + t0, { method: "HEAD", cache: "no-store" }, 8000), t1 = Date.now(), d = r.headers.get("date"), srv = d ? new Date(d).getTime() : NaN;
     if (!isFinite(srv)) throw new Error("no date");
     skew = { off: Math.round((t0 + t1) / 2 - srv), at: t1 };
   } catch (e) { skew = { off: null, at: Date.now() }; }
@@ -9330,7 +9414,7 @@ $("stockBody").addEventListener("click", e => {
     if (k === "idel") { const used = itemsUsing([id]); if (used.length) { toast(L2("It is used in " + used.length + " recipe" + (used.length === 1 ? "" : "s") + ". Take it out of the recipes first.", "Se usa en " + used.length + " receta" + (used.length === 1 ? "" : "s") + ". Quítalo primero de las recetas.")); return; } }
     if (k === "idel") skRmSel = id;
     if (skArm !== "d" + id) { skArm = "d" + id; clearTimeout(skArmT); skArmT = setTimeout(() => { skArm = ""; if (view === "stock" && !typing()) renderStock(); }, 4000); renderStock(); skFocus('[data-sk="' + k + '"]'); return; }
-    clearTimeout(skArmT); skArm = ""; i.off = true; saveStk(); skEdit = ""; toast(L2("Removed " + i.name, "Quitado: " + i.name)); done();
+    clearTimeout(skArmT); skArm = ""; i.off = true; saveStk(); skEdit = ""; goneUndo(goneT(i.name), () => { const q = ingOf(id) || i; delete q.off; saveStk(); }, reView("stock", renderStock)); done();
   }
   else if (k === "osetup" && adm) { ordSetup = !ordSetup; renderStock(); }
   else if (k === "ordone" && i) { const r = ordData().rows.find(x => x.i.id === id); stkPush(id, "ord", r ? r.sug : 0, i.vend ? { vend: i.vend } : {}); saveStkEv(); toast(L2("Marked as ordered", "Marcado como pedido")); done(); }
@@ -9711,11 +9795,13 @@ function clkPlaceBreak(who, s, e, minutes) {                    /* a break typed
 }
 function clkDelShift(inId, why, note) {
   let who = "", sh = null; Object.entries(shiftsOf()).forEach(([w, arr]) => { const x = arr.find(y => String(y.inId) === String(inId)); if (x) { who = w; sh = x; } });
-  const tsNow = Date.now(), del = id => clock.push({ id: evId(), ts: tsNow, kind: "del", ref: id, by: user });
+  const gone = [], tsNow = Date.now(), del = id => { gone.push(...clock.filter(c => c.kind !== "del" && String(c.id) === String(id))); clock.push({ id: evId(), ts: tsNow, kind: "del", ref: id, by: user }); };
   del(inId); if (sh) { if (sh.outId) del(sh.outId); sh.brks.forEach(b => { del(b.inId); if (b.outId) del(b.outId); }); if (sh.onBrk) del(sh.onBrk.id); }
   if (sh) clkAud("del", who, { s: sh.s, e: sh.e || 0, ...(why ? { why } : {}), ...(note ? { note } : {}) });
   if (clEditShift && String(clEditShift.inId) === String(inId)) clEditShift = null;
-  clAsk = null; clDraft = {}; clkV++; saveClock(); renderClock(); toast("Shift deleted");
+  clAsk = null; clDraft = {}; clkV++; saveClock(); renderClock();
+  /* the punches are only ever added, so bringing the shift back writes them again as they were */
+  goneUndo(trMsg("Shift deleted"), () => { gone.forEach(c => clock.push({ ...c, id: evId() })); if (sh) clkAud("add", who, { s: sh.s, e: sh.e || 0 }); clkV++; saveClock(); }, reView("clock", renderClock));
 }
 $("clockBody").addEventListener("click", e => {
   const b = e.target.closest("[data-cl]"); if (!b) return; const k = b.dataset.cl, adm = isAdmin(user), cfg = clkCfg();
@@ -9818,7 +9904,7 @@ $("clockBody").addEventListener("click", e => {
     const S = schedCfg(), nw = { ...S.wk }; if (Object.keys(wk).length) nw[who] = wk; else delete nw[who];
     look.sched = schedPrune({ wk: nw, ov: S.ov }); saveLook(); clDraft = {}; renderClock(); toast(L2("Schedule saved for ", "Horario guardado para ") + who);
   } else if (k === "scclear" && adm) {
-    const S = schedCfg(), nw = { ...S.wk }; delete nw[scWho]; look.sched = schedPrune({ wk: nw, ov: S.ov }); saveLook(); clDraft = {}; renderClock(); toast(L2("Week cleared for ", "Semana borrada para ") + scWho);
+    const S = schedCfg(), nw = { ...S.wk }, put = lookKeep("sched"); delete nw[scWho]; look.sched = schedPrune({ wk: nw, ov: S.ov }); saveLook(); clDraft = {}; renderClock(); goneUndo(L2("Week cleared for ", "Semana borrada para ") + scWho, put, reView("clock", renderClock));
   } else if (k === "ovsave" && adm) {
     const who = $("ovW").value, d = $("ovD").value, m = $("ovM").value; if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { toast(L2("Choose the date", "Escoge la fecha")); return; }
     if (d < today()) { toast(L2("Pick today or a day to come", "Escoge hoy o un día que viene")); return; }
@@ -9827,7 +9913,7 @@ $("clockBody").addEventListener("click", e => {
     look.sched = schedPrune({ wk: S.wk, ov }); saveLook(); clDraft = {}; renderClock(); toast(L2("Change saved", "Cambio guardado"));
   } else if (k === "ovdel" && adm) {
     const S = schedCfg(), ov = { ...S.ov }, d = b.dataset.day; if (ov[d]) { const o = { ...ov[d] }; delete o[b.dataset.w]; if (Object.keys(o).length) ov[d] = o; else delete ov[d]; }
-    look.sched = schedPrune({ wk: S.wk, ov }); saveLook(); renderClock(); toast(L2("Change removed", "Cambio quitado"));
+    const put = lookKeep("sched"); look.sched = schedPrune({ wk: S.wk, ov }); saveLook(); renderClock(); goneUndo(L2("Change removed", "Cambio quitado"), put, reView("clock", renderClock));
   }
 });
 $("clockBody").addEventListener("change", e => {
@@ -10209,8 +10295,8 @@ function actLogHTML(from, to) {
   if (!rows.length) return h + `<div class="empty">${L2("Nothing in this period.", "No hay nada en este período.")}</div>`;
   const ix = dsp.actSh ? onShiftIdx() : null;
   h += `<div class="logwrap"><table><thead><tr><th>${L2("When", "Cuándo")}</th><th>${L2("Who", "Quién")}</th><th>${L2("What", "Qué")}</th><th>${L2("Order", "Orden")}</th><th class="r">${L2("Amount", "Monto")}</th><th>${L2("Reason", "Razón")}</th>${ix ? `<th>${L2("On shift", "De turno")}</th>` : ""}</tr></thead><tbody>` +
-    rows.slice(0, 300).map(e => `<tr><td>${esc(fullDate(e.ts))}</td><td>${esc(e.who)}</td><td>${esc(actTxt(e))}</td><td>${e.no != null ? "#" + e.no : ""}</td><td class="r">${e.amt ? money(e.type === "disc" ? -e.amt : e.amt) : ""}</td><td>${esc(e.why || "")}</td>${ix ? `<td>${esc(ix.names(e.ts).join(", ") || "—")}</td>` : ""}</tr>`).join("") + "</tbody></table></div>";
-  h += `<p class="pinnote">${rows.length > 300 ? L2("Showing the newest 300. Narrow the dates to see older ones. ", "Se muestran los 300 más nuevos. Acorta las fechas para ver los anteriores. ") : ""}${L2("A discount shows once it is saved on an order. Price changes and orders deleted forever are recorded from now on. Refunds, voids and deletions come from the orders themselves.", "Un descuento aparece cuando se guarda en una orden. Los cambios de precio y las órdenes eliminadas para siempre se registran de ahora en adelante. Los reembolsos, anulaciones y eliminaciones salen de las órdenes mismas.")}</p><div class="confirm"><button type="button" class="ghost" data-rp="csv">${L2("Download CSV", "Descargar CSV")}</button></div>`;
+    rows.slice(0, pgOf("act")).map(e => `<tr><td>${esc(fullDate(e.ts))}</td><td>${esc(e.who)}</td><td>${esc(actTxt(e))}</td><td>${e.no != null ? "#" + e.no : ""}</td><td class="r">${e.amt ? money(e.type === "disc" ? -e.amt : e.amt) : ""}</td><td>${esc(e.why || "")}</td>${ix ? `<td>${esc(ix.names(e.ts).join(", ") || "—")}</td>` : ""}</tr>`).join("") + "</tbody></table></div>" + moreHTML("act", rows.length - pgOf("act"));
+  h += `<p class="pinnote">${L2("A discount shows once it is saved on an order. Price changes and orders deleted forever are recorded from now on. Refunds, voids and deletions come from the orders themselves.", "Un descuento aparece cuando se guarda en una orden. Los cambios de precio y las órdenes eliminadas para siempre se registran de ahora en adelante. Los reembolsos, anulaciones y eliminaciones salen de las órdenes mismas.")}</p><div class="confirm"><button type="button" class="ghost" data-rp="csv">${L2("Download CSV", "Descargar CSV")}</button></div>`;
   return h;
 }
 /* the same facts, short, for the nightly close and the nightly email */
@@ -10560,7 +10646,7 @@ $("reportsBody").addEventListener("click", e => {
     if (!nm) { toast("Type the name"); return; } if (!(a > 0)) { toast("Type the amount"); return; } if (kind === "once" && !st) { toast("Choose the date"); return; } if (kind === "pct" && a > 100) { toast("A percent cannot be more than 100"); return; }
     bks.exp.push({ id: newId(), name: nm, kind, amt: kind === "pct" ? a : cents(a), ...(st ? { start: st } : {}) }); saveBks(); renderReports(); toast("Expense added");
   } else if (k === "xstop") { const x = bks.exp.find(y => y.id === b.dataset.id); if (x) { x.end = addDays(today(), -1) < (x.start || "") ? x.start : addDays(today(), -1); saveBks(); renderReports(); } }
-  else if (k === "xdel") { bks.exp = bks.exp.filter(y => y.id !== b.dataset.id); saveBks(); renderReports(); }
+  else if (k === "xdel") { const at = bks.exp.findIndex(y => y.id === b.dataset.id), gone = bks.exp[at]; bks.exp = bks.exp.filter(y => y.id !== b.dataset.id); saveBks(); renderReports(); if (gone) goneUndo(goneT(gone.name), () => { if (bks.exp.some(y => y.id === gone.id)) return; bks.exp = bks.exp.slice(); bks.exp.splice(Math.min(at, bks.exp.length), 0, gone); saveBks(); }, reView("reports", renderReports)); }
   else if (k === "csv") {
     if (wagesLocked() && (rpTab === "pl" || rpTab === "cmp")) { toast("Unlock pay rates first, so labor is correct in the file"); return; }
     const [from, to] = rpDays(), P = periodData(from, to);
@@ -10915,7 +11001,7 @@ $("staffView").addEventListener("click", e => {
     if (n) { toast(n + (n === 1 ? " person has " : " people have ") + name + ". Change their role first."); return; }
     if (r.level === "admin" && !roles.some(x => x !== r && x.level === "admin")) { toast("Keep at least one Admin-level role"); return; }
     staffAsk = { t: "rdel", id: -1, name }; renderStaff();
-  } else if (a === "delyes" && r) { roles = roles.filter(x => x !== r); saveRoles(); staffAsk = null; renderStaff(); toast("Role deleted"); }
+  } else if (a === "delyes" && r) { const at = roles.indexOf(r); roles = roles.filter(x => x !== r); saveRoles(); staffAsk = null; renderStaff(); goneUndo(goneT(trMsg(r.name)), () => { if (roles.some(x => x.name === r.name)) return; roles = roles.slice(); roles.splice(Math.min(at, roles.length), 0, r); saveRoles(); }, reView("staff", renderStaff)); }
   else if (a === "add") {
     const nm = ($("nrN").value || "").trim().replace(/\s+/g, " ");
     if (!nm) { toast("Type a role name"); return; }
@@ -10955,7 +11041,7 @@ $("staffView").addEventListener("click", async e => {
   else if (a === "delyes") {
     if (st && isAdminRole(st.role) && (adminCount() < 2 || !adminsWithPin().some(x => x.id !== st.id))) { toast("Keep at least one Admin with a PIN"); staffAsk = null; renderStaff(); return; }
     if (st && openShift(fullName(st))) { toast("Clock them out first"); staffAsk = null; renderStaff(); return; }
-    staff = staff.filter(x => x.id !== id); saveStaff(); clearPin(id); staffAsk = null; renderStaff(); toast("Employee removed");
+    const at = staff.indexOf(st), h = pinMap[id]; staff = staff.filter(x => x.id !== id); saveStaff(); clearPin(id); staffAsk = null; renderStaff(); if (st) goneUndo(goneT(fullName(st)), () => { if (staff.some(x => x.id === id || fullName(x) === fullName(st))) return; staff = staff.slice(); staff.splice(Math.min(at, staff.length), 0, st); saveStaff(); if (h) { pinMap[id] = h; try { localStorage.setItem(PINKEY, JSON.stringify(pinMap)); } catch (e) {} if (window.__sync) window.__sync("pin", { id, h }); } }, reView("staff", renderStaff));
   } else if (a === "pinchange") {
     if (st && await verifyLoop(st, "Change your PIN", "Enter your current PIN")) { if (await createPin(st, true, "New PIN")) toast("PIN changed"); }
     renderStaff();
@@ -11452,7 +11538,7 @@ function setLangUI() { document.documentElement.lang = lang; verPaint(); documen
 var lxReady = false, lxP = null;
 function lxLoad() {
   if (lxReady) return Promise.resolve(true);
-  if (!lxP) lxP = fetch("lang-frpt.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!lxP) lxP = tfetch("lang-frpt.json", { cache: "no-cache" }, 20000).then(r => r.ok ? r.json() : null).then(d => {
     if (d && typeof d === "object" && !Array.isArray(d)) { for (const k in d) if (!(k in LXD) && Array.isArray(d[k]) && d[k].length === 2) LXD[k] = d[k]; lxReady = true; try { LX_C.clear(); } catch (e) {} }
     if (!lxReady) lxP = null; return lxReady;
   }).catch(() => { lxP = null; return false; });
@@ -11564,13 +11650,22 @@ function syncNowRun() {
   clearTimeout(syncNowT);
   syncNowT = setTimeout(() => {
     bs.forEach(b => { b.disabled = false; }); paintStatus();
-    const n = waitN, why = curWhy ? (lang === "es" ? curWhy[1] : curWhy[0]) : "";
+    const n = waitN, why = curWhy ? L2(curWhy[0], curWhy[1]) : "";
     if (!n && curSt === "live") moSynced(); if (!n && curSt === "live") toast(before ? L2("Done. All " + before + " changes were sent and this device is up to date.", "Listo. Se enviaron los " + before + " cambios y este equipo está al día.") : L2("Done. This device is up to date.", "Listo. Este equipo está al día."));
-    else toast((n ? L2(n + (n === 1 ? " change is" : " changes are") + " still waiting. ", (n === 1 ? "Todavía queda " : "Todavía quedan ") + n + (n === 1 ? " cambio pendiente. " : " cambios pendientes. ")) : "") + (why || L2("Firebase hasn't answered yet. Check the internet and try again.", "Firebase todavía no contesta. Revisa el internet e intenta de nuevo.")) + " " + L2("Details: Settings > This device > Device check.", "Detalles: Ajustes > Este dispositivo > Revisión del dispositivo."));
+    else toast((n ? L2(n + (n === 1 ? " change is" : " changes are") + " still waiting. ", (n === 1 ? "Todavía queda " : "Todavía quedan ") + n + (n === 1 ? " cambio pendiente. " : " cambios pendientes. ")) : "") + (why || L4("The cloud hasn't answered yet. Check the internet and try again.", "La nube todavía no contesta. Revisa el internet y trata otra vez.", "Le cloud n’a pas encore répondu. Vérifiez internet et réessayez.", "A nuvem ainda não respondeu. Verifique a internet e tente de novo.")) + " " + L2("Details: Settings > This device > Device check.", "Detalles: Ajustes > Este dispositivo > Revisión del dispositivo."));
     if (typeof view !== "undefined" && isCt(view)) { try { renderCustom(); } catch (e) {} }
   }, 9000);
 }
 document.addEventListener("click", e => { if (e.target.closest(".syncNow")) syncNowRun(); });
+Object.assign(LXD, {
+  "The cloud didn't accept a change from this device. This account may not be in the business any more. What you did is safe here.": ["Le cloud n’a pas accepté une modification de cet appareil. Ce compte n’est peut-être plus dans le commerce. Ce que vous avez fait est en sécurité ici.", "A nuvem não aceitou uma mudança deste aparelho. Talvez esta conta não esteja mais no negócio. O que você fez está seguro aqui."],
+  "The cloud reached its limit for today. It opens again by itself, early in the morning. Your orders are safe on this device.": ["Le cloud a atteint sa limite du jour. Il rouvre tout seul, tôt le matin. Vos commandes sont en sécurité sur cet appareil.", "A nuvem chegou ao limite de hoje. Ela reabre sozinha, de madrugada. Seus pedidos estão seguros neste aparelho."],
+  "One change couldn't be saved in the cloud, so it stays on this device.": ["Une modification n’a pas pu être enregistrée dans le cloud, elle reste donc sur cet appareil.", "Uma mudança não pôde ser salva na nuvem, então fica neste aparelho."],
+  "The cloud of this business can't be found. Tell whoever set up the app.": ["Le cloud de ce commerce est introuvable. Prévenez la personne qui a installé l’app.", "A nuvem deste negócio não foi encontrada. Avise quem preparou o app."],
+  "The cloud was busy. It tries again by itself.": ["Le cloud était occupé. Il réessaie tout seul.", "A nuvem estava ocupada. Ela tenta de novo sozinha."],
+  "No connection to the cloud right now. What you do is saved on this device and is sent when it's back.": ["Pas de connexion au cloud pour le moment. Ce que vous faites est enregistré sur cet appareil et sera envoyé à son retour.", "Sem conexão com a nuvem agora. O que você fizer fica salvo neste aparelho e é enviado quando voltar."],
+  "Something failed while sending. It tries again by itself, and nothing is lost.": ["L’envoi a échoué. Il réessaie tout seul, et rien n’est perdu.", "Algo falhou ao enviar. Ele tenta de novo sozinho, e nada se perde."]
+});
 let curWhy = null;
 function setStatus(st, why) { curSt = st; curWhy = st === "live" ? null : (why || null); paintStatus(); }
 document.addEventListener("click", e => { if (e.target.closest(".syncState")) stInfo(); });
@@ -11804,7 +11899,7 @@ document.addEventListener("click", e => {
   if (a === "toggle") { look.promos = list.map(x => x.id === b.dataset.id ? { ...x, on: x.on === false } : x); saveLook(); renderItems(); renderCustom(); return; }
   if (a === "del") {
     if (pmDel !== b.dataset.id) { pmDel = b.dataset.id; setTimeout(() => { if (pmDel === b.dataset.id) { pmDel = ""; if (isCt(view)) renderCustom(); } }, 4000); renderCustom(); return; }
-    pmDel = ""; look.promos = list.filter(x => x.id !== b.dataset.id); if (pmDraft && pmDraft.id === b.dataset.id) pmDraft = null; saveLook(); renderItems(); renderCustom(); toast(L2("Promo deleted", "Promoción borrada")); return;
+    pmDel = ""; const put = lookKeep("promos"), gone = list.find(x => x.id === b.dataset.id); look.promos = list.filter(x => x.id !== b.dataset.id); if (pmDraft && pmDraft.id === b.dataset.id) pmDraft = null; saveLook(); renderItems(); renderCustom(); goneUndo(goneT((gone && gone.name) || L4("the promo", "la promoción", "la promo", "a promoção")), () => { put(); renderItems(); }, reCustom); return;
   }
   if (a === "save") {
     const d = pmDraft, name = d.name.trim().slice(0, 30), pct = Number(d.pct);
@@ -12003,7 +12098,7 @@ document.addEventListener("click", e => {
   if (a === "mapply") { modeTap(id); return; }
   if (a === "mdel") {
     if (mdDel !== id) { mdDel = id; setTimeout(() => { if (mdDel === id) { mdDel = ""; if (isCt(view)) renderCustom(); } }, 4000); renderCustom(); return; }
-    mdDel = ""; look.modes = raw().filter(m => !m || m.id !== id); saveLook(); renderCustom(); toast(L2("Mode deleted", "Modo borrado")); return;
+    mdDel = ""; const put = lookKeep("modes"), gone = raw().find(m => m && m.id === id); look.modes = raw().filter(m => !m || m.id !== id); saveLook(); renderCustom(); goneUndo(goneT((gone && gone.name) || L4("the mode", "el modo", "le mode", "o modo")), put, reCustom); return;
   }
   if (a === "mupd") {
     const m = modesOf().find(x => x.id === id); if (!m) return;
@@ -12256,7 +12351,7 @@ function renderBarTabs() {
       <div class="osum">#${o.no} · ${esc(o.createdBy || o.user)} · ${n} ${n === 1 ? "item" : "items"} · open ${age}${rdy ? " · <b>Ready to serve (" + rdy + ")</b>" : prep ? " · In kitchen (" + prep + ")" : ""}</div>
       ${["kitchen", "bar"].map(st => { const ls = o.lines.filter(l => stationOf(l.key || "") === st); return ls.length ? `<div class="btgrp"><span class="stb ${st === "bar" ? "stbb" : "stbk"}">${st === "bar" ? "BAR" : "KITCHEN"}</span> ${ls.map(l => l.qty + "× " + esc(dn(l.name)) + (l.size ? " (" + esc(ds(l.size)) + ")" : "") + (l.note ? " <i class=ico-edit aria-hidden=true></i>" : "")).join(", ")}</div>` : ""; }).join("")}
       ${sentRowsHTML(o) ? `<div class="osent">${sentRowsHTML(o)}</div>` : ""}
-      <div class="oact"><button type="button" class="primaryb" data-bt="close" data-id="${o.id}">Close tab</button><button type="button" data-bt="open" data-id="${o.id}">Add items</button>${o.lines.some(l => stationOf(l.key || "") === "kitchen") ? `<button type="button" data-bt="pk" data-id="${o.id}">Print kitchen order</button>` : ""}${o.lines.some(l => stationOf(l.key || "") === "bar") ? `<button type="button" data-bt="pb" data-id="${o.id}">Print bar receipt</button>` : ""}</div></div>`; }).join("") : '<p class="pinnote">No open tabs. Type a name above and tap Start tab, then ring up the first drink and tap Save order.</p>';
+      <div class="oact"><button type="button" class="primaryb" data-bt="close" data-id="${o.id}">Close tab</button><button type="button" data-bt="open" data-id="${o.id}">Add items</button>${o.lines.some(l => stationOf(l.key || "") === "kitchen") ? `<button type="button" data-bt="pk" data-id="${o.id}">Print kitchen order</button>` : ""}${o.lines.some(l => stationOf(l.key || "") === "bar") ? `<button type="button" data-bt="pb" data-id="${o.id}">Print bar receipt</button>` : ""}</div></div>`; }).join("") : noneHTML("person", L4("No open tabs", "No hay cuentas abiertas", "Aucun compte ouvert", "Nenhuma conta aberta"), L4("Type a name above and tap Start tab. Then add the first drink and save the order.", "Escribe un nombre arriba y toca Abrir cuenta. Luego anota el primer trago y guarda la orden.", "Écrivez un nom ci-dessus et ouvrez le compte. Puis ajoutez la première boisson et enregistrez la commande.", "Escreva um nome acima e abra a conta. Depois anote a primeira bebida e salve o pedido."));
   $("tabsBody").innerHTML = head + sum + rows;
 }
 /* ---- Even split: N equal shares of the whole bill (tax and tip included). The cents that do not divide go to the first people. ---- */
@@ -12519,7 +12614,7 @@ async function postSummary(head, text, quiet, onOk) {
   if (TRAIN) { if (!quiet) toast(L2("Not sent in training mode", "No se envía en el modo de práctica")); return false; }
   const u = sumUrl(); if (!u) { if (!quiet) toast("Paste the summary link first (Settings > Tips and bar)"); return false; }
   try {
-    const r = await fetch(u, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ subject: head, message: text }) });
+    const r = await tfetch(u, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ subject: head, message: text }) }, 20000);
     if (!r.ok) throw 0; if (onOk) onOk(); toast("Summary sent"); return true;
   } catch (e) { toast("Summary not sent. Check the link and the internet"); return false; }
 }
@@ -12616,7 +12711,7 @@ document.addEventListener("click", e => {
   else if (k === "c86") { look.s86 = { day: bizDay(), keys: [] }; saveLook(); renderQty(); renderItems(); if (isCt(view)) renderCustom(); toast("All items are back on the menu"); }
   else if (k === "combos") { renderCombos(); $("comboModal").hidden = false; }
   else if (k === "cbadd") { const c = combosOf().find(x => x.id === b.dataset.id); if (c) { if (sellNeed(COMBOS)) sellGate(COMBOS).then(ok => { if (ok) addCombo(c); }); else addCombo(c); } }
-  else if (k === "cbdel") { if (adm) { look.combos = combosOf().filter(x => x.id !== b.dataset.id); saveLook(); renderCombos(); renderItems(); } }
+  else if (k === "cbdel") { if (adm) { const put = lookKeep("combos"), gone = combosOf().find(x => x.id === b.dataset.id); look.combos = combosOf().filter(x => x.id !== b.dataset.id); saveLook(); renderCombos(); renderItems(); goneUndo(goneT(gone ? gone.name : ""), () => { put(); renderItems(); }, () => { if (!$("comboModal").hidden) renderCombos(); }); } }
   else if (k === "cbsave") { if (adm) saveCombo(); }
   else if (k === "spseat") { const n = +b.dataset.s; spMove = order.map(l => seatOfKey(l.key) === n ? l.qty : 0); doSplit(seatTxt(n)); }
   else if (k === "spd") { const i = +b.dataset.i, l = order[i]; if (l) { spMove[i] = Math.max(0, Math.min(l.qty, (spMove[i] || 0) + (+b.dataset.s))); renderSplit(); } }
@@ -12839,7 +12934,7 @@ function drawCust() { $("cuT").textContent = L2("Customer", "Cliente"); $("cuClo
 $("custBtn").addEventListener("click", openCust);
 $("cuClose").addEventListener("click", () => { $("custModal").hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("custModal").hidden) $("custModal").hidden = true; });
-$("cuBody").addEventListener("input", e => { if (e.target.id === "cuQ") { cuv.q = e.target.value; const pos = e.target.selectionStart; drawCust(); const i = $("cuQ"); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (er) {} } } });
+$("cuBody").addEventListener("input", e => { if (e.target.id === "cuQ") { cuv.q = e.target.value; soonOr(!cuv.q, "cuQ", () => { if ($("cuQ") && !$("custModal").hidden) soonBox("cuQ", drawCust); }); } });
 $("cuBody").addEventListener("click", e => {
   const b = e.target.closest("[data-cu]"); if (!b) return; const a = b.dataset.cu;
   if (a === "pick") { const x = custRecords().get(b.dataset.k); if (x) { custAttach({ n: x.name, p: x.phone }); $("custModal").hidden = true; sfx("add"); } }
@@ -12887,9 +12982,11 @@ function renderCust() {
     <div class="chips pf">${[["last", L2("Last visit", "Última visita")], ["spent", L2("Most spent", "Más gastado")], ["visits", L2("Most visits", "Más visitas")], ["name", L2("Name", "Nombre")]].map(([k, l]) => `<button type="button" data-cu2="sort" data-v="${k}" aria-pressed="${cuS.sort === k}">${l}</button>`).join("")}<button type="button" data-cu2="addf" aria-pressed="${cuS.add}">+ ${L2("Add a customer", "Añadir un cliente")}</button></div>
     ${cuS.add ? `<div class="cubox"><label class="ordname">${L2("Name", "Nombre")} <input class="cashin" id="cuAN" maxlength="40"></label><label class="ordname">${L2("Phone (optional)", "Teléfono (opcional)")} <input class="cashin" id="cuAP" type="tel" maxlength="20" inputmode="tel"></label><div class="confirm"><button type="button" class="savebtn" data-cu2="asave">${L2("Save", "Guardar")}</button></div></div>` : ""}
     <p class="pinnote">${cusTxt(all.length)}${cuS.q.trim() ? " · " + list.length + " " + L2("match", "coinciden") : ""}. ${L2("A customer appears here when you add one to an order at the register.", "Un cliente aparece aquí cuando lo añades a una orden en el registro.")}</p>
-    ${list.slice(0, 150).map(x => `<button type="button" class="curow" data-cu2="sel" data-k="${esc(x.key)}"><span><b>${esc(x.name)}</b><small>${esc(phoneShow(x.phone) || L2("no phone", "sin teléfono"))}${x.last ? " · " + esc(fullDate(x.last)) : ""}</small></span><span class="r">${visTxt(x.visits)}</span><span class="r">${money(x.spent)}</span></button>`).join("") || `<div class="empty">${L2("No customers yet.", "Todavía no hay clientes.")}</div>`}</div>`;
+    ${list.slice(0, pgOf("cust")).map(x => `<button type="button" class="curow" data-cu2="sel" data-k="${esc(x.key)}"><span><b>${esc(x.name)}</b><small>${esc(phoneShow(x.phone) || L2("no phone", "sin teléfono"))}${x.last ? " · " + esc(fullDate(x.last)) : ""}</small></span><span class="r">${visTxt(x.visits)}</span><span class="r">${money(x.spent)}</span></button>`).join("") + moreHTML("cust", list.length - pgOf("cust")) || (all.length ? noneHTML("search", L4("Nobody matches", "Nadie coincide", "Personne ne correspond", "Ninguém encontrado"), L4("Try part of the name, or 3 numbers of the phone.", "Prueba con parte del nombre, o 3 números del teléfono.", "Essayez une partie du nom, ou 3 chiffres du téléphone.", "Tente parte do nome, ou 3 números do telefone."))
+      : noneHTML("people", L4("No customers yet", "Todavía no hay clientes", "Aucun client pour l’instant", "Nenhum cliente ainda"), L4("Add one here, or write the name on an order and they stay saved.", "Añade uno aquí, o escribe el nombre en una orden y se queda guardado.", "Ajoutez-en un ici, ou écrivez le nom sur une commande et il reste enregistré.", "Adicione um aqui, ou escreva o nome em um pedido e ele fica salvo."), cuS.add ? "" : `<button type="button" class="savebtn" data-cu2="addf">${L4("Add a customer", "Añadir un cliente", "Ajouter un client", "Adicionar um cliente")}</button>`))}</div>`;
+  moreWatch();
 }
-$("custBody").addEventListener("input", e => { if (e.target.id === "cuSq") { cuS.q = e.target.value; const pos = e.target.selectionStart; renderCust(); const i = $("cuSq"); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (er) {} } } });
+$("custBody").addEventListener("input", e => { if (e.target.id === "cuSq") { cuS.q = e.target.value; pgn.cust = 0; soonOr(!cuS.q, "cuSq", () => { if (view === "cust" && $("cuSq")) soonBox("cuSq", renderCust); }); } });
 $("custBody").addEventListener("click", e => {
   const b = e.target.closest("[data-cu2]"); if (!b || !isAdmin(user)) return; const a = b.dataset.cu2, x = cuS.sel && custRecords().get(cuS.sel);
   if (a === "sel") { cuS.sel = b.dataset.k; cuS.edit = false; cuS.del = false; }
@@ -12900,7 +12997,7 @@ $("custBody").addEventListener("click", e => {
   else if (a === "edit") cuS.edit = true;
   else if (a === "ecancel") cuS.edit = false;
   else if (a === "esave" && x) { const n = $("cuEN").value.trim().slice(0, 40); if (n.length < 2) { toast(L2("Type the customer's name", "Escribe el nombre del cliente")); return; } custPush("set", x.key, { name: n, phone: x.phone, note: $("cuEnote").value.trim().slice(0, 300) }); cuS.edit = false; toast(L2("Saved", "Guardado")); }
-  else if (a === "del" && x) { if (!cuS.del) { cuS.del = true; setTimeout(() => { cuS.del = false; if (view === "cust") renderCust(); }, 4000); } else { custPush("del", x.key, {}); cuS.sel = ""; cuS.del = false; toast(L2("Customer removed from the list", "Cliente quitado de la lista")); } }
+  else if (a === "del" && x) { if (!cuS.del) { cuS.del = true; setTimeout(() => { cuS.del = false; if (view === "cust") renderCust(); }, 4000); } else { custPush("del", x.key, {}); cuS.sel = ""; cuS.del = false; goneUndo(goneT(x.name), () => custPush("set", x.key, { name: x.name, phone: x.phone, note: x.note || "" }), reView("cust", renderCust)); } }
   else if (a === "order" && x) { if (order.length) saveOpen(); editingId = null; editingNo = null; resetPay(); setLbl(x.name, "", 0, "", { n: x.name, p: x.phone }); go("pos"); renderOrder(); return; }
   renderCust();
 });
@@ -12930,7 +13027,7 @@ D4P.push({ id: "specials", html: () => `<div class="skpanel" style="margin-botto
   <div class="confirm"><button type="button" class="savebtn" data-spa="add">${L2("Add special", "Añadir especial")}</button></div></div>` });
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-spd]"); if (d) { d.setAttribute("aria-pressed", String(d.getAttribute("aria-pressed") !== "true")); return; }
-  const b = e.target.closest("[data-spa]"); if (!b || !isAdmin(user)) return; const a = b.dataset.spa; look.specials = spList().slice();
+  const b = e.target.closest("[data-spa]"); if (!b || !isAdmin(user)) return; const a = b.dataset.spa, put = lookKeep("specials"), gone = a === "del" && spList().find(x => x.id === b.dataset.id); look.specials = spList().slice();
   if (a === "toggle") { const s = look.specials.find(x => x.id === b.dataset.id); if (s) { s.off = !s.off; if (!s.off) delete s.off; } }
   else if (a === "del") look.specials = look.specials.filter(x => x.id !== b.dataset.id);
   else if (a === "add") {
@@ -12941,7 +13038,7 @@ document.addEventListener("click", e => {
     if (look.specials.length >= 30) { toast(L2("30 specials is the most", "30 especiales es el máximo")); return; }
     look.specials.push({ id: Date.now().toString(36) + Math.floor(Math.random() * 99), name, cat: $("spC").value, size: $("spS").value.trim().slice(0, 20), price: Math.round(price * 100) / 100, days: [...document.querySelectorAll("#spD [data-spd][aria-pressed='true']")].map(x => +x.dataset.spd), ...(from ? { from } : {}), ...(to ? { to } : {}) });
   } else return;
-  saveLook(); renderCustom(); renderTopK(); toast(L2("Specials saved", "Especiales guardadas"));
+  saveLook(); renderCustom(); renderTopK(); if (gone) goneUndo(goneT(gone.name), () => { put(); renderTopK(); }, reCustom); else toast(L2("Specials saved", "Especiales guardadas"));
 });
 
 /* 4i · training mode (this device only). Nothing is saved, sent to the other devices or counted: the page stops writing to its own storage and to the shared database, and leaving training reloads the real data. */
@@ -13850,7 +13947,7 @@ function fsGo(n) {
   if (view === "set" && custTab === "top" && ctView(e[0]) === "set") { setIn = true; setY = scrollY; } pinFocus = null; goCt(e[0]);
   smLand(seq, () => fsHeadFor(e), e[0], L2(e[1], e[2]));
 }
-document.addEventListener("input", e => { if (e.target && e.target.id === "fsQ") { fsQ = e.target.value; fsPaint(); } });
+document.addEventListener("input", e => { if (e.target && e.target.id === "fsQ") { fsQ = e.target.value; soonOr(!fsQ, "fs", fsPaint, 130); } });
 document.addEventListener("keydown", e => {
   if (!e.target || e.target.id !== "fsQ") return;
   if (e.key === "Enter") { const h = smFind(fsQ, 1); if (h.length) { e.preventDefault(); smGo(h[0].id); } }
@@ -14452,7 +14549,19 @@ function errUpload() {
     U.put("err_" + ERR_DK, { kind: "errlog", dev: errDevName(), who: String(user || "").slice(0, 40), ver: APP_VER, up: Date.now(), list: l.map(x => ({ t: x.t, m: String(x.m).slice(0, 220), n: x.n || 1 })) }).then(() => { errSent = sig; }).catch(() => {});
   } catch (e) {}
 }
-setTimeout(errUpload, 20000); setInterval(errUpload, 60000);
+/* Version 9.1 · know first: each new error is also told to the alerts service, once: what failed, the version and the kind of device. Never a name, a phone or an order. The first time, whoever runs the apps gets an alert */
+const TELL_NO = /^(localhost|127\.|192\.168\.|10\.)|\.maderapos\.pages\.dev$/;      /* a developer's computer, a test copy and the simulation never tell */
+function errTell() {
+  try {
+    if (!navigator.onLine || TELL_NO.test(location.hostname)) return; const ix = window.__ix; let was = []; try { was = JSON.parse(localStorage.getItem("tbt-errtold") || "[]"); } catch (e) {} if (!Array.isArray(was)) was = [];
+    /* only what fails from the first time this version opens: what the device kept from an older one was already known */
+    let from = null; try { from = JSON.parse(localStorage.getItem("tbt-errfrom") || "null"); } catch (e) {} if (!from || from.v !== APP_VER) { from = { v: APP_VER, t: Date.now() - Math.round(performance.now()) }; localStorage.setItem("tbt-errfrom", JSON.stringify(from)); }
+    const b = (ix && ix.demo) ? "demo" : (ix && ix.biz) || "front", l = (window.__tbtErr ? window.__tbtErr.list() : []).filter(x => x.t >= from.t && !was.includes(APP_VER + "|" + x.m) && !/extension:|__firefox__|gCrWeb|webkit\.messageHandlers|^Script error|Load failed|NetworkError|Failed to fetch|importing a module|dynamically imported|QuotaExceeded/i.test(x.m)).slice(-3); if (!l.length) return;
+    localStorage.setItem("tbt-errtold", JSON.stringify(l.map(x => APP_VER + "|" + x.m).concat(was).slice(0, 24)));
+    l.forEach(x => tfetch(PA_URL + "/err", { method: "POST", mode: "no-cors", keepalive: true, headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b, m: String(x.m).slice(0, 220), v: "Madera POS " + APP_VER.replace(/^Version /, ""), u: errDevName() }) }).catch(() => {}));
+  } catch (e) {}
+}
+setTimeout(errUpload, 20000); setInterval(errUpload, 60000); setTimeout(errTell, 9000); setInterval(errTell, 30000);
 let errRows = undefined, errBusy = false, errPk = [];   /* Version 7.2 · errPk: what failed on customers' phones, from the ordering page */
 const errWhen = t => { try { return new Date(t).toLocaleString(lang === "es" ? "es-PR" : lang === "fr" ? "fr-FR" : lang === "pt" ? "pt-BR" : "en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
 const errAgo = t => { const m = Math.round((Date.now() - t) / 6e4); if (m < 2) return L4("just now", "ahora mismo", "à l’instant", "agora mesmo"); if (m < 60) return L4(m + " min ago", "hace " + m + " min", "il y a " + m + " min", "há " + m + " min"); const h = Math.round(m / 60); if (h < 48) return L4(h + " h ago", "hace " + h + " h", "il y a " + h + " h", "há " + h + " h"); const d = Math.round(h / 24); return L4(d + " days ago", "hace " + d + " días", "il y a " + d + " jours", "há " + d + " dias"); };
@@ -14511,12 +14620,18 @@ function posAlertHTML() {
 }
 /* ===== Version 7.4 · "If something stops working": every 5 minutes the alerts server opens every page and asks both databases, and tells the devices that
    turned this on. Only an Admin of El Taburete, or whoever runs Madera POS, gets this choice; the server decides who. ===== */
-let upInfo = null, upAt = 0, upAsk = false;
+let upInfo = null, upAt = 0, upAsk = false, upErrOpen = false;
+/* Version 9.1 · what failed in the last 14 days, in any of the apps, on any device */
+function upErrHTML() {
+  const l = Array.isArray(upInfo.errs) ? upInfo.errs : []; if (!l.length) return "";
+  return `<details class="more erwrap uperr"${upErrOpen ? " open" : ""}><summary>${L4("What failed in the last 14 days", "Lo que falló en los últimos 14 días", "Ce qui a échoué ces 14 derniers jours", "O que falhou nos últimos 14 dias")} (${l.length})</summary><div class="erdev"><ul>${l.map(x => `<li><time>${esc(errWhen(x.t))}</time>${x.n > 1 ? ` <span class="ern">×${esc(x.n)}</span>` : ""} ${esc(x.m)} <small>${esc([x.v, x.u].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul></div></details>`;
+}
+document.addEventListener("toggle", e => { if (e.target && e.target.classList && e.target.classList.contains("uperr")) upErrOpen = e.target.open; }, true);
 function upRowHTML() {
   if (!upInfo || !upInfo.can || !isAdmin(user)) return "";
   const bad = (upInfo.down || []).map(x => typeof x.n === "string" ? x.n : (x.n && (x.n[lang] || x.n.en)) || "").filter(Boolean).join(", "), t = upInfo.at ? timeLabel(upInfo.at) : "";
   const st = bad ? L4("Not answering now: " + bad + ".", "Ahora mismo no responde: " + bad + ".", "Ne répond pas en ce moment : " + bad + ".", "Não responde agora: " + bad + ".") : !t ? "" : Date.now() - upInfo.at < 12e5 ? L4("Last check, " + t + ": everything works.", "Última revisión, " + t + ": todo funciona.", "Dernière vérification, " + t + " : tout fonctionne.", "Última verificação, " + t + ": tudo funciona.") : L4("Last check: " + t + ".", "Última revisión: " + t + ".", "Dernière vérification : " + t + ".", "Última verificação: " + t + ".");
-  return `<label class="ordname pachk"><input type="checkbox" data-pa-opt="up"${paGet().up ? " checked" : ""}> ${L4("If something stops working", "Si algo deja de funcionar", "Si quelque chose ne fonctionne plus", "Se algo parar de funcionar")}<small>${L4("“Taburete POS isn't answering”. The pages and the databases are checked every 5 minutes, day and night.", "«Taburete POS no responde». Las páginas y las bases de datos se revisan cada 5 minutos, de día y de noche.", "« Taburete POS ne répond pas ». Les pages et les bases de données sont vérifiées toutes les 5 minutes, jour et nuit.", "“Taburete POS não está respondendo”. As páginas e os bancos de dados são verificados a cada 5 minutos, dia e noite.")} ${esc(st)}</small></label>`;
+  return `<label class="ordname pachk"><input type="checkbox" data-pa-opt="up"${paGet().up ? " checked" : ""}> ${L4("If something stops working", "Si algo deja de funcionar", "Si quelque chose ne fonctionne plus", "Se algo parar de funcionar")}<small>${L4("“Taburete POS isn't answering”. The pages and the databases are checked every 5 minutes, day and night.", "«Taburete POS no responde». Las páginas y las bases de datos se revisan cada 5 minutos, de día y de noche.", "« Taburete POS ne répond pas ». Les pages et les bases de données sont vérifiées toutes les 5 minutes, jour et nuit.", "“Taburete POS não está respondendo”. As páginas e os bancos de dados são verificados a cada 5 minutos, dia e noite.")} ${esc(st)} ${L4("And when something fails for the first time.", "Y cuando algo falla por primera vez.", "Et quand quelque chose échoue pour la première fois.", "E quando algo falha pela primeira vez.")}</small></label>${upErrHTML()}`;
 }
 function upPaint() { const el = $("paUp"); if (!el) return; const c = el.querySelector("input"), was = c ? c.checked : null; el.innerHTML = upRowHTML(); const n = el.querySelector("input"); if (n && was != null) n.checked = was; }      /* only this line is drawn again, so what you already marked stays */
 function upLoad() {
@@ -14544,7 +14659,7 @@ function paActive(reg) {
 const paKeyBytes = () => { const s = atob(PA_PUB.replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(s, c => c.charCodeAt(0)); };
 async function paCall(path, extra) {
   const t = await window.__idTok(); if (!t) throw new Error("auth");
-  const r = await fetch(PA_URL + path, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ ...paIds(), t, dev: ERR_DK, ...extra }) });
+  const r = await tfetch(PA_URL + path, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ ...paIds(), t, dev: ERR_DK, ...extra }) }, 15000);
   if (r.status === 403) throw new Error("auth");
   if (!r.ok) throw new Error(path + " " + r.status);
   return r.json();
@@ -14747,6 +14862,11 @@ function undoToast(msg, fn) {
   b.onclick = () => { clearTimeout(toast.h); undoOff(); t.hidden = true; MO.back = true; try { fn(); } catch (e) { console.warn("Undo", e); } queueMicrotask(() => { MO.back = false; }); };
   try { announce(msg); } catch (e) {} clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; undoOff(); }, 6000);
 }
+/* Version 9.1 · one tap brings back what was deleted. put: puts it back as it was; draw: the screen it was on, if it is still open */
+const goneT = n => L4("Deleted: ", "Borrado: ", "Supprimé : ", "Excluído: ") + n, backT = () => L4("It's back", "Volvió", "C’est de retour", "Voltou");
+function goneUndo(msg, put, draw) { undoToast(msg, () => { put(); try { if (draw) draw(); } catch (e) { console.warn("Undo", e); } toastRaw(backT()); }); }
+const lookKeep = (...ks) => { const was = ks.map(k => [k, Object.prototype.hasOwnProperty.call(look, k), look[k]]); return () => { was.forEach(([k, had, v]) => { if (had) look[k] = v; else delete look[k]; }); saveLook(); }; };
+const reCustom = () => { if (isCt(view)) renderCustom(); }, reView = (v, f) => () => { if (view === v) f(); };
 function undoOff() { const t = document.getElementById("toast"); if (t.classList.contains("hasundo")) { t.classList.remove("hasundo"); t.textContent = ""; t.setAttribute("aria-hidden", "true"); } }
 function regSnap() { return { o: JSON.stringify(order), id: editingId, no: editingNo, n: getLbl(), t: getTbl(), g: $("ordGuests").value, y: typeof getTyp === "function" ? getTyp() : "", c: curCust ? { ...curCust } : null }; }
 /* puts the order back exactly as it was, only if it hasn't been touched since */
@@ -15435,7 +15555,7 @@ function gsPaint() {
   const h = grp(L4("Menu items", "Artículos del menú", "Articles du menu", "Itens do cardápio"), it) + grp(L4("Open orders", "Órdenes abiertas", "Commandes ouvertes", "Pedidos abertos"), od) + grp(L4("Screens", "Pantallas", "Écrans", "Telas"), scr.filter(v => hit(viewName(v))).map(v => row("v:" + v, viewName(v)))) + (adm ? grp(L4("Settings", "Ajustes", "Réglages", "Ajustes"), smFind(gsV, 7).map(r => row("s:" + r.id, r.name, r.sub))) : "");
   box.innerHTML = (h || `<p class="fsnone">${L4("Nothing found here.", "No se encontró nada aquí.", "Rien trouvé ici.", "Nada encontrado aqui.")}</p>`) + (smShows("paid") ? grp("", [row("t:" + gsV, L4("Look in Transactions for ", "Buscar en Transacciones: ", "Chercher dans Transactions : ", "Procurar em Transações: ") + "“" + gsV + "”")]).replace('<h3 class="gsh"></h3>', '<div style="height:18px"></div>') : "");
 }
-document.addEventListener("input", e => { if (e.target.id === "gsQ") { gsV = e.target.value.slice(0, 60); gsPaint(); } });
+document.addEventListener("input", e => { if (e.target.id === "gsQ") { gsV = e.target.value.slice(0, 60); soonOr(!gsV, "gs", gsPaint, 130); } });
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-gs]"); if (!b) return; const k = b.dataset.gs[0], v = b.dataset.gs.slice(2);
   if (k === "v") go(v); else if (k === "i") { go("pos"); const q = $("q"); q.value = v; onSearch(); } else if (k === "o") { go("open"); listQ = v; renderList(); } else if (k === "t") { go("paid"); listQ = v; renderList(); } else if (k === "s") smGo(v);
@@ -15633,6 +15753,7 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 /* ===== Drop 15 · Help: more answers, and what is new ===== */
 function helpNew() {
   return [
+    L2("Version 9.1 · Long lists and searches are much faster. What you delete can come back with Undo. If one order is charged on two devices, an Admin is told. A strange amount is asked before it counts. Empty screens say what to do, and errors speak plainly.", "Versión 9.1 · Las listas largas y las búsquedas son mucho más rápidas. Lo que borras puede volver con Deshacer. Si una orden se cobra en dos dispositivos, se le avisa a un Admin. Una cantidad rara se pregunta antes de contar. Las pantallas vacías dicen qué hacer, y los errores hablan claro."),
     L2("Version 9 · Your own profile. Tap your name on the Main Menu, type your PIN, and change your name, your photo, your phone or your PIN. Your photo shows on “Who is working?”. Everything also changes softly now: from one screen to another, the language, without a jump, and the logo at the start, which waits until the app is ready.", "Versión 9 · Tu propio perfil. Toca tu nombre en el Menú Principal, escribe tu PIN y cambia tu nombre, tu foto, tu teléfono o tu PIN. Tu foto sale en “¿Quién está trabajando?”. Además, ahora todo cambia con suavidad: de una pantalla a otra, el idioma, sin saltos, y el logo del inicio, que espera a que la app esté lista."),
     L2("Version 8.9.4 · On an iPhone, your first touch no longer skips the opening. The sound comes in and the logo goes on to the end. Touch again to skip it. Where the device lets the app sound by itself, like an Android, nothing changes.", "Versión 8.9.4 · En un iPhone, tu primer toque ya no salta el inicio. Entra el sonido y el logo sigue hasta el final. Toca otra vez para saltarlo. Donde el dispositivo deja sonar la app sola, como en un Android, nada cambia."),
     L2("Version 8.9.3 · Each device now keeps its own copy of every paid order and asks the internet only for what changed. Before, it read all of them every time it opened. It uses much less internet, no matter how many orders you have. When it opens, it also checks that no order is missing.", "Versión 8.9.3 · Cada equipo guarda su propia copia de todas las órdenes pagadas y le pide a internet solo lo que cambió. Antes las leía todas cada vez que abría. Usa mucho menos internet, sin importar cuántas órdenes tengas. Al abrir, también revisa que no falte ninguna orden."),
@@ -15758,13 +15879,19 @@ document.addEventListener("click", async e => {
   if (b.id === "pkCopy") { try { await navigator.clipboard.writeText(u); toast(L2("Link copied", "Enlace copiado")); } catch (x) { ask(L4("Copy this link:", "Copia este enlace:", "Copiez ce lien :", "Copie este link:"), { info: true, link: u }); } return; }
   clearTimeout(printClearT); $("printArea").innerHTML = `<div class="qrsheet"><section class="qrcard"><h2>${esc(rcptCfg().name)}</h2>${qrSvg(u, 240, L2("QR code for your ordering page", "Código QR de tu página para ordenar"))}<p class="qrh">Escanea para ordenar y recoger</p><p class="qrh2">Scan to order for pickup</p></section></div>`; posPrint(true);
 });
+/* Version 9.1 · from the empty screen: copy the link of the page, or go turn the online orders on */
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest("[data-nonepk]"); if (!b) return;
+  if (b.dataset.nonepk === "copy") { const u = pkLink(); try { await navigator.clipboard.writeText(u); toast(L2("Link copied", "Enlace copiado")); } catch (x) { ask(L4("Copy this link:", "Copia este enlace:", "Copiez ce lien :", "Copie este link:"), { info: true, link: u }); } return; }
+  const n = FX.findIndex(x => x[0] === "d4~#pkOn"); $("pkModal").hidden = true; if (n >= 0) smGo("f" + n);
+});
 async function pkPub(force, loud) {
   const P = window.__pk;
-  if (!P) { if (force) pkMark(false, L2("This device isn't connected to Firebase right now, so the menu wasn't sent.", "Este dispositivo no está conectado a Firebase ahora, así que el menú no se envió."), loud); return; }
+  if (!P) { if (force) pkMark(false, L4("This device isn't connected right now, so the menu wasn't sent.", "Este dispositivo no está conectado ahora, así que el menú no se envió.", "Cet appareil n’est pas connecté pour le moment, le menu n’a donc pas été envoyé.", "Este aparelho não está conectado agora, então o cardápio não foi enviado."), loud); return; }
   if (!user) { if (force) pkMark(false, L2("Sign in to the POS first.", "Entra al POS primero."), loud); return; }
   if (TRAIN) { if (force) pkMark(false, L2("Training mode is on. Turn it off to send the menu.", "El modo de práctica está prendido. Apágalo para enviar el menú."), loud); return; }
   const c = pkCfg(); if (!c.on && !P.pubH && !force) return;          /* never turned on: nothing to publish */
-  let json; try { json = JSON.stringify(pkPayload()); } catch (e) { pkMark(false, L2("Couldn't read the menu: ", "No se pudo leer el menú: ") + (e && e.message || e), force && loud); return; }
+  let json; try { json = JSON.stringify(pkPayload()); } catch (e) { console.warn("Online menu", e); pkMark(false, L4("The menu couldn't be prepared. Close the app, open it and try again.", "No se pudo preparar el menú. Cierra la app, ábrela y trata otra vez.", "Le menu n’a pas pu être préparé. Fermez l’app, rouvrez-la et réessayez.", "Não foi possível preparar o cardápio. Feche o app, abra e tente de novo."), force && loud); return; }
   const h = pkHash(json);
   if (!loud && (h === P.pubH || (h === pkLastPub && Date.now() - pkPubAt < 120000))) return;
   pkLastPub = h; pkPubAt = Date.now();
@@ -15775,9 +15902,8 @@ async function pkPub(force, loud) {
   } catch (e) {
     pkLastPub = ""; const code = (e && e.code) || (e && e.message) || String(e);
     console.warn("Online menu", code);
-    const msg = code === "permission-denied" ? L2("Firebase refused it (permission-denied): this device's account isn't in the device list in the Firebase rules.", "Firebase lo rechazó (permission-denied): la cuenta de este dispositivo no está en la lista de dispositivos de las reglas de Firebase.")
-      : code === "timeout" ? L2("Firebase didn't answer in 20 seconds. Check the internet and try again.", "Firebase no contestó en 20 segundos. Revisa el internet y trata otra vez.")
-      : L2("Couldn't send the menu: ", "No se pudo enviar el menú: ") + code;
+    const msg = code === "permission-denied" ? L4("This device isn't allowed to change the menu. Sign in with an account of the business.", "Este dispositivo no tiene permiso para cambiar el menú. Entra con una cuenta del negocio.", "Cet appareil n’a pas le droit de modifier le menu. Connectez-vous avec un compte du commerce.", "Este aparelho não tem permissão para mudar o cardápio. Entre com uma conta do negócio.")
+      : L4("The menu couldn't be sent. Check the internet and try again.", "No se pudo enviar el menú. Revisa el internet y trata otra vez.", "Le menu n’a pas pu être envoyé. Vérifiez internet et réessayez.", "Não foi possível enviar o cardápio. Verifique a internet e tente de novo.");
     pkMark(false, msg, force);
   }
 }
@@ -15885,10 +16011,10 @@ function pkDraw() {
   const act = pkActive(), old = pkList.filter(d => !act.includes(d) && d.at && Date.now() - d.at < 36 * 36e5).slice(0, 40), c = pkCfg();
   const sec = (t, ls) => ls.length ? `<h4 class="pksec">${t}</h4>` + ls.map(pkCard).join("") : "";
   $("pkT").textContent = L2("Online orders", "Órdenes en línea");
-  $("pkBody").innerHTML = (c.on ? "" : `<p class="pkwarn">${L2("Online orders are turned off, so the app isn't taking new ones. Turn them on in Settings > Speed and safety.", "Las órdenes en línea están apagadas, así que la app no toma nuevas. Enciéndelas en Ajustes > Velocidad y seguridad.")}</p>`)
+  $("pkBody").innerHTML = (c.on || !act.length ? "" : `<p class="pkwarn">${L2("Online orders are turned off, so the app isn't taking new ones. Turn them on in Settings > Speed and safety.", "Las órdenes en línea están apagadas, así que la app no toma nuevas. Enciéndelas en Ajustes > Velocidad y seguridad.")}</p>`)
     + (window.__pk ? "" : `<p class="pkwarn">${L2("This device isn't connected right now. Accepting needs a connection.", "Este dispositivo no está conectado ahora. Para aceptar hace falta conexión.")}</p>`)
     + sec(L2("New", "Nuevas"), act.filter(d => d.status === "new")) + sec(L2("Being made", "Preparándose"), act.filter(d => d.status === "acc")) + sec(L2("Ready", "Listas"), act.filter(d => d.status === "rdy"))
-    + (act.length ? "" : `<p class="pinnote">${L2("No online orders waiting.", "No hay órdenes en línea esperando.")}</p>`) + sec(L2("Earlier (last 36 hours)", "Anteriores (últimas 36 horas)"), old) + pkClrFoot();
+    + (act.length ? "" : noneHTML("bag", c.on ? L4("No online orders waiting", "No hay órdenes en línea esperando", "Aucune commande en ligne en attente", "Nenhum pedido online esperando") : L4("Online orders are off", "Las órdenes en línea están apagadas", "Les commandes en ligne sont désactivées", "Os pedidos online estão desligados"), c.on ? L4("New ones ring here by themselves. Share your page so more people order.", "Las nuevas suenan aquí solas. Comparte tu página para que más gente ordene.", "Les nouvelles sonnent ici toutes seules. Partagez votre page pour recevoir plus de commandes.", "Os novos tocam aqui sozinhos. Compartilhe sua página para mais gente pedir.") : L4("Turn them on and your customers can order from their phones.", "Enciéndelas y tus clientes pueden ordenar desde el teléfono.", "Activez-les et vos clients pourront commander depuis leur téléphone.", "Ligue-os e seus clientes poderão pedir pelo celular."), c.on ? (pkLink() ? `<button type="button" class="savebtn" data-nonepk="copy">${L4("Copy the link of my page", "Copiar el enlace de mi página", "Copier le lien de ma page", "Copiar o link da minha página")}</button>` : "") : isAdmin(user) ? `<button type="button" class="savebtn" data-nonepk="on">${L4("Turn on online orders", "Encender las órdenes en línea", "Activer les commandes en ligne", "Ligar os pedidos online")}</button>` : "")) + sec(L2("Earlier (last 36 hours)", "Anteriores (últimas 36 horas)"), old) + pkClrFoot();
   $("pkClose").textContent = L2("Close", "Cerrar");
 }
 async function pkSet(id, patch, okMsg) {
@@ -16126,6 +16252,7 @@ function webItem(c, n, s) {
     go: () => {
       const nn = webVal("wbN"), sz = webVal("wbD"), pr = $("wbP").value.trim(), tc = $("wbC").value, inc = $("wbI").checked, sold = !!it && $("wbS").checked;
       if (!nn) return webErr("wbN", L4("Type the name", "Escribe el nombre", "Saisissez le nom", "Digite o nome")); if (!/^(\d{1,5}(\.\d{0,2})?|\.\d{1,2})$/.test(pr)) return webErr("wbP", L4("Type the price, like 9.50", "Escribe el precio, como 9.50", "Saisissez le prix, comme 9.50", "Digite o preço, como 9.50"));
+      if (oddPrice(+pr, it ? it[2] : 0) && $("wbP").dataset.sure !== pr) { $("wbP").dataset.sure = pr; return webErr("wbP", oddPrice(+pr, it ? it[2] : 0) + " " + L4("If it is, save again.", "Si lo está, guarda otra vez.", "Si oui, enregistrez encore.", "Se estiver, salve de novo.")); }
       const p = money2(+pr), S = webSnap(), R = impRun([it ? { t: "item~", c, n, s, to: { n: nn, s: sz, p, inc, c: tc } } : { t: "item+", c: tc, n: nn, s: sz, p, inc }], M, true), r = R.res[0];
       if (!r.ok) return webErr("wbN", r.why[0].toUpperCase() + r.why.slice(1)); S.ren = R.renames; if (it && cents(p) !== cents(+price)) S.au = { item: n, size: s || "", from: cents(p), to: cents(+price) };
       const k = tc + "|" + nn + "|" + sz; if (!it && picTmp) { picSet(tc, nn, picTmp); picTmp = ""; } if (it && sold !== is86(tc, nn, sz)) { const ks = s86().filter(x => x !== k); if (sold) ks.push(k); look.s86 = { day: bizDay(), keys: ks }; try { renderQty(); } catch (e) {} }
@@ -16448,15 +16575,14 @@ const isOffline = e => navigator.onLine === false || !!(e && (e.code === "unavai
 const tmo = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: "deadline-exceeded" }), ms || 20000))]);
 function whyOf(e) {
   const c = String((e && e.code) || "").replace("firestore/", "");
-  if (c === "permission-denied") return ["Firebase didn't accept a change from this device. This account may have been removed from the business. What you did is safe here.", "Firebase no aceptó un cambio de este dispositivo. Puede que esta cuenta ya no esté en el negocio. Lo que hiciste está guardado aquí."];
+  if (c === "permission-denied") return ["The cloud didn't accept a change from this device. This account may not be in the business any more. What you did is safe here.", "La nube no aceptó un cambio de este dispositivo. Puede que esta cuenta ya no esté en el negocio. Lo que hiciste está guardado aquí."];
   if (c === "unauthenticated") return ["This device is not signed in to the shop account.", "Este equipo no ha iniciado sesión en la cuenta del negocio."];
-  if (c === "resource-exhausted") return ["Firebase's daily free limit was reached. It resets by itself, or upgrade the plan. Orders are safe on this device.", "Se llegó al límite diario gratis de Firebase. Se reinicia solo, o sube el plan. Las órdenes están seguras en este equipo."];
-  if (c === "invalid-argument" || c === "failed-precondition" || c === "out-of-range") return ["One change has something Firebase doesn't accept, so it stays on this device.", "Un cambio tiene algo que Firebase no acepta, así que se queda en este dispositivo."];
-  if (c === "not-found") return ["Firebase can't find the database. Check the project settings in the app.", "Firebase no encuentra la base de datos. Revisa la configuración del proyecto."];
-  if (c === "aborted" || c === "cancelled") return ["Firebase was busy. Trying again by itself.", "Firebase estaba ocupado. Se reintenta solo."];
-  if (isOffline(e)) return ["No connection to Firebase. Changes are saved on this device and will send when it is back.", "Sin conexión con Firebase. Los cambios están guardados en este equipo y se enviarán al volver."];
-  const m = String((e && e.message) || "").slice(0, 90);
-  return ["Unexpected error" + (c ? " (" + c + ")" : "") + (m ? ": " + m : "") + ".", "Error inesperado" + (c ? " (" + c + ")" : "") + (m ? ": " + m : "") + "."];
+  if (c === "resource-exhausted") return ["The cloud reached its limit for today. It opens again by itself, early in the morning. Your orders are safe on this device.", "La nube llegó a su límite de hoy. Abre otra vez sola, de madrugada. Tus órdenes están seguras en este dispositivo."];
+  if (c === "invalid-argument" || c === "failed-precondition" || c === "out-of-range") return ["One change couldn't be saved in the cloud, so it stays on this device.", "Un cambio no se pudo guardar en la nube, así que se queda en este dispositivo."];
+  if (c === "not-found") return ["The cloud of this business can't be found. Tell whoever set up the app.", "No se encuentra la nube de este negocio. Avísale a quien preparó la app."];
+  if (c === "aborted" || c === "cancelled") return ["The cloud was busy. It tries again by itself.", "La nube estaba ocupada. Se vuelve a intentar solo."];
+  if (isOffline(e)) return ["No connection to the cloud right now. What you do is saved on this device and is sent when it's back.", "No hay conexión con la nube ahora. Lo que hagas se guarda en este dispositivo y se envía cuando vuelva."];
+  return ["Something failed while sending. It tries again by itself, and nothing is lost.", "Algo falló al enviar. Se vuelve a intentar solo, y no se pierde nada."];      /* the exact words of the error are in the device check */
 }
 const okSync = () => { retryMs = 4000; if (!(window.__syncInfo && window.__syncInfo.broken)) R.status("live"); };
 function fail(e) {
@@ -16850,7 +16976,7 @@ async function ungz(enc, text) {
   return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
 }
 const bkChunkId = (b, k) => b.id + "_" + b.gen + "_" + k;
-async function bkDropChunks(b) { for (let k = 0; k < (b.chunks || 0); k++) { try { await T.deleteDoc(T.doc(T.db, "backups", bkChunkId(b, k))); } catch (e) {} } }
+async function bkDropChunks(b) { for (let k = 0; k < (b.chunks || 0); k++) { try { await tmo(T.deleteDoc(T.doc(T.db, "backups", bkChunkId(b, k)))); } catch (e) {} } }
 /* Make a backup of everything on this device (which, when nothing is waiting to be sent, is everything on the server). manual = the Back up now button. */
 async function backupRun(manual) {
   if (bkBusy) return null;
@@ -16859,14 +16985,14 @@ async function backupRun(manual) {
   try {
     const now = Date.now(), day = R.today(), hhmm = new Date(now).toTimeString().slice(0, 5).replace(":", "");
     const id = manual ? day + "_" + hhmm : day, ref = T.doc(T.db, "backupIndex", id);
-    const got = await T.runTransaction(T.db, async tx => {                  /* only one device makes the automatic backup of the day */
+    const got = await tmo(T.runTransaction(T.db, async tx => {                  /* only one device makes the automatic backup of the day */
       const s = await tx.get(ref), cur = s.exists() ? s.data() : null;
       if (!manual && cur) {
         if (cur.claim && now - cur.claim.ts < 600000 && cur.claim.dev !== DEV) return { skip: true };
         if (cur.status === "done" && now - cur.createdAt < BK_EVERY) return { skip: true };
       }
       tx.set(ref, { ...(cur || { id, day, manual: !!manual, status: "writing", createdAt: now }), claim: { dev: DEV, ts: now } }); return { cur };
-    });
+    }), 45000);
     if (got.skip) return null;
     const claim = got.cur;
     const snap = R.snapshotAll(), sig = R.sig();
@@ -16879,8 +17005,8 @@ async function backupRun(manual) {
     const man = { id, day, manual: !!manual, status: "done", createdAt: now, by: R.who() || "auto", dev: DEV, gen, chunks: nb.chunks, enc: packed.enc, bytes: packed.text.length, sig,
       counts: { sales: snap.sales.length, opens: snap.opens.length } };
     try {
-      for (let k = 0; k < nb.chunks; k++) await T.setDoc(T.doc(T.db, "backups", bkChunkId(nb, k)), { id, gen, k, data: parts[k] });
-      await T.setDoc(ref, man);
+      for (let k = 0; k < nb.chunks; k++) await tmo(T.setDoc(T.doc(T.db, "backups", bkChunkId(nb, k)), { id, gen, k, data: parts[k] }), 90000);
+      await tmo(T.setDoc(ref, man), 45000);
     } catch (e) { await bkDropChunks(nb); throw e; }
     if (claim && claim.status === "done" && claim.gen && claim.gen !== gen) await bkDropChunks(claim);   /* the older copy of the same backup */
     bkPrune(man).catch(() => {});
@@ -16892,7 +17018,7 @@ async function bkPrune(latest) {
   const all = [latest, ...bkList.filter(b => b.id !== latest.id)].filter(b => b.status === "done");
   for (const manual of [false, true]) {
     const mine = all.filter(b => !!b.manual === manual).sort((a, b) => b.createdAt - a.createdAt);
-    for (const old of mine.slice(manual ? BK_KEEP_MANUAL : BK_KEEP_AUTO)) { await bkDropChunks(old); await T.deleteDoc(T.doc(T.db, "backupIndex", old.id)); }
+    for (const old of mine.slice(manual ? BK_KEEP_MANUAL : BK_KEEP_AUTO)) { await bkDropChunks(old); await tmo(T.deleteDoc(T.doc(T.db, "backupIndex", old.id))); }
   }
 }
 async function backupLoad(id) {
@@ -17052,13 +17178,14 @@ const ERRS = {
   "auth/network-request-failed": ["No connection. Connect to the internet and try again.", "No hay conexión. Conéctate a internet y vuelve a intentarlo."],
   "auth/too-many-requests": ["Too many tries. Wait a few minutes and try again.", "Demasiados intentos. Espera unos minutos y vuelve a intentarlo."],
   "auth/operation-not-allowed": ["This way of signing in isn't turned on yet.", "Esta forma de entrar todavía no está activada."],
-  "auth/unauthorized-domain": ["This web address isn't on the sign-in list yet (Firebase > Authentication > Settings > Authorized domains).", "Esta dirección todavía no está en la lista de entrada (Firebase > Authentication > Settings > Authorized domains)."],
+  "auth/unauthorized-domain": ["You can't sign in at this address. Open maderapos.pages.dev and sign in there.", "No se puede entrar en esta dirección. Abre maderapos.pages.dev y entra allí."],
   "auth/account-exists-with-different-credential": ["That email already signs in another way. Use the way you used the first time.", "Ese correo ya entra de otra forma. Usa la forma que usaste la primera vez."],
   "auth/user-disabled": ["This account is turned off.", "Esta cuenta está desactivada."],
-  "permission-denied": ["The database said no. Check that the Madera POS rules are published (see SETUP).", "La base de datos no lo permitió. Revisa que las reglas de Madera POS estén publicadas (ver SETUP)."],
+  "permission-denied": ["This account can't do that here. Check that it's the right account, or ask the owner of the business.", "Esta cuenta no puede hacer eso aquí. Revisa que sea la cuenta correcta, o pregúntale al dueño del negocio."],
   "unavailable": ["No connection. Connect to the internet and try again.", "No hay conexión. Conéctate a internet y vuelve a intentarlo."]
 };
-const ixErr = e => { const c = e && e.code, m = ERRS[c]; return m ? tx(m[0], m[1]) : tx("Something went wrong. Try again.", "Algo salió mal. Vuelve a intentarlo.") + (c ? " (" + c + ")" : ""); };
+const ixErr = e => { const c = e && e.code, m = ERRS[c]; if (!m) console.warn("Account", e); return m ? tx(m[0], m[1]) : tx("Something went wrong. Try again.", "Algo salió mal. Vuelve a intentarlo."); };
+Object.assign(LXD, { "You can't sign in at this address. Open maderapos.pages.dev and sign in there.": ["Impossible de se connecter à cette adresse. Ouvrez maderapos.pages.dev et connectez-vous là.", "Não dá para entrar neste endereço. Abra maderapos.pages.dev e entre por lá."], "This account can't do that here. Check that it's the right account, or ask the owner of the business.": ["Ce compte ne peut pas faire ça ici. Vérifiez que c’est le bon compte, ou demandez au propriétaire du commerce.", "Esta conta não pode fazer isso aqui. Confira se é a conta certa ou pergunte ao dono do negócio."] });
 const ixProfOf = d => ({ name: String(d.name || "").slice(0, 80), short: String(d.short || "").slice(0, 18), type: d.type || "", town: d.town || "", addr: String(d.addr || "").slice(0, 120), zip: d.zip || "", tel: d.tel || "", owner: d.owner && typeof d.owner === "object" ? { first: String(d.owner.first || "").slice(0, 30), last: String(d.owner.last || "").slice(0, 30) } : { first: "", last: "" } });
 function ixSaveProf(id, p) { let all = {}; try { all = JSON.parse(IX.raw.get(IX.keys.PROF) || "{}") || {}; } catch (e) {} all[id] = p; IX.raw.set(IX.keys.PROF, JSON.stringify(all)); }
 function ixActivate(id, uid, prof) { IX.raw.keys().filter(k => k.startsWith("ix@none:")).forEach(k => IX.raw.del(k)); if (prof) ixSaveProf(id, prof); IX.raw.set(IX.keys.ACT, id); if (uid) IX.raw.set(IX.keys.UID, uid); else IX.raw.del(IX.keys.UID); }

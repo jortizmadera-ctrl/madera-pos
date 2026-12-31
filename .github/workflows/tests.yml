@@ -56,7 +56,7 @@ jobs:
       - name: Get the test browser
         run: npx playwright install --with-deps webkit
       - name: Run the tests
-        run: node run.mjs keep account newbiz selling orders inside backup phone motion moves symbols show web home look pics v84 v86 v87 v88 v89 reads opening data erase v9 profile me why      # the others need things this engine does not have on Linux (service workers without internet, the real letters)
+        run: node run.mjs keep account newbiz selling orders inside backup phone motion moves symbols show web home look pics v84 v86 v87 v88 v89 reads opening data erase v9 profile me why ready idscan      # the others need things this engine does not have on Linux (service workers without internet, the real letters)
         env:
           ENGINE: webkit
           PART: ${{ matrix.part }}

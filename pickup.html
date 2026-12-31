@@ -84,6 +84,8 @@ main{max-width:760px;margin:0 auto;padding:0 16px calc(120px + var(--safe-b))}
 
 .cats{position:sticky;top:61px;z-index:15;display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;margin:0 -16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
+.acts a.ghost{color:var(--fg)}.card .row b{text-align:right}.emp{text-align:center}.empI{display:grid;place-items:center;width:76px;height:76px;margin:6px auto 14px;border-radius:26px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font-size:34px;animation:empIn .5s cubic-bezier(.2,1.3,.4,1) both}@keyframes empIn{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.empI{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* ===== Version 3 · quick moving around the menu, and the ID check ===== */
 .cats .catall{position:sticky;left:0;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:var(--acc-fg);border-color:var(--acc);box-shadow:8px 0 12px -6px var(--bg)}
 .cats .catall svg{width:16px;height:16px}
@@ -409,7 +411,7 @@ html.ixbrown, html.ixbrown body { background: #230b00; }
       if (!m || n >= 3 || seen[m] || /ResizeObserver|^Script error|extension|offline|unavailable|network|failed to fetch|load failed|importing|dynamically imported|abort|timeout|timed out|permission-denied|quota|NotAllowed/i.test(m)) return;
       if (/[?&]demo/.test(location.search) || /^(localhost|127\.|192\.|10\.)/.test(location.hostname)) return;
       seen[m] = 1; n++;
-      var b = JSON.stringify({ p: "m", b: who(), m: m, v: "Madera Pickup 8.1", u: phone() });
+      var b = JSON.stringify({ p: "m", b: who(), m: m, v: "Madera Pickup 10", u: phone() });
       if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, b))) fetch(URL_, { method: "POST", mode: "no-cors", keepalive: true, headers: { "content-type": "text/plain" }, body: b }).catch(function () {});
     } catch (x) {}
   }
@@ -572,7 +574,7 @@ const DEMO_MENU = {"food":[["Aperitivos","#7b4fd6",[["Bolitas de Queso","6 pz",7
    Customers see the menu the TBT POS publishes (pub/menu), build an order and send it to pickup/{id}.
    The POS (Drop 23) accepts it, sends it to the kitchen and updates the status here. Payment: at pickup.
    ?demo in the address runs everything on this phone only, with the built-in menu: nothing is sent. */
-const APP_VER = "Madera Pickup · Version 9";
+const APP_VER = "Madera Pickup · Version 10";
 const CFG = (window.INDEXPOS_CONFIG && window.INDEXPOS_CONFIG.firebase) || {};   /* Madera POS · the same Firebase project as the POS (config.js) */
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const DEMO = (() => { try { return new URLSearchParams(location.search).has("demo"); } catch (e) { return false; } })();
@@ -973,7 +975,7 @@ function parseAamva(txt) {
 let zxP = null;
 function loadZx() {                      /* the barcode reader (ZXing, MIT) ships with the app as zxing.min.js and loads only when someone scans */
   if (window.ZXing) return Promise.resolve(window.ZXing);
-  return zxP = zxP || new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "zxing.min.js"; sc.onload = () => window.ZXing ? ok(window.ZXing) : no(new Error("zxing")); sc.onerror = () => { zxP = null; no(new Error("zxing")); }; document.head.appendChild(sc); });
+  return zxP = zxP || new Promise((ok, no) => { const sc = document.createElement("script"); const t = setTimeout(() => sc.onerror(), 25000); sc.src = "/zxing.min.js"; sc.onload = () => { clearTimeout(t); window.ZXing ? ok(window.ZXing) : sc.onerror(); }; sc.onerror = () => { clearTimeout(t); zxP = null; sc.remove(); no(new Error("zxing")); }; document.head.appendChild(sc); });
 }
 async function readBarcode(file) {
   const url = URL.createObjectURL(file);
@@ -1039,8 +1041,9 @@ async function camStart() {
 async function idFile(file) {
   if (!file || idBusy) return;
   idBusy = true; idMsg = { t: "", busy: true }; drawId();
-  let txt = null; try { txt = await readBarcode(file); } catch (e) { console.warn("ID", e); }
+  let txt = null, off = false; try { txt = await readBarcode(file); } catch (e) { console.warn("ID", e); off = /zxing/.test(String(e && e.message)); }
   idBusy = false;
+  if (off) { idMsg = { bad: true, t: T("El lector no cargó. Revisa tu internet y trata otra vez.", "The reader didn't load. Check your internet and try again.", "Le lecteur n’a pas pu se charger. Vérifiez votre connexion et réessayez.", "O leitor não carregou. Verifique sua internet e tente de novo.") }; drawId(); return; }
   idDone(txt);
 }
 function idDone(txt) {
@@ -1163,7 +1166,10 @@ function drawCart() {
   let h = cart.map((l, i) => `<div class="ln"><div class="tx"><b>${l.q} × ${esc(dn(l.n))}</b>${lineDesc(l) ? `<small>${esc(lineDesc(l))}</small>` : ""}${l.nt ? `<small><i class=ico-edit aria-hidden=true></i> ${esc(l.nt)}</small>` : ""}${sold(l.c, l.n, l.s) || blocked(l.c) || !findItem(l.c, l.n, l.s) ? `<small class="danger">${T("Ya no está disponible. Quítalo para seguir.", "No longer available. Remove it to continue.")}</small>` : ""}
     <button type="button" class="rm" data-edit="${i}">${T("Cambiar", "Change")}</button> · <button type="button" class="rm" data-rm="${i}">${T("Quitar", "Remove")}</button></div>
     <div style="text-align:right"><span class="pr">${money(cents(l.p) * l.q)}</span><div class="step" style="margin-top:6px"><button type="button" data-qd="${i}|-1" aria-label="${T("Uno menos", "One fewer")}">−</button><b>${l.q}</b><button type="button" data-qd="${i}|1" aria-label="${T("Uno más", "One more")}">+</button></div></div></div>`).join("");
-  if (!cart.length) h = `<p class="load">${T("Tu orden está vacía.", "Your order is empty.")}</p>`;
+  if (!cart.length) {
+    $("ctBody").innerHTML = `<div class="load emp"><span class="empI" aria-hidden="true"><i class=ico-bag></i></span><b class="ldT">${T("Tu orden está vacía", "Your order is empty", "Votre commande est vide", "Seu pedido está vazio")}</b><p>${T("Toca algo del menú y aparece aquí.", "Tap something on the menu and it shows up here.", "Touchez un plat du menu et il apparaît ici.", "Toque em algo do cardápio e ele aparece aqui.")}</p><button type="button" class="go" id="ctMenu">${T("Ver el menú", "See the menu", "Voir le menu", "Ver o cardápio")}</button></div>`;
+    $("ctGo").disabled = true; $("ctGo").innerHTML = `<span>${T("Enviar orden", "Send order")}</span><span>${money(0)}</span>`; return;
+  }
   h += `<div class="tot"><div><span>${T("Subtotal", "Subtotal")}</span><span>${money(t.sub)}</span></div><div><span>IVU</span><span>${money(t.tax)}</span></div><div class="big"><span>${T("Total", "Total")}</span><span>${money(t.total)}</span></div></div>`;
   if (cart.some(l => isAlc(l.c))) { const d = idGet(); h += `<p class="alcid"><i class=ico-id aria-hidden=true></i> ${idOK() ? T("ID revisada en este teléfono: ", "ID checked on this phone: ") + `<b>${esc(idMask(d))}</b>. ` : T("Necesitas pasar la verificación de ID para las bebidas con alcohol. ", "You need the ID check for alcoholic drinks. ")}${T("Lleva tu ID física: el restaurante la revisa al recoger.", "Bring your physical ID: the restaurant checks it at pickup.")}</p>`; }
   h += `<div class="pay"><span aria-hidden="true" style="font-size:22px"><i class=ico-cash aria-hidden=true></i></span><span><b>${T("Pagas al recoger", "Pay at pickup")}</b>${T("En efectivo o con tarjeta en el restaurante.", "Cash or card at the restaurant.")}</span></div>`;
@@ -1188,7 +1194,7 @@ $("cartSheet").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const keep = () => { const n = $("ctName"), p = $("ctPhone"), nt = $("ctNote"); return { n: n ? n.value : null, p: p ? p.value : null, nt: nt ? nt.value : null }; };
   const put = v => { if (v.n != null && $("ctName")) $("ctName").value = v.n; if (v.p != null && $("ctPhone")) $("ctPhone").value = v.p; if (v.nt != null && $("ctNote")) $("ctNote").value = v.nt; };
-  if (b.id === "ctX") { hideSheet(); return; }
+  if (b.id === "ctX" || b.id === "ctMenu") { hideSheet(); return; }
   if (b.dataset.qd) { const [i, d] = b.dataset.qd.split("|").map(Number), v = keep(), l8 = cart[i]; cart[i].q = Math.max(0, Math.min(40, cart[i].q + d)); if (!cart[i].q) cart.splice(i, 1); saveCart(); drawCart(); put(v); renderMenu(); renderCartBar(); ctSay(l8); if (!cart.length) setTimeout(hideSheet, 500); return; }
   if (b.dataset.rm !== undefined) { const v = keep(), l8 = cart[+b.dataset.rm]; cart.splice(+b.dataset.rm, 1); saveCart(); drawCart(); put(v); renderMenu(); renderCartBar(); l8.q = 0; ctSay(l8); if (!cart.length) setTimeout(hideSheet, 500); return; }
   if (b.dataset.edit !== undefined) { const l = cart[+b.dataset.edit]; hideSheet(true); startItem(l.c, l.n, l.s, +b.dataset.edit); return; }
@@ -1247,6 +1253,8 @@ async function push() {
    The phone is saved for this one order on the alerts server (madera-alerts); the POS tells that server when the order changes,
    and the server reads the real status from Firebase before it sends anything. ===== */
 const ALERT_URL = "https://madera-alerts.jortizmadera.workers.dev", ALERT_KEY = "BLC2q1G2-qerk19ydoSSRPuEjQDBuAQ2dsTP4NU5n0pcLGn8y9Iv2LvlTVU7syx35rfyCoozWZgryyk0RVme-qk";
+/* a call that nobody answers is let go */
+function tfetch(u, o, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 15000); return fetch(u, { ...o, signal: c.signal }).catch(e => { clearTimeout(t); throw e; }); }
 const alertCan = () => { try { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && (location.protocol === "https:" || location.hostname === "localhost"); } catch (e) { return false; } };
 const alertIOS = () => { try { return /iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.standalone || matchMedia("(display-mode: standalone)").matches); } catch (e) { return false; } };
 const alertIsOn = () => !!(active && LS.get("mdp-alert-" + active.id, false));
@@ -1277,7 +1285,7 @@ async function alertTurnOn(btn) {
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: alertKey() });
     if (!DEMO) {
-      const r = await fetch(ALERT_URL + "/sub", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: BID, o: active.id, sub: sub.toJSON(), l: lang, n: String(shopInfo().name || "").slice(0, 40), u: "/order/" + BID }) });
+      const r = await tfetch(ALERT_URL + "/sub", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: BID, o: active.id, sub: sub.toJSON(), l: lang, n: String(shopInfo().name || "").slice(0, 40), u: "/order/" + BID }) });
       if (!r.ok) throw new Error("sub " + r.status);
     }
     LS.set("mdp-alert-" + active.id, true);
@@ -1312,7 +1320,7 @@ async function alertSubscribe() {
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: alertKey() });
     if (!DEMO) {
-      const r = await fetch(ALERT_URL + "/sub", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: BID, o: active.id, sub: sub.toJSON(), l: lang, n: String(shopInfo().name || "").slice(0, 40), u: "/order/" + BID }) });
+      const r = await tfetch(ALERT_URL + "/sub", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ p: "m", b: BID, o: active.id, sub: sub.toJSON(), l: lang, n: String(shopInfo().name || "").slice(0, 40), u: "/order/" + BID }) });
       if (!r.ok) throw new Error("sub " + r.status);
     }
     LS.set("mdp-alert-" + active.id, true);
@@ -1351,6 +1359,7 @@ function follow() {
 let flashT = 0;
 function flashTitle() { clearInterval(flashT); let n = 0; const base = document.title; flashT = setInterval(() => { document.title = n++ % 2 ? base : "● " + T("Tu orden", "Your order"); if (!document.hidden || n > 30) { clearInterval(flashT); document.title = base; } }, 1000); }
 const STEPS = ["new", "acc", "rdy", "done"];
+let stPage = "";
 function renderStatus() {
   if (!active) return;
   const d = live || (active.sent ? null : null), s = d ? d.status : liveGone ? "gone" : (active.sent ? "new" : "unsent"), b = (d || active.body), shop = shopInfo();
@@ -1371,7 +1380,7 @@ function renderStatus() {
   const track = ix >= 0 ? `<ol class="track" aria-label="${T("Progreso", "Progress")}"><span class="bar" style="transform:scaleX(${(Math.max(0, ix) / 3).toFixed(4)})"></span>${[T("Enviada", "Sent"), T("Aceptada", "Accepted"), T("Lista", "Ready"), T("Recogida", "Picked up")].map((x, i) => `<li class="${i < ix || (i === ix && s === "done") ? "done" : i === ix ? "now" : ""}"${i === ix ? ' aria-current="step"' : ""}><i></i>${x}</li>`).join("")}</ol>` : "";
   const miss = d && Array.isArray(d.miss) && d.miss.length ? `<p class="note closed" style="margin-top:12px">${T("No había: ", "Not available: ")}${esc(d.miss.map(dn).join(", "))}. ${T("Lo quitamos de tu orden.", "We took it off your order.")}</p>` : "";
   const fin = ["done", "dec", "cxl", "gone"].includes(s);
-  $("statusView").innerHTML = `<div class="st" aria-live="polite">
+  const page = `<div class="st" aria-live="polite">
     <div class="badge ${cls}" aria-hidden="true">${icon}</div><h1>${esc(h1)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}${track}${miss}${alertCard(s)}
     <div class="card">${["dec", "cxl", "gone"].includes(s) ? "" : `<div class="codebox"><small>${T("MUESTRA AL MESERO", "SHOW TO SERVER", "À MONTRER AU SERVEUR", "MOSTRE AO GARÇOM")}</small><b translate="no" aria-label="${esc(code.split("").join(" "))}">${esc(code)}</b></div>`}${no ? `<div class="row"><span>${T("Número de orden", "Order number")}</span><span class="big">#${esc(no)}</span></div>` : ""}
       <div class="row"><span>${T("A nombre de", "Name")}</span><b>${esc(b.name)}</b></div>
@@ -1385,6 +1394,7 @@ function renderStatus() {
       ${s === "new" ? `<button type="button" class="ghost danger" id="stCancel">${T("Cancelar orden", "Cancel order")}</button>` : ""}
       ${fin ? `<button type="button" class="go" id="stAgain">${T("Ordenar lo mismo", "Order the same again")}</button><button type="button" class="ghost" id="stNew">${T("Nueva orden", "New order")}</button>` : ""}</div>
     ${DEMO ? `<p class="sub" style="margin-top:16px">${T("Demo: el estado cambia solo cada pocos segundos.", "Demo: the status moves by itself every few seconds.")}</p>` : ""}</div>`;
+  if (page === stPage && $("statusView").firstChild) return; stPage = page; $("statusView").innerHTML = page;
 }
 $("statusView").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;

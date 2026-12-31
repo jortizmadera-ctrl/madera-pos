@@ -1,4 +1,4 @@
-/* Madera alerts · Version 8.2
+/* Madera alerts · Version 9.1
    Sends a phone notification to a pickup customer when their order is accepted, ready, or declined.
    Serves Madera Pickup (every Madera POS business) and Taburete Pickup (El Taburete).
    - POST /sub     {p, b, o, sub, l, n, u}  the pickup page saves this phone for one order
@@ -11,11 +11,13 @@
    - POST /pos-new   {p, b, o}                              "New online order from …" (read from the real order in Firebase, once per order)
    Version 7.2 · fake-order limit and error reports from the ordering pages (kept in the D1 database "madera-guard"):
    - POST /ticket    {p, b, o}        permission to send ONE order. One connection gets a few every 10 minutes; the Firebase rules check the ticket
-   - POST /err       {p, b, m, v, u}  the ordering page tells what failed on a customer's phone (never names, phones or orders)
+   - POST /err       {p, b, m, v, u}  the ordering page, or the POS since Version 9.1, tells what failed (never names, phones or orders). The first time that something fails,
+                                      the devices that asked for "If something stops working" get an alert
    - POST /pos-errs  {p, b, t, dev, clear}  the POS reads (or clears) that list; only for signed-in members of the business
    Version 7.4 · is everything up? Every 5 minutes Cloudflare wakes this up (a Cron Trigger) and it opens every page and asks both databases:
    - POST /pos-up    {p, b, t, dev, on, sub, l}  a device turns that alert on or off, and reads how the last check went; only for whoever runs Madera POS and for El Taburete
    - GET  /up                                    when the last check was, so GitHub can tell if the checks themselves stop
+   Version 9.1 · every question to Firebase and every notification has 8 seconds to answer, and the notifications go out together: a phone that doesn't answer doesn't hold the others
    Version 8.2 · the pictures of the items on the menu (kept in SUBS, with a line for each one in the table "pics"):
    - POST /pic       a form with p, b, t, dev, l (the picture) and s (the small one)  a device of the business adds a picture and gets its code
    - GET  /pic/m/<business>/<code>  or  /pic/t/tbt/<code>  the picture (with -s at the end, the small one). Anyone can see it, like the menu
@@ -39,6 +41,9 @@ const enc = new TextEncoder();
 const b64u = buf => { let s = ""; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 const ub64 = str => { const s = atob(String(str).replace(/-/g, "+").replace(/_/g, "/") + "===".slice((String(str).length + 3) % 4)); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
 const cat = (...a) => { const n = a.reduce((t, x) => t + x.length, 0), o = new Uint8Array(n); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+
+/* a server that doesn't answer in 8 seconds is let go */
+async function tf(u, o, ms = 8000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { return await fetch(u, { ...(o || {}), signal: c.signal }); } catch (e) { clearTimeout(t); throw e; } }      /* the whole answer has to come in that time */
 
 /* ---------- Web Push encryption (RFC 8291, aes128gcm) ---------- */
 async function hkdf(salt, ikm, info, bits) {
@@ -78,9 +83,12 @@ export async function vapidHeader(endpoint, env, now) {
   const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, v.priv, enc.encode(h + "." + p));
   return `vapid t=${h}.${p}.${b64u(sig)}, k=${v.pub}`;
 }
+/* the signature is the same for every phone of one maker (Apple, Google…) and lasts 12 hours, so it is made once and used for an hour */
+const signed = new Map();
+function vapidFor(endpoint, env) { const k = new URL(endpoint).origin, now = Date.now(), h = signed.get(k); if (h && h.x > now && h.k === env.VAPID_JWK) return h.p; const p = vapidHeader(endpoint, env); signed.set(k, { p, x: now + 36e5, k: env.VAPID_JWK }); p.catch(() => signed.delete(k)); return p; }
 async function sendPush(sub, msg, env) {
   const body = await encryptPush(enc.encode(JSON.stringify(msg)), sub.k.p256dh, sub.k.auth);
-  const r = await fetch(sub.e, { method: "POST", body, headers: { Authorization: await vapidHeader(sub.e, env), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "3600", Urgency: "high" } });
+  const r = await tf(sub.e, { method: "POST", body, headers: { Authorization: await vapidFor(sub.e, env), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "3600", Urgency: "high" } });
   return r.status;
 }
 
@@ -88,7 +96,7 @@ async function sendPush(sub, msg, env) {
 const val = f => !f ? null : "stringValue" in f ? f.stringValue : "integerValue" in f ? Number(f.integerValue) : "doubleValue" in f ? f.doubleValue : "booleanValue" in f ? f.booleanValue : null;
 async function order(p, b, o) {
   const P = PROJ[p];
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${P.id}/databases/(default)/documents/${P.path(b, o)}?key=${P.key}`);
+  const r = await tf(`https://firestore.googleapis.com/v1/projects/${P.id}/databases/(default)/documents/${P.path(b, o)}?key=${P.key}`);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error("firestore " + r.status);
   const f = (await r.json()).fields || {};
@@ -150,7 +158,7 @@ export async function isMember(p, b, t) {
   if (typeof t !== "string" || t.length < 100 || t.length > 4096 || t.split(".").length !== 3) return false;
   const uid = jwtUid(t); if (!/^[A-Za-z0-9_-]{6,128}$/.test(uid)) return false;
   const P = PROJ[p];
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${P.id}/databases/(default)/documents/${MEMBER_DOC[p](b, uid)}`, { headers: { Authorization: "Bearer " + t } });
+  const r = await tf(`https://firestore.googleapis.com/v1/projects/${P.id}/databases/(default)/documents/${MEMBER_DOC[p](b, uid)}`, { headers: { Authorization: "Bearer " + t } });
   return r.status === 200 || r.status === 404;
 }
 const posKey = (p, b) => `pos|${p}|${b}`;
@@ -160,9 +168,7 @@ async function posList(env, p, b) { return (JSON.parse(await env.SUBS.get(posKey
 const fresh = s => !s.at || Date.now() - s.at < 30 * DAY;
 async function fanout(env, p, b, list, msgFor) {
   let sent = 0, dead = [];
-  for (const s of list) {
-    try { const st = await sendPush(s, msgFor(s), env); if (st >= 200 && st < 300) sent++; else if (st === 404 || st === 410) dead.push(s.dev); } catch (e) {}
-  }
+  await Promise.all(list.map(async s => { try { const st = await sendPush(s, msgFor(s), env); if (st >= 200 && st < 300) sent++; else if (st === 404 || st === 410) dead.push(s.dev); } catch (e) {} }));
   if (dead.length) { const all = await posList(env, p, b); await env.SUBS.put(posKey(p, b), JSON.stringify({ subs: all.filter(x => !dead.includes(x.dev)) })); }
   return sent;
 }
@@ -218,7 +224,22 @@ async function errRoute(req, env, ctx) {
     env.DB.prepare("DELETE FROM errs WHERE rowid IN (SELECT rowid FROM errs ORDER BY t DESC LIMIT -1 OFFSET 2000)")
   ]);
   if (Math.random() < 0.05) ctx.waitUntil(tidy(env));
+  ctx.waitUntil(errTell(env, m, v, now).catch(() => {}));
   return out(req, 200, { ok: true });
+}
+/* Version 9.1 · whoever runs the apps knows first. An alert the first time that something fails: in the POS at once; on a customer's phone when it happens a second time, because one phone alone can be an old browser.
+   The same error is told once, and one alert an hour is the most. The line "-err" of the table "up" keeps when the last one went out and which errors were already told */
+const ERRW = { en: a => [`Something failed in ${a}`, "It's the first time. To see what it was: Settings > This device > Alerts."], es: a => [`Algo falló en ${a}`, "Es la primera vez. Para ver qué fue: Ajustes > Este dispositivo > Alertas."],
+  fr: a => [`Quelque chose a échoué dans ${a}`, "C'est la première fois. Pour voir ce que c'était : Réglages > Cet appareil > Alertes."], pt: a => [`Algo falhou no ${a}`, "É a primeira vez. Para ver o que foi: Ajustes > Este dispositivo > Alertas."] };
+export function errWords(v, l) { const a = /^(Madera|Taburete) (POS|Pickup)/.exec(v), w = (ERRW[l] || ERRW.es)(a ? a[0] : "Madera POS"); return { title: w[0], body: w[1] }; }
+const isPosErr = v => /^(Madera|Taburete) POS /.test(v);
+export async function errTell(env, m, v, now) {
+  const [n, w] = (await env.DB.batch([env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM errs WHERE m = ?1 AND t > ?2").bind(m, now - 14 * DAY), env.DB.prepare("SELECT told, why FROM up WHERE id = '-err'")])).map(r => r.results[0] || {});
+  if (n.n < (isPosErr(v) ? 1 : 2) || now - (w.told || 0) < 60 * MIN) return 0;
+  const h = (await hex(m)).slice(0, 12), was = String(w.why || "").split(",").filter(Boolean); if (was.includes(h)) return 0;
+  const list = await posList(env, "up", "all"); if (!list.length) return 0;
+  await env.DB.prepare("INSERT OR REPLACE INTO up (id, bad, since, told, why, at) VALUES ('-err', 0, 0, ?1, ?2, 0)").bind(now, [h, ...was].slice(0, 80).join(",")).run();
+  return fanout(env, "up", "all", list, s => ({ ...errWords(v, s.l), url: "/", tag: "err" }));
 }
 /* ---------- Version 7.4 · is everything up? ----------
    Every 5 minutes: does each page answer, and does each database? One failure can be a hiccup, so each thing is tried twice, and only two checks in a
@@ -270,7 +291,7 @@ export async function upCheck(env, now = Date.now(), wait = 15000) {
 /* whoever runs Madera POS: a member of the business in HOME_BIZ, or an account listed in "operators" in Firebase. El Taburete: every device of the shop */
 async function runsIt(env, p, b, t) {
   if (p === "t" || (env.HOME_BIZ && b === env.HOME_BIZ)) return true;
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJ.m.id}/databases/(default)/documents/operators/${jwtUid(t)}`, { headers: { Authorization: "Bearer " + t } }); return r.status === 200;
+  const r = await tf(`https://firestore.googleapis.com/v1/projects/${PROJ.m.id}/databases/(default)/documents/operators/${jwtUid(t)}`, { headers: { Authorization: "Bearer " + t } }); return r.status === 200;
 }
 async function upRoute(req, env, p, b, q) {
   if (!env.DB || !(await runsIt(env, p, b, q.t))) return out(req, 200, { can: false });
@@ -283,8 +304,8 @@ async function upRoute(req, env, p, b, q) {
     }
     await env.SUBS.put(posKey("up", "all"), JSON.stringify({ subs: list }));
   }
-  const r = (await env.DB.prepare("SELECT id, bad, since, at FROM up").all()).results;
-  return out(req, 200, { can: true, on: list.some(x => x.dev === q.dev), at: Math.max(0, ...r.map(x => x.at)), down: r.filter(x => x.bad > 1).map(x => { const i = UP.find(y => y.id === x.id); return { n: i ? i.n : x.id, since: x.since }; }) });
+  const [r, e] = (await env.DB.batch([env.DB.prepare("SELECT id, bad, since, at FROM up"), env.DB.prepare("SELECT m, v, u, SUM(n) AS n, MAX(t) AS t FROM errs WHERE t > ?1 GROUP BY m, v ORDER BY t DESC LIMIT 10").bind(Date.now() - 14 * DAY)])).map(x => x.results);
+  return out(req, 200, { can: true, errs: e, on: list.some(x => x.dev === q.dev), at: Math.max(0, ...r.map(x => x.at)), down: r.filter(x => x.bad > 1).map(x => { const i = UP.find(y => y.id === x.id); return { n: i ? i.n : x.id, since: x.since }; }) });
 }
 async function posRoute(req, env, path) {
   const q = await readJson(req), p = String(q.p || ""), b = p === "t" ? "tbt" : String(q.b || "");
@@ -304,7 +325,7 @@ async function posRoute(req, env, path) {
   if (path === "/pos-errs") {
     if (!env.DB) return out(req, 200, { list: [] });
     if (q.clear) { await env.DB.prepare("DELETE FROM errs WHERE b = ?1").bind(p + ":" + b).run(); return out(req, 200, { list: [] }); }
-    const r = await env.DB.prepare("SELECT m, v, u, n, t FROM errs WHERE b = ?1 AND t > ?2 ORDER BY t DESC LIMIT 20").bind(p + ":" + b, Date.now() - 14 * DAY).all();
+    const r = await env.DB.prepare("SELECT m, v, u, n, t FROM errs WHERE b = ?1 AND t > ?2 AND v NOT LIKE 'Madera POS %' AND v NOT LIKE 'Taburete POS %' ORDER BY t DESC LIMIT 20").bind(p + ":" + b, Date.now() - 14 * DAY).all();
     return out(req, 200, { list: r.results });
   }
   if (path === "/pos-sub") {
@@ -368,7 +389,7 @@ async function picGet(req, env, path) {
 async function picWipe(req, env) {
   const q = await readJson(req), b = String(q.b || ""), t = q.t;
   if (q.p !== "m" || !/^[A-Za-z0-9_-]{2,64}$/.test(b) || typeof t !== "string" || t.length > 4096 || t.split(".").length !== 3) return out(req, 400, { error: "ids" });
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJ.m.id}/databases/(default)/documents/biz/${b}`, { headers: { Authorization: "Bearer " + t } }), f = r.status === 200 ? (await r.json()).fields || {} : {};
+  const r = await tf(`https://firestore.googleapis.com/v1/projects/${PROJ.m.id}/databases/(default)/documents/biz/${b}`, { headers: { Authorization: "Bearer " + t } }), f = r.status === 200 ? (await r.json()).fields || {} : {};
   if (val(f.closed) !== true || !val(f.ownerUid) || val(f.ownerUid) !== jwtUid(t)) return out(req, 403, { error: "auth" });
   if (!env.DB) return out(req, 503, { error: "off" });
   const l = (await env.DB.prepare("SELECT id FROM pics WHERE b = ?1 ORDER BY t LIMIT 20").bind("m:" + b).all()).results;
@@ -421,11 +442,7 @@ export default {
         if (!["acc", "rdy", "dec"].includes(d.status) || d.status === cur.last) return out(req, 200, { sent: 0 });
         const msg = { ...words(d, cur.l, cur.n), url: cur.u, tag: "order-" + o };
         cur.last = d.status;
-        let sent = 0; const keep = [];
-        for (const s of cur.subs) {
-          try { const st = await sendPush(s, msg, env); if (st >= 200 && st < 300) sent++; if (st !== 404 && st !== 410) keep.push(s); }
-          catch (e) { keep.push(s); }
-        }
+        let sent = 0; const st = await Promise.all(cur.subs.map(s => sendPush(s, msg, env).catch(() => 0))), keep = cur.subs.filter((s, i) => { if (st[i] >= 200 && st[i] < 300) sent++; return st[i] !== 404 && st[i] !== 410; });
         cur.subs = keep;
         if (d.status === "dec" || !keep.length) await env.SUBS.delete(key);
         else await env.SUBS.put(key, JSON.stringify(cur), { expirationTtl: TTL_DAYS * 86400 });

@@ -69,8 +69,11 @@ try {
   const app = initializeApp(C.firebase || {}); db = fs.getFirestore(app); auth = au.getAuth(app);
   if (C.emulator) { const h = C.emulator.host || "127.0.0.1"; fs.connectFirestoreEmulator(db, h, C.emulator.firestore || 8080); au.connectAuthEmulator(auth, "http://" + h + ":" + (C.emulator.auth || 9099), { disableWarnings: true }); }
   au.onAuthStateChanged(auth, u => u ? start(u) : signIn());
-} catch (e) { card(`<p class="err">Can't load Firebase. Check the internet connection and config.js.</p>`); }
+} catch (e) { card(`<p class="err">This page couldn't load its data. Check the internet and try again.</p>`); }
 
+/* what failed, in plain words; the exact ones go to the browser's console */
+const WRONG = "Wrong email or password.", OFF = "No connection. Check the internet and try again.", PLAIN = { "auth/invalid-credential": WRONG, "auth/wrong-password": WRONG, "auth/user-not-found": WRONG, "auth/invalid-email": "That email doesn't look right.", "auth/too-many-requests": "Too many tries. Wait a few minutes and try again.", "auth/network-request-failed": OFF, "auth/popup-blocked": "The browser blocked Google's window. Allow it and try again.", "auth/popup-closed-by-user": "", "auth/cancelled-popup-request": "", "permission-denied": "This account isn't allowed to change that.", "unavailable": OFF };
+const plain = e => { console.warn(e); const m = PLAIN[e && e.code]; return m == null ? "That didn't work. Check the internet and try again." : m; };
 function signIn(note) {
   $("who").textContent = "";
   card(`<h2 style="margin-top:0">Sign in</h2>${note ? `<p class="err">${E(note)}</p>` : ""}
@@ -78,8 +81,8 @@ function signIn(note) {
     <form id="f" style="margin-top:14px"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
     <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
     <div style="margin-top:10px"><button class="main" type="submit">Sign in</button></div></form><p id="m" class="msg err"></p>`);
-  $("g").onclick = async () => { try { await au.signInWithPopup(auth, new au.GoogleAuthProvider()); } catch (e) { $("m").textContent = e.code || String(e); } };
-  $("f").onsubmit = async e => { e.preventDefault(); try { await au.signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value); } catch (x) { $("m").textContent = x.code || String(x); } };
+  $("g").onclick = async () => { try { await au.signInWithPopup(auth, new au.GoogleAuthProvider()); } catch (e) { $("m").textContent = plain(e); } };
+  $("f").onsubmit = async e => { e.preventDefault(); try { await au.signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value); } catch (x) { $("m").textContent = plain(x); } };
 }
 
 async function start(u) {
@@ -149,7 +152,7 @@ function edit(r) {
     try {
       await fs.updateDoc(fs.doc(db, "biz", r.id), { plan: $("pl").value, billing: nb, updatedAt: Date.now() });
       m.className = "msg ok"; m.textContent = "Saved. The business's POS shows it the next time it connects."; setTimeout(load, 900);
-    } catch (e) { m.className = "msg err"; m.textContent = e.code || String(e); }
+    } catch (e) { m.className = "msg err"; m.textContent = plain(e); }
   };
   $("ed").scrollIntoView({ behavior: "smooth" });
 }
