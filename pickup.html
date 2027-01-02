@@ -688,6 +688,8 @@ const PX = {"Order for pickup · ": ["Commande à emporter · ", "Pedido para re
 const T = (es, en, fr, pt) => lang === "en" ? en : lang === "es" ? es : (() => { const own = lang === "fr" ? fr : pt; if (own !== undefined) return own; if (typeof en !== "string") return en; const v = PX[en]; return v ? v[lang === "fr" ? 0 : 1] : en; })();
 /* Version 19 · the owner changes any text of the page from the POS (menu.web.tx), and a coupon or promo code (menu.cp) comes off the order at once.
    The codes come only as a hash, so reading the menu doesn't show them. The POS checks the code again when it accepts the order. */
+/* Madera Pickup · which phone this is (ATH Móvil opens differently on each), and no mascot on the points card */
+const UA_ = navigator.userAgent, tuIOS = /iPhone|iPad|iPod/.test(UA_) || (/Macintosh/.test(UA_) && navigator.maxTouchPoints > 1), tuAnd = /Android/.test(UA_), tuGuy = () => "";
 const TX = (k, es, en) => { const o = menu && menu.web && menu.web.tx && menu.web.tx[k], v = o && (lang === "es" ? o.es : o.en || o.es); return typeof v === "string" && v.trim() ? v : T(es, en); };
 const cpH = s => { s = "tbt|" + String(s || "").trim().toUpperCase(); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
 let promo = null; try { promo = JSON.parse(localStorage.getItem(K("promo")) || "null"); if (!promo || typeof promo.code !== "string") promo = null; } catch (e) {}

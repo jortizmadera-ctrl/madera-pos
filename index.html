@@ -16079,6 +16079,8 @@ function athHTML() {
     <label class="athtel">${L4("Phone number of that ATH Móvil (optional, customers see it)", "Número de teléfono de ese ATH Móvil (opcional, los clientes lo ven)", "Numéro de téléphone de cet ATH Móvil (facultatif, les clients le voient)", "Telefone desse ATH Móvil (opcional, os clientes veem)")} <input type="tel" id="athTel" inputmode="tel" maxlength="14" autocomplete="off" value="${esc(a.n ? phoneShow(a.n) : "")}" placeholder="787-555-0100"></label>
     <p class="pinnote">${L4("ATH Móvil only allows business payments on an ATH Business account. Its QR works here the same way.", "ATH Móvil solo permite pagos de negocios en una cuenta de ATH Business. Su QR funciona aquí igual.", "ATH Móvil n’autorise les paiements d’un commerce que sur un compte ATH Business. Son QR fonctionne ici de la même façon.", "O ATH Móvil só permite pagamentos de negócios em uma conta ATH Business. O QR dela funciona aqui do mesmo jeito.")}</p>`;
 }
+/* Version 9.1 · an online order paid by ATH Móvil: its customer's page says so */
+const athTell = s => { const P = window.__pk; if (P) Promise.resolve(P.set(s.pk.id, { paid: { m: "ath", t: s.total, at: Date.now() } })).catch(e => console.warn("Paid online order", e)); };
 /* reads the QR of a picture on this device: the picture isn't sent anywhere */
 const athLoad = () => window.jsQR ? Promise.resolve(window.jsQR) : athLib = athLib || new Promise((ok, no) => { const c = document.createElement("script"), t = setTimeout(() => c.onerror(), 15000); c.src = "qr-read.js"; c.onload = () => { clearTimeout(t); window.jsQR ? ok(window.jsQR) : c.onerror(); }; c.onerror = () => { clearTimeout(t); athLib = null; c.remove(); no(new Error("reader")); }; document.head.appendChild(c); });
 async function athRead(file) {
@@ -16750,7 +16752,6 @@ function webPub() {
   ["es", "en"].forEach(l => { const m = webMap(l), r = {}; Object.keys(m).forEach(n => { if (m[n]) r[n] = m[n].slice(0, 60); }); put(l, r); });
   ["d", "nt"].forEach(k => { const r = {}; Object.keys(webMap(k)).forEach(id => { const v = webTx(k, id); if (v.es || v.en || WEB0[k][id]) r[id] = v; }); put(k, r); });
   put("hp", webList("hp")); put("off", webOff()); Object.assign(o, picPub());
-  put("hw", webList("hw")); if (!webSame(webHrs(), WB_HRS)) o.hrs = webHrs(); { const m = webPair(webRaw().msg); if (m.es || m.en) o.msg = m; } if (webRaw().btn === false) o.btn = false;
   { const t = webRaw().tx, r = {}; if (isObj(t)) Object.keys(WEB_TX0).forEach(k => { const v = t[k]; if (isObj(v) && (v.es || v.en)) r[k] = { es: String(v.es || "").slice(0, 140), en: String(v.en || "").slice(0, 140) }; }); put("tx", r); }
   return Object.keys(o).length ? { web: o } : {};
 }
