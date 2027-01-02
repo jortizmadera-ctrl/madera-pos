@@ -16628,8 +16628,9 @@ function pkCard(d) {
   if (d.status === "new" && pkWhyFor === d.id) acts = `<p class="pinnote" style="margin:8px 0 6px">${L2("Why can't you take it? The customer sees this.", "¿Por qué no la puedes tomar? El cliente lo ve.")}</p>${pkCfg().ath.on ? `<p class="pkwarn">${L4("If they already paid by ATH Móvil, send the money back from the app.", "Si ya pagó por ATH Móvil, devuélvele el dinero desde la app.", "S’il a déjà payé par ATH Móvil, renvoyez-lui l’argent depuis l’app.", "Se já pagou por ATH Móvil, devolva o dinheiro pelo app.")}</p>` : ""}<div class="pkacts">${PK_WHY.map(w => `<button type="button" data-pk="dec" data-id="${esc(d.id)}" data-why="${w[0]}"${busy ? " disabled" : ""}>${L2(w[1], w[2])}</button>`).join("")}<button type="button" data-pk="back" data-id="${esc(d.id)}">${L2("Back", "Volver")}</button></div>`;
   else if (d.status === "new") acts = `<div class="pkacts"><label class="pkmin">${L2("Ready in", "Lista en")} <select data-pkmin="${esc(d.id)}">${PK_PREPS.map(m => `<option value="${m}"${m === pkCfg().prep ? " selected" : ""}>${m} min</option>`).join("")}</select></label>
       <button type="button" class="yes" data-pk="acc" data-id="${esc(d.id)}"${busy || !(b && b.lines.length) ? " disabled" : ""}>${L2("Accept and send to kitchen", "Aceptar y enviar a cocina")}</button><button type="button" data-pk="why" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${L2("Decline", "Rechazar")}</button></div>`;
-  else if (d.status === "acc") acts = `<div class="pkacts"><button type="button" class="yes" data-pk="rdy" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${L2("Mark ready", "Marcar lista")}</button><button type="button" data-pk="done" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${L2("Picked up", "Recogida")}</button></div>`;
-  else if (d.status === "rdy") acts = `<div class="pkacts"><button type="button" class="yes" data-pk="done" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${L2("Picked up", "Recogida")}</button></div>`;
+  const ath = pkCfg().ath.on && !d.paid && (d.status === "acc" || d.status === "rdy") && liveOpens().some(o => o.pk && o.pk.id === d.id) ? `<button type="button" data-pk="ath" data-id="${esc(d.id)}"${busy ? " disabled" : ""}><i class=ico-cash aria-hidden=true></i> ${L4("Paid by ATH Móvil", "Pagó por ATH Móvil", "Payée par ATH Móvil", "Pagou por ATH Móvil")}</button>` : "";
+  if (d.status === "acc") acts = `<div class="pkacts"><button type="button" class="yes" data-pk="rdy" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${L2("Mark ready", "Marcar lista")}</button><button type="button" data-pk="done" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${L2("Picked up", "Recogida")}</button>${ath}</div>`;
+  else if (d.status === "rdy") acts = `<div class="pkacts"><button type="button" class="yes" data-pk="done" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${L2("Picked up", "Recogida")}</button>${ath}</div>`;
   const st = { new: L2("New · " + age + " min ago", "Nueva · hace " + age + " min"), acc: L2("Order #" + d.no + " · ready about " + (d.eta ? pkClock(d.eta) : "?"), "Orden #" + d.no + " · lista cerca de " + (d.eta ? pkClock(d.eta) : "?")), rdy: L2("Order #" + d.no + " · ready, waiting for pickup", "Orden #" + d.no + " · lista, esperando que la recojan"), done: L2("Picked up", "Recogida"), dec: L2("Declined", "Rechazada"), cxl: L2("Cancelled by the customer", "Cancelada por el cliente") }[d.status] || d.status;
   return `<div class="pkcard pk-${esc(d.status)}"><div class="pkhd"><b>${esc(d.name)} <span class="pkcode" translate="no">${L4("Code", "Código", "Code", "Código")} ${pkCode(d.id)}</span>${d.no ? `<span class="pkno">#${esc(String(d.no))}</span>` : ""}</b><span>${esc(st)}</span></div>
     <div class="pkmeta">${tel.length === 10 ? `<a href="tel:+1${tel}"><i class=ico-phone aria-hidden=true></i> ${phoneShow(tel)}</a>` : ""}<span><i class=ico-clock aria-hidden=true></i> ${esc(pkWhen(d))}</span><span${d.paid ? ' class="pkpaid"' : ""}><i class=ico-${d.paid ? "check" : "cash"} aria-hidden=true></i> ${d.paid ? L4("Paid by ATH Móvil", "Pagada por ATH Móvil", "Payée par ATH Móvil", "Paga por ATH Móvil") : pkCfg().ath.on ? L4("Pays at pickup or by ATH Móvil", "Paga al recoger o por ATH Móvil", "Paie au retrait ou par ATH Móvil", "Paga na retirada ou por ATH Móvil") : L2("Pays at pickup", "Paga al recoger")} · $${((d.status === "new" ? (b && b.lines.length ? b.tot : est) : (typeof d.tot === "number" ? d.tot : est)) / 100).toFixed(2)}</span>${d.lang && d.lang !== "es" ? `<span>${esc(String(d.lang).toUpperCase().slice(0, 2))}</span>` : ""}</div>
@@ -16683,6 +16684,7 @@ document.addEventListener("click", e => {
   else if (a === "back") { pkWhyFor = null; pkDraw(); }
   else if (a === "dec") { pkWhyFor = null; pkSet(id, { status: "dec", why: b.dataset.why, decAt: Date.now(), by: String(user || "").slice(0, 40) }, L2("Declined. The customer sees it now.", "Rechazada. El cliente ya lo ve.")); }
   else if (a === "rdy") pkSet(id, { status: "rdy", rdyAt: Date.now() }, L2("The customer sees it's ready", "El cliente ve que está lista"));
+  else if (a === "ath") athGot(id);
   else if (a === "done") pkSet(id, { status: "done", doneAt: Date.now() });
   else if (a === "armclr") { pkClrArm = true; pkDraw(); }
   else if (a === "clrdc") { pkClrArm = false; pkClearDC(); }
@@ -16691,6 +16693,12 @@ $("pkClose").addEventListener("click", () => { pkClrArm = false; $("pkModal").hi
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("pkModal").hidden) $("pkModal").hidden = true; });
 
 /* ---- by itself: ready when the kitchen has every ticket ready, picked up when the order is paid; a chime every 30 seconds while one waits ---- */
+/* Version 9.1 · the total the customer reads follows the order at the counter, so an ATH Móvil payment is the right one */
+const pkTot = {};
+function pkTotal(d, o) {
+  const t = calcLines(o.lines, o.disc).total, P = window.__pk; if (typeof d.tot !== "number" || d.paid || t === d.tot || pkTot[d.id] === t || !P) return;
+  pkTot[d.id] = t; Promise.resolve(P.set(d.id, { tot: t })).catch(e => { delete pkTot[d.id]; console.warn("Online total", e); });
+}
 function pkTick() {
   if (!window.__pk || !user || TRAIN) return;
   pkList.forEach(d => {
@@ -16698,7 +16706,13 @@ function pkTick() {
     if (d.status !== "acc" && d.status !== "rdy") return;
     const o = opens.find(x => x.pk && x.pk.id === d.id && !x.deleted);
     if (o) {
-      const tx = liveTix(o).filter(t => (t.items || []).some(i => i.qty > 0));
+      pkTotal(d, o); const tx = liveTix(o).filter(t => (t.items || []).some(i => i.qty > 0));
+      if (d.status === "acc" && tx.length && tx.every(t => t.s === "ready" || t.s === "served")) { pkAuto[d.id] = d.status; pkSet(d.id, { status: "rdy", rdyAt: Date.now(), auto: 1 }); }
+      return;
+    }
+    const p = sales.find(q => !q.deleted && !q.refundOf && q.pk && q.pk.id === d.id && q.pk.ah);
+    if (p) {      /* paid ahead by ATH Móvil: it is still being made, or waiting for them */
+      if (!d.paid) athTell(p); const tx = liveTix(p).filter(t => (t.items || []).some(i => i.qty > 0));
       if (d.status === "acc" && tx.length && tx.every(t => t.s === "ready" || t.s === "served")) { pkAuto[d.id] = d.status; pkSet(d.id, { status: "rdy", rdyAt: Date.now(), auto: 1 }); }
     } else if (sales.some(s => !s.deleted && !s.refundOf && s.no === d.no && s.day === today() && (s.ts || 0) >= (d.accAt || 0) - 60000)) { pkAuto[d.id] = d.status; pkSet(d.id, { status: "done", doneAt: Date.now(), auto: 1 }); }
   });
