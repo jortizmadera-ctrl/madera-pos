@@ -525,6 +525,10 @@ html.mo.mo .modal:not([hidden]), html.mo.mo .modal:not([hidden]) > .pcard, html.
 .hpnew { margin: 4px 0 6px; padding-left: 0; list-style: none; } .hpnew > li { padding: 7px 0; border-top: 1px solid var(--line); } .hpnew > li:first-child { border-top: 0; } .hpnew > li > b { display: block; margin-bottom: 2px; } .hpnew ul { margin: 0; padding-left: 18px; } .hpnew ul li { margin: 1px 0; line-height: 1.35; }
 #hpBody > .dpp { display: block; position: relative; line-height: 1.4; margin: 6px 2px 12px; }
 .ipic.fit, .picbox .pview img.fit { object-fit: contain !important; padding: 6px; box-sizing: border-box; background: var(--bg); }
+
+/* Version 9.1 · ATH Móvil settings (brought back for Madera POS 9.7.1) */
+.athset .athpick, .athok a.ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--fg); position: relative; overflow: hidden; } .athpick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .athpick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.athok { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; margin: 8px 0; } .athok > div:last-child { flex: 1 1 210px; display: grid; gap: 8px; } .athtel { display: grid; gap: 6px; margin: 12px 0 4px; } .athtel input { max-width: 220px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; } .athqr svg { width: 104px; height: 104px; background: #fff; padding: 5px; border-radius: 10px; display: block; } .pkpaid { color: var(--ok, var(--accent)); font-weight: 700; }
 </style>
 <title>Madera POS · Punto de venta en Puerto Rico · Point of sale</title>
 <meta name="description" content="Punto de venta para bares y restaurantes en Puerto Rico. Point of sale: orders, kitchen screen, cash drawer, team and reports. Works without internet.">
