@@ -708,6 +708,36 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .ppbtns { display: grid; gap: 8px; margin-top: 14px; }
 .ppcard .ppbtns button { margin: 0; width: 100%; min-height: 48px; }
 .ppbtns .primaryb { background: var(--accent); color: var(--accent-fg); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+/* Version 9.8 · the Paid window is a small printer. The receipt comes out of its slot a little at a time, like a real one, with what was sold, the cash and the change in big numbers.
+   "Tear off" pulls it away and the register is ready for the next order. Only position and transparency move, so it stays smooth in Low Power Mode. The paper is white in every theme, like paper */
+.ppcard.pprt { max-width: 360px; padding: 56px 16px 16px; }
+.pprt .ppord { position: absolute; left: 18px; top: 18px; right: 60px; margin: 0; text-align: left !important; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pphead { position: relative; z-index: 2; height: 28px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(color-mix(in srgb, var(--panel) 80%, #fff), color-mix(in srgb, var(--text) 9%, var(--panel))); box-shadow: 0 4px 10px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.pphead::before { content: ""; position: absolute; left: 16px; right: 16px; top: 10px; height: 7px; border-radius: 4px; background: #1b1c20; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .35); }
+.pproll { position: relative; z-index: 1; margin: -14px 14px 0; padding: 0 8px 16px; overflow: hidden; }
+.pppaper { position: relative; padding: 24px 14px 12px; background: #fbfaf6; color: #24221e; box-shadow: 0 8px 16px rgba(0, 0, 0, .16); font: 500 calc(12.5px * var(--fz, 1))/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-align: left; font-variant-numeric: tabular-nums; }
+.pppaper::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 7px; background: linear-gradient(-45deg, transparent 5px, #fbfaf6 0) 0 0 / 10px 7px repeat-x, linear-gradient(45deg, transparent 5px, #fbfaf6 0) 0 0 / 10px 7px repeat-x; }
+.pppaper .ppbiz { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 1.08em; overflow-wrap: anywhere; }
+.pppaper .ppwhen { color: #6d6a63; font-size: .9em; }
+.pppaper hr { border: 0; border-top: 1px dashed #b9b5ab; margin: 8px 0; }
+.pppaper .pprow { display: flex; justify-content: space-between; gap: 12px; } .pppaper .pprow > span:first-child { overflow-wrap: anywhere; } .pppaper .pprow > span:last-child { white-space: nowrap; }
+.pppaper .pprow.b { font-weight: 800; font-size: 1.08em; }
+.pppaper .ppmore { color: #6d6a63; }
+.pppaper .ppl { margin: 10px 0 0; color: #6d6a63; text-align: center; font-size: .9em; }
+.pppaper .ppamt { color: #24221e; text-align: center; font-size: min(calc(46px * var(--fz, 1)), 13vw); letter-spacing: -.01em; }
+.pppaper .ppsub { color: #6d6a63; text-align: center; font-size: .9em; margin: 2px 0 0; }
+.ppok { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
+.pprt .ppok .ppchk { width: 30px; height: 30px; margin: 0; flex: none; }
+.pprt .ppchk circle { fill: #e9f3ea; stroke: #2f7d3b; } .pprt .ppchk path { stroke: #2f7d3b; }
+.pprt .ppok h3 { margin: 0; font-family: inherit; font-size: 1.1em; letter-spacing: .12em; text-transform: uppercase; color: #2f7d3b; }
+.ppbar { height: 30px; margin: 10px 18% 4px; background: repeating-linear-gradient(90deg, #24221e 0 2px, transparent 2px 4px, #24221e 4px 5px, transparent 5px 8px, #24221e 8px 11px, transparent 11px 12px, #24221e 12px 13px, transparent 13px 16px); }
+.ppthx { text-align: center; color: #6d6a63; font-size: .9em; }
+.pprt .ppcd { margin-top: 6px; }
+.ppcard.pp-in .pppaper { animation: ppPrint .86s cubic-bezier(.25, .7, .35, 1) .04s both; }
+@keyframes ppPrint { 0% { transform: translateY(-101%); } 22% { transform: translateY(-74%); } 27% { transform: translateY(-71%); } 50% { transform: translateY(-42%); } 55% { transform: translateY(-39%); } 78% { transform: translateY(-12%); } 83% { transform: translateY(-9%); } 100% { transform: none; } }
+.ppcard.pp-tear .pproll { overflow: visible; }
+.ppcard.pp-tear .pppaper { animation: ppTear .34s cubic-bezier(.5, 0, .8, .45) forwards; }
+@keyframes ppTear { 0% { transform: none; opacity: 1; } 25% { transform: translateY(3px) rotate(-1.5deg); opacity: 1; } 100% { transform: translate(18px, 60%) rotate(8deg); opacity: 0; } }
 .receipt.rc-in { animation: rcIn .26s cubic-bezier(.2, .9, .3, 1.1); }
 @keyframes rcIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
 .rcpt { font-variant-numeric: tabular-nums; display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; max-width: 420px; }
@@ -4440,7 +4470,7 @@ let rcStopFn = null, ppDone = null, ppSmooth = false, ppBusy = false, ppTimer = 
 const reduceMotion = () => { try { if (dvc.er) return true; } catch (e) {} try { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };   /* Easy read on this device counts as "less motion" too */
 const paidCfg = p => { p = p || (look && look.paid) || {}; let n = p.sec == null || p.sec === "" ? 15 : Math.round(+p.sec); n = n > 0 ? Math.max(3, Math.min(120, n)) : 0; return { sec: n, smooth: p.anim !== "instant" && fx.anim && !reduceMotion() }; };
 const PP_C = 100.53;   /* the ring's length: 2 x pi x 16 */
-const ppFromSale = s => ({ id: s.id, no: s.no, label: lblOf(s) || "", cash: s.method === "Cash", total: s.total, tendered: s.tendered, change: s.change || 0, pay: payLabel(s), gift: s.gift ? Math.max(0, giftBal(s.gift) || 0) : null, pts: ptWon(s) });
+const ppFromSale = s => ({ id: s.id, no: s.no, label: lblOf(s) || "", cash: s.method === "Cash", total: s.total, tendered: s.tendered, change: s.change || 0, pay: payLabel(s), gift: s.gift ? Math.max(0, giftBal(s.gift) || 0) : null, pts: ptWon(s), s });
 let ppWipe = 0;
 function ppHide() {
   if (rcStopFn) { rcStopFn(); rcStopFn = null; } clearTimeout(ppTimer); ppDone = null; ppBusy = false;
@@ -4450,7 +4480,8 @@ function ppClose() {
   const el = $("paidPop"); if (!el || el.hidden || ppBusy) return; ppBusy = true;
   if (rcStopFn) { rcStopFn(); rcStopFn = null; }
   const fn = ppDone; ppDone = null; const fin = () => { ppHide(); if (fn) { try { fn(); } catch (e) {} } };
-  if (ppSmooth && !moOn()) { const c = $("ppCard"); c.classList.remove("pp-in"); c.classList.add("pp-out"); ppTimer = setTimeout(fin, 210); } else fin();
+  const c = $("ppCard"); if (ppSmooth && c) { c.classList.remove("pp-in"); c.classList.add("pp-tear"); }      /* Version 9.8 · the receipt is torn off */
+  if (ppSmooth && !moOn()) { ppTimer = setTimeout(() => { c.classList.add("pp-out"); ppTimer = setTimeout(fin, 210); }, 200); } else fin();
 }
 function ppShow(d, cfg, onClose) {
   const el = $("paidPop"), card = $("ppCard"); if (!el || !card) return; ppHide();
@@ -4458,13 +4489,27 @@ function ppShow(d, cfg, onClose) {
   const chg = d.cash && d.change > 0, big = chg ? d.change : d.total;
   const lbl = chg ? L2("Change due", "Cambio a devolver") : d.cash ? L2("Exact amount, no change", "Cantidad exacta, sin cambio") : L2("Total paid", "Total pagado");
   const sub = d.cash ? L2("Received ", "Recibido ") + money(d.tendered) + " · Total " + money(d.total) : esc(d.pay || "") + (d.gift != null ? " · " + L2("Gift card balance ", "Saldo de la tarjeta ") + money(d.gift) : "");
-  card.className = "pcard ppcard" + (cfg.smooth ? " pp-in" : "");
+  card.className = "pcard ppcard pprt" + (cfg.smooth ? " pp-in" : "");      /* Version 9.8 · a small printer: the receipt comes out of the slot */
+  const s = d.s, row = (x, y, c) => `<div class="pprow${c ? " " + c : ""}"><span>${x}</span><span>${y}</span></div>`; let biz = ""; try { biz = rcptCfg().name || ""; } catch (e) {}
+  let body = "";
+  if (s && Array.isArray(s.lines) && s.lines.length) {
+    const L = s.lines.slice(0, 6), more = s.lines.slice(6).reduce((t, l) => t + (+l.qty || 0), 0);
+    body = L.map(l => row(`${l.qty} × ${esc(dn(l.name))}${l.size ? " (" + esc(ds(l.size)) + ")" : ""}`, money(cents(l.price) * l.qty))).join("") + (more ? `<div class="ppmore">+ ${more} ${L2("more", "más")}</div>` : "") + "<hr>" +
+      row("Subtotal", money(sub0Of(s))) + (dAmt(s) ? row(esc(L2("Discount", "Descuento")), money(-dAmt(s))) : "") + row("IVU", money(s.tax)) + (s.tip ? row(esc(tipLbl(s, lang === "es")), money(s.tip)) : "");
+  }
+  body += row("TOTAL", money(d.total), "b") + (d.cash ? row(esc(L2("Cash received", "Efectivo recibido")), money(d.tendered)) : row(esc(d.pay || ""), money(d.total)));
   card.innerHTML = `<button type="button" class="ppx" id="ppX" aria-label="${L2("Close", "Cerrar")}">&times;</button>
-    <div class="ppchk" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/></svg><i><i><svg viewBox="0 0 64 64"><path d="M19 33l9 9 17-19"/></svg></i></i></div>
-    <h3 id="ppT">${L2("Paid", "Pagado")}</h3><p class="ppord">${L2("Order #", "Orden #")}${esc(String(d.no))}${d.label ? " · " + esc(d.label) : ""}</p>
-    <div id="ppD"><div class="ppl">${lbl}</div><div class="ppamt">${money(big)}</div><p class="ppsub">${sub}</p>${d.pts ? `<p class="ppsub pppt"><i class=ico-starf aria-hidden=true></i> ${esc(d.pts.n)} +${ptNum(d.pts.e + d.pts.w)} · ${L4("now ", "ahora ", "maintenant ", "agora ") + ptTxt(d.pts.has)}</p>` : ""}</div>
+    <p class="ppord">${L2("Order #", "Orden #")}${esc(String(d.no))}${d.label ? " · " + esc(d.label) : ""}</p>
+    <div class="pphead" aria-hidden="true"></div>
+    <div class="pproll"><div class="pppaper">
+      ${biz ? `<div class="ppbiz">${esc(biz)}</div>` : ""}<div class="ppwhen">${L2("Order #", "Orden #")}${esc(String(d.no))} · ${esc(fullDate(s && s.id || Date.now()))}</div><hr>
+      ${body}<hr>
+      <div id="ppD"><div class="ppl">${lbl}</div><div class="ppamt">${money(big)}</div><p class="ppsub">${sub}</p>${d.pts ? `<p class="ppsub pppt"><i class=ico-starf aria-hidden=true></i> ${esc(d.pts.n)} +${ptNum(d.pts.e + d.pts.w)} · ${L4("now ", "ahora ", "maintenant ", "agora ") + ptTxt(d.pts.has)}</p>` : ""}</div>
+      <div class="ppok"><div class="ppchk" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/></svg><i><i><svg viewBox="0 0 64 64"><path d="M19 33l9 9 17-19"/></svg></i></i></div><h3 id="ppT">${L2("Paid", "Pagado")}</h3></div>
+      <div class="ppbar" aria-hidden="true"></div><div class="ppthx">${L2("Thank you!", "¡Gracias!")}</div>
+    </div></div>
     ${cfg.sec ? `<div class="ppcd" id="ppCd" role="timer"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16"/></svg><b id="ppN"></b></div><p class="ppnote" id="ppNote"></p>` : ""}
-    <div class="ppbtns"><button type="button" class="primaryb" id="ppNew">${L2("New order", "Nueva orden")}</button>${d.id && !d.demo ? `<button type="button" class="ghost" data-act="detail" data-kind="paid" data-id="${d.id}">${L2("Print / send receipt", "Imprimir / enviar recibo")}</button>` : ""}</div>`;
+    <div class="ppbtns"><button type="button" class="primaryb" id="ppNew">${L2("Tear off · New order", "Cortar · Nueva orden")}</button>${d.id && !d.demo ? `<button type="button" class="ghost" data-act="detail" data-kind="paid" data-id="${d.id}">${L2("Print / send receipt", "Imprimir / enviar recibo")}</button>` : ""}</div>`;
   el.hidden = false;
   try { announce(L2("Paid. ", "Pagado. ") + lbl + " " + money(big)); } catch (e) {}
   rcStopFn = cfg.sec ? ppRun(cfg, () => { rcStopFn = null; ppClose(); }) : null;
@@ -8556,7 +8601,7 @@ try { matchMedia("(prefers-contrast: more)").addEventListener("change", () => { 
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();
 /* ===== Drop 10 · this device: keep the screen on, sounds, clock and time zone, install help, a device check ===== */
-const APP_VER = "Version 9.7.1", APP_BUILD = "2027-01-01", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
+const APP_VER = "Version 9.8", APP_BUILD = "2027-01-02", SHOP_UTC = -4;                /* Puerto Rico is UTC-4 all year */
 const VER_S = window.ixVer = "v" + APP_VER.replace(/^\D+/, ""); { const e = document.getElementById("spVer"); if (e) e.textContent = VER_S; }      /* Version 8.6 · v8.6, in the corner of the opening and at the bottom of the first screens */
 const uaInfo = () => {
   const u = navigator.userAgent || "", m = re => { const r = re.exec(u); return r ? r[1] : ""; };
@@ -15947,7 +15992,8 @@ if (TBQ && TBQ.addEventListener) TBQ.addEventListener("change", () => { try { tb
 function helpNew() {      /* Version 9.5 · one line per change, only what was added or changed */
   const V = (v, es, en) => { const t = lang === "es" ? (/·/.test(v) ? "Versión " + v.replace("u", "actualización ") : "Versión " + v) : (/·/.test(v) ? "Version " + v.replace("u", "update ") : "Version " + v), l = (lang === "es" ? es : en).split(" | "); return Object.assign([t, l], { toString: () => t + " · " + l.join(" · ") }); };      /* French and Portuguese show the English lines */
   return [
-    V("9.7.1", "Puntos y premios para los clientes | Cupones y códigos de promoción, también en Madera Pickup | Pagar con ATH Móvil en Madera Pickup, con el QR de cada negocio | Eventos en el calendario | Cambia cualquier texto de Madera Pickup | Las fotos se ven completas | Pickup: foto del frente y de atrás de la ID | Lo más usado primero en Ajustes", "Points and rewards for customers | Coupon and promo codes, also in Madera Pickup | Pay with ATH Móvil in Madera Pickup, with each business's own QR | Events on the calendar | Change any text of Madera Pickup | Pictures show whole | Pickup: photo of the front and back of the ID | The most used first in Settings"),
+V("9.8", "Al cobrar, el recibo sale de una impresora pequeña en la pantalla, con lo vendido, el efectivo y el cambio en grande | «Cortar · Nueva orden» arranca el recibo y la caja queda lista", "When you charge, the receipt comes out of a small printer on the screen, with what was sold, the cash and the change in big numbers | “Tear off · New order” tears it off and the register is ready"),
+        V("9.7.1", "Puntos y premios para los clientes | Cupones y códigos de promoción, también en Madera Pickup | Pagar con ATH Móvil en Madera Pickup, con el QR de cada negocio | Eventos en el calendario | Cambia cualquier texto de Madera Pickup | Las fotos se ven completas | Pickup: foto del frente y de atrás de la ID | Lo más usado primero en Ajustes", "Points and rewards for customers | Coupon and promo codes, also in Madera Pickup | Pay with ATH Móvil in Madera Pickup, with each business's own QR | Events on the calendar | Change any text of Madera Pickup | Pictures show whole | Pickup: photo of the front and back of the ID | The most used first in Settings"),
     L2("Version 9.1.2 · The clock card on the Main Menu shows its calendar every month, also in the ones of six weeks, like January.", "Versión 9.1.2 · La tarjeta del reloj en el Menú Principal muestra su calendario todos los meses, también en los de seis semanas, como enero."),
     L2("Version 9.1.1 · The number of an order no longer changes while you make it, and the numbers go one after the other on all your devices. The sounds are the same on every phone, tablet and computer: an Admin changes them once in Personalization, Sounds. The PIN keys sound everywhere too. With a discount, the Register shows the subtotal before it, so the column adds up. Refunding something that was a comp no longer gives money back for it.", "Versión 9.1.1 · El número de una orden ya no cambia mientras la haces, y los números van uno detrás del otro en todos tus dispositivos. Los sonidos son iguales en todos los teléfonos, tabletas y computadoras: un Admin los cambia una vez en Personalización, Sonidos. Las teclas del PIN también suenan en todos. Con un descuento, el Registro muestra el subtotal antes de quitarlo, para que la cuenta cuadre. Reembolsar algo que fue cortesía ya no devuelve dinero por eso."),
     L2("Version 9.1 · Long lists and searches are much faster. What you delete can come back with Undo. If one order is charged on two devices, an Admin is told. A strange amount is asked before it counts. Empty screens say what to do, and errors speak plainly.", "Versión 9.1 · Las listas largas y las búsquedas son mucho más rápidas. Lo que borras puede volver con Deshacer. Si una orden se cobra en dos dispositivos, se le avisa a un Admin. Una cantidad rara se pregunta antes de contar. Las pantallas vacías dicen qué hacer, y los errores hablan claro."),
